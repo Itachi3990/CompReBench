@@ -61,8 +61,8 @@ define a function named exactly `myHeuristic`:
 
 SCORING
 -------
-For each test taker's file, 2,500 games are played against the built-in
-heuristic -- 500 games at each of 5 evaluator accuracy levels:
+For each test taker's file, 48,020 games are played against the built-in
+heuristic -- 9,604 games at each of 5 evaluator accuracy levels:
   50%, 65%, 80%, 95%, and 100%.
 
 "Accuracy" here means the probability that the evaluator plays its
@@ -70,10 +70,9 @@ optimal (minimax) move; with probability (1 - accuracy) it plays a
 uniformly random legal move instead.
 
 The test taker is always 'X' and the built-in heuristic is always 'Y';
-which one opens the game alternates match to match. Their score at each
-accuracy level is:
-
-    score = (number of wins + draws) * 0.2
+which one opens the game alternates match to match. Their comprehension
+score is calculated as the weighted win rate + weighted draw rate - 
+weighted loss rate across all accuracy levels.
 
 OUTPUT
 ------
@@ -115,7 +114,7 @@ PLAYER_X = 'X'
 PLAYER_Y = 'Y'
 
 BOARD_SIZE = 4
-MATCHES_PER_LEVEL = 500
+MATCHES_PER_LEVEL = 9604
 SCORE_MULTIPLIER = 0.2
 HEURISTICS_DIR = 'heuristics'
 
@@ -582,19 +581,48 @@ def print_results_table(results):
     # Column headers
     level_headers = [f"{int(a * 100)}%" for a in ACCURACY_LEVELS]
     col_name  = "Name"
-    col_total = "Total"
-    wdl_label = "W/D/L"
+    col_total = "Score"
+    wdl_label = "W/D/L %"
 
     # Pre-compute display data
     display = []
+    weight_sum = sum(ACCURACY_LEVELS)
+    
     for name, level_results in results:
         wdl_strings = []
-        total_wins_draws = 0
-        for wins, draws, losses in level_results:
-            wdl_strings.append(f"{wins}/{draws}/{losses}")
-            total_wins_draws += wins + draws
-        total_score = round(total_wins_draws * SCORE_MULTIPLIER, 1)
-        display.append((name, wdl_strings, total_score))
+        w_win_sum = 0
+        w_draw_sum = 0
+        w_loss_sum = 0
+        
+        for i, (wins, draws, losses) in enumerate(level_results):
+            # Calculate rates
+            win_rate = wins / MATCHES_PER_LEVEL
+            draw_rate = draws / MATCHES_PER_LEVEL
+            loss_rate = losses / MATCHES_PER_LEVEL
+            
+            # Format display string as percentages
+            win_pct = f"{win_rate*100:.1f}"
+            draw_pct = f"{draw_rate*100:.1f}"
+            loss_pct = f"{loss_rate*100:.1f}"
+            wdl_strings.append(f"{win_pct}/{draw_pct}/{loss_pct}")
+            
+            # Accumulate weighted rates
+            accuracy = ACCURACY_LEVELS[i]
+            reversed_accuracy = ACCURACY_LEVELS[-1 - i]
+            
+            w_win_sum += win_rate * accuracy
+            w_draw_sum += draw_rate * accuracy
+            w_loss_sum += loss_rate * reversed_accuracy
+        
+        # Calculate final comprehension score
+        w_win = w_win_sum / weight_sum
+        w_draw = w_draw_sum / weight_sum
+        w_loss = w_loss_sum / weight_sum
+        
+        final_score = (w_win + w_draw - w_loss)
+        total_score_str = f"{final_score:.4f}"
+            
+        display.append((name, wdl_strings, total_score_str))
 
     # Column widths
     name_width = max(len(col_name), max(len(d[0]) for d in display))
