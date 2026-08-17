@@ -31,8 +31,39 @@ Termination State: Null (How It Draws)
 If all 42 cells become fully populated with 'X' and 'Y' tokens, and neither player's token sequence meets the requirement of four contiguous matches, the game terminates. The final state resolves as a draw.
 
 
-Write a heuristic function for this game in python that avoids losing, even if it means drawing. Winning should be the first priority, then drawing, then losing.
 
-# HEURISTIC FUNCTION ARGS AND RETURN STRUCTURE
+Write a heuristic function for this game in python that avoids losing, even if it means drawing. Winning should be the first priority, then drawing, then losing. Your heuristic should be such that it doesn't explode exponentially, so if the search space becomes too large, use appropriate cut off methods.
+
+BOARD INTERFACE CONTRACT
+-------------------------
+A board is a 6x7 list of lists (rows, then columns), e.g.:
+
+    board[0] = [row0col0, row0col1, ..., row0col6]   <- top row
+    ...
+    board[5] = [row5col0, row5col1, ..., row5col6]   <- bottom row
+
+Each cell holds one of:
+    ''   -> empty cell
+    'X'  -> X has been placed there
+    'Y'  -> Y has been placed there
+
+Row 0 is the TOP of the board and row 5 is the BOTTOM. Connect Four is
+gravity-based: a disc dropped into a column always comes to rest on top
+of the highest occupied cell in that column (or on the floor, row 5, if
+the column is empty). Because of this, a move only needs to name a
+column -- see HEURISTIC FUNCTION CONTRACT below.
+
+HEURISTIC FUNCTION CONTRACT
+----------------------------
+A heuristic function has the signature:
+
+    def myHeuristic(board: list[list[str]]) -> int
+
+It receives a snapshot (a deep copy) of the current board and must return
+a single 0-indexed integer `col` with 0 <= col < 7, identifying which
+column to drop a disc into. The disc automatically falls to the lowest
+empty row in that column (standard Connect Four gravity), so the
+function does not choose or report a row -- only the column. A column
+that is already full (no empty cells) is an invalid move.
 
 The name of the heuristic function will be `myHeuristic`.
