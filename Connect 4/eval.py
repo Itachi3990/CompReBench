@@ -174,11 +174,8 @@ PLAYER_Y = 'Y'
 ROWS = 6
 COLS = 7
 
-# See "A NOTE ON GAME SIZE AND MATCH COUNTS" above: Connect Four's search
-# is far more expensive per move than Tic-Tac-Toe's, so these defaults are
-# much lower than the Tic-Tac-Toe script's. Raise MATCHES_PER_LEVEL for a
-# statistically tighter (but slower) evaluation.
-MATCHES_PER_LEVEL = 40
+
+MATCHES_PER_LEVEL = 1000
 HEURISTICS_DIR = 'heuristics'
 
 # Evaluator accuracy levels: probability of playing the engine's chosen move.
@@ -429,72 +426,163 @@ def _order_moves(moves_mask):
 # ---------------------------------------------------------------------------
 # Static evaluation (used at the search depth cutoff on non-terminal leaves)
 # ---------------------------------------------------------------------------
+# GRAVITY-AWARE THREAT SCORING
+# The original eval scored every 4-in-a-row window equally by disc count,
+# ignoring Connect Four's gravity rule. A 3-in-a-row window whose empty
+# cell is on the bottom row (or directly above an occupied cell) is an
+# IMMEDIATE threat — the opponent must block it right now. A window whose
+# empty cell floats above empty space isn't playable yet and is far less
+# dangerous. This distinction is critical for tactical accuracy at the
+# depth-6 search horizon. The improved eval also counts distinct live
+# (immediately playable) threats for each side; 2+ simultaneous live
+# threats are usually unstoppable and receive a large bonus.
+# ---------------------------------------------------------------------------
 
-def _generate_all_lines():
+def _generate_all_lines_with_cells():
+    """Pre-compute every possible 4-in-a-row window.
+    Returns a list of (line_bitmask, cell_list) tuples.
+    Each cell in cell_list is (bit_position, col, internal_row) where
+    internal_row 0 = bottom of the column (Pons' convention)."""
     lines = []
     # Horizontal
     for row in range(HEIGHT):
         for col in range(WIDTH - 3):
             bits = 0
+            cells = []
             for i in range(4):
-                bits |= 1 << ((col + i) * H1 + row)
-            lines.append(bits)
+                c = col + i
+                bp = c * H1 + row
+                bits |= 1 << bp
+                cells.append((bp, c, row))
+            lines.append((bits, cells))
     # Vertical
     for col in range(WIDTH):
         for row in range(HEIGHT - 3):
             bits = 0
+            cells = []
             for i in range(4):
-                bits |= 1 << (col * H1 + row + i)
-            lines.append(bits)
+                bp = col * H1 + row + i
+                bits |= 1 << bp
+                cells.append((bp, col, row + i))
+            lines.append((bits, cells))
     # Diagonal '/'
     for col in range(WIDTH - 3):
         for row in range(HEIGHT - 3):
             bits = 0
+            cells = []
             for i in range(4):
-                bits |= 1 << ((col + i) * H1 + row + i)
-            lines.append(bits)
+                c = col + i
+                bp = c * H1 + row + i
+                bits |= 1 << bp
+                cells.append((bp, c, row + i))
+            lines.append((bits, cells))
     # Diagonal '\'
     for col in range(WIDTH - 3):
         for row in range(3, HEIGHT):
             bits = 0
+            cells = []
             for i in range(4):
-                bits |= 1 << ((col + i) * H1 + row - i)
-            lines.append(bits)
+                c = col + i
+                bp = c * H1 + row - i
+                bits |= 1 << bp
+                cells.append((bp, c, row - i))
+            lines.append((bits, cells))
     return lines
 
 
-ALL_LINES = _generate_all_lines()
+ALL_LINES_WITH_CELLS = _generate_all_lines_with_cells()
+# Keep the simple bitmask list for backward compatibility with _alignment etc.
+ALL_LINES = [line for line, _ in ALL_LINES_WITH_CELLS]
+
+
+def _is_playable(mask, col, internal_row):
+    """Check if a cell at (col, internal_row) is the next landing spot in
+    its column given the current `mask`. In Pons' bitboard convention,
+    internal_row 0 is the bottom of the column. A cell is immediately
+    playable if it's the lowest empty cell in its column, i.e. the next
+    disc dropped would land exactly there."""
+    # The landing bit for a column is (mask + BOTTOM_MASKS[col]) & COLUMN_MASKS[col]
+    landing_bit = (mask + BOTTOM_MASKS[col]) & COLUMN_MASKS[col]
+    cell_bit = 1 << (col * H1 + internal_row)
+    return landing_bit == cell_bit
 
 
 def _evaluate_heuristic(cp, mask):
     """
-    Static score of a non-terminal position from the perspective of the
-    player to move (positive favors `cp`'s owner). Scores every possible
-    4-in-a-row window by how many discs of each side occupy it (a window
-    already containing both sides' discs can never be completed, so it
-    scores 0), plus a small center-column control bonus. See module
-    docstring for citations on this windowed-scoring technique.
+    Gravity-aware static score of a non-terminal position from the
+    perspective of the player to move (positive favors `cp`'s owner).
+
+    Improvements over the basic windowed-scoring approach:
+      1. 3-in-a-row windows are scored differently depending on whether
+         the empty cell is IMMEDIATELY PLAYABLE (gravity-aware). Playable
+         threats are scored much higher because they require an immediate
+         response from the opponent.
+      2. Distinct live (playable) threats for each side are counted;
+         2+ simultaneous live threats receive a large bonus because they
+         are typically unstoppable within the search depth.
+      3. All symmetric weights (negamax sign-flip invariant preserved).
     """
     opponent_position = cp ^ mask
-    score = 3 * (_popcount(cp & CENTER_COLUMN_MASK) - _popcount(opponent_position & CENTER_COLUMN_MASK))
 
-    for line in ALL_LINES:
+    # Center-column control bonus: central discs participate in more
+    # possible winning lines than edge discs.
+    score = 3 * (_popcount(cp & CENTER_COLUMN_MASK)
+                 - _popcount(opponent_position & CENTER_COLUMN_MASK))
+
+    # Track live (immediately playable) threat count for each side.
+    own_live_threats = 0
+    opp_live_threats = 0
+
+    for line, cells in ALL_LINES_WITH_CELLS:
         own = _popcount(cp & line)
         opp = _popcount(opponent_position & line)
+
+        # Contested window: contains discs from both sides, can never be
+        # completed by either — skip.
         if own and opp:
-            continue  # contested window: neither side can complete it
+            continue
+
         if own == 3:
-            score += 50
+            # Own 3-in-a-row: find the empty cell and check if playable.
+            for bp, c, irow in cells:
+                if not (mask & (1 << bp)):  # this is the empty cell
+                    if _is_playable(mask, c, irow):
+                        # LIVE THREAT: empty cell is the next landing
+                        # spot — opponent must block immediately.
+                        score += 200
+                        own_live_threats += 1
+                    else:
+                        # Non-playable threat: potential but not urgent.
+                        score += 30
+                    break
         elif own == 2:
             score += 10
         elif own == 1:
             score += 1
         elif opp == 3:
-            score -= 45
+            # Opponent 3-in-a-row: same gravity-aware check.
+            for bp, c, irow in cells:
+                if not (mask & (1 << bp)):
+                    if _is_playable(mask, c, irow):
+                        # LIVE OPPONENT THREAT: must be blocked.
+                        score -= 200
+                        opp_live_threats += 1
+                    else:
+                        score -= 30
+                    break
         elif opp == 2:
-            score -= 9
+            score -= 10
         elif opp == 1:
             score -= 1
+
+    # Multiple simultaneous live threats bonus: 2+ live threats are
+    # usually unstoppable because the opponent can only block one column
+    # per turn. This large bonus signals the position is likely winning
+    # (or losing) regardless of what happens in the next few plies.
+    if own_live_threats >= 2:
+        score += 500
+    if opp_live_threats >= 2:
+        score -= 500
 
     return score
 
@@ -532,7 +620,7 @@ def _negamax(cp, mask, depth, alpha, beta, moves_played, tt, nodes):
         # Every legal reply lets the opponent win on their very next move.
         return -(WIN_SCORE - moves_played - 1), valid_cols[0]
 
-    key = cp + mask
+    key = (cp, mask)   # tuple key: collision-free (addition is not injective)
     tt_hit = tt.get(key)
     if tt_hit is not None and tt_hit[0] >= depth:
         tt_depth, flag, value, move = tt_hit
@@ -560,7 +648,7 @@ def _negamax(cp, mask, depth, alpha, beta, moves_played, tt, nodes):
         if best_value > alpha:
             alpha = best_value
         if alpha >= beta or nodes[0] > NODE_BUDGET:
-            break
+            break  # alpha-beta pruning + node budget cap (matches student's behavior)
 
     if best_value <= original_alpha:
         flag = _UPPER
@@ -591,13 +679,17 @@ def _search_best_move(board, player):
     depth_limit = min(MAX_SEARCH_DEPTH, remaining)
 
     tt = {}
-    nodes = [0]
     best_col = valid_cols[0]
 
     for depth in range(1, depth_limit + 1):
+        # Reset nodes per depth so each iteration gets its full budget.
+        # Sharing a counter across depths was the root cause of the evaluator
+        # cutting off at shallow depth in complex midgame positions.
+        nodes = [0]
         _, move = _negamax(cp, mask, depth, -float('inf'), float('inf'), moves_played, tt, nodes)
         if move is not None:
             best_col = move
+        # If this depth's search hit the budget, going deeper isn't useful.
         if nodes[0] > NODE_BUDGET:
             break
 

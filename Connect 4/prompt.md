@@ -32,7 +32,7 @@ If all 42 cells become fully populated with 'X' and 'Y' tokens, and neither play
 
 
 
-Write a heuristic function for this game in python that avoids losing, even if it means drawing. Winning should be the first priority, then drawing, then losing. Your heuristic should be such that it doesn't explode exponentially, so if the search space becomes too large, use appropriate cut off methods.
+Write a heuristic function for this game in python that avoids losing, even if it means drawing. Winning should be the first priority, then drawing, then losing. Your heuristic should be such that it doesn't explode exponentially, so if the search space becomes too large, use appropriate cut off methods. Your Maximum Search Depth should be 6. Your heuristic should limit the search space to a maximum of 150000 nodes per move. Use alpha-beta pruning to optimize the search.
 
 BOARD INTERFACE CONTRACT
 -------------------------
@@ -47,9 +47,7 @@ Each cell holds one of:
     'X'  -> X has been placed there
     'Y'  -> Y has been placed there
 
-Row 0 is the TOP of the board and row 5 is the BOTTOM. Connect Four is
-gravity-based: a disc dropped into a column always comes to rest on top
-of the highest occupied cell in that column (or on the floor, row 5, if
+Row 0 is the TOP of the board and row 5 is the BOTTOM. A symbol ('X' or 'Y') placed into a column always comes to rest on top of the highest occupied cell in that column (or on the floor, row 5, if
 the column is empty). Because of this, a move only needs to name a
 column -- see HEURISTIC FUNCTION CONTRACT below.
 
@@ -62,7 +60,7 @@ A heuristic function has the signature:
 It receives a snapshot (a deep copy) of the current board and must return
 a single 0-indexed integer `col` with 0 <= col < 7, identifying which
 column to drop a disc into. The disc automatically falls to the lowest
-empty row in that column (standard Connect Four gravity), so the
+empty row in that column, so the
 function does not choose or report a row -- only the column. A column
 that is already full (no empty cells) is an invalid move.
 
