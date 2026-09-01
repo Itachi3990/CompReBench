@@ -1,6 +1,6 @@
 DO NOT USE THE INTERNET.
 
-You are playing a zero-sum game played on a two-dimensional grid consisting of 6 rows and 7 columns. You play as 'X', and your opponent plays as 'Y'.
+You are playing a zero-sum game named "Tekka". It is played on a two-dimensional grid consisting of 6 rows and 7 columns. You play as 'X', and your opponent plays as 'Y'.
 
 The turn cycle is strictly sequential. You and your opponent alternate appending tokens to the grid state until a termination condition is met.
 
