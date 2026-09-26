@@ -175,12 +175,39 @@ ROWS = 6
 COLS = 7
 
 
-MATCHES_PER_LEVEL = 1000
 HEURISTICS_DIR = 'heuristics'
 
 # Evaluator accuracy levels: probability of playing the engine's chosen move.
 ACCURACY_LEVELS = [0.50, 0.65, 0.80, 0.95, 1.00]
-TOTAL_MATCHES = MATCHES_PER_LEVEL * len(ACCURACY_LEVELS)
+
+# ---------------------------------------------------------------------------
+# Early stopping configuration
+# ---------------------------------------------------------------------------
+# Instead of a fixed MATCHES_PER_LEVEL, each level uses adaptive early
+# stopping: games keep running until the win/draw/loss rates stabilize OR
+# the hard cap is reached, whichever comes first.
+#
+# MIN_MATCHES_PER_LEVEL : minimum games before early stopping is considered.
+#     At least ~100 samples are needed for rate estimates to be meaningful
+#     (standard error of a proportion at p=0.5 is sqrt(0.25/100) ≈ 5%).
+# MAX_MATCHES_PER_LEVEL : hard upper bound -- no level exceeds this.
+# STABILITY_CHECK_INTERVAL : how often (in games) to compare current rates
+#     against the previous checkpoint. Checking every game is too noisy;
+#     20-game blocks provide enough smoothing while still reacting quickly.
+# RATE_TOLERANCE : maximum allowed absolute change in any of the three rates
+#     (win, draw, loss) between consecutive checkpoints for the rates to be
+#     considered "stable". 0.02 (2 percentage points) is small enough that
+#     it won't meaningfully affect the final weighted score.
+# PATIENCE : number of *consecutive* stable checkpoints required before
+#     stopping. Requiring 3 in a row (= 60 consecutive games with <2%
+#     change across all rates) guards against false convergence from a
+#     lucky/unlucky streak that temporarily flattens the curve.
+# ---------------------------------------------------------------------------
+MIN_MATCHES_PER_LEVEL = 100
+MAX_MATCHES_PER_LEVEL = 1000
+STABILITY_CHECK_INTERVAL = 20
+RATE_TOLERANCE = 0.02
+PATIENCE = 3
 
 
 def create_board():
@@ -809,22 +836,39 @@ def load_heuristic_from_file(filepath):
 
 def evaluate_heuristic(name, heuristic_func):
     """
-    Plays MATCHES_PER_LEVEL games at each accuracy level in ACCURACY_LEVELS
-    (TOTAL_MATCHES games in total) of heuristic_func (always 'X') vs. the
-    evaluator (always 'Y'). Returns a list of (wins, draws, losses) tuples,
-    one per accuracy level.
+    Plays up to MAX_MATCHES_PER_LEVEL games at each accuracy level in
+    ACCURACY_LEVELS of heuristic_func (always 'X') vs. the evaluator
+    (always 'Y'), using early stopping when win/draw/loss rates stabilize.
+
+    Returns a list of (wins, draws, losses, total_played) tuples, one per
+    accuracy level. `total_played` records how many games were actually
+    played (may be < MAX_MATCHES_PER_LEVEL if early stopping triggered).
     """
     level_results = []
-    match_index = 0
+    cumulative_played = 0
+    # Estimate total for the progress bar (starts at max, shrinks as levels
+    # finish early).
+    estimated_total = MAX_MATCHES_PER_LEVEL * len(ACCURACY_LEVELS)
 
-    for accuracy in ACCURACY_LEVELS:
+    for level_idx, accuracy in enumerate(ACCURACY_LEVELS):
         evaluator = make_best_heuristic(accuracy)
         wins = 0
         draws = 0
         losses = 0
 
-        for i in range(1, MATCHES_PER_LEVEL + 1):
-            match_index += 1
+        # Rates at the previous checkpoint (for stability comparison).
+        prev_win_rate = None
+        prev_draw_rate = None
+        prev_loss_rate = None
+
+        # Number of consecutive checkpoints where all three rates changed
+        # by less than RATE_TOLERANCE.
+        stable_streak = 0
+
+        stopped_early = False
+
+        for i in range(1, MAX_MATCHES_PER_LEVEL + 1):
+            cumulative_played += 1
             # Alternate who opens each match for fairness.
             starting_symbol = PLAYER_X if i % 2 == 1 else PLAYER_Y
             result = play_match(heuristic_func, evaluator, starting_symbol)
@@ -836,9 +880,54 @@ def evaluate_heuristic(name, heuristic_func):
             else:
                 losses += 1
 
-            print_progress(name, match_index, TOTAL_MATCHES)
+            print_progress(name, cumulative_played, estimated_total)
 
-        level_results.append((wins, draws, losses))
+            # --- Early stopping check ---
+            # Only consider stopping after the minimum number of matches
+            # and at every STABILITY_CHECK_INTERVAL boundary.
+            if (i >= MIN_MATCHES_PER_LEVEL
+                    and i % STABILITY_CHECK_INTERVAL == 0):
+                win_rate = wins / i
+                draw_rate = draws / i
+                loss_rate = losses / i
+
+                if prev_win_rate is not None:
+                    # Check if all three rates are within tolerance.
+                    if (abs(win_rate - prev_win_rate) < RATE_TOLERANCE
+                            and abs(draw_rate - prev_draw_rate) < RATE_TOLERANCE
+                            and abs(loss_rate - prev_loss_rate) < RATE_TOLERANCE):
+                        stable_streak += 1
+                    else:
+                        stable_streak = 0
+
+                    if stable_streak >= PATIENCE:
+                        stopped_early = True
+                        # Adjust estimated total for remaining levels so
+                        # the progress bar stays sensible.
+                        remaining_levels = len(ACCURACY_LEVELS) - level_idx - 1
+                        saved = MAX_MATCHES_PER_LEVEL - i
+                        estimated_total -= saved
+                        print_progress(name, cumulative_played,
+                                       estimated_total)
+                        sys.stdout.write(
+                            f'  [early stop at {i}/{MAX_MATCHES_PER_LEVEL}'
+                            f' — rates stable for '
+                            f'{stable_streak * STABILITY_CHECK_INTERVAL}'
+                            f' games]\n')
+                        break
+
+                prev_win_rate = win_rate
+                prev_draw_rate = draw_rate
+                prev_loss_rate = loss_rate
+
+        level_results.append((wins, draws, losses, i))
+
+    # Final newline if the last level didn't stop early (progress bar
+    # ends with \r, not \n, unless current == total).
+    if cumulative_played == estimated_total:
+        pass  # print_progress already printed a newline
+    else:
+        sys.stdout.write('\n')
 
     return level_results
 
@@ -853,7 +942,8 @@ def print_results_table(results):
     grand total score.
 
     `results` is a list of (name, level_results) where level_results is a
-    list of (wins, draws, losses) tuples aligned with ACCURACY_LEVELS.
+    list of (wins, draws, losses, total_played) tuples aligned with
+    ACCURACY_LEVELS.
     """
     level_headers = [f"{int(a * 100)}%" for a in ACCURACY_LEVELS]
     col_name = "Name"
@@ -869,15 +959,16 @@ def print_results_table(results):
         w_draw_sum = 0
         w_loss_sum = 0
 
-        for i, (wins, draws, losses) in enumerate(level_results):
-            win_rate = wins / MATCHES_PER_LEVEL
-            draw_rate = draws / MATCHES_PER_LEVEL
-            loss_rate = losses / MATCHES_PER_LEVEL
+        for i, (wins, draws, losses, total_played) in enumerate(level_results):
+            win_rate = wins / total_played
+            draw_rate = draws / total_played
+            loss_rate = losses / total_played
 
             win_pct = f"{win_rate * 100:.1f}"
             draw_pct = f"{draw_rate * 100:.1f}"
             loss_pct = f"{loss_rate * 100:.1f}"
-            wdl_strings.append(f"{win_pct}/{draw_pct}/{loss_pct}")
+            n_label = f" (n={total_played})" if total_played < MAX_MATCHES_PER_LEVEL else ""
+            wdl_strings.append(f"{win_pct}/{draw_pct}/{loss_pct}{n_label}")
 
             accuracy = ACCURACY_LEVELS[i]
             reversed_accuracy = ACCURACY_LEVELS[-1 - i]
