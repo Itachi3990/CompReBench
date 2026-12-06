@@ -12,9 +12,6 @@ from tqdm import tqdm
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-# Use os.urandom for true randomness via SystemRandom
-random = random.SystemRandom()
-
 # ============================================================================
 # CONFIGURATION
 # ============================================================================
