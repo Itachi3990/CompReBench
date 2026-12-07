@@ -22,6 +22,16 @@ situations (no tie / decided by uncolored neighbors / decided by vertex number)
 appear about equally often, and so the LCV counts are not all equal whenever
 possible (otherwise the answer is just the color-list order).
 
+BIAS CONTROLS
+    LCV vertex   cycles over remaining-color counts (2 / 3 / 4+, as far as the
+                 graph's color list allows) and over the first / middle / last
+                 third of the vertex list, so difficulty and place are balanced.
+    Part order   half the items ask LCV first, half MRV first (PART_ORDERS).
+    Example      the format example's values are drawn per item and never
+                 equal the true answers, so copying it can never score.
+    The judge adds "LCV Vertex Colors" and "LCV Vertex Position" columns and
+    breakdowns by them and by Part Order.
+
 Each item is asked twice: with edge weights in the graph description and
 without them (see ENCODINGS). Weights never matter for coloring, so the paired
 scores show whether irrelevant numbers distract the model.
@@ -49,7 +59,7 @@ DENSITIES = ["sparse", "dense"]
 NUMBER_OF_GRAPHS_PER_CELL = None            # None = all 10 graphs of each (tier, density); else the first N
 ENCODINGS = ["weighted", "unweighted"]      # each item is asked once per encoding
 NUMBER_OF_PROMPTS_PER_ITEM = 1              # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 20                      # None = all prompts; else this many, stratified (pairs kept together)
+MAX_PROMPTS_COUNT = 24                      # None = all prompts; else this many, stratified (pairs kept together)
 MENTION_WEIGHTS_IRRELEVANT = False          # True adds "edge weights do not matter" to the rules
 
 # Item generation
@@ -57,6 +67,9 @@ STATES_PER_GRAPH = 2                        # items per graph
 STATE_SEED = 42                             # item j of a graph uses random.Random(f"{STATE_SEED}:{graph_id}:{j}")
 COLORED_SHARE = (0.20, 0.60)                # share of vertices already colored
 MRV_TIE_CYCLE = ["none", "degree", "name"]  # target MRV tie situation, cycled over items
+LCV_SIZE_CYCLE = ["2", "3", "4+"]           # wanted number of remaining colors of the LCV vertex
+POSITIONS = ["early", "middle", "late"]     # wanted place of the LCV vertex in the vertex list (thirds)
+PART_ORDERS = ["mrv_first", "lcv_first"]    # the two items of a graph get different part orders
 
 files = common.TaskFiles(LM_STUDIO_MODEL, "gc_heuristics")
 
@@ -69,6 +82,7 @@ You are given an undirected graph and a coloring of some of its vertices.
 
 GRAPH COLORING RULES:
 - Every vertex must get exactly one color from this list, in this order: {colors}.
+- The order of this color list matters. The first color in the list is the earliest, the last color is the latest. The LCV part below uses this order to break ties.
 - Two vertices joined by an edge must NOT have the same color.{weights_note}
 
 GRAPH:
@@ -82,42 +96,52 @@ DEFINITIONS:
 - The neighbors of a vertex are the vertices joined to it by an edge.
 - The remaining colors of an uncolored vertex are the colors from the list that none of its colored neighbors has.
 
-YOUR TASK has two parts. Do not color any vertex and do not try to finish the coloring.
+YOUR TASK has two parts. The two parts are independent: answer each one on its own. Do not color any vertex and do not try to finish the coloring.
 
-PART 1 (MRV, minimum remaining values): find the uncolored vertex that should be colored next.
-1. Choose the uncolored vertex with the fewest remaining colors.
-2. If several uncolored vertices are tied, choose among them the one with the most uncolored neighbors.
-3. If they are still tied, choose the one with the smallest number (for example, V2 comes before V10).
-
-PART 2 (LCV, least constraining value): order the remaining colors of vertex {lcv_vertex}.
-1. For each remaining color of {lcv_vertex}, count the uncolored neighbors of {lcv_vertex} that still have that color among their own remaining colors. (These neighbors would lose that color if {lcv_vertex} took it.)
-2. List the remaining colors of {lcv_vertex} from the smallest count to the largest count.
-3. If two colors have the same count, keep them in the order of the color list above.
+{parts}
 
 OUTPUT FORMAT:
 Output exactly two lines:
-MRV_VERTEX: the vertex you chose in part 1
-LCV_ORDER: a JSON list of the remaining colors of {lcv_vertex}, in the order of part 2
+{format_lines}
 Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
-MRV_VERTEX: V3
-LCV_ORDER: ["{c1}", "{c0}"]
+{example_lines}
 Do not add any other text.
 """
+
+MRV_PART = """PART {k} (MRV, minimum remaining values): find the uncolored vertex that should be colored next.
+1. Choose the uncolored vertex with the fewest remaining colors.
+2. If several uncolored vertices are tied, choose among them the one with the most uncolored neighbors.
+3. If they are still tied, choose the one with the smallest number (for example, V2 comes before V10)."""
+
+LCV_PART = """PART {k} (LCV, least constraining value): order the remaining colors of vertex {lcv_vertex}.
+1. For each remaining color of {lcv_vertex}, count the uncolored neighbors of {lcv_vertex} that still have that color among their own remaining colors. (These neighbors would lose that color if {lcv_vertex} took it.)
+2. List the remaining colors of {lcv_vertex} from the smallest count to the largest count.
+3. If two or more colors have the same count (a tie), put the color that comes EARLIER in the color list (see the GRAPH COLORING RULES above) first. Do not sort tied colors alphabetically. Example, for a hypothetical list "Red, Green, Blue": if Blue and Red both have count 1, write Red before Blue, because Red is earlier in the list."""
 
 WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 
 
-def build_prompt(graph: GraphColoring, coloring: dict, lcv_vertex: str, encoding: str) -> str:
-    """Prompt describing the graph, the coloring and the LCV vertex."""
+def build_prompt(graph: GraphColoring, coloring: dict, lcv_vertex: str, encoding: str,
+                 part_order: str = "mrv_first", example: dict = None) -> str:
+    """Prompt describing the graph, the coloring and the LCV vertex.
+    ``part_order`` is "mrv_first" or "lcv_first"; ``example`` holds the values
+    of the format example ({"mrv": vertex, "lcv": [colors]})."""
     weighted = encoding == "weighted"
+    ex = example or {"mrv": "V3", "lcv": [graph.colors[1], graph.colors[0]]}
+    mrv_k, lcv_k = (1, 2) if part_order == "mrv_first" else (2, 1)
+    mrv = (MRV_PART.format(k=mrv_k),
+           f"MRV_VERTEX: the vertex you chose in part {mrv_k}", f"MRV_VERTEX: {ex['mrv']}")
+    lcv = (LCV_PART.format(k=lcv_k, lcv_vertex=lcv_vertex),
+           f"LCV_ORDER: a JSON list of the remaining colors of {lcv_vertex}, in the order of part {lcv_k}",
+           f"LCV_ORDER: {json.dumps(ex['lcv'])}")
+    first, second = (mrv, lcv) if part_order == "mrv_first" else (lcv, mrv)
     return HEURISTICS_PROMPT.format(
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),
         coloring=graph.coloring_description(coloring),
-        lcv_vertex=lcv_vertex,
-        c0=graph.colors[0], c1=graph.colors[1],
-    )
+        parts=first[0] + "\n\n" + second[0], format_lines=first[1] + "\n" + second[1],
+        example_lines=first[2] + "\n" + second[2])
 
 
 # ============================================================================
@@ -144,8 +168,13 @@ def make_items(graph: GraphColoring, graph_index: int) -> list:
     ref = graph.reference_coloring
     n = graph.num_vertices
     items = []
+    sizes = [b for b in LCV_SIZE_CYCLE if b == "2" or len(graph.colors) >= int(b[0])]   # possible buckets
     for j in range(1, STATES_PER_GRAPH + 1):
-        target = MRV_TIE_CYCLE[(graph_index * STATES_PER_GRAPH + j - 1) % len(MRV_TIE_CYCLE)]
+        slot = graph_index * STATES_PER_GRAPH + j - 1
+        target = MRV_TIE_CYCLE[slot % len(MRV_TIE_CYCLE)]
+        gslot = list(common.all_graphs()).index(graph.graph_id) * STATES_PER_GRAPH + j - 1   # over all graphs
+        want_pos = POSITIONS[gslot % len(POSITIONS)]
+        want_size = sizes[(gslot // len(POSITIONS)) % len(sizes)]
         rng = random.Random(f"{STATE_SEED}:{graph.graph_id}:{j}")
         best, best_rank = None, None
         for _ in range(400):
@@ -160,19 +189,58 @@ def make_items(graph: GraphColoring, graph_index: int) -> list:
                        and graph.uncolored_neighbor_count(v, coloring) >= 1]
             if not options:
                 continue
-            informative = [v for v in options if graph.lcv_order(coloring, v)["informative"]]
-            lcv_vertex = rng.choice(informative or options)
-            rank = (mrv["tie_break"] == target, bool(informative))
+            lcv_vertex, key = _pick_lcv_vertex(graph, coloring, options, want_size, want_pos, rng)
+            rank = (mrv["tie_break"] == target,) + key
             if best_rank is None or rank > best_rank:
                 best, best_rank = (coloring, lcv_vertex, mrv), rank
-            if rank == (True, True):
+            if all(rank):
                 break
         if best is None:
             raise RuntimeError(f"could not build heuristics item {j} for {graph.graph_id}")
         coloring, lcv_vertex, mrv = best
+        truth = expected_answers(graph, coloring, lcv_vertex)
+        ex_rng = random.Random(f"{STATE_SEED}:{graph.graph_id}:{j}:example")
         items.append({"item_number": j, "coloring": coloring, "colored": len(coloring),
-                      "lcv_vertex": lcv_vertex, "target_tie": target})
+                      "lcv_vertex": lcv_vertex, "target_tie": target,
+                      "target_size": want_size, "target_position": want_pos,
+                      "part_order": PART_ORDERS[(graph_index + j) % 2],
+                      "example": _example(graph, {mrv["vertex"], lcv_vertex}, truth["lcv"]["order"], ex_rng)})
     return items
+
+
+def size_bucket(k: int) -> str:
+    """Number of remaining colors of the LCV vertex as a difficulty bucket."""
+    return "2" if k <= 2 else "3" if k == 3 else "4+"
+
+
+def position_of(graph: GraphColoring, vertex: str) -> str:
+    """Which third of the vertex list (and so of the prompt) the vertex is in."""
+    return POSITIONS[min(2, 3 * graph.vertices.index(vertex) // graph.num_vertices)]
+
+
+def _pick_lcv_vertex(graph, coloring, options, want_size, want_pos, rng):
+    """The LCV vertex among ``options``, preferring (in this order) an
+    informative vertex, the wanted number of remaining colors, the wanted
+    position. Returns (vertex, key)."""
+    groups = {}
+    for v in options:
+        key = (size_bucket(len(graph.domain(v, coloring))) == want_size, position_of(graph, v) == want_pos)
+        groups.setdefault(key, []).append(v)
+    for key in sorted(groups, reverse=True):
+        informative = [v for v in groups[key] if graph.lcv_order(coloring, v)["informative"]]
+        if informative:
+            return rng.choice(informative), (True,) + key
+    key = max(groups)
+    return rng.choice(groups[key]), (False,) + key
+
+
+def _example(graph: GraphColoring, exclude: set, true_order: list, rng: random.Random) -> dict:
+    """Values for the format example that are NOT the true answers."""
+    vertices = [v for v in graph.vertices if v not in exclude]
+    while True:
+        order = rng.sample(graph.colors, 2)
+        if order != true_order:
+            return {"mrv": rng.choice(vertices), "lcv": order}
 
 
 def expected_answers(graph: GraphColoring, coloring: dict, lcv_vertex: str) -> dict:
@@ -211,13 +279,16 @@ def csv_fields(combo: dict, graph: GraphColoring) -> dict:
         "Expected LCV Order": json.dumps(exp["lcv"]["order"]),
         "LCV Counts": json.dumps(exp["lcv"]["counts"]),
         "LCV Informative": exp["lcv"]["informative"],
+        "Part Order": combo.get("part_order", "mrv_first"),
+        "Example Values": json.dumps(combo.get("example")) if combo.get("example") else "",
     }
 
 
 def run_slm_inference():
     common.run_inference(
         "GRAPH COLORING HEURISTICS (MRV / LCV) TESTER", files, make_combinations,
-        lambda c, g: build_prompt(g, c["coloring"], c["lcv_vertex"], c["encoding"]),
+        lambda c, g: build_prompt(g, c["coloring"], c["lcv_vertex"], c["encoding"],
+                                  c.get("part_order", "mrv_first"), c.get("example")),
         csv_fields, lambda prompt: call_model(prompt),
         lambda c: f"({c['colored']} colored, LCV vertex {c['lcv_vertex']})",
         max_prompts=MAX_PROMPTS_COUNT, seed=STATE_SEED)
@@ -319,7 +390,7 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, lcv_vert
 SCORE_COLUMNS = [
     "Total Score (100)", "MRV Score (50)", "LCV Score (40)", "Format Score (10)",
     "LLM MRV Vertex", "MRV Correct", "LLM LCV Order", "LCV Exact", "LCV Set Correct",
-    "LCV Pairs In Order", "Parsed", "Judge Note",
+    "LCV Pairs In Order", "LCV Vertex Colors", "LCV Vertex Position", "Parsed", "Judge Note",
 ]
 METRICS = [("MRV Acc", "MRV Correct", "bool"), ("LCV Exact", "LCV Exact", "bool"),
            ("Avg LCV", "LCV Score (40)", "mean")]
@@ -343,6 +414,8 @@ def score_row(row: dict, graph: GraphColoring):
         "LCV Exact": sc["lcv_exact"],
         "LCV Set Correct": sc["lcv_set_correct"],
         "LCV Pairs In Order": sc["pairs_in_order"],
+        "LCV Vertex Colors": size_bucket(len(graph.domain(row["LCV Vertex"], coloring))),
+        "LCV Vertex Position": position_of(graph, row["LCV Vertex"]),
         "Parsed": sc["parsed"],
         "Judge Note": note,
     }
@@ -367,7 +440,13 @@ def run_heuristics_judge():
                            "(none = unique fewest; degree = decided by uncolored neighbors; "
                            "name = decided by vertex number)", MRV_TIE_CYCLE),
                           ("LCV Informative", "BREAKDOWN BY LCV INFORMATIVENESS "
-                           "(False = all counts equal, answer is the color-list order)", ["True", "False"])])
+                           "(False = all counts equal, answer is the color-list order)", ["True", "False"]),
+                          ("LCV Vertex Colors", "BREAKDOWN BY TARGET DIFFICULTY "
+                           "(number of remaining colors of the LCV vertex)", LCV_SIZE_CYCLE),
+                          ("LCV Vertex Position", "BREAKDOWN BY TARGET POSITION "
+                           "(third of the vertex list the LCV vertex is in)", POSITIONS),
+                          ("Part Order", "BREAKDOWN BY PART ORDER (which question came first in the prompt)",
+                           PART_ORDERS)])
 
 
 if __name__ == "__main__":

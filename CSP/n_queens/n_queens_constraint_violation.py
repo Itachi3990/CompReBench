@@ -39,7 +39,7 @@ SIZES = list(range(4, 13))              # board sizes to test (dataset has n = 4
 NUMBER_OF_INSTANCES_PER_SIZE = None     # None = all 8 instances of each size; else the first N
 ENCODINGS = ["grid"]                    # "grid" ("ROW 2: . . Q .") and/or "coordinates" ("ROW 2: queen in column 3")
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 20                  # None = all prompts; else this many, stratified by fill level and size
+MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by fill level and size
 
 # Board generation
 BOARD_SEED = 42                         # each instance's boards use random.Random(f"{BOARD_SEED}:{instance_id}")

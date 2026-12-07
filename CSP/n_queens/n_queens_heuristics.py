@@ -29,6 +29,15 @@ and the LCV totals are not all equal whenever possible.
 
 VARIATIONS: board size n = 4 .. 12, number of queens (15-60% of the rows),
 MRV tie situation, LCV informativeness, board encoding (see ENCODINGS).
+
+BIAS CONTROLS
+    LCV row      cycles over remaining-column counts (2 / 3 / 4+) and over the
+                 top / middle / bottom third of the board.
+    Part order   half the items ask LCV first, half MRV first (PART_ORDERS).
+    Example      the format example's values are drawn per item and never
+                 equal the true answers, so copying it can never score.
+    The judge adds "LCV Row Columns" and "LCV Row Position" columns and
+    breakdowns by them and by Part Order.
 """
 import json
 import math
@@ -52,13 +61,16 @@ SIZES = list(range(4, 13))              # board sizes to test (dataset has n = 4
 NUMBER_OF_INSTANCES_PER_SIZE = None     # None = all 8 instances of each size; else the first N
 ENCODINGS = ["grid"]                    # "grid" and/or "coordinates"
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 20                  # None = all prompts; else this many, stratified by MRV tie (sizes interleaved)
+MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by MRV tie (sizes interleaved)
 
 # Item generation
 STATES_PER_INSTANCE = 2
 STATE_SEED = 42                         # item j uses random.Random(f"{STATE_SEED}:{instance_id}:{j}")
 QUEEN_SHARE = (0.15, 0.60)              # share of rows holding a queen
 MRV_TIE_CYCLE = ["none", "row_number"]
+LCV_SIZE_CYCLE = ["2", "3", "4+"]       # wanted number of remaining columns of the LCV row
+POSITIONS = ["top", "middle", "bottom"]  # wanted place of the LCV row on the board (thirds)
+PART_ORDERS = ["mrv_first", "lcv_first"]  # the two items of an instance get different part orders
 STATE_TRIES = 400
 
 files = common.TaskFiles(LM_STUDIO_MODEL, "nq_heuristics")
@@ -85,26 +97,28 @@ Rows are numbered 1 to {n} from top to bottom, and columns 1 to {n} from left to
 DEFINITIONS:
 - The remaining columns of an empty row are the columns whose square in that row is NOT attacked by any queen on the board (not in the same column as a queen, and not on the same diagonal as a queen).
 
-YOUR TASK has two parts. Do not place any queen and do not try to solve the puzzle.
+YOUR TASK has two parts. The two parts are independent: answer each one on its own. Do not place any queen and do not try to solve the puzzle.
 
-PART 1 (MRV, minimum remaining values): find the empty row that should get a queen next.
-1. Choose the empty row with the fewest remaining columns.
-2. If several empty rows are tied, choose the one with the smallest row number.
-
-PART 2 (LCV, least constraining value): order the remaining columns of row {lcv_row}.
-1. For each remaining column c of row {lcv_row}, imagine a queen in row {lcv_row}, column c. For every OTHER empty row, count how many of its remaining columns this queen would attack. Add these numbers up over all other empty rows.
-2. List the remaining columns of row {lcv_row} from the smallest total to the largest total.
-3. If two columns have the same total, put the smaller column number first.
+{parts}
 
 OUTPUT FORMAT:
 Output exactly two lines:
-MRV_ROW: the row number you chose in part 1
-LCV_ORDER: a JSON list of the remaining columns of row {lcv_row}, in the order of part 2
+{format_lines}
 Here is an example of the format, for a different hypothetical board. DO NOT copy these values:
-MRV_ROW: 3
-LCV_ORDER: [4, 1]
+{example_lines}
 Do not add any other text.
 """
+
+MRV_PART = """PART {k} (MRV, minimum remaining values): find the empty row that should get a queen next.
+1. Choose the empty row with the fewest remaining columns.
+2. If several empty rows are tied, choose the one with the smallest row number."""
+
+LCV_PART = """PART {k} (LCV, least constraining value): order the remaining columns of row {lcv_row}.
+1. For each remaining column c of row {lcv_row}, imagine a queen in row {lcv_row}, column c. For every OTHER empty row, count how many of its remaining columns this queen would attack. Add these numbers up over all other empty rows.
+2. List the remaining columns of row {lcv_row} from the smallest total to the largest total.
+3. If two or more columns have the same total (a tie), put the smaller column number first."""
+
+DEFAULT_EXAMPLE = {"mrv": 3, "lcv": [4, 1]}
 
 LEGEND = {
     "grid": 'Each line below is one row, read from left to right (the first symbol is column 1). '
@@ -113,9 +127,20 @@ LEGEND = {
 }
 
 
-def build_prompt(n: int, placement: dict, lcv_row: int, encoding: str = "grid") -> str:
-    return HEURISTICS_PROMPT.format(n=n, legend=LEGEND[encoding],
-                                    board=NQueens(n).describe(placement, encoding), lcv_row=lcv_row)
+def build_prompt(n: int, placement: dict, lcv_row: int, encoding: str = "grid",
+                 part_order: str = "mrv_first", example: dict = None) -> str:
+    """``part_order`` is "mrv_first" or "lcv_first"; ``example`` holds the
+    values of the format example ({"mrv": row, "lcv": [columns]})."""
+    ex = example or DEFAULT_EXAMPLE
+    mrv_k, lcv_k = (1, 2) if part_order == "mrv_first" else (2, 1)
+    mrv = (MRV_PART.format(k=mrv_k), f"MRV_ROW: the row number you chose in part {mrv_k}", f"MRV_ROW: {ex['mrv']}")
+    lcv = (LCV_PART.format(k=lcv_k, lcv_row=lcv_row),
+           f"LCV_ORDER: a JSON list of the remaining columns of row {lcv_row}, in the order of part {lcv_k}",
+           f"LCV_ORDER: {json.dumps(ex['lcv'])}")
+    first, second = (mrv, lcv) if part_order == "mrv_first" else (lcv, mrv)
+    return HEURISTICS_PROMPT.format(n=n, legend=LEGEND[encoding], board=NQueens(n).describe(placement, encoding),
+                                    parts=first[0] + "\n\n" + second[0], format_lines=first[1] + "\n" + second[1],
+                                    example_lines=first[2] + "\n" + second[2])
 
 
 # ============================================================================
@@ -170,7 +195,10 @@ def make_items(q: NQueens, global_index: int) -> list:
     b = NQueens(q.n)
     items = []
     for j in range(1, STATES_PER_INSTANCE + 1):
-        target = MRV_TIE_CYCLE[(global_index * STATES_PER_INSTANCE + j - 1) % len(MRV_TIE_CYCLE)]
+        slot = global_index * STATES_PER_INSTANCE + j - 1
+        target = MRV_TIE_CYCLE[slot % len(MRV_TIE_CYCLE)]
+        want_pos = POSITIONS[slot % len(POSITIONS)]
+        want_size = LCV_SIZE_CYCLE[(slot // len(POSITIONS)) % len(LCV_SIZE_CYCLE)]
         rng = random.Random(f"{STATE_SEED}:{q.instance_id}:{j}")
         best, best_rank = None, None
         for _ in range(STATE_TRIES):
@@ -183,20 +211,59 @@ def make_items(q: NQueens, global_index: int) -> list:
             options = [r for r in b.rows if r not in p and r != mrv["row"] and len(b.domain(r, p)) >= 2]
             if not options:
                 continue
-            informative = [r for r in options if lcv_order(q.n, p, r)["informative"]]
-            lcv_row = rng.choice(informative or options)
-            rank = (mrv["tie_break"] == target, bool(informative))
+            lcv_row, key = _pick_lcv_row(q.n, p, options, want_size, want_pos, rng)
+            rank = (mrv["tie_break"] == target,) + key
             if best_rank is None or rank > best_rank:
                 best, best_rank = (p, lcv_row), rank
-            if rank == (True, True):
+            if all(rank):
                 break
         if best is None:
             raise RuntimeError(f"no heuristics item {j} for {q.instance_id}")
         p, lcv_row = best
+        truth = expected_answers(q.n, p, lcv_row)
+        ex_rng = random.Random(f"{STATE_SEED}:{q.instance_id}:{j}:example")
         items.append({"item_number": j, "placement": {str(r): c for r, c in p.items()},
                       "lcv_row": lcv_row, "target_tie": target,
-                      "tie": mrv_choice(q.n, p)["tie_break"]})
+                      "tie": truth["mrv"]["tie_break"],
+                      "target_size": want_size, "target_position": want_pos,
+                      "part_order": PART_ORDERS[(global_index + j) % 2],
+                      "example": _example(q.n, {truth["mrv"]["row"], lcv_row}, truth["lcv"]["order"], ex_rng)})
     return items
+
+
+def size_bucket(k: int) -> str:
+    """Number of remaining columns of the LCV row as a difficulty bucket."""
+    return "2" if k <= 2 else "3" if k == 3 else "4+"
+
+
+def position_of(n: int, row: int) -> str:
+    """Which third of the board the row is in."""
+    return POSITIONS[min(2, 3 * (row - 1) // n)]
+
+
+def _pick_lcv_row(n, p, options, want_size, want_pos, rng):
+    """The LCV row among ``options``, preferring (in this order) an informative
+    row, the wanted number of remaining columns, the wanted position."""
+    b = NQueens(n)
+    groups = {}
+    for r in options:
+        key = (size_bucket(len(b.domain(r, p))) == want_size, position_of(n, r) == want_pos)
+        groups.setdefault(key, []).append(r)
+    for key in sorted(groups, reverse=True):
+        informative = [r for r in groups[key] if lcv_order(n, p, r)["informative"]]
+        if informative:
+            return rng.choice(informative), (True,) + key
+    key = max(groups)
+    return rng.choice(groups[key]), (False,) + key
+
+
+def _example(n: int, exclude: set, true_order: list, rng: random.Random) -> dict:
+    """Values for the format example that are NOT the true answers."""
+    rows = [r for r in range(1, n + 1) if r not in exclude]
+    while True:
+        order = rng.sample(range(1, n + 1), rng.choice([2, 3]))
+        if order != true_order:
+            return {"mrv": rng.choice(rows), "lcv": order}
 
 
 # ============================================================================
@@ -234,13 +301,16 @@ def csv_fields(combo: dict, q: NQueens) -> dict:
         "Expected LCV Order": json.dumps(exp["lcv"]["order"]),
         "LCV Counts": json.dumps(exp["lcv"]["counts"]),
         "LCV Informative": exp["lcv"]["informative"],
+        "Part Order": combo.get("part_order", "mrv_first"),
+        "Example Values": json.dumps(combo.get("example") or DEFAULT_EXAMPLE),
     }
 
 
 def run_slm_inference():
     common.run_inference(
         "N-QUEENS HEURISTICS (MRV / LCV) TESTER", files, make_combinations,
-        lambda c, q: build_prompt(q.n, _placement(c), c["lcv_row"], c["encoding"]),
+        lambda c, q: build_prompt(q.n, _placement(c), c["lcv_row"], c["encoding"],
+                                  c.get("part_order", "mrv_first"), c.get("example")),
         csv_fields, lambda prompt: call_model(prompt),
         lambda c: f"({c['n']}x{c['n']}, {len(c['placement'])} queens, LCV row {c['lcv_row']})",
         max_prompts=MAX_PROMPTS_COUNT, seed=STATE_SEED,
@@ -327,7 +397,7 @@ def score_response(response: str, n: int, placement: dict, lcv_row: int) -> dict
 SCORE_COLUMNS = [
     "Total Score (100)", "MRV Score (50)", "LCV Score (40)", "Format Score (10)",
     "LLM MRV Row", "MRV Correct", "LLM LCV Order", "LCV Exact", "LCV Pairs In Order",
-    "Parsed", "Judge Note",
+    "LCV Row Columns", "LCV Row Position", "Parsed", "Judge Note",
 ]
 METRICS = [("MRV Acc", "MRV Correct", "bool"), ("LCV Exact", "LCV Exact", "bool"),
            ("Avg LCV", "LCV Score (40)", "mean")]
@@ -347,6 +417,8 @@ def score_row(row: dict, q: NQueens):
         "LLM MRV Row": sc["mrv"] if sc["mrv"] is not None else "", "MRV Correct": sc["mrv_correct"],
         "LLM LCV Order": json.dumps(sc["lcv"]) if sc["lcv"] is not None else "",
         "LCV Exact": sc["lcv_exact"], "LCV Pairs In Order": sc["pairs_in_order"],
+        "LCV Row Columns": size_bucket(len(NQueens(q.n).domain(lcv_row, p))),
+        "LCV Row Position": position_of(q.n, lcv_row),
         "Parsed": sc["parsed"], "Judge Note": note,
     }
     b = NQueens(q.n)
@@ -370,6 +442,10 @@ def run_heuristics_judge():
             ("MRV Tie Break", "BREAKDOWN BY MRV TIE SITUATION (none = unique fewest; row_number = decided by "
              "the smallest row)", MRV_TIE_CYCLE),
             ("LCV Informative", "BREAKDOWN BY LCV INFORMATIVENESS (False = all totals equal)", ["True", "False"]),
+            ("LCV Row Columns", "BREAKDOWN BY TARGET DIFFICULTY (number of remaining columns of the LCV row)",
+             LCV_SIZE_CYCLE),
+            ("LCV Row Position", "BREAKDOWN BY TARGET POSITION (third of the board the LCV row is in)", POSITIONS),
+            ("Part Order", "BREAKDOWN BY PART ORDER (which question came first in the prompt)", PART_ORDERS),
         ])
 
 

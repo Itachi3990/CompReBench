@@ -29,6 +29,17 @@ When the wanted variant is impossible in a graph (no triangle in a sparse
 graph, a vertex with fewer neighbors than colors, ...), the item falls back
 to another variant; the logged Variant is always the true one.
 
+TARGET BALANCE (so no answer is favored by where it sits in the prompt)
+    color_class : the asked color C cycles over the positions of the color list
+    set_type    : the set size cycles over 3, 4, 5 (smaller if impossible)
+    colors_seen : the target vertex cycles over the first / middle / last
+                  third of the vertex list (early / middle / late)
+    The judge logs these as "Target Position" and the size of the true answer
+    as "Answer Size", with a breakdown for each.
+
+EXAMPLE VALUES: the format example in each prompt is drawn at random per item
+and never equals the true answer, so copying it can never score full marks.
+
 Every coloring shown is proper. Items are built deterministically from ITEM_SEED.
 """
 import json
@@ -66,10 +77,15 @@ SET_SIZE = (3, 5)                           # size of the vertex set in set_type
 COLOR_CLASS_CYCLE = ["class_empty", "class_single", "class_several"]
 SET_CYCLE = ["clique", "independent", "near_clique", "near_independent"]
 SEEN_CYCLE = ["seen_none", "seen_some", "seen_all"]
+SET_SIZE_CYCLE = [3, 4, 5]                  # set_type: wanted set size
+POSITIONS = ["early", "middle", "late"]     # colors_seen: wanted third of the vertex list
 GENERATION_TRIES = 300
 
 VARIANT_ORDER = COLOR_CLASS_CYCLE + SET_CYCLE + ["neither"] + SEEN_CYCLE
 SET_TYPES = ["clique", "independent set", "neither"]
+TARGET_POSITION_ORDER = ([f"color {i}" for i in range(1, 7)] + [f"set size {s}" for s in SET_SIZE_CYCLE]
+                         + POSITIONS)
+ANSWER_SIZE_ORDER = ["0", "1-2", "3-5", "6+"]
 
 files = common.TaskFiles(LM_STUDIO_MODEL, "gc_structure")
 
@@ -120,17 +136,23 @@ FORMATS = {
     "color_class": """Output exactly one line:
 VERTICES: a JSON list of the vertices colored {target}, for example ["V3", "V8"]. Write [] if no vertex has this color.
 Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
-VERTICES: ["V4"]""",
+{example}""",
     "set_type": """Output exactly two lines:
 SET_TYPE: clique, independent set, or neither
 EDGES_INSIDE: a JSON list of the pairs of vertices of the set that are joined by an edge, for example [["V1", "V4"], ["V4", "V9"]]. Write [] if there are none.
 Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
-SET_TYPE: neither
-EDGES_INSIDE: [["V1", "V4"]]""",
+{example}""",
     "colors_seen": """Output exactly one line:
 COLORS: a JSON list of the colors used by the colored neighbors of {target}, each color once, for example ["Red", "Blue"]. Write [] if no neighbor of {target} is colored.
 Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
-COLORS: ["Green"]""",
+{example}""",
+}
+
+# Used only when an item carries no example of its own (items always do).
+DEFAULT_EXAMPLES = {
+    "color_class": 'VERTICES: ["V4"]',
+    "set_type": 'SET_TYPE: neither\nEDGES_INSIDE: [["V1", "V4"]]',
+    "colors_seen": 'COLORS: ["Green"]',
 }
 
 
@@ -157,7 +179,8 @@ def build_prompt(graph: GraphColoring, item: dict, encoding: str) -> str:
         if has_coloring else "",
         definitions={"set_type": SET_DEFINITIONS, "colors_seen": SEEN_DEFINITIONS}.get(q, ""),
         question=question_text(item),
-        output_format=FORMATS[q].format(target=item["target"]))
+        output_format=FORMATS[q].format(target=item["target"],
+                                        example=item.get("example") or DEFAULT_EXAMPLES[q]))
 
 
 # ============================================================================
@@ -198,6 +221,29 @@ def variant_of(graph: GraphColoring, item: dict) -> str:
     return "seen_none" if k == 0 else "seen_all" if k == len(graph.colors) else "seen_some"
 
 
+def position_of(graph: GraphColoring, vertex: str) -> str:
+    """Which third of the vertex list (and so of the prompt) the vertex is in."""
+    return POSITIONS[min(2, 3 * graph.vertices.index(vertex) // graph.num_vertices)]
+
+
+def target_position(graph: GraphColoring, item: dict) -> str:
+    """color_class: place of C in the color list; set_type: set size;
+    colors_seen: third of the vertex list the target is in."""
+    q, t = item["question"], item["target"]
+    if q == "color_class":
+        return f"color {graph.colors.index(t) + 1}" if t in graph.colors else "-"
+    if q == "set_type":
+        return f"set size {len(t)}"
+    return position_of(graph, t) if t in graph.vertices else "-"
+
+
+def answer_size(graph: GraphColoring, item: dict) -> str:
+    """Number of vertices / edges / colors in the true answer, as a bucket."""
+    ans = expected_answer(graph, item)
+    k = len(ans.get("vertices", ans.get("edges", ans.get("colors", []))))
+    return "0" if k == 0 else "1-2" if k <= 2 else "3-5" if k <= 5 else "6+"
+
+
 # ============================================================================
 # ITEM GENERATION
 # ============================================================================
@@ -213,10 +259,17 @@ def _reference_part(graph: GraphColoring, rng: random.Random, pool, k: int) -> d
     return {v: graph.reference_coloring[v] for v in graph.vertices if v in chosen}
 
 
-def _color_class_item(graph, rng, want):
-    for _ in range(GENERATION_TRIES):
+def _prefer(rng, vertices, graph, pos):
+    """A random vertex, from the wanted third of the vertex list if possible."""
+    near = [v for v in vertices if position_of(graph, v) == pos]
+    return rng.choice(near or list(vertices))
+
+
+def _color_class_item(graph, rng, want, aim):
+    for t in range(GENERATION_TRIES):
         col = _reference_part(graph, rng, graph.vertices, _colored_count(graph, rng))
-        c = rng.choice(graph.colors)
+        # the wanted color for the first two thirds of the tries, then any color
+        c = aim["color"] if t < 2 * GENERATION_TRIES // 3 else rng.choice(graph.colors)
         cls = [v for v in col if col[v] == c]
         if want == "class_empty":
             for v in cls:
@@ -267,8 +320,8 @@ def _set_item(graph, rng, want, size):
     return None
 
 
-def _set_type_item(graph, rng, want):
-    size = rng.randint(SET_SIZE[0], min(SET_SIZE[1], graph.num_vertices))
+def _set_type_item(graph, rng, want, aim):
+    size = max(SET_SIZE[0], min(aim["size"], SET_SIZE[1], graph.num_vertices))
     for w in [want] + [x for x in SET_CYCLE if x != want]:      # fall back to another variant
         for s in range(size, SET_SIZE[0] - 1, -1):              # or a smaller set
             found = _set_item(graph, rng, w, s)
@@ -281,13 +334,13 @@ def _seen_count(graph, col, v) -> int:
     return len({col[u] for u in graph._nbrs[v] if u in col})
 
 
-def _colors_seen_item(graph, rng, want):
-    k = len(graph.colors)
+def _colors_seen_item(graph, rng, want, aim):
+    k, pos = len(graph.colors), aim["position"]
     if want == "seen_none":
         cands = [v for v in graph.vertices if graph.degree(v) < graph.num_vertices - 1]
         if not cands:
             return None
-        v = rng.choice(cands)
+        v = _prefer(rng, cands, graph, pos)
         pool = [u for u in graph.vertices if u != v and u not in graph._nbrs[v]]
         col = _reference_part(graph, rng, pool, max(1, min(len(pool), _colored_count(graph, rng))))
         return {"target": v, "coloring": col}
@@ -296,13 +349,14 @@ def _colors_seen_item(graph, rng, want):
             col = _reference_part(graph, rng, graph.vertices, _colored_count(graph, rng))
             free = [v for v in graph.vertices if v not in col and 0 < _seen_count(graph, col, v) < k]
             if free:
-                return {"target": rng.choice(free), "coloring": col}
+                return {"target": _prefer(rng, free, graph, pos), "coloring": col}
         return None
     cands = [v for v in graph.vertices if graph.degree(v) >= k]
     if not cands:
         return None
-    for _ in range(GENERATION_TRIES):
-        v = rng.choice(cands)
+    for t in range(GENERATION_TRIES):
+        # the wanted third for the first two thirds of the tries, then any vertex
+        v = _prefer(rng, cands, graph, pos) if t < 2 * GENERATION_TRIES // 3 else rng.choice(cands)
         nb = list(graph._nbrs[v])
         rng.shuffle(nb)
         col, seen = {}, set()
@@ -331,20 +385,53 @@ BUILDERS = {"color_class": (_color_class_item, COLOR_CLASS_CYCLE),
             "colors_seen": (_colors_seen_item, SEEN_CYCLE)}
 
 
+def _pairs_text(pairs) -> str:
+    return json.dumps([list(p) for p in pairs])
+
+
+def _example(graph: GraphColoring, item: dict, rng: random.Random) -> str:
+    """Format-example lines for this item whose values are NOT the true answer."""
+    q, truth = item["question"], expected_answer(graph, item)
+    vs = graph.vertices
+    for _ in range(100):
+        if q == "color_class":
+            pick = sorted(rng.sample(vs, rng.randint(1, min(2, len(vs)))), key=vertex_key)
+            if pick != truth["vertices"]:
+                return f"VERTICES: {json.dumps(pick)}"
+        elif q == "set_type":
+            kind = rng.choice([t for t in SET_TYPES if t != truth["type"]])
+            a, b, c = sorted(rng.sample(vs, 3), key=vertex_key)
+            edges = {"independent set": [], "neither": [[a, b]], "clique": [[a, b], [a, c], [b, c]]}[kind]
+            return f"SET_TYPE: {kind}\nEDGES_INSIDE: {_pairs_text(edges)}"
+        else:
+            pick = rng.sample(graph.colors, rng.randint(1, 2))
+            if set(pick) != set(truth["colors"]):
+                return f"COLORS: {json.dumps(pick)}"
+    return DEFAULT_EXAMPLES[q]
+
+
 def make_items(graph: GraphColoring, global_index: int) -> list:
     """ITEMS_PER_QUESTION items per question type; the wanted variant cycles
-    over the graphs, with a fallback to the other variants."""
+    over the graphs, with a fallback to the other variants. A second, slower
+    cycle sets the target (color, set size or vertex position, see aim)."""
     items = []
     for question in QUESTIONS:
         build, cycle = BUILDERS[question]
         for j in range(ITEMS_PER_QUESTION):
             rng = random.Random(f"{ITEM_SEED}:{graph.graph_id}:{question}:{j}")
-            want = cycle[(global_index * ITEMS_PER_QUESTION + j) % len(cycle)]
+            slot = global_index * ITEMS_PER_QUESTION + j
+            want = cycle[slot % len(cycle)]
+            turn = slot // len(cycle)                    # changes once per full variant cycle
+            aim = {"color": graph.colors[turn % len(graph.colors)],
+                   "size": SET_SIZE_CYCLE[turn % len(SET_SIZE_CYCLE)],
+                   "position": POSITIONS[turn % len(POSITIONS)]}
             for w in [want] + [x for x in cycle if x != want]:
-                found = build(graph, rng, w)
+                found = build(graph, rng, w, aim)
                 if found:
                     item = {"question": question, **found, "want": want}
                     item["variant"] = variant_of(graph, item)
+                    ex_rng = random.Random(f"{ITEM_SEED}:{graph.graph_id}:{question}:{j}:example")
+                    item["example"] = _example(graph, item, ex_rng)
                     items.append(item)
                     break
     for i, it in enumerate(items, 1):
@@ -379,6 +466,7 @@ def csv_fields(combo: dict, graph: GraphColoring) -> dict:
         "Colored Vertices": len(combo["coloring"]),
         "Variant": combo["variant"],
         "Wanted Variant": combo["want"],
+        "Example Values": combo.get("example", ""),
         "Expected Answer": json.dumps(expected_answer(graph, combo)),
     }
 
@@ -503,7 +591,7 @@ def score_response(response: str, graph: GraphColoring, item: dict) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = ["Total Score (100)", "Answer Score (90)", "Format Score (10)", "LLM Answer",
-                 "Exact", "Set Type Correct", "Parsed", "Judge Note"]
+                 "Exact", "Set Type Correct", "Target Position", "Answer Size", "Parsed", "Judge Note"]
 METRICS = [("Exact", "Exact", "bool"), ("Avg Answer", "Answer Score (90)", "mean")]
 
 
@@ -517,6 +605,7 @@ def score_row(row: dict, graph: GraphColoring):
     updates = {"Total Score (100)": sc["total_score"], "Answer Score (90)": sc["answer_score"],
                "Format Score (10)": sc["format_score"], "LLM Answer": json.dumps(sc["predicted"]),
                "Exact": sc["exact"], "Set Type Correct": "" if sc["type_correct"] is None else sc["type_correct"],
+               "Target Position": target_position(graph, item), "Answer Size": answer_size(graph, item),
                "Parsed": sc["parsed"], "Judge Note": note}
     lines = [f"{row['Question']} | {row['Variant']} (wanted {row['Wanted Variant']})"]
     if item["question"] == "colors_seen":
@@ -557,6 +646,10 @@ def run_structure_judge():
         extra_breakdowns=[
             ("Question", "BREAKDOWN BY QUESTION TYPE", QUESTIONS),
             ("Variant", "BREAKDOWN BY VARIANT (the true one)", VARIANT_ORDER),
+            ("Target Position", "BREAKDOWN BY TARGET (color_class: place of C in the color list; "
+             "set_type: set size; colors_seen: third of the vertex list)", TARGET_POSITION_ORDER),
+            ("Answer Size", "BREAKDOWN BY ANSWER SIZE (vertices / edges / colors in the true answer)",
+             ANSWER_SIZE_ORDER),
         ],
         extra_report=_set_type_confusion)
 

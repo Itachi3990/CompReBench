@@ -344,10 +344,10 @@ def breakdown(rows: list, key: str, title: str, metrics: list) -> str:
              + " ".join(f"{label:<14}" for label, *_ in metrics), "-" * width]
     groups = []
     for r in rows:
-        if r[key] not in groups:
-            groups.append(r[key])
+        if r.get(key, "") not in groups:
+            groups.append(r.get(key, ""))
     for g in groups:
-        grp = [r for r in rows if r[key] == g]
+        grp = [r for r in rows if r.get(key, "") == g]
         n = len(grp)
         tot = sum(float(r["Total Score (100)"]) for r in grp) / n
         perfect = sum(float(r["Total Score (100)"]) >= 100 for r in grp)
@@ -440,8 +440,10 @@ def run_judge(title: str, files: TaskFiles, score_columns: list, score_row, metr
         report += breakdown(sorted(judged, key=lambda r: int(r["Size"].split("x")[0])), "Grid Size",
                             "BREAKDOWN BY GRID SIZE", metrics)
         for column, heading, *order in extra_breakdowns:
+            if not any(r.get(column) for r in judged):
+                continue                   # column missing (e.g. a CSV logged by an older version)
             rank = {g: i for i, g in enumerate(order[0])} if order else {}
-            report += breakdown(sorted(judged, key=lambda r: rank.get(r[column], len(rank))),
+            report += breakdown(sorted(judged, key=lambda r: rank.get(r.get(column, ""), len(rank))),
                                 column, heading, metrics)
     if unjudged:
         report += "\n\nUNJUDGED ROWS (inference error / empty response):\n" + "\n".join(

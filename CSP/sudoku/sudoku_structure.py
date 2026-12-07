@@ -18,10 +18,20 @@ QUESTION TYPES (one item of each type per puzzle, see QUESTIONS)
 
 VARIATIONS
     grid size       4x4, 6x6, 9x9 (every puzzle of the dataset)
-    pair relation   shared_units pairs cycle through: no shared unit, row
-                    only, column only, box only, row + box, column + box
+    pair relation   shared_units pairs: half share no unit (alternating
+                    "none_near", boxes in the same band, and "none_far"), half
+                    share one: row, column, box, row + box, column + box
+                    (PAIR_RELATIONS), so CONSTRAINED is True / False 50/50
     unit kind       missing_digits cycles through row, column and box
     grid            the puzzle's givens plus a random share of solution digits
+
+BIAS CONTROLS
+    Targets         the asked box / cell / unit number / digit cycles over the
+                    grid, so no region or number is favored.
+    Example         the format example's values are drawn per item and never
+                    equal the true answer, so copying it can never score.
+    The judge adds "Target Position" and "Answer Size" columns and a
+    breakdown by each.
 
 Items are built deterministically from ITEM_SEED.
 """
@@ -52,8 +62,13 @@ MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, st
 # Item generation
 ITEM_SEED = 42                          # item = random.Random(f"{ITEM_SEED}:{puzzle_id}:{question}")
 EXTRA_FILL_SHARE = (0.0, 0.5)           # share of the empty cells additionally filled from the solution
-PAIR_RELATIONS = ["none", "row", "column", "box", "row+box", "column+box"]
+# shared_units: half of the pairs share NO unit (answer False), so "always True" cannot score well.
+# The unconstrained pairs alternate between "near" (boxes side by side or one above the other)
+# and "far" (boxes in a different band both ways).
+PAIR_RELATIONS = ["none", "row", "none", "column", "none", "box", "none", "row+box", "none", "column+box"]
+NONE_KINDS = ["none_near", "none_far"]
 UNIT_KINDS = ["row", "column", "box"]
+VARIANTS = NONE_KINDS + ["row", "column", "box", "row+box", "column+box"] + [f"unit={k}" for k in UNIT_KINDS]
 
 ENCODINGS = ["grid"]
 files = common.TaskFiles(LM_STUDIO_MODEL, "sudoku_structure")
@@ -126,7 +141,9 @@ def question_text(item: dict, n: int) -> tuple:
 
 
 def build_prompt(board: Sudoku, item: dict) -> str:
+    """``item["example"]`` (if present) replaces the default format example."""
     question, output, example = question_text(item, board.size)
+    example = item.get("example") or example
     return STRUCTURE_PROMPT.format(
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
@@ -183,14 +200,78 @@ def expected_answer(board: Sudoku, item: dict) -> dict:
 # ============================================================================
 
 def _relation(board: Sudoku, a: str, b: str) -> str:
+    """"row", "box", "row+box", ... or, for cells sharing no unit, "none_near"
+    (their boxes are in the same band of boxes) or "none_far"."""
     kinds = [u for u, _ in shared(board, a, b)]
-    return "+".join(kinds) if kinds else "none"
+    if kinds:
+        return "+".join(kinds)
+    (ra, ca), (rb, cb) = _cell_key(a), _cell_key(b)
+    same_band = (ra - 1) // board.box_rows == (rb - 1) // board.box_rows or \
+                (ca - 1) // board.box_cols == (cb - 1) // board.box_cols
+    return "none_near" if same_band else "none_far"
+
+
+def _example(board: Sudoku, item: dict, rng: random.Random) -> str:
+    """A format example for this item whose values are NOT the true answer."""
+    n, q = board.size, item["question"]
+    truth = expected_answer(board, item)
+    cells = board.variables
+    while True:
+        if q == "box_of_cell":
+            ex = {"box": rng.randint(1, n)}
+            text = f"BOX: {ex['box']}"
+        elif q in ("cells_of_box", "digit_positions"):
+            ex = {"cells": sorted(rng.sample(cells, rng.choice([2, 3])), key=_cell_key)}
+            text = "CELLS: " + json.dumps(ex["cells"])
+        elif q == "peers_of_cell":
+            k = rng.choice([2, 3, 4])
+            ex = {"count": k, "cells": sorted(rng.sample(cells, k), key=_cell_key)}
+            text = f"COUNT: {k}\nPEERS: " + json.dumps(ex["cells"])
+        elif q == "shared_units":
+            units = [[u, rng.randint(1, n)] for u in ("row", "column", "box") if rng.random() < 0.4]
+            ex = {"constrained": bool(units), "units": units}
+            text = f"CONSTRAINED: {bool(units)}\nSHARED_UNITS: " + json.dumps(units)
+        else:
+            ex = {"missing": sorted(rng.sample(range(1, n + 1), rng.choice([1, 2, 3])))}
+            text = "MISSING: " + json.dumps(ex["missing"])
+        if ex != truth:
+            return text
+
+
+def target_position(board: Sudoku, item: dict) -> str:
+    """Where the question points: the box of the target cell(s), the unit, or the digit."""
+    q, t = item["question"], item["target"]
+    if q in ("box_of_cell", "peers_of_cell"):
+        return f"box {board.box_index(t) + 1}"
+    if q == "cells_of_box":
+        return f"box {t}"
+    if q == "shared_units":
+        return _relation(board, *t)
+    if q == "missing_digits":
+        return f"{t[0]} {t[1]}"
+    return f"digit {t}"
+
+
+def answer_size(truth: dict) -> str:
+    """Length of the list the model must write, as a difficulty bucket."""
+    for key in ("cells", "units", "missing"):
+        if key in truth:
+            k = len(truth[key])
+            return "0" if k == 0 else "1-2" if k <= 2 else "3-5" if k <= 5 else "6+"
+    return "-"
 
 
 def make_items(p: Sudoku, index: int) -> list:
     """One item per question type. The grid is the givens plus a random share
-    of solution digits (drawn per item). Targets are random, except that
-    shared_units pairs and missing_digits units cycle over their variants."""
+    of solution digits (drawn per item). Targets are balanced by cycling over
+    the puzzles of a size (``index`` = position among them):
+      box_of_cell, peers_of_cell : the box of the target cell cycles 1 .. n
+      cells_of_box               : the box cycles 1 .. n
+      shared_units               : PAIR_RELATIONS (half of the pairs share no unit)
+      missing_digits             : the unit kind cycles row / column / box and the
+                                   unit number cycles 1 .. n
+      digit_positions            : the digit cycles 1 .. n
+    The format example of every item gets random values that are not its answer."""
     items = []
     for t_i, question in enumerate(QUESTIONS):
         rng = random.Random(f"{ITEM_SEED}:{p.puzzle_id}:{question}")
@@ -203,24 +284,31 @@ def make_items(p: Sudoku, index: int) -> list:
             grid[r][c] = p.solution[r][c]
         board = Sudoku(grid, box_shape=(p.box_rows, p.box_cols), puzzle_id=p.puzzle_id)
         variant = None
+        n = board.size
         if question in ("box_of_cell", "peers_of_cell"):
-            target = rng.choice(board.variables)
+            box = 1 + (index + (0 if question == "box_of_cell" else n // 2)) % n
+            target = rng.choice(board.boxes()[box - 1])
         elif question == "cells_of_box":
-            target = rng.randint(1, board.size)
+            target = 1 + (index + 1) % n
         elif question == "shared_units":
             variant = PAIR_RELATIONS[index % len(PAIR_RELATIONS)]
+            if variant == "none":                     # the k-th unconstrained pair is near, then far, ...
+                nones_before = sum(1 for i in range(index) if PAIR_RELATIONS[i % len(PAIR_RELATIONS)] == "none")
+                variant = NONE_KINDS[nones_before % 2]
             pairs = [(a, b) for a in board.variables for b in board.variables
                      if a < b and _relation(board, a, b) == variant]
             target = list(rng.choice(pairs))
             rng.shuffle(target)
         elif question == "missing_digits":
             kind = UNIT_KINDS[index % len(UNIT_KINDS)]
-            target = [kind, rng.randint(1, board.size)]
+            target = [kind, 1 + (index // len(UNIT_KINDS)) % n]
             variant = f"unit={kind}"
         else:
-            target = rng.randint(1, board.size)
-        items.append({"item_number": t_i + 1, "question": question, "board": board.to_string(initial=True),
-                      "target": target, "variant": variant or "-"})
+            target = 1 + (index + 2) % n
+        item = {"item_number": t_i + 1, "question": question, "board": board.to_string(initial=True),
+                "target": target, "variant": variant or "-"}
+        item["example"] = _example(board, item, random.Random(f"{ITEM_SEED}:{p.puzzle_id}:{question}:example"))
+        items.append(item)
     return items
 
 
@@ -249,6 +337,7 @@ def csv_fields(combo: dict, p: Sudoku) -> dict:
         "Board": combo["board"],
         "Target": json.dumps(combo["target"]),
         "Expected Answer": json.dumps(expected_answer(board, combo)),
+        "Example Values": combo.get("example", ""),
     }
 
 
@@ -380,7 +469,7 @@ def score_response(response: str, board: Sudoku, item: dict) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = ["Total Score (100)", "Answer Score (90)", "Format Score (10)", "LLM Answer", "Exact",
-                 "Parsed", "Judge Note"]
+                 "Target Position", "Answer Size", "Parsed", "Judge Note"]
 METRICS = [("Exact", "Exact", "bool"), ("Avg Answer", "Answer Score (90)", "mean")]
 
 
@@ -393,7 +482,8 @@ def score_row(row: dict, p: Sudoku):
         note += " | WARNING: logged Expected Answer differs from recomputed ground truth"
     updates = {"Total Score (100)": sc["total_score"], "Answer Score (90)": sc["answer_score"],
                "Format Score (10)": sc["format_score"], "LLM Answer": json.dumps(sc["predicted"]),
-               "Exact": sc["exact"], "Parsed": sc["parsed"], "Judge Note": note}
+               "Exact": sc["exact"], "Target Position": target_position(board, item),
+               "Answer Size": answer_size(sc["expected"]), "Parsed": sc["parsed"], "Judge Note": note}
     question, _, _ = question_text(item, board.size)
     detail = "\n".join([
         board.row_description(initial=True), f"QUESTION: {question}",
@@ -409,7 +499,13 @@ def run_structure_judge():
         extra_breakdowns=[
             ("Question", "BREAKDOWN BY QUESTION TYPE", QUESTIONS),
             ("Variant", "BREAKDOWN BY VARIANT (shared_units: pair relation; missing_digits: unit kind)",
-             PAIR_RELATIONS + [f"unit={k}" for k in UNIT_KINDS] + ["-"]),
+             VARIANTS + ["-"]),
+            ("Target Position", "BREAKDOWN BY TARGET POSITION (box of the target cell, the unit, the digit, "
+             "or the pair relation)",
+             [f"box {b}" for b in range(1, 10)] + [f"{u} {k}" for u in UNIT_KINDS for k in range(1, 10)]
+             + [f"digit {d}" for d in range(1, 10)] + NONE_KINDS),
+            ("Answer Size", "BREAKDOWN BY TARGET DIFFICULTY (number of items in the correct list)",
+             ["0", "1-2", "3-5", "6+", "-"]),
         ])
 
 

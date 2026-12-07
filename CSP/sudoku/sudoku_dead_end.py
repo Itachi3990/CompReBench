@@ -60,7 +60,7 @@ SIZES = ["4x4", "6x6", "9x9"]
 NUMBER_OF_PUZZLES_PER_SIZE = None       # None = all puzzles of each size; else the first N
 QUESTIONS = ["board", "move"]
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 20                  # None = all prompts; else this many, stratified (question x answer, sizes interleaved)
+MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified (question x answer, sizes interleaved)
 
 # Item generation
 ITEM_SEED = 42                          # item = random.Random(f"{ITEM_SEED}:{puzzle_id}:{question}:{dead}")

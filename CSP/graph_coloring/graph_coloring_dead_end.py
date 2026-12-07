@@ -57,7 +57,7 @@ NUMBER_OF_GRAPHS_PER_CELL = None            # None = all 10 graphs of each (tier
 QUESTIONS = ["board", "move"]
 ENCODINGS = ["weighted", "unweighted"]      # each item is asked once per encoding
 NUMBER_OF_PROMPTS_PER_ITEM = 1              # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 20                      # None = all prompts; else this many, stratified (pairs kept together)
+MAX_PROMPTS_COUNT = 24                      # None = all prompts; else this many, stratified (pairs kept together)
 MENTION_WEIGHTS_IRRELEVANT = False          # True adds "edge weights do not matter" to the rules
 
 # Item generation
@@ -101,7 +101,7 @@ DEAD_END: True or False
 EMPTY_DOMAIN_VERTICES: a JSON list of the uncolored vertices whose domain is empty, for example ["V3", "V8"]. Write [] if there are none.
 Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
 DEAD_END: True
-EMPTY_DOMAIN_VERTICES: ["V2"]
+EMPTY_DOMAIN_VERTICES: ["V2", "V3"]
 Do not add any other text.
 """
 

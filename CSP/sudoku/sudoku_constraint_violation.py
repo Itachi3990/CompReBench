@@ -44,7 +44,7 @@ SLM_TEMPERATURE = 0.3
 SIZES = ["4x4", "6x6", "9x9"]       # sizes to test (each needs a FILL_LEVELS entry)
 NUMBER_OF_PUZZLES_PER_SIZE = None   # None = all puzzles of each size; else the first N of each size
 NUMBER_OF_PROMPTS_PER_BOARD = 1     # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 20            # None = send all prompts; else this many, stratified by fill level
+MAX_PROMPTS_COUNT = 24            # None = send all prompts; else this many, stratified by fill level
 
 # Board generation
 BOARD_SEED = 42                     # each puzzle's boards use random.Random(f"{BOARD_SEED}:{puzzle_id}")
