@@ -1,8 +1,11 @@
-"""Shared plumbing for the three graph coloring task scripts:
+"""Shared plumbing for the graph coloring task scripts:
 
     graph_coloring_violation.py         (Task 2: constraint violation detection)
     graph_coloring_domain_reduction.py  (Task 3: domain reduction / forward checking)
     graph_coloring_heuristics.py        (Task 4: MRV and LCV heuristics)
+    graph_coloring_dead_end.py          (dead-end detection by forward checking)
+    graph_coloring_structure.py         (structure questions: color class, clique /
+                                         independent set, colors seen by a vertex)
 
 Each task script keeps its own configuration, prompt, item generation, parser
 and scoring rubric. This module only holds the parts they share: loading the
@@ -159,7 +162,7 @@ def expand_items(items: list, encodings: list, attempts: int) -> list:
             for enc in encodings]
 
 
-def stratified_limit(combinations: list, limit: int, seed) -> list:
+def stratified_limit(combinations: list, limit: int, seed, substratum_of=None) -> list:
     """Keep at most ``limit`` prompts, spread evenly over (tier, density).
 
     The unit of selection is an item, i.e. all encodings of one (attempt, graph,
@@ -168,6 +171,10 @@ def stratified_limit(combinations: list, limit: int, seed) -> list:
     Deterministic: within each stratum, items are shuffled (seeded) inside each
     attempt, so every distinct item is used once before any is repeated. Strata
     are then taken round-robin, so their counts differ by at most one item.
+
+    substratum_of(combo) -> optional key; inside each stratum the shuffled items
+    are interleaved round-robin over it (e.g. question type), so a small limit
+    still covers every group.
     """
     rng = random.Random(f"{seed}:stratified")
     units, order = {}, []
@@ -182,12 +189,23 @@ def stratified_limit(combinations: list, limit: int, seed) -> list:
                     key=lambda s: (TIERS.index(s[0]) if s[0] in TIERS else 99,
                                    DENSITIES.index(s[1]) if s[1] in DENSITIES else 99))
     queues = []
-    for stratum in strata:
+    for si, stratum in enumerate(strata):
         keys = [k for k in order if (units[k][0]["tier"], units[k][0]["density_label"]) == stratum]
         ordered = []
         for attempt in sorted({k[0] for k in keys}):
             same = [k for k in keys if k[0] == attempt]
             rng.shuffle(same)
+            if substratum_of:
+                groups = {}
+                for k in same:
+                    groups.setdefault(substratum_of(units[k][0]), []).append(k)
+                names = sorted(groups, key=str)              # each stratum starts one group later,
+                names = names[si % len(names):] + names[:si % len(names)]   # so groups balance overall
+                same = []
+                while any(groups.values()):
+                    for g in (groups[x] for x in names):
+                        if g:
+                            same.append(g.pop(0))
             ordered.extend(same)
         queues.append(ordered)
 
@@ -216,7 +234,7 @@ def stratified_limit(combinations: list, limit: int, seed) -> list:
 # ============================================================================
 
 def run_inference(title: str, files: TaskFiles, make_combinations, build_prompt,
-                  csv_fields, model_fn, describe, max_prompts=None, seed=0):
+                  csv_fields, model_fn, describe, max_prompts=None, seed=0, substratum_of=None):
     """Send every prompt to the model and log the raw responses (resumable).
 
     Args:
@@ -226,6 +244,7 @@ def run_inference(title: str, files: TaskFiles, make_combinations, build_prompt,
         model_fn(prompt) -> response text.
         describe(combo) -> short text for the console / text log.
         max_prompts: None, or a stratified limit (see stratified_limit).
+        substratum_of: optional, see stratified_limit.
     """
     print("=" * 80)
     print(f"{title} - SLM INFERENCE")
@@ -257,7 +276,7 @@ def run_inference(title: str, files: TaskFiles, make_combinations, build_prompt,
               f"({len({(c['attempt'], c['graph_id'], c['item_number']) for c in combinations})} items "
               f"x {len({c['encoding'] for c in combinations})} encodings)")
         if max_prompts:
-            combinations = stratified_limit(combinations, max_prompts, seed)
+            combinations = stratified_limit(combinations, max_prompts, seed, substratum_of)
             counts = {}
             for c in combinations:
                 stratum = c["tier"] + " " + c["density_label"]

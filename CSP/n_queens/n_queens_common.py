@@ -4,6 +4,7 @@
     n_queens_constraint_violation.py    (Task 2: constraint violation detection)
     n_queens_attack_counting.py         (attack counting, several question types)
     n_queens_dead_end.py                (dead-end detection by forward checking)
+    n_queens_heuristics.py              (MRV and LCV heuristics)
 
 Each task script keeps its own configuration, prompt, item generation, parser
 and scoring rubric. This module holds what they share: loading the dataset,
