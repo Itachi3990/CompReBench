@@ -80,6 +80,33 @@ For each heuristic file, a single-line progress bar is shown while its
 2,500 games are played. Once every file has been evaluated, a final table
 of scores at each accuracy level -- plus a grand total -- is printed.
 
+After every REPORT_INTERVAL (500) matches at an accuracy level, and once more
+when that level finishes, the win/draw/loss rates so far at that level are
+printed. If the run stops early because of the time limit described below,
+the final table lists only the test takers who are fully evaluated.
+
+CHECKPOINTING AND RESUMING
+----------------------------
+Win/draw/loss counts are saved to CHECKPOINT_FILE (a JSON file in the
+current directory) after every match. Running the script again continues
+from the saved counts, so an interruption loses at most the match that was
+being played.
+
+  * A checkpoint made with different game or search settings is rejected,
+    so that incompatible results are never mixed.
+  * If a test taker's .py file has changed since it was checkpointed, that
+    test taker (only) is evaluated again from the start.
+  * To start over completely, delete CHECKPOINT_FILE (and detach any old
+    output attached under /kaggle/input).
+
+ON KAGGLE: use "Save Version" -> "Save & Run All", because files written in
+an interactive session can be lost when it ends. The script stops itself
+after MAX_RUNTIME_HOURS so that the version finishes normally, with its
+output saved, before Kaggle's session limit. To continue, add that
+version's output to the notebook ("Add Input") and run it again: if there
+is no checkpoint in the current directory, one is picked up automatically
+from anywhere under /kaggle/input.
+
 A NOTE ON THE BUILT-IN HEURISTIC'S SEARCH DEPTH
 -------------------------------------------------
 On a 3x3 board, brute-force minimax can search all the way to the end of
@@ -100,10 +127,13 @@ result would be discarded anyway.
 
 import copy
 import glob
+import hashlib
 import importlib.util
+import json
 import os
 import random
 import sys
+import time
 
 # ---------------------------------------------------------------------------
 # Board / game primitives
@@ -114,9 +144,19 @@ PLAYER_X = 'X'
 PLAYER_Y = 'Y'
 
 BOARD_SIZE = 4
-MATCHES_PER_LEVEL = 9604
+MATCHES_PER_LEVEL = 12736
 SCORE_MULTIPLIER = 0.2
-HEURISTICS_DIR = 'heuristics'
+HEURISTICS_DIR = '/kaggle/input/datasets/fatinsadab/tic-4-heur/heuristics'
+
+# Print the running win/draw/loss rates after this many matches at a level.
+REPORT_INTERVAL = 500
+
+# Checkpointing -- see "CHECKPOINTING AND RESUMING" in the module docstring.
+CHECKPOINT_FILE = 'eval4_checkpoint.json'
+KAGGLE_INPUT_DIR = '/kaggle/input'  # searched for an earlier run's checkpoint
+# Stop cleanly after this many hours (None = no limit). Kept below Kaggle's
+# 12-hour CPU session limit, leaving a margin for any setup cells.
+MAX_RUNTIME_HOURS = 11.0
 
 # Evaluator accuracy levels: probability of playing the optimal move.
 ACCURACY_LEVELS = [0.50, 0.65, 0.80, 0.95, 1.00]
@@ -241,7 +281,8 @@ def other_player(p):
 #  1. Open-end awareness  (scribd.com / NTU CS3243 lecture notes)
 #     A run of k marks is far more dangerous when BOTH ends of its line are
 #     still open (the opponent cannot block it with a single move).  We
-#     award 2× the base weight for fully open lines vs 1× for half-open.
+#     award 2× the base weight for fully open lines vs 1× for all other
+#     unblocked lines (one or both end cells already occupied).
 #
 #  2. Fork detection bonus  (researchgate.net / GeeksForGeeks minimax)
 #     A «fork» is having two or more simultaneous k=3 threats.  It is the
@@ -298,9 +339,10 @@ def _evaluate_position(board, maximizing_player):
             continue  # mutually blocked: dead line, worth nothing
 
         open_ends = _count_open_ends(vals)
-        # A line with zero open ends and <4 marks can never be completed.
-        if open_ends == 0 and max_count < BOARD_SIZE and min_count < BOARD_SIZE:
-            continue
+        # A line with both end cells occupied is NOT dead: if one side owns
+        # both ends it can still be completed through the empty middle cells
+        # (lines holding both symbols were already skipped above), so such a
+        # line is scored with the 1x multiplier rather than ignored.
 
         # Multiplier: fully open lines are twice as valuable.
         openness = 2 if open_ends == 2 else 1
@@ -496,6 +538,7 @@ def print_progress(label, current, total, bar_length=30):
     sys.stdout.flush()
     if current == total:
         sys.stdout.write('\n')
+        sys.stdout.flush()
 
 
 # ---------------------------------------------------------------------------
@@ -527,41 +570,180 @@ def load_heuristic_from_file(filepath):
 
 
 # ---------------------------------------------------------------------------
+# Checkpointing
+# ---------------------------------------------------------------------------
+# Layout of the JSON file:
+#   {
+#     "config": {...settings the counts were produced with...},
+#     "test_takers": {
+#       "<name>": {
+#         "file_hash": "<SHA-256 of the .py file>",
+#         "levels": [[wins, draws, losses], ...]   <- one per ACCURACY_LEVELS
+#       }
+#     }
+#   }
+# The number of matches already played at a level is wins + draws + losses,
+# which also tells us who opens the next one, so nothing else is needed.
+
+def _current_config():
+    """Settings that must match for saved counts to be reusable."""
+    return {
+        'board_size': BOARD_SIZE,
+        'matches_per_level': MATCHES_PER_LEVEL,
+        'accuracy_levels': ACCURACY_LEVELS,
+        'full_search_threshold': FULL_SEARCH_THRESHOLD,
+        'lookahead_depth': LOOKAHEAD_DEPTH,
+        # Pairs rather than a dict: JSON would turn the int keys into strings.
+        'run_weights': [list(item) for item in sorted(_RUN_WEIGHTS.items())],
+        'fork_bonus': _FORK_BONUS,
+        'cell_bonus': _CELL_BONUS,
+        # Bump this whenever the evaluator's logic changes, so that counts
+        # from an older evaluator are not mixed with new ones.
+        'evaluator_version': 2,
+    }
+
+
+def _matches_in(checkpoint):
+    """Total number of matches recorded in a checkpoint."""
+    return sum(sum(level)
+               for entry in checkpoint['test_takers'].values()
+               for level in entry['levels'])
+
+
+def _read_checkpoint(path):
+    """Reads and validates one checkpoint file. Exits on any problem rather
+    than silently starting over and overwriting earlier results."""
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            checkpoint = json.load(f)
+        config = checkpoint['config']
+        _matches_in(checkpoint)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        sys.exit(f"Cannot read checkpoint '{path}': {exc!r}")
+    if config != _current_config():
+        sys.exit(f"Checkpoint '{path}' was made with different settings.\n"
+                 f"  saved:   {config}\n"
+                 f"  current: {_current_config()}\n"
+                 f"Restore the old settings, or remove that file to start over.")
+    return checkpoint
+
+
+def load_checkpoint():
+    """
+    Returns the checkpoint to continue from: CHECKPOINT_FILE if it exists,
+    otherwise the most advanced copy found under KAGGLE_INPUT_DIR (the
+    attached output of an earlier run), otherwise an empty one.
+    """
+    if os.path.exists(CHECKPOINT_FILE):
+        paths = [CHECKPOINT_FILE]
+    else:
+        pattern = os.path.join(KAGGLE_INPUT_DIR, '**',
+                               os.path.basename(CHECKPOINT_FILE))
+        paths = glob.glob(pattern, recursive=True)
+
+    if not paths:
+        print('No checkpoint found; starting from scratch.', flush=True)
+        return {'config': _current_config(), 'test_takers': {}}
+
+    loaded = [(_read_checkpoint(path), path) for path in paths]
+    checkpoint, path = max(loaded, key=lambda item: _matches_in(item[0]))
+    print(f"Resuming from '{path}' "
+          f"({_matches_in(checkpoint)} matches already played).", flush=True)
+    return checkpoint
+
+
+def save_checkpoint(checkpoint):
+    """Writes to a temporary file first and then renames it over the old
+    one, so an interruption mid-write cannot corrupt the checkpoint."""
+    tmp_path = CHECKPOINT_FILE + '.tmp'
+    with open(tmp_path, 'w', encoding='utf-8') as f:
+        json.dump(checkpoint, f, indent=2)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp_path, CHECKPOINT_FILE)
+
+
+def get_test_taker_entry(checkpoint, name, filepath):
+    """Returns the saved counts for `name`, creating a blank entry if there
+    are none or if the heuristic file has changed since they were saved."""
+    with open(filepath, 'rb') as f:
+        file_hash = hashlib.sha256(f.read()).hexdigest()
+
+    entry = checkpoint['test_takers'].get(name)
+    if entry is not None and entry['file_hash'] != file_hash:
+        sys.stderr.write(f"'{name}' has changed since the last run; "
+                         f"evaluating it again from the start.\n")
+        sys.stderr.flush()
+        entry = None
+
+    if entry is None:
+        entry = {'file_hash': file_hash,
+                 'levels': [[0, 0, 0] for _ in ACCURACY_LEVELS]}
+        checkpoint['test_takers'][name] = entry
+    return entry
+
+
+def print_rates(name, accuracy, counts):
+    """Prints the running win/draw/loss rates at one accuracy level."""
+    played = sum(counts)
+    win_pct, draw_pct, loss_pct = (100 * n / played for n in counts)
+    print(f"{name} | level {int(accuracy * 100)}% | "
+          f"{played}/{MATCHES_PER_LEVEL} matches | win {win_pct:.2f}% | "
+          f"draw {draw_pct:.2f}% | loss {loss_pct:.2f}%", flush=True)
+
+
+# ---------------------------------------------------------------------------
 # Evaluation of a single test taker's heuristic
 # ---------------------------------------------------------------------------
 
-def evaluate_heuristic(name, heuristic_func):
+def evaluate_heuristic(name, heuristic_func, entry, checkpoint, deadline):
     """
     Plays MATCHES_PER_LEVEL games at each accuracy level in ACCURACY_LEVELS
     (TOTAL_MATCHES games in total) of heuristic_func (always 'X') vs. the
     evaluator (always 'Y'). Returns a list of (wins, draws, losses) tuples,
     one per accuracy level.
+
+    Games already counted in `entry` (this test taker's part of
+    `checkpoint`) are not replayed. Returns None if `deadline` (a
+    time.monotonic() value, or None) passes before all games are played.
     """
     level_results = []
-    match_index = 0
+    match_index = sum(sum(counts) for counts in entry['levels'])
 
-    for accuracy in ACCURACY_LEVELS:
+    if match_index == TOTAL_MATCHES:
+        print(f'{name}: already complete in checkpoint.', flush=True)
+
+    for accuracy, counts in zip(ACCURACY_LEVELS, entry['levels']):
         evaluator = make_best_heuristic(accuracy)
-        wins = 0
-        draws = 0
-        losses = 0
 
-        for i in range(1, MATCHES_PER_LEVEL + 1):
+        for i in range(sum(counts) + 1, MATCHES_PER_LEVEL + 1):
+            if deadline is not None and time.monotonic() >= deadline:
+                return None
+
             match_index += 1
             # Alternate who opens each match for fairness.
             starting_symbol = PLAYER_X if i % 2 == 1 else PLAYER_Y
             result = play_match(heuristic_func, evaluator, starting_symbol)
 
+            # `counts` is [wins, draws, losses], inside the checkpoint.
             if result == PLAYER_X:
-                wins += 1
+                counts[0] += 1
             elif result == 'draw':
-                draws += 1
+                counts[1] += 1
             else:
-                losses += 1
+                counts[2] += 1
 
+            save_checkpoint(checkpoint)
             print_progress(name, match_index, TOTAL_MATCHES)
 
-        level_results.append((wins, draws, losses))
+            if i % REPORT_INTERVAL == 0 or i == MATCHES_PER_LEVEL:
+                # Move off the progress bar's line (the bar has already
+                # ended its line after the very last match).
+                if match_index < TOTAL_MATCHES:
+                    print(flush=True)
+                print_rates(name, accuracy, counts)
+
+        level_results.append(tuple(counts))
 
     return level_results
 
@@ -651,17 +833,17 @@ def print_results_table(results):
         "-" * total_width,
     ])
 
-    print()
-    print(header)
-    print(sub_header)
-    print(separator)
+    print(flush=True)
+    print(header, flush=True)
+    print(sub_header, flush=True)
+    print(separator, flush=True)
 
     for name, wdl_strings, total_score in display:
         row_cells = [name.ljust(name_width)]
         for s in wdl_strings:
             row_cells.append(s.center(wdl_width))
         row_cells.append(str(total_score).center(total_width))
-        print(" | ".join(row_cells))
+        print(" | ".join(row_cells), flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -678,7 +860,17 @@ def main():
         sys.stderr.write(f"No .py files found in '{HEURISTICS_DIR}'.\n")
         sys.exit(1)
 
+    deadline = None
+    if MAX_RUNTIME_HOURS is not None:
+        deadline = time.monotonic() + MAX_RUNTIME_HOURS * 3600
+
+    checkpoint = load_checkpoint()
+    # Write it straight away: this copies a checkpoint found under
+    # /kaggle/input into this run's output, and fails early if unwritable.
+    save_checkpoint(checkpoint)
+
     results = []
+    unfinished = []
 
     for filepath in filepaths:
         name = os.path.splitext(os.path.basename(filepath))[0]
@@ -686,12 +878,29 @@ def main():
             heuristic_func = load_heuristic_from_file(filepath)
         except Exception as exc:
             sys.stderr.write(f"Skipping '{name}': {exc}\n")
+            sys.stderr.flush()
             continue
 
-        level_results = evaluate_heuristic(name, heuristic_func)
-        results.append((name, level_results))
+        entry = get_test_taker_entry(checkpoint, name, filepath)
+        try:
+            level_results = evaluate_heuristic(name, heuristic_func, entry,
+                                               checkpoint, deadline)
+        except KeyboardInterrupt:
+            sys.exit(f"\nInterrupted. Progress saved to '{CHECKPOINT_FILE}'; "
+                     f"run again to resume.")
+        if level_results is None:
+            unfinished.append(name)
+        else:
+            results.append((name, level_results))
 
-    print_results_table(results)
+    if results:
+        print_results_table(results)
+
+    if unfinished:
+        print(f"\nTime limit reached. Not yet finished: {', '.join(unfinished)}",
+              flush=True)
+        print(f"Progress saved to '{CHECKPOINT_FILE}'; run again to resume.",
+              flush=True)
 
 
 if __name__ == '__main__':
