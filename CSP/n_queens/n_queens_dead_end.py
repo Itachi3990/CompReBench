@@ -57,7 +57,7 @@ NUMBER_OF_INSTANCES_PER_SIZE = None     # None = all 8 instances of each size; e
 QUESTIONS = ["board", "move"]
 ENCODINGS = ["grid"]                    # "grid" and/or "coordinates"
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified (question x answer, sizes interleaved)
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified (question x answer, sizes interleaved)
 
 # Item generation
 ITEM_SEED = 42                          # item = random.Random(f"{ITEM_SEED}:{instance_id}:{question}:{dead}")
@@ -311,9 +311,9 @@ def parse_response(response: str, n: int) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → verdict        : DEAD_END matches whether some empty row has an empty domain
-#  40 pts → identification : F1 between the listed and the true wiped-out rows
+#  50 pts → identification : F1 between the listed and the true wiped-out rows
 #                            (both empty = full credit)
-#  10 pts → format         : 5 for the DEAD_END line, 5 for the EMPTY_DOMAIN_ROWS line
+#  not scored → format check         : 5 for the DEAD_END line, 5 for the EMPTY_DOMAIN_ROWS line
 
 def score_response(response: str, n: int, placement: dict, move=None) -> dict:
     truth = set(wiped_rows(n, placement, move))
@@ -331,10 +331,10 @@ def score_response(response: str, n: int, placement: dict, move=None) -> dict:
         "missed": sorted(truth - (pred or set())), "hallucinated": sorted((pred or set()) - truth),
         "precision": round(prec, 4), "recall": round(rec, 4),
         "verdict_score": 50.0 if verdict_ok else 0.0,
-        "identification_score": round(40 * f1, 2),
+        "identification_score": round(50 * f1, 2),
         "format_score": 5.0 * p["verdict_label"] + 5.0 * p["rows_label"],
     }
-    res["total_score"] = round(res["verdict_score"] + res["identification_score"] + res["format_score"], 2)
+    res["total_score"] = round(res["verdict_score"] + res["identification_score"], 2)
     return res
 
 
@@ -343,11 +343,11 @@ def score_response(response: str, n: int, placement: dict, move=None) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Verdict Score (50)", "Identification Score (40)", "Format Score (10)",
+    "Total Score (100)", "Verdict Score (50)", "Identification Score (50)", "Format Check (0-10, not scored)",
     "LLM Dead End", "Verdict Correct", "LLM Empty Rows", "Missed Rows", "Hallucinated Rows",
     "Parsed", "Judge Note",
 ]
-METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Ident", "Identification Score (40)", "mean")]
+METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Ident", "Identification Score (50)", "mean")]
 
 
 def score_row(row: dict, q: NQueens):
@@ -360,8 +360,8 @@ def score_row(row: dict, q: NQueens):
     updates = {
         "Total Score (100)": sc["total_score"],
         "Verdict Score (50)": sc["verdict_score"],
-        "Identification Score (40)": sc["identification_score"],
-        "Format Score (10)": sc["format_score"],
+        "Identification Score (50)": sc["identification_score"],
+        "Format Check (0-10, not scored)": sc["format_score"],
         "LLM Dead End": sc["verdict"],
         "Verdict Correct": sc["verdict_correct"],
         "LLM Empty Rows": json.dumps(sc["predicted"]) if sc["predicted"] is not None else "",
@@ -378,10 +378,10 @@ def score_row(row: dict, q: NQueens):
         "  domains after: " + json.dumps({k: v for k, v in board.domains(after).items()
                                           if int(k[1:]) not in after}),
         f"  Verdict        (50): {sc['verdict_score']:.2f}  [LLM={sc['verdict']}  expected={sc['expected_verdict']}]",
-        f"  Identification (40): {sc['identification_score']:.2f}  [P={sc['precision']:.3f} R={sc['recall']:.3f}]",
+        f"  Identification (50): {sc['identification_score']:.2f}  [P={sc['precision']:.3f} R={sc['recall']:.3f}]",
         f"      expected     : {sc['expected']}",
         f"      LLM          : {sc['predicted']}",
-        f"  Format         (10): {sc['format_score']:.2f}",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

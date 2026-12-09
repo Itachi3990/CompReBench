@@ -53,7 +53,7 @@ SLM_TEMPERATURE = 0.3
 SIZES = ["4x4", "6x6", "9x9"]
 NUMBER_OF_PUZZLES_PER_SIZE = None       # None = all puzzles of each size; else the first N
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by size and MRV tie
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified by size and MRV tie
 
 # Item generation
 STATES_PER_PUZZLE = 2
@@ -353,10 +353,10 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → MRV cell   : exactly the cell chosen by the three MRV rules
-#  40 pts → LCV order  : exactly right = 40; otherwise 15 x Jaccard similarity between the
-#                        listed and the true candidates + 25 x the share of candidate pairs
+#  50 pts → LCV order  : exactly right = 50; otherwise 20 x Jaccard similarity between the
+#                        listed and the true candidates + 30 x the share of candidate pairs
 #                        (from the true order) in the same relative order in the answer
-#  10 pts → format     : 5 for an MRV_CELL line, 5 for an LCV_ORDER line without repeats
+#  not scored → format check     : 5 for an MRV_CELL line, 5 for an LCV_ORDER line without repeats
 
 def score_response(response: str, board: Sudoku, lcv_cell: str) -> dict:
     exp = expected_answers(board, lcv_cell)
@@ -377,10 +377,10 @@ def score_response(response: str, board: Sudoku, lcv_cell: str) -> dict:
         "lcv": p["lcv"], "expected_lcv": true_order, "lcv_exact": exact,
         "lcv_counts": exp["lcv"]["counts"], "pairs_in_order": f"{in_order}/{len(pairs)}",
         "mrv_score": 50.0 if p["mrv"] == true_mrv else 0.0,
-        "lcv_score": 40.0 if exact else round(15 * jaccard + 25 * share, 2),
+        "lcv_score": 50.0 if exact else round(20 * jaccard + 30 * share, 2),
         "format_score": 5.0 * p["mrv_label"] + 5.0 * (p["lcv_label"] and p["lcv_clean"]),
     }
-    res["total_score"] = round(res["mrv_score"] + res["lcv_score"] + res["format_score"], 2)
+    res["total_score"] = round(res["mrv_score"] + res["lcv_score"], 2)
     return res
 
 
@@ -389,12 +389,12 @@ def score_response(response: str, board: Sudoku, lcv_cell: str) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "MRV Score (50)", "LCV Score (40)", "Format Score (10)",
+    "Total Score (100)", "MRV Score (50)", "LCV Score (50)", "Format Check (0-10, not scored)",
     "LLM MRV Cell", "MRV Correct", "LLM LCV Order", "LCV Exact", "LCV Pairs In Order",
     "LCV Cell Candidates", "LCV Cell Box", "Parsed", "Judge Note",
 ]
 METRICS = [("MRV Acc", "MRV Correct", "bool"), ("LCV Exact", "LCV Exact", "bool"),
-           ("Avg LCV", "LCV Score (40)", "mean")]
+           ("Avg LCV", "LCV Score (50)", "mean")]
 
 
 def score_row(row: dict, p: Sudoku):
@@ -406,7 +406,7 @@ def score_row(row: dict, p: Sudoku):
         note += " | WARNING: logged expected answers differ from recomputed ground truth"
     updates = {
         "Total Score (100)": sc["total_score"], "MRV Score (50)": sc["mrv_score"],
-        "LCV Score (40)": sc["lcv_score"], "Format Score (10)": sc["format_score"],
+        "LCV Score (50)": sc["lcv_score"], "Format Check (0-10, not scored)": sc["format_score"],
         "LLM MRV Cell": sc["mrv"] or "", "MRV Correct": sc["mrv_correct"],
         "LLM LCV Order": json.dumps(sc["lcv"]) if sc["lcv"] is not None else "",
         "LCV Exact": sc["lcv_exact"], "LCV Pairs In Order": sc["pairs_in_order"],
@@ -418,10 +418,10 @@ def score_row(row: dict, p: Sudoku):
         board.row_description(initial=True),
         f"  MRV (50): {sc['mrv_score']:.2f}  [LLM={sc['mrv']}  expected={sc['expected_mrv']}  "
         f"({sc['mrv_remaining']} candidates, tie decided by: {sc['mrv_tie_break']})]",
-        f"  LCV (40): {sc['lcv_score']:.2f}  [cell {row['LCV Cell']}, counts {sc['lcv_counts']}]",
+        f"  LCV (50): {sc['lcv_score']:.2f}  [cell {row['LCV Cell']}, counts {sc['lcv_counts']}]",
         f"      expected : {sc['expected_lcv']}",
         f"      LLM      : {sc['lcv']}   (pairs in order {sc['pairs_in_order']})",
-        f"  Format  (10): {sc['format_score']:.2f}",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

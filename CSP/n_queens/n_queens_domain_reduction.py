@@ -35,7 +35,7 @@ SIZES = list(range(4, 13))              # board sizes to test (dataset has n = 4
 NUMBER_OF_INSTANCES_PER_SIZE = None     # None = all 8 instances of each size; else the first N
 ENCODINGS = ["grid"]                    # "grid" ("ROW 2: . . Q .") and/or "coordinates" ("ROW 2: queen in column 3")
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by board size
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified by board size
 
 # Move generation
 MOVES_PER_INSTANCE = 2                  # each move is a separate prompt, in a different row
@@ -352,10 +352,10 @@ def parse_response(response: str, num_rows=None) -> dict:
 #  40 pts → row accuracy        : fraction of all n rows whose domain is exactly right
 #  30 pts → move-impact accuracy: fraction of the rows the move changes (the move row plus
 #                                 every empty row that loses a column) that are exactly right
-#  20 pts → column F1           : F1 over (row, column) pairs. A column wrongly removed is a
+#  30 pts → column F1           : F1 over (row, column) pairs. A column wrongly removed is a
 #                                 false negative; a column wrongly kept (or one for an unknown
 #                                 row) is a false positive. Gives partial credit for near misses.
-#  10 pts → format              : 2.5 each for the UPDATED_DOMAINS label, the exact set of row
+#  not scored → format check              : 2.5 each for the UPDATED_DOMAINS label, the exact set of row
 #                                 keys, the required key order (R1, R2, ...), and clean ascending
 #                                 lists. JSON syntax itself is never penalised.
 # An unparseable response scores 0.
@@ -410,11 +410,11 @@ def score_response(response: str, q: NQueens, move_row: int, move_col: int) -> d
                     for v in variables if pred.get(v) != expected[v]],
         row_score=40 * len(correct) / len(variables),
         impact_score=30 * len(impact_correct) / len(impact),
-        f1_score=20 * f1,
+        f1_score=30 * f1,
         format_score=2.5 * sum(format_checks),
     )
     result["total_score"] = (result["row_score"] + result["impact_score"]
-                             + result["f1_score"] + result["format_score"])
+                             + result["f1_score"])
     for key in ("row_score", "impact_score", "f1_score", "format_score", "total_score",
                 "precision", "recall", "f1"):
         result[key] = round(result[key], 2 if key.endswith("score") else 4)
@@ -426,8 +426,8 @@ def score_response(response: str, q: NQueens, move_row: int, move_col: int) -> d
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Row Score (40)", "Move Impact Score (30)", "Column F1 Score (20)",
-    "Format Score (10)", "Parsed", "Parse Method", "Rows Correct", "Move Impact Correct",
+    "Total Score (100)", "Row Score (40)", "Move Impact Score (30)", "Column F1 Score (30)",
+    "Format Check (0-10, not scored)", "Parsed", "Parse Method", "Rows Correct", "Move Impact Correct",
     "Move Impact Perfect", "Move Row Correct", "Columns Wrongly Removed", "Columns Wrongly Kept",
     "Missing Rows", "Extra Rows", "Judge Note",
 ]
@@ -447,8 +447,8 @@ def score_row(row: dict, q: NQueens):
         "Total Score (100)": sc["total_score"],
         "Row Score (40)": sc["row_score"],
         "Move Impact Score (30)": sc["impact_score"],
-        "Column F1 Score (20)": sc["f1_score"],
-        "Format Score (10)": sc["format_score"],
+        "Column F1 Score (30)": sc["f1_score"],
+        "Format Check (0-10, not scored)": sc["format_score"],
         "Parsed": sc["parsed"],
         "Parse Method": sc["parse_method"],
         "Rows Correct": f"{sc['rows_correct']}/{sc['rows_total']}",
@@ -466,9 +466,9 @@ def score_row(row: dict, q: NQueens):
         f"MOVE: queen in row {r}, column {c}   (rows the move changes: {sc['impact_rows']})",
         f"  Row accuracy (40): {sc['row_score']:.2f}  [{sc['rows_correct']}/{sc['rows_total']}]",
         f"  Move impact  (30): {sc['impact_score']:.2f}  [{sc['impact_correct']}/{sc['impact_total']}]",
-        f"  Column F1    (20): {sc['f1_score']:.2f}  [P={sc['precision']:.3f} R={sc['recall']:.3f}  "
+        f"  Column F1    (30): {sc['f1_score']:.2f}  [P={sc['precision']:.3f} R={sc['recall']:.3f}  "
         f"wrongly removed={sc['wrongly_removed']} wrongly kept={sc['wrongly_kept']}]",
-        f"  Format       (10): {sc['format_score']:.2f}  [parse method: {sc['parse_method']}]",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}  [parse method: {sc['parse_method']}]",
         "  Wrong rows: " + ("none" if not sc["wrong_rows"] else ""),
         *[f"      {w['row']}: LLM={w['llm']}  expected={w['expected']}" for w in sc["wrong_rows"]],
     ])

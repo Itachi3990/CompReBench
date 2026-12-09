@@ -61,7 +61,7 @@ SIZES = list(range(4, 13))              # board sizes to test (dataset has n = 4
 NUMBER_OF_INSTANCES_PER_SIZE = None     # None = all 8 instances of each size; else the first N
 ENCODINGS = ["grid"]                    # "grid" and/or "coordinates"
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by MRV tie (sizes interleaved)
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified by MRV tie (sizes interleaved)
 
 # Item generation
 STATES_PER_INSTANCE = 2
@@ -359,10 +359,10 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → MRV row    : exactly the row chosen by the MRV rules
-#  40 pts → LCV order  : exactly right = 40; otherwise 15 x Jaccard similarity between the
-#                        listed and the true remaining columns + 25 x the share of column
+#  50 pts → LCV order  : exactly right = 50; otherwise 20 x Jaccard similarity between the
+#                        listed and the true remaining columns + 30 x the share of column
 #                        pairs (from the true order) in the same relative order in the answer
-#  10 pts → format     : 5 for an MRV_ROW line, 5 for an LCV_ORDER line without repeats
+#  not scored → format check     : 5 for an MRV_ROW line, 5 for an LCV_ORDER line without repeats
 
 def score_response(response: str, n: int, placement: dict, lcv_row: int) -> dict:
     exp = expected_answers(n, placement, lcv_row)
@@ -383,10 +383,10 @@ def score_response(response: str, n: int, placement: dict, lcv_row: int) -> dict
         "lcv": p["lcv"], "expected_lcv": true_order, "lcv_exact": exact,
         "lcv_counts": exp["lcv"]["counts"], "pairs_in_order": f"{in_order}/{len(pairs)}",
         "mrv_score": 50.0 if p["mrv"] == true_mrv else 0.0,
-        "lcv_score": 40.0 if exact else round(15 * jaccard + 25 * share, 2),
+        "lcv_score": 50.0 if exact else round(20 * jaccard + 30 * share, 2),
         "format_score": 5.0 * p["mrv_label"] + 5.0 * (p["lcv_label"] and p["lcv_clean"]),
     }
-    res["total_score"] = round(res["mrv_score"] + res["lcv_score"] + res["format_score"], 2)
+    res["total_score"] = round(res["mrv_score"] + res["lcv_score"], 2)
     return res
 
 
@@ -395,12 +395,12 @@ def score_response(response: str, n: int, placement: dict, lcv_row: int) -> dict
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "MRV Score (50)", "LCV Score (40)", "Format Score (10)",
+    "Total Score (100)", "MRV Score (50)", "LCV Score (50)", "Format Check (0-10, not scored)",
     "LLM MRV Row", "MRV Correct", "LLM LCV Order", "LCV Exact", "LCV Pairs In Order",
     "LCV Row Columns", "LCV Row Position", "Parsed", "Judge Note",
 ]
 METRICS = [("MRV Acc", "MRV Correct", "bool"), ("LCV Exact", "LCV Exact", "bool"),
-           ("Avg LCV", "LCV Score (40)", "mean")]
+           ("Avg LCV", "LCV Score (50)", "mean")]
 
 
 def score_row(row: dict, q: NQueens):
@@ -413,7 +413,7 @@ def score_row(row: dict, q: NQueens):
         note += " | WARNING: logged expected answers differ from recomputed ground truth"
     updates = {
         "Total Score (100)": sc["total_score"], "MRV Score (50)": sc["mrv_score"],
-        "LCV Score (40)": sc["lcv_score"], "Format Score (10)": sc["format_score"],
+        "LCV Score (50)": sc["lcv_score"], "Format Check (0-10, not scored)": sc["format_score"],
         "LLM MRV Row": sc["mrv"] if sc["mrv"] is not None else "", "MRV Correct": sc["mrv_correct"],
         "LLM LCV Order": json.dumps(sc["lcv"]) if sc["lcv"] is not None else "",
         "LCV Exact": sc["lcv_exact"], "LCV Pairs In Order": sc["pairs_in_order"],
@@ -427,10 +427,10 @@ def score_row(row: dict, q: NQueens):
         "  remaining columns: " + json.dumps({k: v for k, v in b.domains(p).items() if int(k[1:]) not in p}),
         f"  MRV (50): {sc['mrv_score']:.2f}  [LLM={sc['mrv']}  expected={sc['expected_mrv']}  "
         f"({sc['mrv_remaining']} remaining, tie decided by: {sc['mrv_tie_break']})]",
-        f"  LCV (40): {sc['lcv_score']:.2f}  [row {lcv_row}, totals {sc['lcv_counts']}]",
+        f"  LCV (50): {sc['lcv_score']:.2f}  [row {lcv_row}, totals {sc['lcv_counts']}]",
         f"      expected : {sc['expected_lcv']}",
         f"      LLM      : {sc['lcv']}   (pairs in order {sc['pairs_in_order']})",
-        f"  Format  (10): {sc['format_score']:.2f}",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

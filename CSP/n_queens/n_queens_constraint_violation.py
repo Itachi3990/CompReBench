@@ -39,7 +39,7 @@ SIZES = list(range(4, 13))              # board sizes to test (dataset has n = 4
 NUMBER_OF_INSTANCES_PER_SIZE = None     # None = all 8 instances of each size; else the first N
 ENCODINGS = ["grid"]                    # "grid" ("ROW 2: . . Q .") and/or "coordinates" ("ROW 2: queen in column 3")
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by fill level and size
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified by fill level and size
 
 # Board generation
 BOARD_SEED = 42                         # each instance's boards use random.Random(f"{BOARD_SEED}:{instance_id}")
@@ -337,11 +337,11 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → verdict        : HAS_VIOLATION matches whether the board has any attacking pair
-#  40 pts → identification : F1 between the listed and the true attacking pairs. A listed pair
+#  50 pts → identification : F1 between the listed and the true attacking pairs. A listed pair
 #                            counts as correct if it is a true attacking pair and its kind (when
 #                            given) is right; the order of the two rows does not matter.
 #                            Both empty (a valid board answered with []) is full credit.
-#  10 pts → format         : 5 for a readable HAS_VIOLATION line, 5 for a VIOLATIONS line.
+#  not scored → format check         : 5 for a readable HAS_VIOLATION line, 5 for a VIOLATIONS line.
 #                            JSON syntax itself is never penalised.
 
 def score_response(response: str, q: NQueens, placement: dict) -> dict:
@@ -374,11 +374,10 @@ def score_response(response: str, q: NQueens, placement: dict) -> dict:
         "wrong_kind": triples(wrong_kind, pred or {}),
         "precision": round(precision, 4), "recall": round(recall, 4), "f1": round(f1, 4),
         "verdict_score": 50.0 if verdict_ok else 0.0,
-        "identification_score": round(40 * f1, 2),
+        "identification_score": round(50 * f1, 2),
         "format_score": 5.0 * parsed["verdict_label"] + 5.0 * parsed["violations_label"],
     }
-    result["total_score"] = round(result["verdict_score"] + result["identification_score"]
-                                  + result["format_score"], 2)
+    result["total_score"] = round(result["verdict_score"] + result["identification_score"], 2)
     return result
 
 
@@ -387,11 +386,11 @@ def score_response(response: str, q: NQueens, placement: dict) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Verdict Score (50)", "Identification Score (40)", "Format Score (10)",
+    "Total Score (100)", "Verdict Score (50)", "Identification Score (50)", "Format Check (0-10, not scored)",
     "LLM Has Violation", "Verdict Correct", "LLM Violations", "Missed Violations",
     "Hallucinated Violations", "Wrong Kind Violations", "Parsed", "Judge Note",
 ]
-METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Ident", "Identification Score (40)", "mean")]
+METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Ident", "Identification Score (50)", "mean")]
 
 
 def score_row(row: dict, q: NQueens):
@@ -403,8 +402,8 @@ def score_row(row: dict, q: NQueens):
     updates = {
         "Total Score (100)": sc["total_score"],
         "Verdict Score (50)": sc["verdict_score"],
-        "Identification Score (40)": sc["identification_score"],
-        "Format Score (10)": sc["format_score"],
+        "Identification Score (50)": sc["identification_score"],
+        "Format Check (0-10, not scored)": sc["format_score"],
         "LLM Has Violation": sc["verdict"],
         "Verdict Correct": sc["verdict_correct"],
         "LLM Violations": json.dumps(sc["predicted"]) if sc["predicted"] is not None else "",
@@ -418,14 +417,14 @@ def score_row(row: dict, q: NQueens):
         q.grid_description(p),
         f"  Verdict        (50): {sc['verdict_score']:.2f}  "
         f"[LLM={sc['verdict']}  expected={sc['expected_verdict']}]",
-        f"  Identification (40): {sc['identification_score']:.2f}  "
+        f"  Identification (50): {sc['identification_score']:.2f}  "
         f"[P={sc['precision']:.3f} R={sc['recall']:.3f}]",
         f"      expected     : {sc['expected']}",
         f"      LLM          : {sc['predicted']}",
         f"      missed       : {sc['missed']}",
         f"      hallucinated : {sc['hallucinated']}",
         f"      wrong kind   : {sc['wrong_kind']}",
-        f"  Format         (10): {sc['format_score']:.2f}",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

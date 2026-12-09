@@ -59,7 +59,7 @@ DENSITIES = ["sparse", "dense"]
 NUMBER_OF_GRAPHS_PER_CELL = None            # None = all 10 graphs of each (tier, density); else the first N
 ENCODINGS = ["weighted", "unweighted"]      # each item is asked once per encoding
 NUMBER_OF_PROMPTS_PER_ITEM = 1              # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                      # None = all prompts; else this many, stratified (pairs kept together)
+MAX_PROMPTS_COUNT = None                    # None = all prompts; else this many, stratified (pairs kept together)
 MENTION_WEIGHTS_IRRELEVANT = False          # True adds "edge weights do not matter" to the rules
 
 # Item generation
@@ -345,12 +345,12 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → MRV vertex      : exactly the vertex chosen by the three MRV rules
-#  40 pts → LCV order       : 15 x Jaccard similarity between the listed colors and the true
-#                             remaining colors of the LCV vertex, plus 25 x the share of color
+#  50 pts → LCV order       : 20 x Jaccard similarity between the listed colors and the true
+#                             remaining colors of the LCV vertex, plus 30 x the share of color
 #                             pairs (from the true order) that appear in the same relative order
 #                             in the answer (a pair with a missing color counts as wrong).
-#                             An exactly right order gets all 40.
-#  10 pts → format          : 5 for an MRV_VERTEX line, 5 for an LCV_ORDER line without repeats.
+#                             An exactly right order gets all 50.
+#  not scored → format check          : 5 for an MRV_VERTEX line, 5 for an LCV_ORDER line without repeats.
 
 def score_response(response: str, graph: GraphColoring, coloring: dict, lcv_vertex: str) -> dict:
     """Score one response against the answers recomputed from graph_coloring.py."""
@@ -376,10 +376,10 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, lcv_vert
         "lcv_counts": exp["lcv"]["counts"], "lcv_informative": exp["lcv"]["informative"],
         "lcv_set_correct": pset == tset, "pairs_in_order": f"{in_order}/{len(pairs)}",
         "mrv_score": 50.0 if mrv_ok else 0.0,
-        "lcv_score": 40.0 if lcv_exact else round(15 * jaccard + 25 * pair_share, 2),
+        "lcv_score": 50.0 if lcv_exact else round(20 * jaccard + 30 * pair_share, 2),
         "format_score": 5.0 * parsed["mrv_label"] + 5.0 * (parsed["lcv_label"] and parsed["lcv_clean"]),
     }
-    result["total_score"] = round(result["mrv_score"] + result["lcv_score"] + result["format_score"], 2)
+    result["total_score"] = round(result["mrv_score"] + result["lcv_score"], 2)
     return result
 
 
@@ -388,12 +388,12 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, lcv_vert
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "MRV Score (50)", "LCV Score (40)", "Format Score (10)",
+    "Total Score (100)", "MRV Score (50)", "LCV Score (50)", "Format Check (0-10, not scored)",
     "LLM MRV Vertex", "MRV Correct", "LLM LCV Order", "LCV Exact", "LCV Set Correct",
     "LCV Pairs In Order", "LCV Vertex Colors", "LCV Vertex Position", "Parsed", "Judge Note",
 ]
 METRICS = [("MRV Acc", "MRV Correct", "bool"), ("LCV Exact", "LCV Exact", "bool"),
-           ("Avg LCV", "LCV Score (40)", "mean")]
+           ("Avg LCV", "LCV Score (50)", "mean")]
 
 
 def score_row(row: dict, graph: GraphColoring):
@@ -406,8 +406,8 @@ def score_row(row: dict, graph: GraphColoring):
     updates = {
         "Total Score (100)": sc["total_score"],
         "MRV Score (50)": sc["mrv_score"],
-        "LCV Score (40)": sc["lcv_score"],
-        "Format Score (10)": sc["format_score"],
+        "LCV Score (50)": sc["lcv_score"],
+        "Format Check (0-10, not scored)": sc["format_score"],
         "LLM MRV Vertex": sc["mrv"] or "",
         "MRV Correct": sc["mrv_correct"],
         "LLM LCV Order": json.dumps(sc["lcv"]) if sc["lcv"] is not None else "",
@@ -424,11 +424,11 @@ def score_row(row: dict, graph: GraphColoring):
         graph.coloring_description(coloring),
         f"  MRV (50): {sc['mrv_score']:.2f}  [LLM={sc['mrv']}  expected={sc['expected_mrv']}  "
         f"({sc['mrv_remaining']} remaining colors, tie decided by: {sc['mrv_tie_break']})]",
-        f"  LCV (40): {sc['lcv_score']:.2f}  [vertex {row['LCV Vertex']}, remaining {rem[row['LCV Vertex']]}, "
+        f"  LCV (50): {sc['lcv_score']:.2f}  [vertex {row['LCV Vertex']}, remaining {rem[row['LCV Vertex']]}, "
         f"counts {sc['lcv_counts']}]",
         f"      expected : {sc['expected_lcv']}",
         f"      LLM      : {sc['lcv']}   (pairs in order {sc['pairs_in_order']})",
-        f"  Format  (10): {sc['format_score']:.2f}",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

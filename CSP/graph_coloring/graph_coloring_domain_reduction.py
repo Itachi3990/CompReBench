@@ -38,7 +38,7 @@ DENSITIES = ["sparse", "dense"]
 NUMBER_OF_GRAPHS_PER_CELL = None            # None = all 10 graphs of each (tier, density); else the first N
 ENCODINGS = ["weighted", "unweighted"]      # each item is asked once per encoding
 NUMBER_OF_PROMPTS_PER_ITEM = 1              # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                      # None = all prompts; else this many, stratified (pairs kept together)
+MAX_PROMPTS_COUNT = None                    # None = all prompts; else this many, stratified (pairs kept together)
 MENTION_WEIGHTS_IRRELEVANT = False          # True adds "edge weights do not matter" to the rules
 
 # Item generation
@@ -387,10 +387,10 @@ def parse_response(response: str, color_order: list, num_vertices=None) -> dict:
 #  40 pts → vertex accuracy     : fraction of all vertices whose domain is exactly right
 #  30 pts → move-impact accuracy: fraction of the vertices the move changes (the move vertex
 #                                 plus every uncolored neighbor that loses the color) that are exactly right
-#  20 pts → color F1            : F1 over (vertex, color) pairs. A color wrongly removed is a
+#  30 pts → color F1            : F1 over (vertex, color) pairs. A color wrongly removed is a
 #                                 false negative; a color wrongly kept (or one for an unknown
 #                                 vertex) is a false positive. Gives partial credit for near misses.
-#  10 pts → format              : 2.5 each for the UPDATED_DOMAINS label, the exact set of vertex
+#  not scored → format check              : 2.5 each for the UPDATED_DOMAINS label, the exact set of vertex
 #                                 keys, the required key order (V1, V2, ...), and clean color lists
 #                                 (color-list order, no duplicates). JSON syntax is never penalised.
 # An unparseable response scores 0.
@@ -449,11 +449,11 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, move_ver
                         for v in variables if pred.get(v) != expected[v]],
         vertex_score=40 * len(correct) / len(variables),
         impact_score=30 * len(impact_correct) / len(impact),
-        f1_score=20 * f1,
+        f1_score=30 * f1,
         format_score=2.5 * sum(format_checks),
     )
     result["total_score"] = (result["vertex_score"] + result["impact_score"]
-                             + result["f1_score"] + result["format_score"])
+                             + result["f1_score"])
     for key in ("vertex_score", "impact_score", "f1_score", "format_score", "total_score",
                 "precision", "recall", "f1"):
         result[key] = round(result[key], 2 if key.endswith("score") else 4)
@@ -465,8 +465,8 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, move_ver
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Vertex Score (40)", "Move Impact Score (30)", "Color F1 Score (20)",
-    "Format Score (10)", "Parsed", "Parse Method", "Vertices Correct", "Move Impact Correct",
+    "Total Score (100)", "Vertex Score (40)", "Move Impact Score (30)", "Color F1 Score (30)",
+    "Format Check (0-10, not scored)", "Parsed", "Parse Method", "Vertices Correct", "Move Impact Correct",
     "Move Impact Perfect", "Move Vertex Correct", "Colors Wrongly Removed", "Colors Wrongly Kept",
     "Missing Vertices", "Extra Vertices", "Judge Note",
 ]
@@ -488,8 +488,8 @@ def score_row(row: dict, graph: GraphColoring):
         "Total Score (100)": sc["total_score"],
         "Vertex Score (40)": sc["vertex_score"],
         "Move Impact Score (30)": sc["impact_score"],
-        "Color F1 Score (20)": sc["f1_score"],
-        "Format Score (10)": sc["format_score"],
+        "Color F1 Score (30)": sc["f1_score"],
+        "Format Check (0-10, not scored)": sc["format_score"],
         "Parsed": sc["parsed"],
         "Parse Method": sc["parse_method"],
         "Vertices Correct": f"{sc['vertices_correct']}/{sc['vertices_total']}",
@@ -507,9 +507,9 @@ def score_row(row: dict, graph: GraphColoring):
         f"MOVE: {mv} = {mc}   (vertices the move changes: {sc['impact_vertices']})",
         f"  Vertex accuracy (40): {sc['vertex_score']:.2f}  [{sc['vertices_correct']}/{sc['vertices_total']}]",
         f"  Move impact     (30): {sc['impact_score']:.2f}  [{sc['impact_correct']}/{sc['impact_total']}]",
-        f"  Color F1        (20): {sc['f1_score']:.2f}  [P={sc['precision']:.3f} R={sc['recall']:.3f}  "
+        f"  Color F1        (30): {sc['f1_score']:.2f}  [P={sc['precision']:.3f} R={sc['recall']:.3f}  "
         f"wrongly removed={sc['wrongly_removed']} wrongly kept={sc['wrongly_kept']}]",
-        f"  Format          (10): {sc['format_score']:.2f}  [parse method: {sc['parse_method']}]",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}  [parse method: {sc['parse_method']}]",
         "  Wrong vertices: " + ("none" if not sc["wrong_vertices"] else ""),
         *[f"      {w['vertex']}: LLM={w['llm']}  expected={w['expected']}" for w in sc["wrong_vertices"][:25]],
         *(["      ..."] if len(sc["wrong_vertices"]) > 25 else []),

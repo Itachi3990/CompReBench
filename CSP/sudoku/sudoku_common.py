@@ -15,6 +15,7 @@ stratified prompt limit and the judge report.
 import csv
 import json
 import os
+import re
 import random
 import sys
 import time
@@ -389,6 +390,12 @@ def run_judge(title: str, files: TaskFiles, score_columns: list, score_row, metr
         reader = csv.DictReader(f)
         rows = list(reader)
         fieldnames = list(reader.fieldnames or [])
+    # drop score columns of an older rubric (e.g. "Format Score (10)") so they are not left stale
+    stale = [c for c in fieldnames if c not in score_columns and re.search(r"(Score|Check) \(\d|Format Score", c)]
+    fieldnames = [c for c in fieldnames if c not in stale]
+    for row in rows:
+        for c in stale:
+            row.pop(c, None)
     fieldnames += [c for c in score_columns if c not in fieldnames]
 
     puzzles = all_puzzles()

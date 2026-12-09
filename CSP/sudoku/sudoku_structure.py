@@ -4,8 +4,7 @@ constraint structure, separately from any reasoning?
 Every answer is a number, a True/False or a list, so the judge recomputes it
 with sudoku.py and compares exactly, with no LLM involved.
 
-QUESTION TYPES (one item of each type per puzzle, see QUESTIONS)
-    box_of_cell      Which box contains cell RrCc?                   -> BOX: b
+QUESTION TYPES (one item of each type per puzzle, see QUESTIONS; 4 x 150 = 600 items)
     cells_of_box     Which cells belong to box b?                    -> CELLS: [...]
     peers_of_cell    Which cells are peers of RrCc (same row, column
                      or box)? 7 on 4x4, 12 on 6x6, 20 on 9x9.       -> COUNT + PEERS
@@ -13,8 +12,10 @@ QUESTION TYPES (one item of each type per puzzle, see QUESTIONS)
                      through which units (row / column / box)?      -> CONSTRAINED + SHARED_UNITS
     missing_digits   Which digits are still missing from row /
                      column / box k of the grid shown?              -> MISSING: [...]
-    digit_positions  In which cells of the grid shown does digit d
-                     appear?                                         -> CELLS: [...]
+
+    Two earlier types were dropped to keep the task at 600 prompts: box_of_cell
+    (covered by cells_of_box) and digit_positions (covered by missing_digits).
+    Their scoring code is kept, so CSVs logged with them still judge.
 
 VARIATIONS
     grid size       4x4, 6x6, 9x9 (every puzzle of the dataset)
@@ -26,7 +27,7 @@ VARIATIONS
     grid            the puzzle's givens plus a random share of solution digits
 
 BIAS CONTROLS
-    Targets         the asked box / cell / unit number / digit cycles over the
+    Targets         the asked box / cell / unit number cycles over the
                     grid, so no region or number is favored.
     Example         the format example's values are drawn per item and never
                     equal the true answer, so copying it can never score.
@@ -54,10 +55,9 @@ SLM_TEMPERATURE = 0.3
 # Puzzle selection (deterministic: puzzles are taken in file order)
 SIZES = ["4x4", "6x6", "9x9"]
 NUMBER_OF_PUZZLES_PER_SIZE = None       # None = all puzzles of each size; else the first N
-QUESTIONS = ["box_of_cell", "cells_of_box", "peers_of_cell", "shared_units", "missing_digits",
-             "digit_positions"]
+QUESTIONS = ["cells_of_box", "peers_of_cell", "shared_units", "missing_digits"]
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by question type (sizes interleaved)
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified by question type (sizes interleaved)
 
 # Item generation
 ITEM_SEED = 42                          # item = random.Random(f"{ITEM_SEED}:{puzzle_id}:{question}")
@@ -265,12 +265,11 @@ def make_items(p: Sudoku, index: int) -> list:
     """One item per question type. The grid is the givens plus a random share
     of solution digits (drawn per item). Targets are balanced by cycling over
     the puzzles of a size (``index`` = position among them):
-      box_of_cell, peers_of_cell : the box of the target cell cycles 1 .. n
+      peers_of_cell              : the box of the target cell cycles 1 .. n
       cells_of_box               : the box cycles 1 .. n
       shared_units               : PAIR_RELATIONS (half of the pairs share no unit)
       missing_digits             : the unit kind cycles row / column / box and the
                                    unit number cycles 1 .. n
-      digit_positions            : the digit cycles 1 .. n
     The format example of every item gets random values that are not its answer."""
     items = []
     for t_i, question in enumerate(QUESTIONS):
@@ -418,13 +417,13 @@ def parse_response(response: str, question: str, n: int) -> dict:
 # ============================================================================
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
-#  90 pts → the answer:
-#           box_of_cell                    : 90 if the box number is right
+#  100 pts → the answer:
+#           box_of_cell                    : 100 if the box number is right
 #           cells_of_box, digit_positions,
-#           missing_digits                 : 90 x F1 between the listed and the true items
-#           peers_of_cell                  : 40 for the right COUNT + 50 x F1 of the listed peers
-#           shared_units                   : 40 for the right CONSTRAINED verdict + 50 x F1 of the units
-#  10 pts → format: the required labels, split evenly
+#           missing_digits                 : 100 x F1 between the listed and the true items
+#           peers_of_cell                  : 40 for the right COUNT + 60 x F1 of the listed peers
+#           shared_units                   : 40 for the right CONSTRAINED verdict + 60 x F1 of the units
+#  not scored → format check: the required labels, split evenly
 # "Exact" means the whole answer is exactly right.
 
 def score_response(response: str, board: Sudoku, item: dict) -> dict:
@@ -439,38 +438,38 @@ def score_response(response: str, board: Sudoku, item: dict) -> dict:
 
     if q == "box_of_cell":
         exact = p["box"] == truth["box"]
-        answer = 90.0 if exact else 0.0
+        answer = 100.0 if exact else 0.0
         pred = p["box"]
     elif q in ("cells_of_box", "digit_positions"):
-        answer = 90 * f1(p["cells"], truth["cells"])
+        answer = 100 * f1(p["cells"], truth["cells"])
         exact = p["cells"] == set(truth["cells"])
         pred = sorted(p["cells"], key=_cell_key) if p["cells"] is not None else None
     elif q == "peers_of_cell":
-        answer = 40 * (p["count"] == truth["count"]) + 50 * f1(p["cells"], truth["cells"])
+        answer = 40 * (p["count"] == truth["count"]) + 60 * f1(p["cells"], truth["cells"])
         exact = p["count"] == truth["count"] and p["cells"] == set(truth["cells"])
         pred = {"count": p["count"], "cells": sorted(p["cells"], key=_cell_key) if p["cells"] is not None else None}
     elif q == "shared_units":
         tunits = {tuple(u) for u in truth["units"]}
-        answer = 40 * (p["constrained"] == truth["constrained"]) + 50 * f1(p["units"], tunits)
+        answer = 40 * (p["constrained"] == truth["constrained"]) + 60 * f1(p["units"], tunits)
         exact = p["constrained"] == truth["constrained"] and p["units"] == tunits
         pred = {"constrained": p["constrained"], "units": sorted(p["units"]) if p["units"] is not None else None}
     else:
-        answer = 90 * f1(p["missing"], truth["missing"])
+        answer = 100 * f1(p["missing"], truth["missing"])
         exact = p["missing"] == set(truth["missing"])
         pred = sorted(p["missing"]) if p["missing"] is not None else None
     fmt = 10 * p["labels_found"] / p["labels_needed"]
     return {"parsed": p["labels_found"] > 0, "expected": truth, "predicted": pred, "exact": exact,
             "answer_score": round(answer, 2), "format_score": round(fmt, 2),
-            "total_score": round(answer + fmt, 2)}
+            "total_score": round(answer , 2)}
 
 
 # ============================================================================
 # JUDGE
 # ============================================================================
 
-SCORE_COLUMNS = ["Total Score (100)", "Answer Score (90)", "Format Score (10)", "LLM Answer", "Exact",
+SCORE_COLUMNS = ["Total Score (100)", "Answer Score (100)", "Format Check (0-10, not scored)", "LLM Answer", "Exact",
                  "Target Position", "Answer Size", "Parsed", "Judge Note"]
-METRICS = [("Exact", "Exact", "bool"), ("Avg Answer", "Answer Score (90)", "mean")]
+METRICS = [("Exact", "Exact", "bool"), ("Avg Answer", "Answer Score (100)", "mean")]
 
 
 def score_row(row: dict, p: Sudoku):
@@ -480,15 +479,15 @@ def score_row(row: dict, p: Sudoku):
     note = "ok" if sc["parsed"] else "could not parse response"
     if row.get("Expected Answer") and json.loads(row["Expected Answer"]) != sc["expected"]:
         note += " | WARNING: logged Expected Answer differs from recomputed ground truth"
-    updates = {"Total Score (100)": sc["total_score"], "Answer Score (90)": sc["answer_score"],
-               "Format Score (10)": sc["format_score"], "LLM Answer": json.dumps(sc["predicted"]),
+    updates = {"Total Score (100)": sc["total_score"], "Answer Score (100)": sc["answer_score"],
+               "Format Check (0-10, not scored)": sc["format_score"], "LLM Answer": json.dumps(sc["predicted"]),
                "Exact": sc["exact"], "Target Position": target_position(board, item),
                "Answer Size": answer_size(sc["expected"]), "Parsed": sc["parsed"], "Judge Note": note}
     question, _, _ = question_text(item, board.size)
     detail = "\n".join([
         board.row_description(initial=True), f"QUESTION: {question}",
         f"  expected : {sc['expected']}", f"  LLM      : {sc['predicted']}",
-        f"  Answer (90): {sc['answer_score']:.2f}   Format (10): {sc['format_score']:.2f}   exact={sc['exact']}",
+        f"  Answer (100): {sc['answer_score']:.2f}   Format check (0-10, not scored): {sc['format_score']:.2f}   exact={sc['exact']}",
     ])
     return updates, detail
 

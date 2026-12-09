@@ -15,3 +15,5 @@ Graph/Runs/
 */prompts.txt
 */notes.txt
 CSP/tests/
+kaggle*
+CSP/claude_runs

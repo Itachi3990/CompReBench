@@ -67,7 +67,7 @@ QUESTIONS = ["color_class", "set_type", "colors_seen"]
 ITEMS_PER_QUESTION = 2                      # items of each question type per graph
 ENCODINGS = ["weighted", "unweighted"]      # each item is asked once per encoding
 NUMBER_OF_PROMPTS_PER_ITEM = 1              # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                      # None = all prompts; else this many, stratified (pairs kept together)
+MAX_PROMPTS_COUNT = None                    # None = all prompts; else this many, stratified (pairs kept together)
 MENTION_WEIGHTS_IRRELEVANT = False          # True adds "edge weights do not matter" to the rules
 
 # Item generation
@@ -542,12 +542,12 @@ def parse_response(response: str, question: str) -> dict:
 # ============================================================================
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
-#  color_class : 90 x F1 between the listed and the true vertices of the color
-#  set_type    : 40 for the set type + 50 x F1 between the listed and the true
+#  color_class : 100 x F1 between the listed and the true vertices of the color
+#  set_type    : 40 for the set type + 60 x F1 between the listed and the true
 #                edges inside the set
-#  colors_seen : 90 x F1 between the listed and the true colors
+#  colors_seen : 100 x F1 between the listed and the true colors
 #  (F1 with both lists empty = full credit)
-#  10 pts format, split evenly over the labels the question asks for
+#  not scored: format check, split evenly over the labels the question asks for
 
 def score_response(response: str, graph: GraphColoring, item: dict) -> dict:
     q = item["question"]
@@ -562,7 +562,7 @@ def score_response(response: str, graph: GraphColoring, item: dict) -> dict:
     if q == "set_type":
         true_edges = {tuple(e) for e in truth["edges"]}
         type_ok = p["type"] == truth["type"]
-        answer = 40.0 * type_ok + 50.0 * f1(p["edges"], true_edges)
+        answer = 40.0 * type_ok + 60.0 * f1(p["edges"], true_edges)
         exact = type_ok and p["edges"] == true_edges
         predicted = {"type": p["type"],
                      "edges": sorted(map(list, p["edges"]), key=lambda e: tuple(map(vertex_key, e)))
@@ -571,7 +571,7 @@ def score_response(response: str, graph: GraphColoring, item: dict) -> dict:
     else:
         key = "vertices" if q == "color_class" else "colors"
         true_set = set(truth[key])
-        answer = 90.0 * f1(p[key], true_set)
+        answer = 100.0 * f1(p[key], true_set)
         exact = p[key] == true_set
         if key == "vertices":
             order = vertex_key
@@ -583,16 +583,16 @@ def score_response(response: str, graph: GraphColoring, item: dict) -> dict:
     return {"parsed": parsed, "expected": truth, "predicted": predicted, "exact": exact,
             "type_correct": (p["type"] == truth["type"]) if q == "set_type" else None,
             "answer_score": round(answer, 2), "format_score": round(fmt, 2),
-            "total_score": round(answer + fmt, 2)}
+            "total_score": round(answer , 2)}
 
 
 # ============================================================================
 # JUDGE
 # ============================================================================
 
-SCORE_COLUMNS = ["Total Score (100)", "Answer Score (90)", "Format Score (10)", "LLM Answer",
+SCORE_COLUMNS = ["Total Score (100)", "Answer Score (100)", "Format Check (0-10, not scored)", "LLM Answer",
                  "Exact", "Set Type Correct", "Target Position", "Answer Size", "Parsed", "Judge Note"]
-METRICS = [("Exact", "Exact", "bool"), ("Avg Answer", "Answer Score (90)", "mean")]
+METRICS = [("Exact", "Exact", "bool"), ("Avg Answer", "Answer Score (100)", "mean")]
 
 
 def score_row(row: dict, graph: GraphColoring):
@@ -602,8 +602,8 @@ def score_row(row: dict, graph: GraphColoring):
     note = "ok" if sc["parsed"] else "could not parse response"
     if row.get("Expected Answer") and json.loads(row["Expected Answer"]) != sc["expected"]:
         note += " | WARNING: logged Expected Answer differs from recomputed ground truth"
-    updates = {"Total Score (100)": sc["total_score"], "Answer Score (90)": sc["answer_score"],
-               "Format Score (10)": sc["format_score"], "LLM Answer": json.dumps(sc["predicted"]),
+    updates = {"Total Score (100)": sc["total_score"], "Answer Score (100)": sc["answer_score"],
+               "Format Check (0-10, not scored)": sc["format_score"], "LLM Answer": json.dumps(sc["predicted"]),
                "Exact": sc["exact"], "Set Type Correct": "" if sc["type_correct"] is None else sc["type_correct"],
                "Target Position": target_position(graph, item), "Answer Size": answer_size(graph, item),
                "Parsed": sc["parsed"], "Judge Note": note}
@@ -616,7 +616,7 @@ def score_row(row: dict, graph: GraphColoring):
         lines.append(graph.coloring_description(item["coloring"]))
     lines += [f"QUESTION: {question_text(item)}",
               f"  expected : {sc['expected']}", f"  LLM      : {sc['predicted']}",
-              f"  Answer (90): {sc['answer_score']:.2f}   Format (10): {sc['format_score']:.2f}   exact={sc['exact']}"]
+              f"  Answer (100): {sc['answer_score']:.2f}   Format check (0-10, not scored): {sc['format_score']:.2f}   exact={sc['exact']}"]
     return updates, "\n".join(lines)
 
 

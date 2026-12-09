@@ -59,7 +59,7 @@ QUESTIONS = ["queen_attackers", "square_attackers", "queen_reach",
              "safe_squares", "attacking_pairs", "conflict_profile"]
 ENCODINGS = ["grid"]                    # "grid" and/or "coordinates"
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified by question type
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified by question type
 
 # Item generation
 ITEM_SEED = 42                          # item = random.Random(f"{ITEM_SEED}:{instance_id}:{question}")
@@ -404,12 +404,12 @@ def parse_response(response: str, question: str, n: int) -> dict:
 # ============================================================================
 # Count questions (queen_attackers, square_attackers, queen_reach, safe_squares, attacking_pairs):
 #   60 pts → COUNT is exactly right
-#   30 pts → F1 between the listed and the true squares / pairs (both empty = full credit)
-#   10 pts → format: 5 for the COUNT line, 5 for the list line
+#   40 pts → F1 between the listed and the true squares / pairs (both empty = full credit)
+#   not scored → format check: 5 for the COUNT line, 5 for the list line
 # conflict_profile:
 #   60 pts → share of the n column counts that are right (position by position)
-#   30 pts → MIN_CONFLICT_COLUMN is exactly right
-#   10 pts → format: 5 for the CONFLICTS line (with exactly n numbers), 5 for MIN_CONFLICT_COLUMN
+#   40 pts → MIN_CONFLICT_COLUMN is exactly right
+#   not scored → format check: 5 for the CONFLICTS line (with exactly n numbers), 5 for MIN_CONFLICT_COLUMN
 
 def score_response(response: str, item: dict) -> dict:
     question, n = item["question"], item["n"]
@@ -425,7 +425,7 @@ def score_response(response: str, item: dict) -> dict:
             primary_correct=p["min_col"] == truth["min_col"],
             list_exact=prof == truth["profile"],
             main_score=round(60 * right / n, 2),
-            list_score=30.0 if p["min_col"] == truth["min_col"] else 0.0,
+            list_score=40.0 if p["min_col"] == truth["min_col"] else 0.0,
             format_score=5.0 * (p["list_label"] and len(prof) == n) + 5.0 * p["min_label"],
             detail=f"{right}/{n} column counts right",
             self_consistent=bool(prof) and p["min_col"] == prof.index(min(prof)) + 1,
@@ -443,13 +443,13 @@ def score_response(response: str, item: dict) -> dict:
             primary_correct=p["count"] == truth["count"],
             list_exact=pset == tset,
             main_score=60.0 if p["count"] == truth["count"] else 0.0,
-            list_score=round(30 * f1, 2),
+            list_score=round(40 * f1, 2),
             format_score=5.0 * p["count_label"] + 5.0 * (p["list_label"] and p["list_clean"]),
             detail=f"list P={prec:.3f} R={rec:.3f}; missed={sorted(tset - (pset or set()))}; "
                    f"extra={sorted((pset or set()) - tset)}",
             self_consistent=pset is not None and p["count"] == len(pset),
         )
-    res["total_score"] = round(res["main_score"] + res["list_score"] + res["format_score"], 2)
+    res["total_score"] = round(res["main_score"] + res["list_score"], 2)
     return res
 
 
@@ -458,7 +458,7 @@ def score_response(response: str, item: dict) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Main Score (60)", "Secondary Score (30)", "Format Score (10)",
+    "Total Score (100)", "Main Score (60)", "Secondary Score (40)", "Format Check (0-10, not scored)",
     "LLM Answer", "Primary Correct", "List Exact", "Self Consistent", "Parsed", "Judge Note",
 ]
 METRICS = [("Count/Min OK", "Primary Correct", "bool"), ("List Exact", "List Exact", "bool"),
@@ -480,8 +480,8 @@ def score_row(row: dict, q: NQueens):
     updates = {
         "Total Score (100)": sc["total_score"],
         "Main Score (60)": sc["main_score"],
-        "Secondary Score (30)": sc["list_score"],
-        "Format Score (10)": sc["format_score"],
+        "Secondary Score (40)": sc["list_score"],
+        "Format Check (0-10, not scored)": sc["format_score"],
         "LLM Answer": json.dumps(sc["predicted"]),
         "Primary Correct": sc["primary_correct"],
         "List Exact": sc["list_exact"],
@@ -497,8 +497,8 @@ def score_row(row: dict, q: NQueens):
         f"QUESTION: {question}",
         f"  expected : {sc['expected']}",
         f"  LLM      : {sc['predicted']}",
-        f"  Main (60): {sc['main_score']:.2f}   Secondary (30): {sc['list_score']:.2f}   "
-        f"Format (10): {sc['format_score']:.2f}",
+        f"  Main (60): {sc['main_score']:.2f}   Secondary (40): {sc['list_score']:.2f}   "
+        f"Format check (0-10, not scored): {sc['format_score']:.2f}",
         f"  {sc['detail']}   self-consistent={sc['self_consistent']}",
     ])
     return updates, detail

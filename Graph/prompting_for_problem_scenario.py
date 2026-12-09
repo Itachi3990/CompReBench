@@ -25,7 +25,7 @@ SLM_TEMPERATURE = 0.3
 LLM = "gemini-3.8-flash-high"
 
 # Set to None to process all combinations, or an integer to limit prompts
-MAX_PROMPTS_COUNT = 24    # Change to 4, 10, etc. to limit
+MAX_PROMPTS_COUNT = None  # Change to 4, 10, etc. to limit
 PROBLEMS_FROM_EACH_CATEGORY = None # if set to None, then select ALL problems
 NUMBER_OF_PROMPTS_PER_PROBLEM_SCENARIO = 3 # the LLM or SLM will be tested with the exact same problem scenario this many times (API calls are memoryless anyway)
 

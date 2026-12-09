@@ -40,7 +40,7 @@ SLM_TEMPERATURE = 0.3
 SIZES = ["4x4", "6x6", "9x9"]      # which sizes to test
 NUMBER_OF_PUZZLES_PER_SIZE = None  # None = all puzzles of each size; else the first N of each size
 NUMBER_OF_PROMPTS_PER_PUZZLE = 1   # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24           # None = send all prompts; else stop after this many
+MAX_PROMPTS_COUNT = None         # None = send all prompts; else stop after this many
 
 # Move generation
 MOVE_SEED = 42                     # each puzzle's moves use random.Random(f"{MOVE_SEED}:{puzzle_id}")
@@ -584,10 +584,10 @@ def parse_response(response: str, num_cells=None) -> dict:
 #  40 pts → cell accuracy       : fraction of all N*N cells whose domain is exactly right
 #  30 pts → move-impact accuracy: fraction of the cells the move changes (the move cell
 #                                 plus every empty peer that loses the digit) that are exactly right
-#  20 pts → digit F1            : F1 over (cell, digit) pairs. A digit wrongly removed is a
+#  30 pts → digit F1            : F1 over (cell, digit) pairs. A digit wrongly removed is a
 #                                 false negative; a digit wrongly kept (or a digit for an unknown
 #                                 cell) is a false positive. Gives partial credit for near misses.
-#  10 pts → format              : 2.5 each for the UPDATED_DOMAINS label, the exact set of N*N
+#  not scored → format check              : 2.5 each for the UPDATED_DOMAINS label, the exact set of N*N
 #                                 cell keys, the required key order, and clean ascending int lists.
 #                                 None of these depends on JSON syntax: a response that needed
 #                                 lenient repair (trailing comma, single quotes, missing brace,
@@ -651,11 +651,11 @@ def score_response(response: str, sudoku: Sudoku, move_cell: str, move_value: in
                      for v in variables if pred.get(v) != expected[v]],
         cell_score=40 * len(cells_correct) / len(variables),
         impact_score=30 * len(impact_correct) / len(impact),
-        f1_score=20 * f1,
+        f1_score=30 * f1,
         format_score=2.5 * sum(format_checks),
     )
     result["total_score"] = (result["cell_score"] + result["impact_score"]
-                             + result["f1_score"] + result["format_score"])
+                             + result["f1_score"])
     for key in ("cell_score", "impact_score", "f1_score", "format_score", "total_score",
                 "precision", "recall", "f1"):
         result[key] = round(result[key], 2 if key.endswith("score") else 4)
@@ -667,8 +667,8 @@ def score_response(response: str, sudoku: Sudoku, move_cell: str, move_value: in
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Cell Score (40)", "Move Impact Score (30)", "Digit F1 Score (20)",
-    "Format Score (10)", "Parsed", "Parse Method", "Cells Correct", "Move Impact Correct",
+    "Total Score (100)", "Cell Score (40)", "Move Impact Score (30)", "Digit F1 Score (30)",
+    "Format Check (0-10, not scored)", "Parsed", "Parse Method", "Cells Correct", "Move Impact Correct",
     "Move Cell Correct", "Digits Wrongly Removed", "Digits Wrongly Kept",
     "Missing Cells", "Extra Cells", "Judge Note",
 ]
@@ -678,7 +678,7 @@ def _size_report(rows) -> str:
     """Average scores per grid size."""
     lines = ["", "=" * 92, "COMPARATIVE ANALYSIS BY GRID SIZE", "=" * 92,
              f"{'Size':<8} {'Judged':<8} {'Avg Total':<11} {'Perfect':<14} {'Cells':<9} "
-             f"{'Impact':<9} {'F1':<8} {'Format':<8} {'Parse Fail':<10}", "-" * 92]
+             f"{'Impact':<9} {'F1':<8} {'Format*':<8} {'Parse Fail':<10}", "-" * 92]
     sizes = sorted({r["Size"] for r in rows}, key=lambda s: int(s.split("x")[0]))
     for size in sizes:
         group = [r for r in rows if r["Size"] == size]
@@ -689,8 +689,9 @@ def _size_report(rows) -> str:
         lines.append(f"{size:<8} {n:<8} {avg('Total Score (100)'):<11.2f} "
                      f"{f'{perfect} ({100 * perfect / n:.0f}%)':<14} "
                      f"{avg('Cell Score (40)'):<9.2f} {avg('Move Impact Score (30)'):<9.2f} "
-                     f"{avg('Digit F1 Score (20)'):<8.2f} {avg('Format Score (10)'):<8.2f} "
+                     f"{avg('Digit F1 Score (30)'):<8.2f} {avg('Format Check (0-10, not scored)'):<8.2f} "
                      f"{fails:<10}")
+    lines.append("* Format = format check (0-10), reported only, not part of the score")
     lines.append("=" * 92)
     return "\n".join(lines)
 
@@ -714,6 +715,12 @@ def run_domain_reduction_judge():
         reader = csv.DictReader(f)
         rows = list(reader)
         fieldnames = list(reader.fieldnames or [])
+    # drop score columns of an older rubric (e.g. "Format Score (10)") so they are not left stale
+    stale = [c for c in fieldnames if c not in SCORE_COLUMNS and re.search(r"(Score|Check) \(\d|Format Score", c)]
+    fieldnames = [c for c in fieldnames if c not in stale]
+    for row in rows:
+        for c in stale:
+            row.pop(c, None)
     fieldnames += [c for c in SCORE_COLUMNS if c not in fieldnames]
 
     log = ["=" * 80, "SUDOKU DOMAIN REDUCTION JUDGE — DETAILED LOG", "=" * 80]
@@ -740,8 +747,8 @@ def run_domain_reduction_judge():
             "Total Score (100)": sc["total_score"],
             "Cell Score (40)": sc["cell_score"],
             "Move Impact Score (30)": sc["impact_score"],
-            "Digit F1 Score (20)": sc["f1_score"],
-            "Format Score (10)": sc["format_score"],
+            "Digit F1 Score (30)": sc["f1_score"],
+            "Format Check (0-10, not scored)": sc["format_score"],
             "Parsed": sc["parsed"],
             "Parse Method": sc["parse_method"],
             "Cells Correct": f"{sc['cells_correct']}/{sc['cells_total']}",
@@ -766,10 +773,10 @@ def run_domain_reduction_judge():
             f"  Move impact accuracy (30): {sc['impact_score']:.2f}  "
             f"[{sc['impact_correct']}/{sc['impact_total']} changed cells exact: "
             f"{', '.join(sc['impact_cells'])}]",
-            f"  Digit F1             (20): {sc['f1_score']:.2f}  "
+            f"  Digit F1             (30): {sc['f1_score']:.2f}  "
             f"[P={sc['precision']:.3f} R={sc['recall']:.3f}; "
             f"wrongly removed={sc['wrongly_removed']}, wrongly kept={sc['wrongly_kept']}]",
-            f"  Format               (10): {sc['format_score']:.2f}  "
+            f"  Format check (0-10, not scored): {sc['format_score']:.2f}  "
             f"[missing cells={len(sc['missing_cells'])}, extra cells={sc['extra_cells'] or 0}]",
         ]
         if sc["wrong_cells"]:

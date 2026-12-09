@@ -57,7 +57,7 @@ NUMBER_OF_GRAPHS_PER_CELL = None            # None = all 10 graphs of each (tier
 QUESTIONS = ["board", "move"]
 ENCODINGS = ["weighted", "unweighted"]      # each item is asked once per encoding
 NUMBER_OF_PROMPTS_PER_ITEM = 1              # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                      # None = all prompts; else this many, stratified (pairs kept together)
+MAX_PROMPTS_COUNT = None                    # None = all prompts; else this many, stratified (pairs kept together)
 MENTION_WEIGHTS_IRRELEVANT = False          # True adds "edge weights do not matter" to the rules
 
 # Item generation
@@ -327,9 +327,9 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → verdict        : DEAD_END matches the truth
-#  40 pts → identification : F1 between the listed and the true empty-domain vertices
+#  50 pts → identification : F1 between the listed and the true empty-domain vertices
 #                            (both empty = full credit)
-#  10 pts → format         : 5 for the DEAD_END line, 5 for the EMPTY_DOMAIN_VERTICES line
+#  not scored → format check         : 5 for the DEAD_END line, 5 for the EMPTY_DOMAIN_VERTICES line
 
 def score_response(response: str, graph: GraphColoring, coloring: dict, move=None) -> dict:
     truth = set(wiped_vertices(graph, coloring, move))
@@ -349,10 +349,10 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, move=Non
         "hallucinated": sorted((pred or set()) - truth, key=vertex_key),
         "precision": round(prec, 4), "recall": round(rec, 4),
         "verdict_score": 50.0 if verdict_ok else 0.0,
-        "identification_score": round(40 * f1, 2),
+        "identification_score": round(50 * f1, 2),
         "format_score": 5.0 * p["verdict_label"] + 5.0 * p["list_label"],
     }
-    res["total_score"] = round(res["verdict_score"] + res["identification_score"] + res["format_score"], 2)
+    res["total_score"] = round(res["verdict_score"] + res["identification_score"], 2)
     return res
 
 
@@ -361,11 +361,11 @@ def score_response(response: str, graph: GraphColoring, coloring: dict, move=Non
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Verdict Score (50)", "Identification Score (40)", "Format Score (10)",
+    "Total Score (100)", "Verdict Score (50)", "Identification Score (50)", "Format Check (0-10, not scored)",
     "LLM Dead End", "Verdict Correct", "LLM Empty Vertices", "Missed Vertices", "Hallucinated Vertices",
     "Parsed", "Judge Note",
 ]
-METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Ident", "Identification Score (40)", "mean")]
+METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Ident", "Identification Score (50)", "mean")]
 
 
 def score_row(row: dict, graph: GraphColoring):
@@ -377,7 +377,7 @@ def score_row(row: dict, graph: GraphColoring):
         note += " | WARNING: logged Expected Empty Vertices differ from recomputed ground truth"
     updates = {
         "Total Score (100)": sc["total_score"], "Verdict Score (50)": sc["verdict_score"],
-        "Identification Score (40)": sc["identification_score"], "Format Score (10)": sc["format_score"],
+        "Identification Score (50)": sc["identification_score"], "Format Check (0-10, not scored)": sc["format_score"],
         "LLM Dead End": sc["verdict"], "Verdict Correct": sc["verdict_correct"],
         "LLM Empty Vertices": json.dumps(sc["predicted"]) if sc["predicted"] is not None else "",
         "Missed Vertices": json.dumps(sc["missed"]), "Hallucinated Vertices": json.dumps(sc["hallucinated"]),
@@ -389,8 +389,8 @@ def score_row(row: dict, graph: GraphColoring):
         graph.coloring_description(col),
         "  domains after: " + json.dumps({v: d for v, d in graph.domains(after).items() if v not in after}),
         f"  Verdict        (50): {sc['verdict_score']:.2f}  [LLM={sc['verdict']}  expected={sc['expected_verdict']}]",
-        f"  Identification (40): {sc['identification_score']:.2f}  [LLM={sc['predicted']}  expected={sc['expected']}]",
-        f"  Format         (10): {sc['format_score']:.2f}",
+        f"  Identification (50): {sc['identification_score']:.2f}  [LLM={sc['predicted']}  expected={sc['expected']}]",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

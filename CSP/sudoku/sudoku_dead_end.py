@@ -60,7 +60,7 @@ SIZES = ["4x4", "6x6", "9x9"]
 NUMBER_OF_PUZZLES_PER_SIZE = None       # None = all puzzles of each size; else the first N
 QUESTIONS = ["board", "move"]
 NUMBER_OF_PROMPTS_PER_ITEM = 1          # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24                  # None = all prompts; else this many, stratified (question x answer, sizes interleaved)
+MAX_PROMPTS_COUNT = None                # None = all prompts; else this many, stratified (question x answer, sizes interleaved)
 
 # Item generation
 ITEM_SEED = 42                          # item = random.Random(f"{ITEM_SEED}:{puzzle_id}:{question}:{dead}")
@@ -363,9 +363,9 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → verdict      : DEAD_END matches the truth
-#  20 pts → empty cells  : F1 between the listed and the true candidate-less cells (both empty = full)
-#  20 pts → blocked      : F1 between the listed and the true blocked (unit, number, digit) entries
-#  10 pts → format       : 5 for DEAD_END, 2.5 each for the EMPTY_CELLS and BLOCKED_DIGITS lines
+#  25 pts → empty cells  : F1 between the listed and the true candidate-less cells (both empty = full)
+#  25 pts → blocked      : F1 between the listed and the true blocked (unit, number, digit) entries
+#  not scored → format check       : 5 for DEAD_END, 2.5 each for the EMPTY_CELLS and BLOCKED_DIGITS lines
 
 def score_response(response: str, board: Sudoku, move=None) -> dict:
     facts = dead_end_facts(board, move)
@@ -388,11 +388,10 @@ def score_response(response: str, board: Sudoku, move=None) -> dict:
         "predicted_blocked": sorted(p["blocked"]) if p["blocked"] is not None else None,
         "expected_cells": facts["empty_cells"], "expected_blocked": facts["blocked"],
         "verdict_score": 50.0 if verdict_ok else 0.0,
-        "cells_score": round(20 * f_cells, 2), "blocked_score": round(20 * f_block, 2),
+        "cells_score": round(25 * f_cells, 2), "blocked_score": round(25 * f_block, 2),
         "format_score": 5.0 * p["verdict_label"] + 2.5 * p["cells_label"] + 2.5 * p["blocked_label"],
     }
-    res["total_score"] = round(res["verdict_score"] + res["cells_score"] + res["blocked_score"]
-                               + res["format_score"], 2)
+    res["total_score"] = round(res["verdict_score"] + res["cells_score"] + res["blocked_score"], 2)
     return res
 
 
@@ -401,12 +400,12 @@ def score_response(response: str, board: Sudoku, move=None) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Verdict Score (50)", "Empty Cells Score (20)", "Blocked Digits Score (20)",
-    "Format Score (10)", "LLM Dead End", "Verdict Correct", "LLM Empty Cells", "LLM Blocked Digits",
+    "Total Score (100)", "Verdict Score (50)", "Empty Cells Score (25)", "Blocked Digits Score (25)",
+    "Format Check (0-10, not scored)", "LLM Dead End", "Verdict Correct", "LLM Empty Cells", "LLM Blocked Digits",
     "Parsed", "Judge Note",
 ]
-METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Cells", "Empty Cells Score (20)", "mean"),
-           ("Avg Blocked", "Blocked Digits Score (20)", "mean")]
+METRICS = [("Verdict Acc", "Verdict Correct", "bool"), ("Avg Cells", "Empty Cells Score (25)", "mean"),
+           ("Avg Blocked", "Blocked Digits Score (25)", "mean")]
 
 
 def score_row(row: dict, p: Sudoku):
@@ -419,8 +418,8 @@ def score_row(row: dict, p: Sudoku):
         note += " | WARNING: logged expected answers differ from recomputed ground truth"
     updates = {
         "Total Score (100)": sc["total_score"], "Verdict Score (50)": sc["verdict_score"],
-        "Empty Cells Score (20)": sc["cells_score"], "Blocked Digits Score (20)": sc["blocked_score"],
-        "Format Score (10)": sc["format_score"], "LLM Dead End": sc["verdict"],
+        "Empty Cells Score (25)": sc["cells_score"], "Blocked Digits Score (25)": sc["blocked_score"],
+        "Format Check (0-10, not scored)": sc["format_score"], "LLM Dead End": sc["verdict"],
         "Verdict Correct": sc["verdict_correct"],
         "LLM Empty Cells": json.dumps(sc["predicted_cells"]) if sc["predicted_cells"] is not None else "",
         "LLM Blocked Digits": json.dumps(sc["predicted_blocked"]) if sc["predicted_blocked"] is not None else "",
@@ -430,10 +429,10 @@ def score_row(row: dict, p: Sudoku):
         f"{row['Question']} | {row['Category']} | move={move}",
         board.row_description(initial=True),
         f"  Verdict (50): {sc['verdict_score']:.2f}  [LLM={sc['verdict']}  expected={sc['expected_verdict']}]",
-        f"  Empty cells (20): {sc['cells_score']:.2f}  [LLM={sc['predicted_cells']}  expected={sc['expected_cells']}]",
-        f"  Blocked digits (20): {sc['blocked_score']:.2f}  [LLM={sc['predicted_blocked']}  "
+        f"  Empty cells (25): {sc['cells_score']:.2f}  [LLM={sc['predicted_cells']}  expected={sc['expected_cells']}]",
+        f"  Blocked digits (25): {sc['blocked_score']:.2f}  [LLM={sc['predicted_blocked']}  "
         f"expected={sc['expected_blocked']}]",
-        f"  Format (10): {sc['format_score']:.2f}",
+        f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
     ])
     return updates, detail
 

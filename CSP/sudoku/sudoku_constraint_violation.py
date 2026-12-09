@@ -44,7 +44,7 @@ SLM_TEMPERATURE = 0.3
 SIZES = ["4x4", "6x6", "9x9"]       # sizes to test (each needs a FILL_LEVELS entry)
 NUMBER_OF_PUZZLES_PER_SIZE = None   # None = all puzzles of each size; else the first N of each size
 NUMBER_OF_PROMPTS_PER_BOARD = 1     # same prompt sent this many times (API calls are memoryless)
-MAX_PROMPTS_COUNT = 24            # None = send all prompts; else this many, stratified by fill level
+MAX_PROMPTS_COUNT = None          # None = send all prompts; else this many, stratified by fill level
 
 # Board generation
 BOARD_SEED = 42                     # each puzzle's boards use random.Random(f"{BOARD_SEED}:{puzzle_id}")
@@ -512,9 +512,9 @@ def parse_response(response: str) -> dict:
 # SCORING SCHEME  (100-point rubric, fully deterministic)
 # ============================================================================
 #  50 pts → verdict        : HAS_VIOLATION matches whether the board has any violation
-#  40 pts → identification : F1 between the listed and the true (unit, index, digit)
+#  50 pts → identification : F1 between the listed and the true (unit, index, digit)
 #                            triples. Both empty (a valid board answered with []) is full credit.
-#  10 pts → format         : 5 for a readable HAS_VIOLATION line, 5 for a VIOLATIONS line.
+#  not scored → format check         : 5 for a readable HAS_VIOLATION line, 5 for a VIOLATIONS line.
 #                            JSON syntax itself is never penalised.
 # A response with neither a verdict nor a list scores 0.
 
@@ -549,11 +549,10 @@ def score_response(response: str, board: Sudoku) -> dict:
         "hallucinated": sorted((pred or set()) - truth),
         "precision": round(precision, 4), "recall": round(recall, 4), "f1": round(f1, 4),
         "verdict_score": 50.0 if verdict_ok else 0.0,
-        "identification_score": round(40 * f1, 2),
+        "identification_score": round(50 * f1, 2),
         "format_score": 5.0 * parsed["verdict_label"] + 5.0 * parsed["violations_label"],
     }
-    result["total_score"] = round(result["verdict_score"] + result["identification_score"]
-                                  + result["format_score"], 2)
+    result["total_score"] = round(result["verdict_score"] + result["identification_score"], 2)
     return result
 
 
@@ -562,7 +561,7 @@ def score_response(response: str, board: Sudoku) -> dict:
 # ============================================================================
 
 SCORE_COLUMNS = [
-    "Total Score (100)", "Verdict Score (50)", "Identification Score (40)", "Format Score (10)",
+    "Total Score (100)", "Verdict Score (50)", "Identification Score (50)", "Format Check (0-10, not scored)",
     "LLM Has Violation", "Verdict Correct", "LLM Violations", "Missed Violations",
     "Hallucinated Violations", "Parsed", "Judge Note",
 ]
@@ -582,7 +581,7 @@ def _breakdown(rows, key, title) -> str:
         n = len(grp)
         tot = sum(float(r["Total Score (100)"]) for r in grp) / n
         acc = sum(r["Verdict Correct"] == "True" for r in grp)
-        ident = sum(float(r["Identification Score (40)"]) for r in grp) / n
+        ident = sum(float(r["Identification Score (50)"]) for r in grp) / n
         perfect = sum(float(r["Total Score (100)"]) >= 100 for r in grp)
         lines.append(f"{str(g):<16} {n:<8} {tot:<11.2f} {f'{acc}/{n} ({100 * acc / n:.0f}%)':<14} "
                      f"{ident:<11.2f} {f'{perfect}/{n}':<12}")
@@ -608,6 +607,12 @@ def run_constraint_violation_judge():
         reader = csv.DictReader(f)
         rows = list(reader)
         fieldnames = list(reader.fieldnames or [])
+    # drop score columns of an older rubric (e.g. "Format Score (10)") so they are not left stale
+    stale = [c for c in fieldnames if c not in SCORE_COLUMNS and re.search(r"(Score|Check) \(\d|Format Score", c)]
+    fieldnames = [c for c in fieldnames if c not in stale]
+    for row in rows:
+        for c in stale:
+            row.pop(c, None)
     fieldnames += [c for c in SCORE_COLUMNS if c not in fieldnames]
 
     log = ["=" * 80, "SUDOKU CONSTRAINT VIOLATION JUDGE — DETAILED LOG", "=" * 80]
@@ -631,8 +636,8 @@ def run_constraint_violation_judge():
         row.update({
             "Total Score (100)": sc["total_score"],
             "Verdict Score (50)": sc["verdict_score"],
-            "Identification Score (40)": sc["identification_score"],
-            "Format Score (10)": sc["format_score"],
+            "Identification Score (50)": sc["identification_score"],
+            "Format Check (0-10, not scored)": sc["format_score"],
             "LLM Has Violation": sc["verdict"],
             "Verdict Correct": sc["verdict_correct"],
             "LLM Violations": json.dumps([list(t) for t in sc["predicted"]])
@@ -654,13 +659,13 @@ def run_constraint_violation_judge():
             board.row_description(initial=True),
             f"  Verdict        (50): {sc['verdict_score']:.2f}  "
             f"[LLM={sc['verdict']}  expected={sc['expected_verdict']}]",
-            f"  Identification (40): {sc['identification_score']:.2f}  "
+            f"  Identification (50): {sc['identification_score']:.2f}  "
             f"[P={sc['precision']:.3f} R={sc['recall']:.3f}]",
             f"      expected     : {[list(t) for t in sc['expected']]}",
             f"      LLM          : {[list(t) for t in sc['predicted']] if sc['predicted'] is not None else None}",
             f"      missed       : {[list(t) for t in sc['missed']]}",
             f"      hallucinated : {[list(t) for t in sc['hallucinated']]}",
-            f"  Format         (10): {sc['format_score']:.2f}",
+            f"  Format check (0-10, not scored): {sc['format_score']:.2f}",
         ]))
 
     with open(LLM_CSV_LOG_FILE, "w", newline="", encoding="utf-8") as f:

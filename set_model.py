@@ -1,5 +1,5 @@
 DESIRED_MODEL = "qwen"                 # "qwen", "mistral" or "gemma"
-DESIRED_MAX_PROMPTS_COUNT = 24   # None (all prompts), any whole number (e.g. 20), or "keep" (leave each file as it is)
+DESIRED_MAX_PROMPTS_COUNT = None   # None (all prompts), any whole number (e.g. 20), or "keep" (leave each file as it is)
 
 # Writes the two values above into every task script.
 # Edit them, then run:   python set_model.py
@@ -9,8 +9,8 @@ DESIRED_MAX_PROMPTS_COUNT = 24   # None (all prompts), any whole number (e.g. 20
 # Only the value after  LM_STUDIO_MODEL =  and  MAX_PROMPTS_COUNT =  changes;
 # the comments on those lines stay as they are.
 #
-# Tip: the structure tasks and n_queens_attack_counting ask 3 or 6 question types,
-# so a multiple of 6 (12, 24, ...) keeps their question types equally represented.
+# Tip: the structure tasks and n_queens_attack_counting ask 3, 4 or 6 question types,
+# so a multiple of 12 (12, 24, 36, ...) keeps their question types equally represented.
 
 import os
 import re
