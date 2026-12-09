@@ -43,12 +43,16 @@ and never equals the true answer, so copying it can never score full marks.
 Every coloring shown is proper. Items are built deterministically from ITEM_SEED.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
 
 import graph_coloring_common as common
 from graph_coloring import GraphColoring, VERTEX_RE, colors_in_text, vertex_key
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -107,8 +111,8 @@ QUESTION:
 {question}
 
 OUTPUT FORMAT:
-{output_format}
-Do not add any other text.
+{explain}{output_format}
+Do not write anything after the answer.
 """
 
 COLORING_BLOCK = """
@@ -133,18 +137,18 @@ DEFINITIONS:
 """
 
 FORMATS = {
-    "color_class": """Output exactly one line:
+    "color_class": """The answer is exactly one line:
 VERTICES: a JSON list of the vertices colored {target}, for example ["V3", "V8"]. Write [] if no vertex has this color.
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 {example}""",
-    "set_type": """Output exactly two lines:
+    "set_type": """The answer is exactly two lines:
 SET_TYPE: clique, independent set, or neither
 EDGES_INSIDE: a JSON list of the pairs of vertices of the set that are joined by an edge, for example [["V1", "V4"], ["V4", "V9"]]. Write [] if there are none.
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 {example}""",
-    "colors_seen": """Output exactly one line:
+    "colors_seen": """The answer is exactly one line:
 COLORS: a JSON list of the colors used by the colored neighbors of {target}, each color once, for example ["Red", "Blue"]. Write [] if no neighbor of {target} is colored.
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 {example}""",
 }
 
@@ -170,7 +174,7 @@ def build_prompt(graph: GraphColoring, item: dict, encoding: str) -> str:
     weighted = encoding == "weighted"
     q = item["question"]
     has_coloring = q != "set_type"
-    return STRUCTURE_PROMPT.format(
+    return STRUCTURE_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
         intro=" and a coloring of some of its vertices" if has_coloring else "",
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",

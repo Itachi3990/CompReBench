@@ -17,12 +17,16 @@ recomputes the true violations with graph_coloring.py and scores by exact
 comparison, with no LLM involved.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
 
 import graph_coloring_common as common
 from graph_coloring import GraphColoring, normalize_color, vertex_key
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -76,13 +80,13 @@ Decide whether this coloring breaks the rule above.
 - Do not color any more vertices and do not judge whether the coloring can be finished. Only check the colors that are already given.
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 HAS_VIOLATION: True or False
 VIOLATIONS: a JSON list with one entry for every edge whose two vertices have the same color. Each entry is [vertex, vertex, color]: ["V2", "V7", "Blue"] means that V2 and V7 are joined by an edge and both are colored Blue. Write each such edge once. If there is no violation, write [].
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values. It says that the edges V1 - V4 and V3 - V4 both join two Red vertices:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values. It says that the edges V1 - V4 and V3 - V4 both join two Red vertices:
 HAS_VIOLATION: True
 VIOLATIONS: [["V1", "V4", "Red"], ["V3", "V4", "Red"]]
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
@@ -91,7 +95,7 @@ WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 def build_prompt(graph: GraphColoring, coloring: dict, encoding: str) -> str:
     """Prompt describing the graph and the coloring (never the reference coloring)."""
     weighted = encoding == "weighted"
-    return VIOLATION_PROMPT.format(
+    return VIOLATION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

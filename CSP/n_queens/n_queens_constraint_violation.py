@@ -17,6 +17,8 @@ attacking pairs with n_queens.py and scores by exact comparison, with no LLM
 involved.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
@@ -24,6 +26,8 @@ from itertools import combinations
 
 import n_queens_common as common
 from n_queens import NQueens, attack_kind
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -74,13 +78,13 @@ Decide whether this board breaks any of the rules above.
 - Do not add or move queens and do not judge whether the board can be completed. Only check the queens that are on the board.
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 HAS_VIOLATION: True or False
 VIOLATIONS: a JSON list with one entry for every pair of queens that break a rule. Each entry is [row, row, kind]: the row numbers of the two queens (smaller first) and the kind of clash, "column" or "diagonal". For example, [2, 5, "diagonal"] means that the queens in rows 2 and 5 are on the same diagonal. If three queens share a column or a diagonal, write all three pairs. If there is no violation, write [].
-Here is an example of the format, for a different hypothetical board. DO NOT copy these values. It says that the queens in rows 1 and 3 share a column and the queens in rows 2 and 4 share a diagonal:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values. It says that the queens in rows 1 and 3 share a column and the queens in rows 2 and 4 share a diagonal:
 HAS_VIOLATION: True
 VIOLATIONS: [[1, 3, "column"], [2, 4, "diagonal"]]
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 BOARD_LEGEND = {
@@ -92,7 +96,7 @@ BOARD_LEGEND = {
 
 def build_prompt(q: NQueens, placement: dict, encoding: str = "grid") -> str:
     """Prompt describing the board (the solution is never shown)."""
-    return CONSTRAINT_VIOLATION_PROMPT.format(
+    return CONSTRAINT_VIOLATION_PROMPT.format(explain=af.explain(af.queens_sentences(q.n)),
         n=q.n, board_legend=BOARD_LEGEND[encoding], board=q.describe(placement, encoding))
 
 

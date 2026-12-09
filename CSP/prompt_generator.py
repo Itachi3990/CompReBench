@@ -1,4 +1,4 @@
-"""Writes every prompt of the 15 CSP tasks into one JSONL file.
+"""Writes every prompt of the 18 CSP tasks into one JSONL file.
 
     python CSP/prompt_generator.py
 
@@ -46,16 +46,19 @@ TASKS = [                     # path inside CSP/; the run order
     "sudoku/sudoku_heuristics.py",
     "sudoku/sudoku_dead_end.py",
     "sudoku/sudoku_structure.py",
+    "sudoku/sudoku_domain_restoration.py",
     "graph_coloring/graph_coloring_violation.py",
     "graph_coloring/graph_coloring_domain_reduction.py",
     "graph_coloring/graph_coloring_heuristics.py",
     "graph_coloring/graph_coloring_dead_end.py",
     "graph_coloring/graph_coloring_structure.py",
+    "graph_coloring/graph_coloring_domain_restoration.py",
     "n_queens/n_queens_domain_reduction.py",
     "n_queens/n_queens_constraint_violation.py",
     "n_queens/n_queens_attack_counting.py",
     "n_queens/n_queens_dead_end.py",
     "n_queens/n_queens_heuristics.py",
+    "n_queens/n_queens_domain_restoration.py",
 ]
 
 PLACEHOLDER = "<<PROMPT_GENERATOR_PLACEHOLDER>>"
@@ -87,7 +90,7 @@ def redirect_outputs(module, folder: str):
     """Make the task read and write its four log files in ``folder``."""
     os.makedirs(folder, exist_ok=True)
     name = task_name(module)
-    if hasattr(module, "files"):                     # the 13 newer scripts
+    if hasattr(module, "files"):                     # the 16 newer scripts
         module.files = module.common.TaskFiles(folder, name)   # an absolute folder wins in os.path.join
     else:                                            # the two older sudoku scripts
         module.OUTPUT_DIR = folder

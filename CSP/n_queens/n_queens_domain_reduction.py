@@ -14,12 +14,16 @@ Moves are chosen deterministically from MOVE_SEED. The judge
 with n_queens.py and compares exactly, with no LLM involved.
 """
 import ast
+import sys
+import os
 import json
 import random
 import re
 
 import n_queens_common as common
 from n_queens import NQueens
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -72,12 +76,12 @@ After this move, write down the domain of every row. The domain of a row is the 
 Do not make any other deductions and do not try to solve the puzzle. Only remove columns that a placed queen attacks.
 
 OUTPUT FORMAT:
-Output exactly one line that starts with "UPDATED_DOMAINS: " followed by a JSON object:
+{explain}The answer is exactly one line that starts with "UPDATED_DOMAINS: " followed by a JSON object:
 - It has exactly {n} keys, one per row, in this order: {key_order}. The key Rr stands for row r.
 - Each value is a JSON list of column numbers in ascending order. If a row has no possible column left, its value is [].
-Here is an example of the format, for a different hypothetical board. DO NOT copy these values. The "..." stands for the remaining rows, which you must write out in full:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values. The "..." stands for the remaining rows, which you must write out in full:
 UPDATED_DOMAINS: {{"R1": [3], "R2": [1, 4], "R3": [2, 4], ...}}
-Do not add any other text after this line.
+Do not write anything after the answer.
 """
 
 BOARD_LEGEND = {
@@ -90,7 +94,7 @@ BOARD_LEGEND = {
 def build_prompt(q: NQueens, move_row: int, move_col: int, encoding: str = "grid") -> str:
     """Prompt describing the initial board and the move (never the solution)."""
     v = q.variables
-    return DOMAIN_REDUCTION_PROMPT.format(
+    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.queens_sentences(q.n)),
         n=q.n,
         board_legend=BOARD_LEGEND[encoding],
         board=q.describe(q.initial, encoding),

@@ -40,12 +40,16 @@ BIAS CONTROLS
     breakdowns by them and by Part Order.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
 
 import n_queens_common as common
 from n_queens import NQueens, attack_kind
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -102,11 +106,11 @@ YOUR TASK has two parts. The two parts are independent: answer each one on its o
 {parts}
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 {format_lines}
-Here is an example of the format, for a different hypothetical board. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values:
 {example_lines}
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 MRV_PART = """PART {k} (MRV, minimum remaining values): find the empty row that should get a queen next.
@@ -138,7 +142,7 @@ def build_prompt(n: int, placement: dict, lcv_row: int, encoding: str = "grid",
            f"LCV_ORDER: a JSON list of the remaining columns of row {lcv_row}, in the order of part {lcv_k}",
            f"LCV_ORDER: {json.dumps(ex['lcv'])}")
     first, second = (mrv, lcv) if part_order == "mrv_first" else (lcv, mrv)
-    return HEURISTICS_PROMPT.format(n=n, legend=LEGEND[encoding], board=NQueens(n).describe(placement, encoding),
+    return HEURISTICS_PROMPT.format(explain=af.explain(af.queens_sentences(n)), n=n, legend=LEGEND[encoding], board=NQueens(n).describe(placement, encoding),
                                     parts=first[0] + "\n\n" + second[0], format_lines=first[1] + "\n" + second[1],
                                     example_lines=first[2] + "\n" + second[2])
 

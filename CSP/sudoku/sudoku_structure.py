@@ -37,11 +37,15 @@ BIAS CONTROLS
 Items are built deterministically from ITEM_SEED.
 """
 import json
+import sys
+import os
 import random
 import re
 
 import sudoku_common as common
 from sudoku import Sudoku
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -97,10 +101,10 @@ QUESTION:
 {question}
 
 OUTPUT FORMAT:
-{output}
-Here is an example of the format, for a different hypothetical grid. DO NOT copy these values:
+{explain}{output}
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values:
 {example}
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 CELL_LIST = 'a JSON list of cell names in any order, for example ["R1C2", "R3C4"]. Write [] if there are none.'
@@ -110,33 +114,33 @@ def question_text(item: dict, n: int) -> tuple:
     q, t = item["question"], item["target"]
     if q == "box_of_cell":
         return (f"Which box contains the cell {t}? Use the box numbers listed above.",
-                "Output exactly one line:\nBOX: the box number", "BOX: 3")
+                "The answer is exactly one line:\nBOX: the box number", "BOX: 3")
     if q == "cells_of_box":
         return (f"Which cells belong to box {t}? List all of them, empty or filled.",
-                f"Output exactly one line:\nCELLS: {CELL_LIST}", 'CELLS: ["R1C1", "R1C2", "R2C1", "R2C2"]')
+                f"The answer is exactly one line:\nCELLS: {CELL_LIST}", 'CELLS: ["R1C1", "R1C2", "R2C1", "R2C2"]')
     if q == "peers_of_cell":
         return (f"The peers of a cell are all OTHER cells in the same row, the same column or the same box. "
                 f"How many peers does the cell {t} have, and which are they? Count every peer once, empty or filled.",
-                f"Output exactly two lines:\nCOUNT: the number of peers\nPEERS: {CELL_LIST}",
+                f"The answer is exactly two lines:\nCOUNT: the number of peers\nPEERS: {CELL_LIST}",
                 'COUNT: 3\nPEERS: ["R1C2", "R2C1", "R2C2"]')
     if q == "shared_units":
         a, b = t
         return (f"Two cells constrain each other (they may not hold the same digit) if they are in the same row, "
                 f"the same column or the same box. Do the cells {a} and {b} constrain each other? Which units "
                 f"do they share?",
-                "Output exactly two lines:\nCONSTRAINED: True or False\nSHARED_UNITS: a JSON list of the shared "
+                "The answer is exactly two lines:\nCONSTRAINED: True or False\nSHARED_UNITS: a JSON list of the shared "
                 'units, each written as [unit, number] with unit "row", "column" or "box" (boxes as listed '
                 "above). Write [] if they share no unit.",
                 'CONSTRAINED: True\nSHARED_UNITS: [["row", 2], ["box", 1]]')
     if q == "missing_digits":
         kind, k = t
         return (f"Which digits from 1 to {n} do NOT appear yet in {kind} {k} of the grid?",
-                "Output exactly one line:\nMISSING: a JSON list of the missing digits in ascending order. "
+                "The answer is exactly one line:\nMISSING: a JSON list of the missing digits in ascending order. "
                 "Write [] if none is missing.",
                 "MISSING: [2, 5]")
     if q == "digit_positions":
         return (f"In which cells of the grid does the digit {t} appear?",
-                f"Output exactly one line:\nCELLS: {CELL_LIST}", 'CELLS: ["R1C3", "R4C2"]')
+                f"The answer is exactly one line:\nCELLS: {CELL_LIST}", 'CELLS: ["R1C3", "R4C2"]')
     raise ValueError(q)
 
 
@@ -144,7 +148,7 @@ def build_prompt(board: Sudoku, item: dict) -> str:
     """``item["example"]`` (if present) replaces the default format example."""
     question, output, example = question_text(item, board.size)
     example = item.get("example") or example
-    return STRUCTURE_PROMPT.format(
+    return STRUCTURE_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
         question=question, output=output, example=example)

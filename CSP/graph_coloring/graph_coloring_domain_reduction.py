@@ -15,6 +15,8 @@ Items are built deterministically from MOVE_SEED. The judge
 with graph_coloring.py and compares exactly, with no LLM involved.
 """
 import ast
+import sys
+import os
 import json
 import math
 import random
@@ -22,6 +24,8 @@ import re
 
 import graph_coloring_common as common
 from graph_coloring import COLOR_RE, GraphColoring, normalize_color, normalize_vertex, vertex_key
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -77,12 +81,12 @@ After this move, write down the domain of every vertex. The domain of a vertex i
 Do not make any other deductions and do not try to color the graph. Only remove colors that a colored neighbor already has.
 
 OUTPUT FORMAT:
-Output exactly one line that starts with "UPDATED_DOMAINS: " followed by a JSON object:
+{explain}The answer is exactly one line that starts with "UPDATED_DOMAINS: " followed by a JSON object:
 - It has exactly {n} keys, one per vertex, in this order: {key_order}.
 - Each value is a JSON list of color names, in the same order as the color list above ({colors}).
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values. The "..." stands for the remaining vertices, which you must write out in full:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values. The "..." stands for the remaining vertices, which you must write out in full:
 UPDATED_DOMAINS: {{"V1": ["{c1}"], "V2": ["{c0}", "{c2}"], "V3": ["{c0}", "{c1}", "{c2}"], ...}}
-Do not add any other text after this line.
+Do not write anything after the answer.
 """
 
 WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
@@ -94,7 +98,7 @@ def build_prompt(graph: GraphColoring, coloring: dict, move_vertex: str, move_co
     weighted = encoding == "weighted"
     v = graph.vertices
     key_order = ", ".join(v) if len(v) <= 4 else f"{v[0]}, {v[1]}, {v[2]}, ..., {v[-1]}"
-    return DOMAIN_REDUCTION_PROMPT.format(
+    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

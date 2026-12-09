@@ -34,12 +34,16 @@ Every coloring shown is proper: no edge joins two vertices of the same color.
 Items are built deterministically from ITEM_SEED.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
 
 import graph_coloring_common as common
 from graph_coloring import GraphColoring, VERTEX_RE, vertex_key
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -96,13 +100,13 @@ QUESTION:
 Only look at the domains of the uncolored vertices. Do not try to color the graph: a coloring that is not a dead end might still be impossible to finish, and that does NOT make it a dead end here.
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 DEAD_END: True or False
 EMPTY_DOMAIN_VERTICES: a JSON list of the uncolored vertices whose domain is empty, for example ["V3", "V8"]. Write [] if there are none.
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 DEAD_END: True
 EMPTY_DOMAIN_VERTICES: ["V2", "V3"]
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 QUESTION_TEXT = {
@@ -116,7 +120,7 @@ WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 def build_prompt(graph: GraphColoring, coloring: dict, question: str, move, encoding: str) -> str:
     weighted = encoding == "weighted"
     text = QUESTION_TEXT[question].format(v=move[0], c=move[1]) if move else QUESTION_TEXT[question]
-    return DEAD_END_PROMPT.format(
+    return DEAD_END_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

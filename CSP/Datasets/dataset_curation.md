@@ -6,17 +6,18 @@ All datasets are JSONL files in this folder. The scripts that build them live ne
 
 | Part | Count | Source |
 |---|---|---|
-| 9x9 | 100 | Nikoli puzzles from the Hugging Face dataset `SakanaAI/sudoku-bench-nikoli` (test split) |
+| 9x9 | 100 | Nikoli puzzles from the Hugging Face dataset `SakanaAI/sudoku-bench-nikoli` (test split), slightly modified, ids `<nikoli id>_modified` |
 | 6x6 (2x3 boxes) | 30 | generated, ids `6x6_1` ... `6x6_30` |
 | 4x4 (2x2 boxes) | 20 | generated, ids `4x4_1` ... `4x4_20` |
 
-Each record has four fields: `puzzle_id`, `size` (`"4x4"`, `"6x6"`, `"9x9"`), `initial_board` (row-major string, `.` = empty) and `solution`.
+Each record has four fields: `puzzle_id`, `size` (`"4x4"`, `"6x6"`, `"9x9"`), `initial_board` (row-major string, `.` = empty) and `solution`. The 9x9 records have two more fields: `source_id` (the original Nikoli id) and `modification` (`{"erased": [...], "added": [...]}`, cells written as `RrCc`) `digit_map` (original digit -> digit now used), and `row_order` / `col_order` (which original row/column is now at each position).
 
 Steps, in order (scripts in `CSP/sudoku/`):
 
 1. `sudoku_nikoli_download.py` downloads the dataset and saves the test split.
 2. `sudoku_nikoli_trim.py` keeps only the four fields above and derives `size` from the board length.
 3. `sudoku_small_generate.py` adds the 4x4 and 6x6 puzzles. Each size has its own fixed seed. A random full grid is built by backtracking, then clues are removed one at a time in random order, keeping a removal only if the puzzle still has exactly one solution. Duplicate puzzles are skipped. Before writing, the script checks that the solution is valid under the Sudoku rules, that it matches the clues, and that no second solution exists. It removes its own earlier records first, so it can be rerun safely.
+4. `sudoku_modify_9x9.py` changes every 9x9 puzzle slightly, because the Nikoli puzzles are public and a large model may have seen them in training. It uses seed 2030 with its own random stream per puzzle. It erases 1-2 givens and fills 1-2 empty cells with their digit from the solution. The change is kept only if the board still has exactly one solution (up to 500 draws; every puzzle succeeded). Then it relabels the digits with one random permutation of 1-9 that moves every digit, applied to the board and the solution (the rules do not depend on the symbols, so difficulty is unchanged; the mapping is stored in `digit_map`). Finally it shuffles the layout: row bands, rows inside a band, column stacks and columns inside a stack (stored in `row_order` / `col_order`; the cell names in `modification` use the final grid's coordinates). The id gets the suffix `_modified`. The script skips puzzles that are already modified, so rerunning it changes nothing. If step 2 is ever rerun, run this step again afterwards.
 
 ## Graph coloring: `graph_coloring/graphs.jsonl` (60 graphs)
 

@@ -22,6 +22,9 @@ import time
 
 from tqdm import tqdm
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format  # noqa: E402
+
 from sudoku import Sudoku
 
 # Fix stdout encoding for printing emojis on Windows
@@ -85,22 +88,21 @@ def call_lm_studio(prompt: str, url: str, model: str, temperature: float) -> str
     import requests
     response = requests.post(
         url,
-        json={
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": temperature,
-            "seed": _model_seed_rng.randint(1, 10000000),
-        },
+        # max_tokens = the token limit run_inference set for this prompt (answer_format.token_limit)
+        json=answer_format.lm_studio_payload(model, prompt, temperature, _model_seed_rng.randint(1, 10000000)),
     )
     if response.status_code != 200:
         print(f"LM Studio API Error: {response.status_code} - {response.text}")
     response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"].strip()
+    data = response.json()
+    answer_format.warn_if_cut(data)
+    return data["choices"][0]["message"]["content"].strip()
 
 
 def strip_reasoning(text: str) -> str:
-    """Drop a thinking model's reasoning: keep only what follows the last </think>."""
-    return text.rsplit("</think>", 1)[1] if "</think>" in text else text
+    """The answer part of a reply: after the last </think> and after the last
+    "FINAL ANSWER:" line (see answer_format.split_reply). Every parser reads this."""
+    return answer_format.answer_part(text)
 
 
 # ============================================================================
@@ -279,6 +281,7 @@ def run_inference(title: str, files: TaskFiles, make_combinations, build_prompt,
                         desc="Processing prompts", dynamic_ncols=True)
     for idx, combo in progress_bar:
         q = puzzles[combo["puzzle_id"]]
+        answer_format.set_token_limit(answer_format.sudoku_token_limit(q.size))
         prompt = build_prompt(combo, q)
         header = f"{combo['puzzle_id']} item #{combo['item_number']} [{combo['encoding']}] {describe(combo)}"
         print(f"[{idx}/{len(combinations)}] {header}")

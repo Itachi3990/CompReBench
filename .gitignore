@@ -9,9 +9,6 @@ venv/
 Graph/progress_structure.json
 Graph/progress_problem.json
 Graph/Runs/
-*/google/
-*/qwen/
-*/mistralai/
 */prompts.txt
 */notes.txt
 CSP/tests/

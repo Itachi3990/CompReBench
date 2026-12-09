@@ -4,7 +4,7 @@ DESIRED_MAX_PROMPTS_COUNT = None   # None (all prompts), any whole number (e.g. 
 # Writes the two values above into every task script.
 # Edit them, then run:   python set_model.py
 #
-# Files changed: the 15 CSP task scripts (CSP/sudoku, CSP/graph_coloring, CSP/n_queens)
+# Files changed: the 18 CSP task scripts (CSP/sudoku, CSP/graph_coloring, CSP/n_queens)
 # and Graph/prompting_for_problem_scenario.py, Graph/prompting_for_structure.py.
 # Only the value after  LM_STUDIO_MODEL =  and  MAX_PROMPTS_COUNT =  changes;
 # the comments on those lines stay as they are.
@@ -28,16 +28,19 @@ FILES = [
     "CSP/sudoku/sudoku_heuristics.py",
     "CSP/sudoku/sudoku_dead_end.py",
     "CSP/sudoku/sudoku_structure.py",
+    "CSP/sudoku/sudoku_domain_restoration.py",
     "CSP/graph_coloring/graph_coloring_violation.py",
     "CSP/graph_coloring/graph_coloring_domain_reduction.py",
     "CSP/graph_coloring/graph_coloring_heuristics.py",
     "CSP/graph_coloring/graph_coloring_dead_end.py",
     "CSP/graph_coloring/graph_coloring_structure.py",
+    "CSP/graph_coloring/graph_coloring_domain_restoration.py",
     "CSP/n_queens/n_queens_domain_reduction.py",
     "CSP/n_queens/n_queens_constraint_violation.py",
     "CSP/n_queens/n_queens_attack_counting.py",
     "CSP/n_queens/n_queens_dead_end.py",
     "CSP/n_queens/n_queens_heuristics.py",
+    "CSP/n_queens/n_queens_domain_restoration.py",
     "Graph/prompting_for_problem_scenario.py",
     "Graph/prompting_for_structure.py",
 ]

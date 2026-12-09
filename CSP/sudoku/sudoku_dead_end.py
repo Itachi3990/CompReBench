@@ -40,11 +40,15 @@ unsolvable items) some legal but wrong digits. Items are built
 deterministically from ITEM_SEED.
 """
 import json
+import sys
+import os
 import random
 import re
 
 import sudoku_common as common
 from sudoku import Sudoku
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -104,15 +108,15 @@ QUESTION:
 Only check the candidates. Do not try to solve the puzzle: a grid that is not a dead end might still have no solution, and that does NOT make it a dead end here.
 
 OUTPUT FORMAT:
-Output exactly three lines:
+{explain}The answer is exactly three lines:
 DEAD_END: True or False
 EMPTY_CELLS: a JSON list of the empty cells that have no candidate, for example ["R2C3", "R4C1"]. Write [] if there are none.
 BLOCKED_DIGITS: a JSON list with one entry [unit, number, digit] for every blocked digit, where unit is "row", "column" or "box" and number is the row, column or box number (boxes as listed above). For example ["box", 4, 7] means the digit 7 cannot be placed anywhere in box 4. Write [] if there are none.
-Here is an example of the format, for a different hypothetical grid. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values:
 DEAD_END: True
 EMPTY_CELLS: ["R1C2"]
 BLOCKED_DIGITS: [["row", 3, 5]]
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 QUESTION_TEXT = {
@@ -125,7 +129,7 @@ QUESTION_TEXT = {
 
 def build_prompt(board: Sudoku, question: str, move=None) -> str:
     text = QUESTION_TEXT[question].format(cell=move[0], d=move[1]) if move else QUESTION_TEXT[question]
-    return DEAD_END_PROMPT.format(
+    return DEAD_END_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
         question=text)

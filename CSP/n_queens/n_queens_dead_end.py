@@ -36,11 +36,15 @@ the only question is about the empty rows. Items are built deterministically
 from ITEM_SEED, from random consistent placements (not from the solution).
 """
 import json
+import sys
+import os
 import random
 import re
 
 import n_queens_common as common
 from n_queens import NQueens
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -94,13 +98,13 @@ QUESTION:
 Only look at the domains of the empty rows. Do not try to solve the puzzle: a board that is not a dead end might still be impossible to complete, and that does NOT make it a dead end here.
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 DEAD_END: True or False
 EMPTY_DOMAIN_ROWS: a JSON list of the row numbers of the empty rows whose domain is empty, in ascending order. Write [] if there are none.
-Here is an example of the format, for a different hypothetical board. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values:
 DEAD_END: True
 EMPTY_DOMAIN_ROWS: [3, 5]
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 QUESTION_TEXT = {
@@ -118,7 +122,7 @@ LEGEND = {
 def build_prompt(n: int, placement: dict, question: str, move=None, encoding: str = "grid") -> str:
     board = NQueens(n)
     text = QUESTION_TEXT[question].format(r=move[0], c=move[1]) if move else QUESTION_TEXT[question]
-    return DEAD_END_PROMPT.format(n=n, legend=LEGEND[encoding],
+    return DEAD_END_PROMPT.format(explain=af.explain(af.queens_sentences(n)), n=n, legend=LEGEND[encoding],
                                   board=board.describe(placement, encoding), question=text)
 
 

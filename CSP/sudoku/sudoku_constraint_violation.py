@@ -26,6 +26,8 @@ import time
 from tqdm import tqdm
 
 from sudoku import Sudoku
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # Fix stdout encoding for printing emojis on Windows
 if sys.stdout.encoding != 'utf-8':
@@ -99,23 +101,23 @@ Decide whether this grid breaks any of the rules above.
 - Do not try to solve the puzzle and do not judge whether it can be completed. Only check the digits that are already in the grid.
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 HAS_VIOLATION: True or False
 VIOLATIONS: a JSON list with one entry for every row, column and box in which a digit repeats. Each entry has three parts, [unit, number, digit]:
 - ["row", r, d] means the digit d appears more than once in row r (rows are numbered from the top, starting at 1).
 - ["column", c, d] means the digit d appears more than once in column c (columns are numbered from the left, starting at 1).
 - ["box", b, d] means the digit d appears more than once in box b, using the box numbers listed under BOX NUMBERS above (box b is the box listed as BOX b).
 If one repeated digit breaks a row and also a box, write one entry for the row and one for the box. If there is no violation, write [].
-Here is an example of the format, for a different hypothetical grid. DO NOT copy these values. It says that the digit 3 repeats in row 2 and in box 1:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values. It says that the digit 3 repeats in row 2 and in box 1:
 HAS_VIOLATION: True
 VIOLATIONS: [["row", 2, 3], ["box", 1, 3]]
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 
 def build_prompt(board: Sudoku) -> str:
     """Prompt describing the board (the solution is never shown)."""
-    return CONSTRAINT_VIOLATION_PROMPT.format(
+    return CONSTRAINT_VIOLATION_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
         dimension=board.dimension,
         n=board.size,
         box_rows=board.box_rows,
@@ -243,17 +245,15 @@ def call_model(prompt: str) -> str:
     import requests
     response = requests.post(
         LM_STUDIO_URL,
-        json={
-            "model": LM_STUDIO_MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": SLM_TEMPERATURE,
-            "seed": _model_seed_rng.randint(1, 10000000),
-        },
+        # max_tokens = the token limit set for this prompt (answer_format.token_limit)
+        json=af.lm_studio_payload(LM_STUDIO_MODEL, prompt, SLM_TEMPERATURE, _model_seed_rng.randint(1, 10000000)),
     )
     if response.status_code != 200:
         print(f"LM Studio API Error: {response.status_code} - {response.text}")
     response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"].strip()
+    data = response.json()
+    af.warn_if_cut(data)
+    return data["choices"][0]["message"]["content"].strip()
 
 
 # ============================================================================
@@ -391,6 +391,7 @@ def run_slm_inference():
         board = Sudoku.from_string(combo["board"], puzzle_id=combo["puzzle_id"])
         attempt = combo["attempt"]
         expected = expected_violations(board)
+        af.set_token_limit(af.sudoku_token_limit(board.size))
         prompt = build_prompt(board)
 
         print(f"[{idx}/{len(combinations)}] {combo['puzzle_id']} board #{combo['board_number']} "
@@ -455,8 +456,9 @@ UNIT_ALIASES = {"row": "row", "col": "column", "column": "column",
 
 
 def _strip_reasoning(text: str) -> str:
-    """Drop a thinking model's reasoning: keep only what follows the last </think>."""
-    return text.rsplit("</think>", 1)[1] if "</think>" in text else text
+    """The answer part of a reply: after the last </think> and after the last
+    "FINAL ANSWER:" line (see answer_format.split_reply)."""
+    return af.answer_part(text)
 
 
 def _unit_name(word: str) -> str:

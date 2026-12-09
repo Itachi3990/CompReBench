@@ -37,12 +37,16 @@ without them (see ENCODINGS). Weights never matter for coloring, so the paired
 scores show whether irrelevant numbers distract the model.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
 
 import graph_coloring_common as common
 from graph_coloring import GraphColoring, colors_in_text
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -101,11 +105,11 @@ YOUR TASK has two parts. The two parts are independent: answer each one on its o
 {parts}
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 {format_lines}
-Here is an example of the format, for a different hypothetical graph. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 {example_lines}
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 MRV_PART = """PART {k} (MRV, minimum remaining values): find the uncolored vertex that should be colored next.
@@ -135,7 +139,7 @@ def build_prompt(graph: GraphColoring, coloring: dict, lcv_vertex: str, encoding
            f"LCV_ORDER: a JSON list of the remaining colors of {lcv_vertex}, in the order of part {lcv_k}",
            f"LCV_ORDER: {json.dumps(ex['lcv'])}")
     first, second = (mrv, lcv) if part_order == "mrv_first" else (lcv, mrv)
-    return HEURISTICS_PROMPT.format(
+    return HEURISTICS_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

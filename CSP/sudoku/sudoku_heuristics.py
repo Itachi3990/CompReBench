@@ -34,11 +34,15 @@ BIAS CONTROLS
     breakdowns by them and by Part Order.
 """
 import json
+import sys
+import os
 import random
 import re
 
 import sudoku_common as common
 from sudoku import Sudoku
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -96,11 +100,11 @@ YOUR TASK has two parts. The two parts are independent: answer each one on its o
 {parts}
 
 OUTPUT FORMAT:
-Output exactly two lines:
+{explain}The answer is exactly two lines:
 {format_lines}
-Here is an example of the format, for a different hypothetical grid. DO NOT copy these values:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values:
 {example_lines}
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 MRV_PART = """PART {k} (MRV, minimum remaining values): find the empty cell that should be filled next.
@@ -127,7 +131,7 @@ def build_prompt(board: Sudoku, lcv_cell: str, part_order: str = "mrv_first", ex
            f"LCV_ORDER: a JSON list of the candidates of {lcv_cell}, in the order of part {lcv_k}",
            f"LCV_ORDER: {json.dumps(ex['lcv'])}")
     first, second = (mrv, lcv) if part_order == "mrv_first" else (lcv, mrv)
-    return HEURISTICS_PROMPT.format(
+    return HEURISTICS_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
         parts=first[0] + "\n\n" + second[0], format_lines=first[1] + "\n" + second[1],

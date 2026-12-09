@@ -22,6 +22,8 @@ import time
 from tqdm import tqdm
 
 from sudoku import Sudoku
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # Fix stdout encoding for printing emojis on Windows
 if sys.stdout.encoding != 'utf-8':
@@ -94,19 +96,19 @@ After this move, write down the domain of every cell. The domain of a cell is th
 Do not make any other deductions and do not try to solve the puzzle. Only remove digits that already appear in the cell's row, column or box.
 
 OUTPUT FORMAT:
-Output exactly one line that starts with "UPDATED_DOMAINS: " followed by a JSON object:
+{explain}The answer is exactly one line that starts with "UPDATED_DOMAINS: " followed by a JSON object:
 - It has exactly {num_cells} keys, one per cell, in this order: R1C1, R1C2, ..., R1C{n}, R2C1, ..., R{n}C{n}.
 - Each value is a JSON list of digits in ascending order.
-Here is an example of the format, for a different hypothetical grid. DO NOT copy these values. The "..." stands for the remaining cells, which you must write out in full:
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values. The "..." stands for the remaining cells, which you must write out in full:
 UPDATED_DOMAINS: {{"R1C1": [2], "R1C2": [1, 3], "R1C3": [1, 3, 4], ...}}
-Do not add any other text after this line.
+Do not write anything after the answer.
 """
 
 
 def build_prompt(sudoku: Sudoku, move_cell: str, move_value: int) -> str:
     """Prompt describing the initial grid and the move (never the solution)."""
     row, col = sudoku.cell_of(move_cell)
-    return DOMAIN_REDUCTION_PROMPT.format(
+    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.sudoku_sentences(sudoku.size)),
         dimension=sudoku.dimension,
         n=sudoku.size,
         box_rows=sudoku.box_rows,
@@ -187,17 +189,15 @@ def call_model(prompt: str) -> str:
     import requests
     response = requests.post(
         LM_STUDIO_URL,
-        json={
-            "model": LM_STUDIO_MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": SLM_TEMPERATURE,
-            "seed": _model_seed_rng.randint(1, 10000000),
-        },
+        # max_tokens = the token limit set for this prompt (answer_format.token_limit)
+        json=af.lm_studio_payload(LM_STUDIO_MODEL, prompt, SLM_TEMPERATURE, _model_seed_rng.randint(1, 10000000)),
     )
     if response.status_code != 200:
         print(f"LM Studio API Error: {response.status_code} - {response.text}")
     response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"].strip()
+    data = response.json()
+    af.warn_if_cut(data)
+    return data["choices"][0]["message"]["content"].strip()
 
 
 # ============================================================================
@@ -329,6 +329,7 @@ def run_slm_inference():
         attempt = combo["attempt"]
         move_number = combo["move_number"]
         move_cell, move_value = combo["move_cell"], combo["move_value"]
+        af.set_token_limit(af.sudoku_token_limit(sudoku.size))
         prompt = build_prompt(sudoku, move_cell, move_value)
         expected = json.dumps(expected_domains_after_move(sudoku, move_cell, move_value))
 
@@ -394,8 +395,9 @@ GROUP_RE = re.compile(r"[\[\(\{]([^\]\)\}]*)([\]\)\}]?)")
 
 
 def _strip_reasoning(text: str) -> str:
-    """Drop a thinking model's reasoning: keep only what follows the last </think>."""
-    return text.rsplit("</think>", 1)[1] if "</think>" in text else text
+    """The answer part of a reply: after the last </think> and after the last
+    "FINAL ANSWER:" line (see answer_format.split_reply)."""
+    return af.answer_part(text)
 
 
 def _balanced_object(text: str, start: int):

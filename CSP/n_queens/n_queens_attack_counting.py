@@ -35,6 +35,8 @@ Boards are random (they do not come from the instance's solution) and are
 built deterministically from ITEM_SEED.
 """
 import json
+import sys
+import os
 import math
 import random
 import re
@@ -42,6 +44,8 @@ import re
 import n_queens_common as common
 from n_queens import (NQueens, attacked_empty_squares, attackers_of, attacking_pairs,
                       conflict_profile, describe_squares, safe_empty_squares)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import answer_format as af  # noqa: E402
 
 # ============================================================================
 # CONFIGURATION
@@ -95,10 +99,10 @@ QUESTION:
 {question}
 
 OUTPUT FORMAT:
-{output}
-Here is an example of the format, for a different hypothetical board. DO NOT copy these values:
+{explain}{output}
+Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values:
 {example}
-Do not add any other text.
+Do not write anything after the answer.
 """
 
 RULE_TEXT = {
@@ -122,30 +126,30 @@ def question_text(item: dict) -> tuple:
     q, t, n = item["question"], item["target"], item["n"]
     if q == "queen_attackers":
         return (f"How many other queens attack the queen at ({t[0]}, {t[1]})? List them.",
-                f"Output exactly two lines:\nCOUNT: the number of queens that attack the queen at ({t[0]}, {t[1]})\n"
+                f"The answer is exactly two lines:\nCOUNT: the number of queens that attack the queen at ({t[0]}, {t[1]})\n"
                 f"ATTACKERS: {SQUARE_LIST}",
                 "COUNT: 2\nATTACKERS: [[1, 4], [6, 2]]")
     if q == "square_attackers":
         return (f"The square ({t[0]}, {t[1]}) is empty. How many queens attack this square? List them.",
-                f"Output exactly two lines:\nCOUNT: the number of queens that attack the square ({t[0]}, {t[1]})\n"
+                f"The answer is exactly two lines:\nCOUNT: the number of queens that attack the square ({t[0]}, {t[1]})\n"
                 f"ATTACKERS: {SQUARE_LIST}",
                 "COUNT: 2\nATTACKERS: [[1, 4], [6, 2]]")
     if q == "queen_reach":
         return (f"How many EMPTY squares does the queen at ({t[0]}, {t[1]}) attack? List them. "
                 f"Squares holding a queen do not count.",
-                f"Output exactly two lines:\nCOUNT: the number of empty squares attacked by the queen at ({t[0]}, {t[1]})\n"
+                f"The answer is exactly two lines:\nCOUNT: the number of empty squares attacked by the queen at ({t[0]}, {t[1]})\n"
                 f"SQUARES: {SQUARE_LIST}",
                 "COUNT: 3\nSQUARES: [[1, 1], [2, 2], [2, 4]]")
     if q == "safe_squares":
         return ("How many EMPTY squares are attacked by no queen at all? List them. "
                 "Squares holding a queen do not count.",
-                f"Output exactly two lines:\nCOUNT: the number of empty squares that no queen attacks\n"
+                f"The answer is exactly two lines:\nCOUNT: the number of empty squares that no queen attacks\n"
                 f"SQUARES: {SQUARE_LIST}",
                 "COUNT: 3\nSQUARES: [[1, 1], [2, 2], [2, 4]]")
     if q == "attacking_pairs":
         return ("How many pairs of queens attack each other? Count every pair once "
                 "(queen A attacking queen B and queen B attacking queen A is one pair). List the pairs.",
-                "Output exactly two lines:\nCOUNT: the number of attacking pairs\n"
+                "The answer is exactly two lines:\nCOUNT: the number of attacking pairs\n"
                 "PAIRS: a JSON list of pairs, each written as [[row, column], [row, column]] for the two queens, "
                 "in any order. Write [] if there are none.",
                 "COUNT: 2\nPAIRS: [[[1, 2], [3, 4]], [[2, 5], [6, 5]]]")
@@ -153,7 +157,7 @@ def question_text(item: dict) -> tuple:
         return (f"Imagine the queen in row {t} is lifted off the board. For each column c from 1 to {n}, count how "
                 f"many of the remaining queens would attack a queen placed at ({t}, c). Then name the column with "
                 f"the smallest count; if several columns share the smallest count, name the smallest column number.",
-                f"Output exactly two lines:\nCONFLICTS: a JSON list of {n} counts, the first for column 1 and the "
+                f"The answer is exactly two lines:\nCONFLICTS: a JSON list of {n} counts, the first for column 1 and the "
                 f"last for column {n}\nMIN_CONFLICT_COLUMN: the column with the smallest count",
                 "CONFLICTS: [2, 0, 1, 3]\nMIN_CONFLICT_COLUMN: 2")
     raise ValueError(q)
@@ -161,7 +165,7 @@ def question_text(item: dict) -> tuple:
 
 def build_prompt(item: dict, encoding: str = "grid") -> str:
     question, output, example = question_text(item)
-    return ATTACK_PROMPT.format(
+    return ATTACK_PROMPT.format(explain=af.explain(af.queens_sentences(item["n"])),
         n=item["n"], k=len(item["queens"]), board_note=BOARD_NOTE[item["board_type"]],
         rule_text=RULE_TEXT[item["rule"]], legend=LEGEND[encoding],
         board=describe_squares(item["n"], [tuple(q) for q in item["queens"]], encoding),

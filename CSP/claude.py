@@ -2,7 +2,7 @@
 memoryless call per prompt with every tool disabled, then judges the answers.
 
     python CSP/prompt_generator.py      # once: writes CSP/claude_runs/prompts.jsonl
-    python CSP/claude.py                # sends, saves, then runs the 15 judges
+    python CSP/claude.py                # sends, saves, then runs the 18 judges
 
 Each prompt is one fresh  claude -p  call:
     * memoryless   -p (one non-interactive call), --no-session-persistence (nothing
@@ -23,10 +23,18 @@ Results
     CSP/claude_runs/<run>/llm_log_<task>.csv the task's normal CSV with the replies,
                                              scored by the task's own judge
     CSP/claude_runs/<run>/judge_log_<task>.txt
-<run> is "<MODEL>-<EFFORT>", e.g. claude-sonnet-5-5-medium.
+<run> is "<MODEL>-<EFFORT>", e.g. claude-haiku-5-5-medium.
+
+Two halves (LAST_2500): the prompts of prompts.jsonl, in file order, are cut into
+the LAST SPLIT_SIZE (2500) and everything before them. LAST_2500 = True sends only the
+last 2500; LAST_2500 = False sends only the earlier ones. The cut is always made on the
+whole file, before TASKS / LIMIT_PER_TASK are applied, so the two halves never overlap
+and never leave a gap. Both halves write into the SAME run folder and the same
+responses.jsonl (a reply is stored under its prompt id), so after running both the
+folder holds one complete set of CSVs and judge logs.
 
 Stopping and resuming: stop any time (Ctrl+C). Running again skips every prompt
-that already has a successful reply and retries the failed ones.
+that already has a successful reply (from either half) and retries the failed ones.
 """
 import csv
 import json
@@ -49,10 +57,14 @@ for _stream in (sys.stdout, sys.stderr):          # the judges print emoji; Wind
 # ============================================================================
 # SETTINGS
 # ============================================================================
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-haiku-5-5"
 EFFORT = "medium"                 # low, medium, high, xhigh, max
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
-TASKS = None                      # None = all 15, or a list of task names, e.g. ["gc_heuristics", "nq_dead_end"]
+LAST_2500 = True                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl
+                                  # False = send everything EXCEPT the last SPLIT_SIZE prompts
+SPLIT_SIZE = 2500                 # the size of the "last" part (a file with <= this many prompts
+                                  # is all "last": True sends everything, False sends nothing)
+TASKS = None                      # None = all 18, or a list of task names, e.g. ["gc_heuristics", "nq_dead_end"]
 LIMIT_PER_TASK = None             # None = every prompt; a number = only the first N of each task
                                   # (for a quick test; for a balanced sample set MAX_PROMPTS_COUNT
                                   # in prompt_generator.py instead)
@@ -60,9 +72,13 @@ TIMEOUT_SECONDS = 900             # per call
 RETRIES = 3                       # extra attempts after a failed call (with growing waits)
 RUN_JUDGES = True                 # score everything at the end with the tasks' own judges
 
-SYSTEM_PROMPT = ("You are a helpful assistant. Answer the user's question directly from your own "
-                 "knowledge and reasoning. You have no tools: do not try to run code, search, or "
-                 "open files. Follow the requested output format exactly.")
+SYSTEM_PROMPT = ("You are a helpful assistant. Answer the user's question from your own knowledge and "
+                 "reasoning. You have no tools: do not try to run code, search, or open files. Follow the "
+                 "requested output format exactly: the brief explanation first, then the FINAL ANSWER line "
+                 "and the answer.")
+# No max_tokens here: Claude Code already caps a reply at the model's maximum output (32,000
+# tokens for Haiku 5.5), and Claude's hidden thinking counts toward that cap, so a lower cap
+# could cut the thinking off before the answer is written.
 
 RUN_DIR = os.path.join(pg.OUT_DIR, f"{MODEL}-{EFFORT}")
 CHILD_ENV = dict(os.environ, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
@@ -144,19 +160,45 @@ def run_one(cmd: list, record: dict, cwd: str) -> dict:
 # FILES
 # ============================================================================
 
-def load_prompts() -> list:
+def load_all_prompts() -> list:
+    """Every prompt of prompts.jsonl, in file order."""
     if not os.path.exists(pg.PROMPTS_FILE):
         raise SystemExit(f"{pg.PROMPTS_FILE} not found. Run  python CSP/prompt_generator.py  first.")
     with open(pg.PROMPTS_FILE, encoding="utf-8") as f:
-        records = [json.loads(line) for line in f if line.strip()]
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def split_point(everything: list) -> int:
+    """Index where the last SPLIT_SIZE prompts begin."""
+    return max(0, len(everything) - SPLIT_SIZE)
+
+
+def select_prompts(everything: list) -> list:
+    """The prompts this run sends: the half chosen by LAST_2500 (cut on the whole
+    file), then narrowed by TASKS and LIMIT_PER_TASK."""
+    cut = split_point(everything)
+    records = everything[cut:] if LAST_2500 else everything[:cut]
     if TASKS:
-        unknown = set(TASKS) - {r["task"] for r in records}
+        unknown = set(TASKS) - {r["task"] for r in everything}
         if unknown:
             raise SystemExit(f"Unknown task name(s) {sorted(unknown)}")
         records = [r for r in records if r["task"] in TASKS]
     if LIMIT_PER_TASK:
         records = [r for r in records if r["index"] <= LIMIT_PER_TASK]
     return records
+
+
+def describe_selection(everything: list) -> str:
+    cut, total = split_point(everything), len(everything)
+    if LAST_2500:
+        text = f"LAST_2500 = True: only the last {total - cut} of {total} prompts (prompts {cut + 1}-{total})"
+    else:
+        text = (f"LAST_2500 = False: only the first {cut} of {total} prompts (prompts 1-{cut}); "
+                f"the last {total - cut} are skipped")
+    if total <= SPLIT_SIZE:
+        text += (f"\n  NOTE: the file has only {total} prompts (<= SPLIT_SIZE {SPLIT_SIZE}), so the whole file counts as "
+                 f"the 'last' part. Run with LAST_2500 = True, or regenerate prompts.jsonl with all prompts.")
+    return text
 
 
 def load_results() -> dict:
@@ -227,13 +269,21 @@ def send_all(records: list):
 # EXPORT + JUDGE
 # ============================================================================
 
-def export_and_judge(records: list):
-    """Write each task's CSV (the task's own columns + the replies) and score it."""
+def export_and_judge(records: list, everything: list):
+    """Write each task's CSV (the task's own columns + the replies) and score it.
+
+    A task's CSV holds the prompts selected in this run PLUS every prompt that already
+    has a successful reply in responses.jsonl (for example from the other LAST_2500
+    half), so running both halves ends with complete CSVs and a half run never
+    overwrites the other half's rows."""
     results = load_results()
+    selected = {r["id"] for r in records}
+    tasks = {r["task"] for r in records}
     by_task = {}
-    for r in records:
-        by_task.setdefault(r["task"], []).append(r)
-    scripts = {r["task"]: r["script"] for r in records}
+    for r in everything:
+        if r["task"] in tasks and (r["id"] in selected or results.get(r["id"], {}).get("status") == "ok"):
+            by_task.setdefault(r["task"], []).append(r)
+    scripts = {r["task"]: r["script"] for r in everything}
     for task, recs in by_task.items():
         module = pg.load_task(scripts[task])
         pg.redirect_outputs(module, RUN_DIR)
@@ -270,12 +320,17 @@ def export_and_judge(records: list):
 
 
 def main():
-    records = load_prompts()
+    everything = load_all_prompts()
+    records = select_prompts(everything)
+    print(describe_selection(everything))
+    if not records:
+        print("Nothing selected (check LAST_2500, SPLIT_SIZE, TASKS and LIMIT_PER_TASK).")
+        return
     try:
         send_all(records)
     except KeyboardInterrupt:
         sys.exit(1)
-    export_and_judge(records)
+    export_and_judge(records, everything)
     print(f"\nResults: {RUN_DIR}")
 
 
