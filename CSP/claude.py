@@ -60,7 +60,7 @@ for _stream in (sys.stdout, sys.stderr):          # the judges print emoji; Wind
 MODEL = "claude-haiku-5-5"
 EFFORT = "medium"                 # low, medium, high, xhigh, max
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
-LAST_2500 = True                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl
+LAST_2500 = False                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl
                                   # False = send everything EXCEPT the last SPLIT_SIZE prompts
 SPLIT_SIZE = 2500                 # the size of the "last" part (a file with <= this many prompts
                                   # is all "last": True sends everything, False sends nothing)

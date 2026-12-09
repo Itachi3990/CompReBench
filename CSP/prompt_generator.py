@@ -11,6 +11,7 @@ temporary folder that is deleted afterwards.
 Output: CSP/claude_runs/prompts.jsonl, one JSON object per line:
     {"id": "gc_heuristics#17", "task": "gc_heuristics",
      "script": "graph_coloring/graph_coloring_heuristics.py", "index": 17,
+     "max_tokens": 7424,   # the reply-token limit the task sends with this prompt (answer_format)
      "prompt": "...", "row": {...the task's CSV columns, used by the judge...}}
 plus CSP/claude_runs/prompts_meta.json with the settings and counts.
 JSONL is used because prompts are long and multi-line, a reader can stream it,
@@ -39,6 +40,10 @@ CSP_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(CSP_DIR, "claude_runs")
 PROMPTS_FILE = os.path.join(OUT_DIR, "prompts.jsonl")
 META_FILE = os.path.join(OUT_DIR, "prompts_meta.json")
+
+if CSP_DIR not in sys.path:
+    sys.path.insert(0, CSP_DIR)
+import answer_format          # the same module the task scripts use (they set its token limit)
 
 TASKS = [                     # path inside CSP/; the run order
     "sudoku/sudoku_domain_reduction.py",
@@ -121,10 +126,11 @@ def generate_task(script: str) -> list:
     module = load_task(script)
     name = task_name(module)
     staging = tempfile.mkdtemp(prefix=f"prompts_{name}_")
-    captured = []
+    captured, limits = [], []
 
     def recorder(prompt):
         captured.append(prompt)
+        limits.append(answer_format.current_token_limit())   # the max_tokens the task would send
         return PLACEHOLDER
 
     try:
@@ -142,13 +148,15 @@ def generate_task(script: str) -> list:
     if len(rows) != len(captured):
         raise RuntimeError(f"{name}: {len(captured)} prompts but {len(rows)} CSV rows")
     records = []
-    for i, (prompt, row) in enumerate(zip(captured, rows), 1):
+    for i, (prompt, limit, row) in enumerate(zip(captured, limits, rows), 1):
         if row.get("Raw Response") != PLACEHOLDER:
             raise RuntimeError(f"{name} row {i}: prompt and CSV row are out of step")
+        if not limit:
+            raise RuntimeError(f"{name} row {i}: the task set no token limit")
         for col in RESPONSE_COLUMNS:
             row[col] = ""
         records.append({"id": f"{name}#{i}", "task": name, "script": script, "index": i,
-                        "prompt": prompt, "row": row})
+                        "max_tokens": limit, "prompt": prompt, "row": row})
     return records
 
 
