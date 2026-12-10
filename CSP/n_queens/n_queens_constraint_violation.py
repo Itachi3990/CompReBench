@@ -85,7 +85,7 @@ Here is an example of the answer (the part after FINAL ANSWER:), for a different
 HAS_VIOLATION: True
 VIOLATIONS: [[1, 3, "column"], [2, 4, "diagonal"]]
 Do not write anything after the answer.
-"""
+{closing}"""
 
 BOARD_LEGEND = {
     "grid": 'Each line below is one row, read from left to right (the first symbol is column 1). '
@@ -96,7 +96,7 @@ BOARD_LEGEND = {
 
 def build_prompt(q: NQueens, placement: dict, encoding: str = "grid") -> str:
     """Prompt describing the board (the solution is never shown)."""
-    return CONSTRAINT_VIOLATION_PROMPT.format(explain=af.explain(af.queens_sentences(q.n)),
+    return CONSTRAINT_VIOLATION_PROMPT.format(explain=af.explain(af.queens_sentences(q.n)), closing=af.closing(af.queens_sentences(q.n)),
         n=q.n, board_legend=BOARD_LEGEND[encoding], board=q.describe(placement, encoding))
 
 

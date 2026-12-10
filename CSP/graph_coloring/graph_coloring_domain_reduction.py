@@ -87,7 +87,7 @@ OUTPUT FORMAT:
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values. The "..." stands for the remaining vertices, which you must write out in full:
 UPDATED_DOMAINS: {{"V1": ["{c1}"], "V2": ["{c0}", "{c2}"], "V3": ["{c0}", "{c1}", "{c2}"], ...}}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 
@@ -98,7 +98,7 @@ def build_prompt(graph: GraphColoring, coloring: dict, move_vertex: str, move_co
     weighted = encoding == "weighted"
     v = graph.vertices
     key_order = ", ".join(v) if len(v) <= 4 else f"{v[0]}, {v[1]}, {v[2]}, ..., {v[-1]}"
-    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
+    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)), closing=af.closing(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

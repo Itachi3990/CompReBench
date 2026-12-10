@@ -113,7 +113,7 @@ QUESTION:
 OUTPUT FORMAT:
 {explain}{output_format}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 COLORING_BLOCK = """
 CURRENT COLORING:
@@ -174,7 +174,7 @@ def build_prompt(graph: GraphColoring, item: dict, encoding: str) -> str:
     weighted = encoding == "weighted"
     q = item["question"]
     has_coloring = q != "set_type"
-    return STRUCTURE_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
+    return STRUCTURE_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)), closing=af.closing(af.graph_sentences(graph.num_vertices)),
         intro=" and a coloring of some of its vertices" if has_coloring else "",
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",

@@ -111,7 +111,7 @@ CLEARED_DOMAIN: the JSON list of the columns row {row} can take after the remova
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values:
 {example}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 BOARD_LEGEND = {
     "grid": 'Each line below is one row, read from left to right (the first symbol is column 1). '
@@ -123,7 +123,7 @@ BOARD_LEGEND = {
 def build_prompt(q: NQueens, placement: dict, row: int, encoding: str = "grid",
                  example: str = None) -> str:
     """Prompt describing the board before the removal and the removal (never the solution)."""
-    return RESTORATION_PROMPT.format(explain=af.explain(af.queens_sentences(q.n)),
+    return RESTORATION_PROMPT.format(explain=af.explain(af.queens_sentences(q.n)), closing=af.closing(af.queens_sentences(q.n)),
         n=q.n, board_legend=BOARD_LEGEND[encoding], board=q.describe(placement, encoding),
         row=row, col=placement[row],
         example=example or 'OLD_DOMAINS: {"R2": [4], "R5": []}\n'

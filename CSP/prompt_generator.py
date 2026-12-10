@@ -44,6 +44,7 @@ META_FILE = os.path.join(OUT_DIR, "prompts_meta.json")
 if CSP_DIR not in sys.path:
     sys.path.insert(0, CSP_DIR)
 import answer_format          # the same module the task scripts use (they set its token limit)
+answer_format.ADD_CLOSING_REMINDER = False   # prompts.jsonl (Claude, GPT) keeps the original prompt ending
 
 TASKS = [                     # path inside CSP/; the run order
     "sudoku/sudoku_domain_reduction.py",

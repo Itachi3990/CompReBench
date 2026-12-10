@@ -107,7 +107,7 @@ CLEARED_DOMAIN: the JSON list of the colors {vertex} can take after the removal,
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 {example}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 
@@ -117,7 +117,7 @@ def build_prompt(graph: GraphColoring, coloring: dict, vertex: str, encoding: st
     """Prompt describing the graph, the coloring and the removal (never the reference coloring)."""
     weighted = encoding == "weighted"
     c = graph.colors
-    return RESTORATION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
+    return RESTORATION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)), closing=af.closing(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(c),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

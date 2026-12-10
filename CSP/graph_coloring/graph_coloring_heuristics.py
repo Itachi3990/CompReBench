@@ -110,7 +110,7 @@ OUTPUT FORMAT:
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical graph. DO NOT copy these values:
 {example_lines}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 MRV_PART = """PART {k} (MRV, minimum remaining values): find the uncolored vertex that should be colored next.
 1. Choose the uncolored vertex with the fewest remaining colors.
@@ -139,7 +139,7 @@ def build_prompt(graph: GraphColoring, coloring: dict, lcv_vertex: str, encoding
            f"LCV_ORDER: a JSON list of the remaining colors of {lcv_vertex}, in the order of part {lcv_k}",
            f"LCV_ORDER: {json.dumps(ex['lcv'])}")
     first, second = (mrv, lcv) if part_order == "mrv_first" else (lcv, mrv)
-    return HEURISTICS_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
+    return HEURISTICS_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)), closing=af.closing(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

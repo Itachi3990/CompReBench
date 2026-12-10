@@ -103,7 +103,7 @@ OUTPUT FORMAT:
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical board. DO NOT copy these values:
 {example}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 RULE_TEXT = {
     "csp": "- In this puzzle NOTHING blocks an attack: a queen attacks every square on these lines, "
@@ -165,7 +165,7 @@ def question_text(item: dict) -> tuple:
 
 def build_prompt(item: dict, encoding: str = "grid") -> str:
     question, output, example = question_text(item)
-    return ATTACK_PROMPT.format(explain=af.explain(af.queens_sentences(item["n"])),
+    return ATTACK_PROMPT.format(explain=af.explain(af.queens_sentences(item["n"])), closing=af.closing(af.queens_sentences(item["n"])),
         n=item["n"], k=len(item["queens"]), board_note=BOARD_NOTE[item["board_type"]],
         rule_text=RULE_TEXT[item["rule"]], legend=LEGEND[encoding],
         board=describe_squares(item["n"], [tuple(q) for q in item["queens"]], encoding),

@@ -117,7 +117,7 @@ DEAD_END: True
 EMPTY_CELLS: ["R1C2"]
 BLOCKED_DIGITS: [["row", 3, 5]]
 Do not write anything after the answer.
-"""
+{closing}"""
 
 QUESTION_TEXT = {
     "board": "Is this grid a dead end? Which empty cells have no candidate, and which digits are blocked?",
@@ -129,7 +129,7 @@ QUESTION_TEXT = {
 
 def build_prompt(board: Sudoku, question: str, move=None) -> str:
     text = QUESTION_TEXT[question].format(cell=move[0], d=move[1]) if move else QUESTION_TEXT[question]
-    return DEAD_END_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
+    return DEAD_END_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)), closing=af.closing(af.sudoku_sentences(board.size)),
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
         question=text)

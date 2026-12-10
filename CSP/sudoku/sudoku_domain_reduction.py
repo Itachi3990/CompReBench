@@ -102,13 +102,13 @@ OUTPUT FORMAT:
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values. The "..." stands for the remaining cells, which you must write out in full:
 UPDATED_DOMAINS: {{"R1C1": [2], "R1C2": [1, 3], "R1C3": [1, 3, 4], ...}}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 
 def build_prompt(sudoku: Sudoku, move_cell: str, move_value: int) -> str:
     """Prompt describing the initial grid and the move (never the solution)."""
     row, col = sudoku.cell_of(move_cell)
-    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.sudoku_sentences(sudoku.size)),
+    return DOMAIN_REDUCTION_PROMPT.format(explain=af.explain(af.sudoku_sentences(sudoku.size)), closing=af.closing(af.sudoku_sentences(sudoku.size)),
         dimension=sudoku.dimension,
         n=sudoku.size,
         box_rows=sudoku.box_rows,

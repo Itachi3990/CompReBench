@@ -105,7 +105,7 @@ OUTPUT FORMAT:
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values:
 {example}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 CELL_LIST = 'a JSON list of cell names in any order, for example ["R1C2", "R3C4"]. Write [] if there are none.'
 
@@ -148,7 +148,7 @@ def build_prompt(board: Sudoku, item: dict) -> str:
     """``item["example"]`` (if present) replaces the default format example."""
     question, output, example = question_text(item, board.size)
     example = item.get("example") or example
-    return STRUCTURE_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
+    return STRUCTURE_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)), closing=af.closing(af.sudoku_sentences(board.size)),
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
         question=question, output=output, example=example)

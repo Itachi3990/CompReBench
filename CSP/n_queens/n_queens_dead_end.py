@@ -105,7 +105,7 @@ Here is an example of the answer (the part after FINAL ANSWER:), for a different
 DEAD_END: True
 EMPTY_DOMAIN_ROWS: [3, 5]
 Do not write anything after the answer.
-"""
+{closing}"""
 
 QUESTION_TEXT = {
     "board": "Is this board a dead end? Which empty rows have an empty domain?",
@@ -122,7 +122,7 @@ LEGEND = {
 def build_prompt(n: int, placement: dict, question: str, move=None, encoding: str = "grid") -> str:
     board = NQueens(n)
     text = QUESTION_TEXT[question].format(r=move[0], c=move[1]) if move else QUESTION_TEXT[question]
-    return DEAD_END_PROMPT.format(explain=af.explain(af.queens_sentences(n)), n=n, legend=LEGEND[encoding],
+    return DEAD_END_PROMPT.format(explain=af.explain(af.queens_sentences(n)), closing=af.closing(af.queens_sentences(n)), n=n, legend=LEGEND[encoding],
                                   board=board.describe(placement, encoding), question=text)
 
 

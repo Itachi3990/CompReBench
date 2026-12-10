@@ -87,7 +87,7 @@ Here is an example of the answer (the part after FINAL ANSWER:), for a different
 HAS_VIOLATION: True
 VIOLATIONS: [["V1", "V4", "Red"], ["V3", "V4", "Red"]]
 Do not write anything after the answer.
-"""
+{closing}"""
 
 WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 
@@ -95,7 +95,7 @@ WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 def build_prompt(graph: GraphColoring, coloring: dict, encoding: str) -> str:
     """Prompt describing the graph and the coloring (never the reference coloring)."""
     weighted = encoding == "weighted"
-    return VIOLATION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
+    return VIOLATION_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)), closing=af.closing(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

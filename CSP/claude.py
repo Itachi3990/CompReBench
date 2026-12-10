@@ -57,7 +57,7 @@ for _stream in (sys.stdout, sys.stderr):          # the judges print emoji; Wind
 # ============================================================================
 # SETTINGS
 # ============================================================================
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-sonnet-5-5"
 EFFORT = "medium"                 # low, medium, high, xhigh, max
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
 LAST_2500 = False                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl

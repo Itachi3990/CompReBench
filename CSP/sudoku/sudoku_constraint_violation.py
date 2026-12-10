@@ -112,12 +112,12 @@ Here is an example of the answer (the part after FINAL ANSWER:), for a different
 HAS_VIOLATION: True
 VIOLATIONS: [["row", 2, 3], ["box", 1, 3]]
 Do not write anything after the answer.
-"""
+{closing}"""
 
 
 def build_prompt(board: Sudoku) -> str:
     """Prompt describing the board (the solution is never shown)."""
-    return CONSTRAINT_VIOLATION_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
+    return CONSTRAINT_VIOLATION_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)), closing=af.closing(af.sudoku_sentences(board.size)),
         dimension=board.dimension,
         n=board.size,
         box_rows=board.box_rows,

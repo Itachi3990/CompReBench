@@ -105,11 +105,11 @@ CLEARED_DOMAIN: the JSON list of the digits {cell} can take after the removal, a
 Here is an example of the answer (the part after FINAL ANSWER:), for a different hypothetical grid. DO NOT copy these values:
 {example}
 Do not write anything after the answer.
-"""
+{closing}"""
 
 
 def build_prompt(board: Sudoku, cell: str, example: str = None) -> str:
-    return RESTORATION_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)),
+    return RESTORATION_PROMPT.format(explain=af.explain(af.sudoku_sentences(board.size)), closing=af.closing(af.sudoku_sentences(board.size)),
         dimension=board.dimension, n=board.size, box_rows=board.box_rows, box_cols=board.box_cols,
         box_layout=board.box_layout_description(), grid=board.row_description(initial=True),
         digit=board.get(cell), cell=cell,

@@ -107,7 +107,7 @@ Here is an example of the answer (the part after FINAL ANSWER:), for a different
 DEAD_END: True
 EMPTY_DOMAIN_VERTICES: ["V2", "V3"]
 Do not write anything after the answer.
-"""
+{closing}"""
 
 QUESTION_TEXT = {
     "board": "Is this coloring a dead end? Which uncolored vertices have an empty domain?",
@@ -120,7 +120,7 @@ WEIGHTS_NOTE = "\n- Edge weights have nothing to do with coloring. Ignore them."
 def build_prompt(graph: GraphColoring, coloring: dict, question: str, move, encoding: str) -> str:
     weighted = encoding == "weighted"
     text = QUESTION_TEXT[question].format(v=move[0], c=move[1]) if move else QUESTION_TEXT[question]
-    return DEAD_END_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)),
+    return DEAD_END_PROMPT.format(explain=af.explain(af.graph_sentences(graph.num_vertices)), closing=af.closing(af.graph_sentences(graph.num_vertices)),
         colors=", ".join(graph.colors),
         weights_note=WEIGHTS_NOTE if weighted and MENTION_WEIGHTS_IRRELEVANT else "",
         graph=graph.graph_description(weighted=weighted),

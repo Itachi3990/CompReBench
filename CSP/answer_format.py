@@ -76,6 +76,21 @@ def explain(sentences: int) -> str:
     return EXPLAIN.format(n=sentences)
 
 
+# The brevity rule is repeated as the very last lines of a prompt (small models follow the last
+# thing they read). prompt_generator.py switches this OFF so that prompts.jsonl, which Claude and
+# GPT read, keeps its original ending; the task scripts run directly (LM Studio) and
+# kaggle_run.py have it ON.
+ADD_CLOSING_REMINDER = True
+CLOSING = "\nREMINDER: keep the explanation brief and concise, at most {n} short sentences, then write the FINAL ANSWER: line and the answer. Do NOT write a long explanation.\n"
+
+
+def closing(sentences: int, enabled=None) -> str:
+    """Text appended after the prompt's last line ("" when the reminder is off)."""
+    if ADD_CLOSING_REMINDER if enabled is None else enabled:
+        return CLOSING.format(n=sentences)
+    return ""
+
+
 # ---------------------------------------------------------------------------
 # Judge side
 # ---------------------------------------------------------------------------
