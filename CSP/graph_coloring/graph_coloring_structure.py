@@ -522,8 +522,21 @@ def parse_response(response: str, question: str) -> dict:
             out["labels_found"] += 1
         return region
 
+    def single(label):
+        """For a question with ONE labelled line: if the label is missing but the model wrote its
+        answer after FINAL ANSWER, read that bare answer (nothing else it could mean). set_type has
+        two labelled lines and keeps the strict rule, since a bare value would be ambiguous."""
+        region = need(label)
+        if region is None:
+            bare = af.bare_answer(str(response))
+            if bare is not None:
+                out["labels_found"] += 1
+                out["bare"] = True
+                return bare
+        return region
+
     if question == "color_class":
-        r = need("VERTICES")
+        r = single("VERTICES")
         out["vertices"] = set(_vertices(r)) if r is not None else None
     elif question == "set_type":
         r = need("SET[_ ]TYPE")
@@ -538,7 +551,7 @@ def parse_response(response: str, question: str) -> dict:
         else:
             out["edges"] = set() if out["type"] == "independent set" else None
     else:
-        r = need("COLORS")
+        r = single("COLORS")
         out["colors"] = set(colors_in_text(r)) if r is not None else None
     return out
 
@@ -584,7 +597,7 @@ def score_response(response: str, graph: GraphColoring, item: dict) -> dict:
         predicted = {key: sorted(p[key], key=order) if p[key] is not None else None}
         parsed = p[key] is not None
     fmt = 10.0 * p["labels_found"] / p["labels_needed"]
-    return {"parsed": parsed, "expected": truth, "predicted": predicted, "exact": exact,
+    return {"parsed": parsed, "bare": bool(p.get("bare")), "expected": truth, "predicted": predicted, "exact": exact,
             "type_correct": (p["type"] == truth["type"]) if q == "set_type" else None,
             "answer_score": round(answer, 2), "format_score": round(fmt, 2),
             "total_score": round(answer , 2)}
@@ -604,6 +617,8 @@ def score_row(row: dict, graph: GraphColoring):
             "coloring": common.coloring_from_json(row["Coloring"])}
     sc = score_response(row["Raw Response"], graph, item)
     note = "ok" if sc["parsed"] else "could not parse response"
+    if sc["bare"]:
+        note = "ok (label missing: read the bare answer after FINAL ANSWER)"
     if row.get("Expected Answer") and json.loads(row["Expected Answer"]) != sc["expected"]:
         note += " | WARNING: logged Expected Answer differs from recomputed ground truth"
     updates = {"Total Score (100)": sc["total_score"], "Answer Score (100)": sc["answer_score"],

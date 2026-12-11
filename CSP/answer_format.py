@@ -112,6 +112,17 @@ def split_reply(text: str):
     return "", text, False
 
 
+def bare_answer(text: str):
+    """The text after the last FINAL ANSWER marker, or None if there is no marker or nothing
+    follows it. Used by the single-label structure judges when a model writes the answer
+    without its label ("FINAL ANSWER: [1, 3, 4]" instead of "MISSING: [1, 3, 4]")."""
+    markers = list(_MARKER_RE.finditer(_after_think(str(text))))
+    if not markers:
+        return None
+    rest = _after_think(str(text))[markers[-1].end():].strip()
+    return rest or None
+
+
 def answer_part(text: str) -> str:
     """The part of a reply the task parsers read."""
     return split_reply(text)[1]

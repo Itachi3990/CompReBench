@@ -388,12 +388,25 @@ def parse_response(response: str, question: str, n: int) -> dict:
             out["labels_found"] += 1
         return region
 
+    def single(label):
+        """For a question with ONE labelled line: if the label is missing but the model wrote its
+        answer after FINAL ANSWER, read that bare answer (nothing else it could mean). Questions
+        with two labelled lines keep the strict rule, since a bare value would be ambiguous."""
+        region = need(label)
+        if region is None:
+            bare = af.bare_answer(str(response))
+            if bare is not None:
+                out["labels_found"] += 1
+                out["bare"] = True
+                return bare
+        return region
+
     if question == "box_of_cell":
-        r = need("BOX")
+        r = single("BOX")
         m = re.search(r"\d+", r) if r is not None else None
         out["box"] = int(m.group()) if m else None
     elif question in ("cells_of_box", "digit_positions"):
-        r = need("CELLS")
+        r = single("CELLS")
         out["cells"] = {f"R{int(a)}C{int(b)}" for a, b in CELL_RE.findall(r)} if r is not None else None
     elif question == "peers_of_cell":
         rc = need("COUNT")
@@ -413,7 +426,7 @@ def parse_response(response: str, question: str, n: int) -> dict:
         else:
             out["units"] = set() if out["constrained"] is False else None
     elif question == "missing_digits":
-        r = need("MISSING")
+        r = single("MISSING")
         out["missing"] = {int(x) for x in re.findall(r"\d+", r) if 1 <= int(x) <= n} if r is not None else None
     return out
 
@@ -462,7 +475,7 @@ def score_response(response: str, board: Sudoku, item: dict) -> dict:
         exact = p["missing"] == set(truth["missing"])
         pred = sorted(p["missing"]) if p["missing"] is not None else None
     fmt = 10 * p["labels_found"] / p["labels_needed"]
-    return {"parsed": p["labels_found"] > 0, "expected": truth, "predicted": pred, "exact": exact,
+    return {"parsed": p["labels_found"] > 0, "bare": bool(p.get("bare")), "expected": truth, "predicted": pred, "exact": exact,
             "answer_score": round(answer, 2), "format_score": round(fmt, 2),
             "total_score": round(answer , 2)}
 
@@ -481,6 +494,8 @@ def score_row(row: dict, p: Sudoku):
     item = {"question": row["Question"], "target": json.loads(row["Target"])}
     sc = score_response(row["Raw Response"], board, item)
     note = "ok" if sc["parsed"] else "could not parse response"
+    if sc["bare"]:
+        note = "ok (label missing: read the bare answer after FINAL ANSWER)"
     if row.get("Expected Answer") and json.loads(row["Expected Answer"]) != sc["expected"]:
         note += " | WARNING: logged Expected Answer differs from recomputed ground truth"
     updates = {"Total Score (100)": sc["total_score"], "Answer Score (100)": sc["answer_score"],
