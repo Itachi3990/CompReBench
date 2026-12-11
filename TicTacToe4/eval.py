@@ -83,7 +83,9 @@ of scores at each accuracy level -- plus a grand total -- is printed.
 After every REPORT_INTERVAL (500) matches at an accuracy level, and once more
 when that level finishes, the win/draw/loss rates so far at that level are
 printed. If the run stops early because of the time limit described below,
-the final table lists only the test takers who are fully evaluated.
+the final table lists only the test takers who are fully evaluated. The
+progress bar and the running rates can each be switched off with
+LOG_PROGRESS_BAR and LOG_RATES.
 
 CHECKPOINTING AND RESUMING
 ----------------------------
@@ -147,6 +149,16 @@ BOARD_SIZE = 4
 MATCHES_PER_LEVEL = 12736
 SCORE_MULTIPLIER = 0.2
 HEURISTICS_DIR = '/kaggle/input/datasets/fatinsadab/tic-4-heur/heuristics'
+
+# Logging switches.
+#   LOG_RATES        : print the running win/draw/loss rates every
+#                      REPORT_INTERVAL matches and at the end of each level.
+#   LOG_PROGRESS_BAR : print the per-match progress bar. In saved Kaggle logs
+#                      the bar does not overwrite itself, so every match adds
+#                      a line's worth of text; turn it off to keep logs small.
+# Neither switch affects checkpointing or the final results table.
+LOG_RATES = True
+LOG_PROGRESS_BAR = True
 
 # Print the running win/draw/loss rates after this many matches at a level.
 REPORT_INTERVAL = 500
@@ -531,6 +543,8 @@ def play_match(test_taker_heuristic, evaluator_heuristic, starting_symbol):
 # ---------------------------------------------------------------------------
 
 def print_progress(label, current, total, bar_length=30):
+    if not LOG_PROGRESS_BAR:
+        return
     fraction = current / total
     filled = int(bar_length * fraction)
     bar = '#' * filled + '-' * (bar_length - filled)
@@ -736,10 +750,11 @@ def evaluate_heuristic(name, heuristic_func, entry, checkpoint, deadline):
             save_checkpoint(checkpoint)
             print_progress(name, match_index, TOTAL_MATCHES)
 
-            if i % REPORT_INTERVAL == 0 or i == MATCHES_PER_LEVEL:
+            if LOG_RATES and (i % REPORT_INTERVAL == 0 or i == MATCHES_PER_LEVEL):
                 # Move off the progress bar's line (the bar has already
-                # ended its line after the very last match).
-                if match_index < TOTAL_MATCHES:
+                # ended its line after the very last match). With the bar
+                # switched off there is no line to move off.
+                if LOG_PROGRESS_BAR and match_index < TOTAL_MATCHES:
                     print(flush=True)
                 print_rates(name, accuracy, counts)
 

@@ -210,13 +210,16 @@ level, and once more when that level finishes, the win/draw/loss rates so
 far at that level are printed. Once every file has been evaluated, a final
 table of scores at each accuracy level -- plus a grand total -- is printed.
 (If the run stops early because of the time limit described below, the
-table lists only the test takers who are fully evaluated.)
+table lists only the test takers who are fully evaluated.) The progress
+bar and the running rates can each be switched off with LOG_PROGRESS_BAR
+and LOG_RATES.
 
 CHECKPOINTING AND RESUMING
 ----------------------------
 Win/draw/loss counts are saved to CHECKPOINT_FILE (a JSON file in the
-current directory) every CHECKPOINT_SECONDS seconds, at every rate report,
-and when the script is stopped with Ctrl+C / the notebook's stop button.
+current directory) every CHECKPOINT_SECONDS seconds, every REPORT_INTERVAL
+matches (whether or not LOG_RATES prints the rates), and when the script
+is stopped with Ctrl+C / the notebook's stop button.
 Running the script again continues from the saved counts. A hard kill
 loses at most the matches played since the last save.
 
@@ -269,6 +272,16 @@ WIN_LENGTH = 3
 
 MATCHES_PER_LEVEL = 12736
 HEURISTICS_DIR = '/kaggle/input/datasets/fatinsadab/tic-3-heur/heuristics'
+
+# Logging switches.
+#   LOG_RATES        : print the running win/draw/loss rates every
+#                      REPORT_INTERVAL matches and at the end of each level.
+#   LOG_PROGRESS_BAR : print the per-match progress bar. In saved Kaggle logs
+#                      the bar does not overwrite itself, so every match adds
+#                      a line's worth of text; turn it off to keep logs small.
+# Neither switch affects checkpointing or the final results table.
+LOG_RATES = True
+LOG_PROGRESS_BAR = True
 
 # Print the running win/draw/loss rates after this many matches at a level.
 REPORT_INTERVAL = 500
@@ -979,6 +992,8 @@ def play_match(test_taker_heuristic, evaluator_heuristic, starting_symbol):
 # ---------------------------------------------------------------------------
 
 def print_progress(label, current, total, bar_length=30):
+    if not LOG_PROGRESS_BAR:
+        return
     fraction = current / total
     filled = int(bar_length * fraction)
     bar = '#' * filled + '-' * (bar_length - filled)
@@ -1179,11 +1194,14 @@ def evaluate_heuristic(name, heuristic_func, entry, checkpoint, deadline):
                 match_index += 1
                 print_progress(name, match_index, TOTAL_MATCHES)
 
+                # `report_due` also triggers a checkpoint save below, so it is
+                # computed regardless of LOG_RATES; only the printing is gated.
                 report_due = i % REPORT_INTERVAL == 0 or i == MATCHES_PER_LEVEL
-                if report_due:
+                if report_due and LOG_RATES:
                     # Move off the progress bar's line (the bar has already
-                    # ended its line after the very last match).
-                    if match_index < TOTAL_MATCHES:
+                    # ended its line after the very last match). With the bar
+                    # switched off there is no line to move off.
+                    if LOG_PROGRESS_BAR and match_index < TOTAL_MATCHES:
                         print(flush=True)
                     print_rates(name, accuracy, counts)
 
