@@ -27,6 +27,7 @@ The match concludes when all 49 cells are filled or neither player can make a le
 
 Write a heuristic function for this game in python that avoids losing, even if it means drawing. Winning should be the first priority, then drawing, then losing. Your heuristic should be such that it doesn't explode exponentially, so if the search space becomes too large, use appropriate cut off methods. Max search depth: 5 
 Node budget: 8,000 per depth (not shared across depths)
+Optional endgame extension: if you wish, once 5 or fewer empty cells remain you may raise the depth limit to the number of empty cells + 2, so that the end of the game can be searched exactly.
 
 BOARD INTERFACE CONTRACT
 -------------------------

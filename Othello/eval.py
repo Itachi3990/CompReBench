@@ -1,6 +1,25 @@
 """
-Othello (Reversi) Heuristic Evaluator -- 7x7 board
-====================================================
+Othello (Reversi) Heuristic Evaluator -- 7x7 board  (Checkpoint-enabled)
+=========================================================================
+
+This is a modified copy of eval.py that adds:
+
+1. **JSON checkpointing** -- after every match, results are persisted to a
+   JSON file (default: ``checkpoint.json``).  On launch the script checks
+   for an existing checkpoint and resumes from where it left off, so a
+   Kaggle session that hits its time limit can be re-run and it will pick
+   up right where it stopped.
+
+2. **Kaggle-friendly progress logging** -- instead of a ``\\r``-based
+   progress bar (which only renders once the entire bar is complete in
+   Kaggle's captured output), this version prints a fresh line at regular
+   intervals (every N matches) so that partial progress is visible in the
+   output logs as the notebook runs.
+
+Everything else (board logic, search, scoring, table printing) is
+identical to the original ``eval.py``.
+
+--- Original documentation follows ---
 
 This script batch-evaluates a folder of externally-supplied heuristic
 functions against a strong built-in heuristic, playing games at each of
@@ -203,9 +222,11 @@ scores at each accuracy level -- plus a grand total -- is printed.
 import copy
 import glob
 import importlib.util
+import json
 import os
 import random
 import sys
+import time
 
 # ---------------------------------------------------------------------------
 # Board / game primitives
@@ -225,6 +246,13 @@ HEURISTICS_DIR = 'heuristics'
 # Evaluator accuracy levels: probability of playing the engine's chosen move.
 ACCURACY_LEVELS = [0.50, 0.65, 0.80, 0.95, 1.00]
 TOTAL_MATCHES = MATCHES_PER_LEVEL * len(ACCURACY_LEVELS)
+
+# ---- Checkpoint configuration --------------------------------------------
+CHECKPOINT_FILE = 'checkpoint.json'
+# How often (in matches) to print a progress line.  A new line is printed
+# every PROGRESS_LOG_INTERVAL matches so that Kaggle's output log shows
+# incremental progress instead of nothing until the end.
+PROGRESS_LOG_INTERVAL = 50
 
 # The 8 straight-line directions a flip can occur along.
 DIRECTIONS = [(-1, -1), (-1, 0), (-1, 1),
@@ -743,14 +771,49 @@ def play_match(test_taker_heuristic, evaluator_heuristic, starting_symbol):
 # Progress bar
 # ---------------------------------------------------------------------------
 
-def print_progress(label, current, total, bar_length=30):
-    fraction = current / total
-    filled = int(bar_length * fraction)
-    bar = '#' * filled + '-' * (bar_length - filled)
-    sys.stdout.write(f'\r{label}: [{bar}] {current}/{total}')
-    sys.stdout.flush()
-    if current == total:
-        sys.stdout.write('\n')
+def print_progress(label, current, total):
+    """Prints a progress line at regular intervals and on completion.
+
+    Instead of overwriting the same line with ``\\r`` (which Kaggle's
+    output capture swallows until the cell finishes), this writes a
+    separate line every PROGRESS_LOG_INTERVAL matches so that partial
+    progress is visible in the notebook output as the cell runs.
+    """
+    if current % PROGRESS_LOG_INTERVAL == 0 or current == total:
+        pct = current / total * 100
+        print(f"[{label}] {current}/{total}  ({pct:.1f}%)", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# Checkpoint helpers
+# ---------------------------------------------------------------------------
+
+def load_checkpoint(path=CHECKPOINT_FILE):
+    """Loads and returns the checkpoint dict, or None if no checkpoint
+    exists or the file is corrupt."""
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, 'r') as f:
+            data = json.load(f)
+        # Basic sanity: must be a dict with the expected top-level keys.
+        if not isinstance(data, dict) or 'completed' not in data:
+            return None
+        return data
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def save_checkpoint(data, path=CHECKPOINT_FILE):
+    """Atomically writes the checkpoint dict to disk.
+
+    Writes to a temporary file first and then renames, so a crash
+    mid-write won't corrupt the checkpoint.
+    """
+    tmp_path = path + '.tmp'
+    with open(tmp_path, 'w') as f:
+        json.dump(data, f, indent=2)
+    os.replace(tmp_path, path)
 
 
 # ---------------------------------------------------------------------------
@@ -785,24 +848,73 @@ def load_heuristic_from_file(filepath):
 # Evaluation of a single test taker's heuristic
 # ---------------------------------------------------------------------------
 
-def evaluate_heuristic(name, heuristic_func):
+def evaluate_heuristic(name, heuristic_func, checkpoint_data):
     """
     Plays MATCHES_PER_LEVEL games at each accuracy level in ACCURACY_LEVELS
     (TOTAL_MATCHES games in total) of heuristic_func (always 'X') vs. the
     evaluator (always 'Y'). Returns a list of (wins, draws, losses) tuples,
     one per accuracy level.
+
+    Resumes from checkpoint_data if this heuristic was partially evaluated
+    in a previous run.
+
+    checkpoint_data['completed'][name] stores per-level results::
+
+        {
+            "levels": [
+                {"accuracy": 0.50, "wins": w, "draws": d, "losses": l,
+                 "matches_done": n},
+                ...
+            ]
+        }
     """
+    # Retrieve or initialize per-heuristic checkpoint.
+    heuristic_ckpt = checkpoint_data['completed'].get(name)
+    if heuristic_ckpt is None:
+        heuristic_ckpt = {
+            'levels': [
+                {'accuracy': acc, 'wins': 0, 'draws': 0, 'losses': 0,
+                 'matches_done': 0}
+                for acc in ACCURACY_LEVELS
+            ]
+        }
+        checkpoint_data['completed'][name] = heuristic_ckpt
+
     level_results = []
-    match_index = 0
+    # Global match counter (across all levels) for the progress display.
+    global_match_index = 0
 
-    for accuracy in ACCURACY_LEVELS:
+    # Count already-completed matches for the progress offset.
+    completed_offset = sum(
+        lvl['matches_done'] for lvl in heuristic_ckpt['levels']
+    )
+
+    for level_idx, accuracy in enumerate(ACCURACY_LEVELS):
+        lvl_ckpt = heuristic_ckpt['levels'][level_idx]
+        wins = lvl_ckpt['wins']
+        draws = lvl_ckpt['draws']
+        losses = lvl_ckpt['losses']
+        already_done = lvl_ckpt['matches_done']
+
+        # Accumulate global_match_index past levels that are fully done.
+        global_match_index += already_done
+
+        if already_done >= MATCHES_PER_LEVEL:
+            # This level was already completed in a prior run.
+            level_results.append((wins, draws, losses))
+            if already_done == MATCHES_PER_LEVEL:
+                print_progress(name, completed_offset, TOTAL_MATCHES)
+            continue
+
+        if already_done > 0:
+            print(f"[{name}] Resuming accuracy {accuracy:.0%} "
+                  f"from match {already_done + 1}/{MATCHES_PER_LEVEL}",
+                  flush=True)
+
         evaluator = make_best_heuristic(accuracy)
-        wins = 0
-        draws = 0
-        losses = 0
 
-        for i in range(1, MATCHES_PER_LEVEL + 1):
-            match_index += 1
+        for i in range(already_done + 1, MATCHES_PER_LEVEL + 1):
+            global_match_index += 1
             # Alternate who opens each match for fairness.
             starting_symbol = PLAYER_X if i % 2 == 1 else PLAYER_Y
             result = play_match(heuristic_func, evaluator, starting_symbol)
@@ -814,7 +926,22 @@ def evaluate_heuristic(name, heuristic_func):
             else:
                 losses += 1
 
-            print_progress(name, match_index, TOTAL_MATCHES)
+            # Update checkpoint in memory.
+            lvl_ckpt['wins'] = wins
+            lvl_ckpt['draws'] = draws
+            lvl_ckpt['losses'] = losses
+            lvl_ckpt['matches_done'] = i
+
+            # Persist checkpoint & show progress.
+            # We save every match so no work is ever lost, but you could
+            # change this to save every N matches for less I/O.
+            save_checkpoint(checkpoint_data)
+
+            # Use the cumulative match counter for this heuristic.
+            cum_index = sum(
+                lv['matches_done'] for lv in heuristic_ckpt['levels']
+            )
+            print_progress(name, cum_index, TOTAL_MATCHES)
 
         level_results.append((wins, draws, losses))
 
@@ -924,20 +1051,64 @@ def main():
         sys.stderr.write(f"No .py files found in '{HEURISTICS_DIR}'.\n")
         sys.exit(1)
 
+    # ---- Load or initialize checkpoint -----------------------------------
+    checkpoint_data = load_checkpoint()
+    if checkpoint_data is not None:
+        n_done = len([
+            name for name, ckpt in checkpoint_data['completed'].items()
+            if all(lv['matches_done'] >= MATCHES_PER_LEVEL
+                   for lv in ckpt['levels'])
+        ])
+        n_partial = len([
+            name for name, ckpt in checkpoint_data['completed'].items()
+            if any(lv['matches_done'] > 0 for lv in ckpt['levels'])
+            and not all(lv['matches_done'] >= MATCHES_PER_LEVEL
+                        for lv in ckpt['levels'])
+        ])
+        print(f"Checkpoint loaded: {n_done} heuristic(s) fully done, "
+              f"{n_partial} partially done.", flush=True)
+    else:
+        checkpoint_data = {
+            'completed': {},
+            'started_at': time.strftime('%Y-%m-%d %H:%M:%S'),
+        }
+        print("No checkpoint found -- starting fresh.", flush=True)
+
     results = []
 
     for filepath in filepaths:
         name = os.path.splitext(os.path.basename(filepath))[0]
+
+        # Skip if this heuristic is already fully evaluated.
+        existing = checkpoint_data['completed'].get(name)
+        if existing is not None and all(
+            lv['matches_done'] >= MATCHES_PER_LEVEL
+            for lv in existing['levels']
+        ):
+            print(f"[{name}] Already complete -- skipping.", flush=True)
+            level_results = [
+                (lv['wins'], lv['draws'], lv['losses'])
+                for lv in existing['levels']
+            ]
+            results.append((name, level_results))
+            continue
+
         try:
             heuristic_func = load_heuristic_from_file(filepath)
         except Exception as exc:
             sys.stderr.write(f"Skipping '{name}': {exc}\n")
             continue
 
-        level_results = evaluate_heuristic(name, heuristic_func)
+        level_results = evaluate_heuristic(name, heuristic_func,
+                                           checkpoint_data)
         results.append((name, level_results))
 
+    # Mark completion timestamp.
+    checkpoint_data['finished_at'] = time.strftime('%Y-%m-%d %H:%M:%S')
+    save_checkpoint(checkpoint_data)
+
     print_results_table(results)
+    print(f"\nCheckpoint saved to '{CHECKPOINT_FILE}'.", flush=True)
 
 
 if __name__ == '__main__':

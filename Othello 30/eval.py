@@ -1,14 +1,30 @@
 """
-Othello (Reversi) Heuristic Evaluator -- 7x7 board  (Checkpoint-enabled)
+Othello (Reversi) Heuristic Evaluator -- 5x6 board  (Checkpoint-enabled)
 =========================================================================
 
-This is a modified copy of eval.py that adds:
+This is the 5x6 (5 rows x 6 columns) variant of the 7x7 ``eval.py``
+evaluator. ONLY the following differ from
+``eval.py``:
+
+  * the board dimensions (ROWS = 5, COLS = 6 instead of a single SIZE = 7),
+  * the opening position (create_initial_board() centers the starting
+    block independently along each axis, see below),
+  * the documentation/comments describing the board.
+
+The evaluator engine itself -- move generation, flipping, the forced-pass
+rule, the static evaluation function and its weights, the ring-based
+positional weight table construction, the negamax/alpha-beta search
+(MAX_SEARCH_DEPTH = 5, NODE_BUDGET = 8,000), the accuracy levels, match
+counts, scoring formula, checkpointing and table printing -- is identical
+to ``eval.py``.
+
+Like ``eval.py``, this script adds over the original evaluator:
 
 1. **JSON checkpointing** -- after every match, results are persisted to a
-   JSON file (default: ``checkpoint.json``).  On launch the script checks
-   for an existing checkpoint and resumes from where it left off, so a
-   Kaggle session that hits its time limit can be re-run and it will pick
-   up right where it stopped.
+   JSON file (default: ``checkpoint_5x6.json``).  On launch the script
+   checks for an existing checkpoint and resumes from where it left off,
+   so a Kaggle session that hits its time limit can be re-run and it will
+   pick up right where it stopped.
 
 2. **Kaggle-friendly progress logging** -- instead of a ``\\r``-based
    progress bar (which only renders once the entire bar is complete in
@@ -16,10 +32,7 @@ This is a modified copy of eval.py that adds:
    intervals (every N matches) so that partial progress is visible in the
    output logs as the notebook runs.
 
-Everything else (board logic, search, scoring, table printing) is
-identical to the original ``eval.py``.
-
---- Original documentation follows ---
+--- Original documentation follows (adapted to the 5x6 board) ---
 
 This script batch-evaluates a folder of externally-supplied heuristic
 functions against a strong built-in heuristic, playing games at each of
@@ -30,42 +43,61 @@ rule.
 
 NOTE ON BOARD SIZE
 -------------------
-This harness plays on a non-standard 7x7 board rather than the familiar
-8x8 board. Othello/Reversi's rules generalize directly to any square NxN
-board -- the flip/capture rule, the forced-pass rule, and legality are all
-defined identically regardless of N (see Iwata, S. & Kasai, T. (1994),
+This harness plays on a non-standard, non-square 5x6 board (5 rows, 6
+columns) rather than the familiar 8x8 board. Othello/Reversi's rules
+generalize directly to any n x n board (Iwata, S. & Kasai, T. (1994),
 "The Othello game on an n x n board is PSPACE-complete," Theoretical
-Computer Science, 123(2), 329-340, which studies exactly this n x n
-generalization of the game). What does NOT generalize automatically is
-(a) the standard starting position, which is normally described as "the
-four center squares" -- a phrase that only unambiguously names a 2x2
-block when N is even -- and (b) the built-in evaluator's hand-tuned
-positional weight table, which was originally fitted to the specific
-geometry of an 8x8 board. Both of these have been adapted below for the
-7x7 case; see create_initial_board() and POSITION_WEIGHTS for the details
-and citations.
+Computer Science, 123(2), 329-340), and they generalize equally directly
+to rectangular m x n boards: the flip/capture rule, the forced-pass rule,
+and legality are all defined per straight line through a cell and never
+refer to the board being square. Rectangular boards played under the
+unchanged standard rules are an established object of study -- the
+4x6, 4x8, 4x10 and 4x12 Othello boards have all been solved by exhaustive
+search with exactly these rules (all four are first-player wins):
+
+    - Takeshita, Y., Sakamoto, M., Ito, T., Ikeda, S., et al.,
+      "Perfect Analysis in Miniature Othello," Proceedings of the
+      International Conference on Artificial Life and Robotics (ICAROB),
+      ALife Robotics Corp. (https://alife-robotics.co.jp), and the same
+      group's follow-up ICAROB / Journal of Robotics, Networking and
+      Artificial Life (JRNAL) papers on 4x10 and 4x12 Othello (the 4x12
+      board's remaining sub-problems were completed by Toshimori, T.,
+      Sakamoto, M., Ito, T. & Ikeda, S.).
+
+This is what justifies keeping every rule of the 7x7 evaluator unchanged
+and only splitting the board's single SIZE constant into separate ROWS
+and COLS constants. (The move-generation, flipping and bounds-checking
+code already tested rows against ROWS and columns against COLS
+separately, so no engine code needed to change for that.)
+
+What does NOT generalize automatically is (a) the standard starting
+position, normally described as "the four center squares" -- a phrase
+that only unambiguously names a 2x2 block when a side length is even --
+and (b) the built-in evaluator's hand-tuned positional weight table,
+originally fitted to an 8x8 board. See create_initial_board() and
+POSITION_WEIGHTS for how each is handled on 5x6.
 
 BOARD INTERFACE CONTRACT
 -------------------------
-A board is a 7x7 list of lists (rows, then columns), e.g.:
+A board is a 5x6 list of lists (5 rows, each holding 6 columns), e.g.:
 
-    board[0] = [row0col0, row0col1, ..., row0col6]   <- top row
+    board[0] = [row0col0, row0col1, ..., row0col5]   <- top row
     ...
-    board[6] = [row6col0, row6col1, ..., row6col6]   <- bottom row
+    board[4] = [row4col0, row4col1, ..., row4col5]   <- bottom row
 
 Each cell holds one of:
     ''   -> empty cell
     'X'  -> X has a disc there
     'Y'  -> Y has a disc there
 
-The game starts from the Othello opening position, adapted for this odd
-board size (see create_initial_board() for why 7x7 can't center a 2x2
-block the way 8x8 does): the same four-cell checkerboard block used on
-the standard board, placed one cell off true-center so it leaves one more
-empty row/column on two sides of the board than on the other two:
+The game starts from the Othello opening position, adapted for this
+board (see create_initial_board()): the same four-cell checkerboard
+block used on the standard board, exactly centered along the 6-column
+axis and placed one cell off true-center along the 5-row axis (two empty
+rows above it, one empty row below it):
 
-    board[3][3] = 'Y'   board[3][4] = 'X'
-    board[4][3] = 'X'   board[4][4] = 'Y'
+    board[2][2] = 'Y'   board[2][3] = 'X'
+    board[3][2] = 'X'   board[3][3] = 'Y'
 
 A move is placing a disc on an empty cell such that at least one straight
 line (horizontal, vertical, or diagonal) from that cell runs through one
@@ -88,7 +120,7 @@ A heuristic function has the signature:
     def myHeuristic(board: list[list[str]]) -> tuple[int, int]
 
 It receives a snapshot (a deep copy) of the current board and must return
-a pair `(row, col)` of 0-indexed integers, 0 <= row < 7 and 0 <= col < 7,
+a pair `(row, col)` of 0-indexed integers, 0 <= row < 5 and 0 <= col < 6,
 identifying an EMPTY cell at which the function's side (always treated as
 'X', per the fixed symbol assignment above) has a legal move under the
 flip rule described above. A `[row, col]` list is also accepted.
@@ -102,9 +134,9 @@ always exists to choose from.
 
 REQUIREMENTS TO RUN
 --------------------
-Create a folder named `heuristics` next to this script. Inside it, place
-one .py file per test taker, named after them (spaces and hyphens are
-fine, e.g. "Jane Doe.py" or "Anna-Marie O'Brien.py"). Each file must
+Create a folder named `heuristics_5x6` next to this script. Inside it,
+place one .py file per test taker, named after them (spaces and hyphens
+are fine, e.g. "Jane Doe.py" or "Anna-Marie O'Brien.py"). Each file must
 define a function named exactly `myHeuristic`:
 
     def myHeuristic(board):
@@ -126,45 +158,56 @@ The test taker is always 'X' and the built-in heuristic is always 'Y';
 which one opens the game alternates match to match. Their comprehension
 score is calculated as the weighted win rate + weighted draw rate -
 weighted loss rate across all accuracy levels (identical formula to the
-Connect Four / Tic-Tac-Toe evaluators).
+7x7 Othello / Connect Four / Tic-Tac-Toe evaluators).
 
 A NOTE ON GAME SIZE AND MATCH COUNTS
 --------------------------------------
 The classic 8x8 board has an estimated state-space complexity of ~10^28
 positions and a game-tree complexity of ~10^58 (Allis, L.V. (1994),
 "Searching for Solutions in Games and Artificial Intelligence," Ph.D.
-thesis, University of Limburg -- the same source commonly cited for
-Connect Four's complexity figures). No equivalent published estimate is
-known for the 7x7 variant used here, but a very loose upper bound on its
-state-space size can be gotten the same way the 8x8 figure's naive upper
-bound is (each of the 49 cells is empty/X/Y): 3^49 =~ 2.4x10^23 -- smaller
-than 8x8's by several orders of magnitude, as expected from having ~77%
-as many cells (49 vs. 64). A full game on 7x7 lasts at most 45 plies (49
-cells minus the 4 filled at the start), versus 60 on 8x8, and the average
-branching factor should likewise be somewhat below 8x8's oft-cited ~10
-legal moves per position, though (unlike the numbers above) no specific
-figure for that is being claimed here.
+thesis, University of Limburg). No published estimate (and no published
+game-theoretic solution) is known for the 5x6 variant used here, but a
+very loose upper bound on its state-space size can be gotten the same way
+the 8x8 figure's naive upper bound is (each of the 30 cells is
+empty/X/Y): 3^30 =~ 2.1x10^14. A full game on 5x6 lasts at most 26 plies
+(30 cells minus the 4 filled at the start), versus 45 on 7x7 and 60 on
+8x8.
 
-Small Othello/Reversi variants (4x4 and 6x6) have been fully solved by
-exhaustive search; determining a position's outcome in the general n x n
-case is PSPACE-complete (Iwata & Kasai 1994, cited above), so, as with
-8x8, reproducing a full solve of 7x7 is beyond the scope of a batch
-evaluation script. Exactly as in the Connect Four evaluator, the built-in
-heuristic here uses a depth-limited alpha-beta search that is cut off
-well before the tree explodes, falling back to exact end-game solving
-once few enough empty cells remain that the remaining tree is small.
-MATCHES_PER_LEVEL is set well below even Connect Four's already-reduced
-value because each Othello position's static evaluation below inspects
-the whole board plus both sides' legal-move counts, which is considerably
-more expensive per visited node than Connect Four's bitboard evaluation
-(plain Python lists were used here rather than a bitboard engine, trading
-some raw speed for a simpler, more readable move-generation/flip
-implementation) -- 7x7's smaller board offsets this somewhat (a static
-evaluation touches 49 cells instead of 64), which is reflected in a
-slightly deeper default search below than the 8x8 evaluator would use.
-Both MATCHES_PER_LEVEL and the search depth/node budget are
-constants below that you can raise (for a stronger, slower evaluation)
-or lower (for a quicker, noisier one).
+Two consequences of these numbers are worth knowing when comparing 5x6
+scores with 7x7 scores (these are this evaluator's own observations, not
+claims from the cited literature):
+  * 30 cells is an even number, so a completely filled board CAN end in
+    a 15-15 draw. On 7x7 (49 cells) a full board can never be a draw. As
+    the scoring formula rewards draws, draw rates -- and so scores -- are
+    not directly comparable between the two variants.
+  * 26 empty cells is an even number, so in a game without passes the
+    second mover makes the last move (on 7x7, with 45 empties, it is the
+    first mover). Alternating the opening side across matches, as this
+    harness does, keeps this fair between the two players.
+
+Small Othello/Reversi variants have been fully solved by exhaustive
+search: the square 4x4 and 6x6 boards (the 6x6 board as a second-player
+win, 16-20, by Feinstein, J. (1993), reported in the British Othello
+Federation newsletter, July 1993) and the rectangular 4x6, 4x8, 4x10 and
+4x12 boards (Takeshita et al. and Toshimori et al., cited under NOTE ON
+BOARD SIZE above). 5x6 is small enough that it could likewise be solved
+offline, but this evaluator deliberately keeps the 7x7 evaluator's
+unchanged depth-limited engine, so the built-in opponent's settings (and
+the limits disclosed to test takers) are identical across variants.
+Exactly as in the Connect Four evaluator, the built-in heuristic uses a
+depth-limited alpha-beta search that is cut off well before the tree
+explodes, falling back to exact end-game solving once few enough empty
+cells remain that the remaining tree is small. MATCHES_PER_LEVEL is set
+well below even Connect Four's already-reduced value because each
+Othello position's static evaluation inspects the whole board plus both
+sides' legal-move counts, which is considerably more expensive per
+visited node than Connect Four's bitboard evaluation (plain Python lists
+were used here rather than a bitboard engine, trading some raw speed for
+a simpler, more readable move-generation/flip implementation). Both
+MATCHES_PER_LEVEL and the search depth/node budget are constants below
+that you can raise (for a stronger, slower evaluation) or lower (for a
+quicker, noisier one) -- but if you change the search limits, update
+prompt_5x6.md too, since it discloses them to test takers.
 
 BUILT-IN EVALUATOR ALGORITHM
 ------------------------------
@@ -207,16 +250,18 @@ onto a comparable -100..100-ish scale before weighting, are:
      valuable, the cells diagonally adjacent to a corner very much *not*
      valuable, edges moderately valuable) summed over all occupied
      cells (weight 10). This is the classic Othello positional weight
-     matrix from the literature above, resized from 8x8 to 7x7 by the
-     ring-distance method documented at POSITION_WEIGHTS below (the
-     weight *values* are unchanged from Kukreja's table -- only the
-     table's physical dimensions and cell-to-value mapping change).
+     matrix from the literature above, resized from 8x8 to 5x6 by the
+     same ring-distance method used by the 7x7 evaluator, documented at
+     POSITION_WEIGHTS below (the weight *values* are unchanged from
+     Kukreja's table -- only the table's physical dimensions and
+     cell-to-value mapping change).
 
 OUTPUT
 ------
-For each heuristic file, a single-line progress bar is shown while its
-games are played. Once every file has been evaluated, a final table of
-scores at each accuracy level -- plus a grand total -- is printed.
+For each heuristic file, a progress line is printed at regular intervals
+while its games are played. Once every file has been evaluated, a final
+table of scores at each accuracy level -- plus a grand total -- is
+printed.
 """
 
 import copy
@@ -236,18 +281,28 @@ EMPTY = ''
 PLAYER_X = 'X'
 PLAYER_Y = 'Y'
 
-SIZE = 7
-ROWS = SIZE
-COLS = SIZE
+# The 7x7 evaluator used a single SIZE constant for both axes. A 5x6 board
+# is not square, so the dimensions are split into ROWS and COLS. Keeping
+# every rule unchanged on a rectangular board follows established practice:
+# the 4x6, 4x8, 4x10 and 4x12 Othello boards have been studied (and solved)
+# under the unchanged standard rules -- see Takeshita, Y., Sakamoto, M.,
+# Ito, T., Ikeda, S., et al., "Perfect Analysis in Miniature Othello,"
+# Proc. International Conference on Artificial Life and Robotics (ICAROB),
+# and the group's follow-up ICAROB / JRNAL papers (full citation in the
+# module docstring, NOTE ON BOARD SIZE). All engine code below already
+# checks rows against ROWS and columns against COLS separately.
+ROWS = 5
+COLS = 6
 
 MATCHES_PER_LEVEL = 1000
+
 HEURISTICS_DIR = 'heuristics'
 
 # Evaluator accuracy levels: probability of playing the engine's chosen move.
 ACCURACY_LEVELS = [0.50, 0.65, 0.80, 0.95, 1.00]
 TOTAL_MATCHES = MATCHES_PER_LEVEL * len(ACCURACY_LEVELS)
 
-# ---- Checkpoint configuration --------------------------------------------
+
 CHECKPOINT_FILE = 'checkpoint.json'
 # How often (in matches) to print a progress line.  A new line is printed
 # every PROGRESS_LOG_INTERVAL matches so that Kaggle's output log shows
@@ -262,28 +317,44 @@ DIRECTIONS = [(-1, -1), (-1, 0), (-1, 1),
 
 def create_initial_board():
     """Returns a fresh ROWSxCOLS board in the standard Othello starting
-    position, generalized to also cover odd-sized boards such as this
-    evaluator's 7x7.
+    position, generalized to cover rectangular boards with an odd side,
+    such as this evaluator's 5x6 (5 rows, 6 columns).
 
-    On an even-sized board (e.g. classic 8x8), "the four center squares"
-    is unambiguous: the 2x2 starting block sits exactly in the middle. An
-    odd-sized board has no single center cell for a 2x2 block to be
-    centered on, so, following the standard generalization for odd-sized
+    Along an even-length axis (e.g. both axes of classic 8x8, or the
+    6-column axis here), "the four center squares" is unambiguous: the
+    2x2 starting block sits exactly in the middle of that axis, as on
+    the even-by-even rectangular 4x6 / 4x8 / 4x10 / 4x12 boards studied
+    by Takeshita et al. (cited in the module docstring). Along an
+    odd-length axis (the 5-row axis here) there is no single center for
+    a 2x2 block, so, following the standard generalization for odd-sized
     Reversi/Othello variants -- see the discussion of the analogous 5x5
     case in "Boards of size N by N" (reversi-nxn.blogspot.com, March 29,
     2008), which places the block "not quite in the center," with one
-    more empty row/col on two sides of the board than on the other two --
-    the block here is placed with its top-left corner at index
-    (SIZE - 1) // 2 along each axis. This same formula reproduces the
-    familiar index-3 placement on an 8x8 board, so it is a strict
-    generalization rather than a special case for 7x7.
+    more empty row/col on one side than on the other -- the block is
+    placed one cell off true-center along that axis.
+
+    Both cases are handled by one formula applied independently to each
+    axis: the block's top-left corner is at (ROWS - 1) // 2 along the
+    rows and (COLS - 1) // 2 along the columns. This is exactly the
+    7x7 evaluator's (SIZE - 1) // 2 formula, just evaluated per axis
+    (it still yields index 3 on 8x8 and on 7x7), so it is a strict
+    generalization rather than a special case for 5x6. On 5x6 it gives
+    rows 2-3 (two empty rows above, one below) and columns 2-3 (two empty
+    columns on each side).
+
+    (This evaluator's own observation, not taken from the literature:
+    mirroring the 5x6 board left-to-right across its even 6-column axis
+    maps the two 'Y' starting cells onto the two 'X' starting cells and
+    vice versa, so the off-center placement along the row axis does not
+    give either symbol a geometric advantage in the opening position.)
     """
     board = [[EMPTY for _ in range(COLS)] for _ in range(ROWS)]
-    center = (SIZE - 1) // 2
-    board[center][center] = PLAYER_Y
-    board[center][center + 1] = PLAYER_X
-    board[center + 1][center] = PLAYER_X
-    board[center + 1][center + 1] = PLAYER_Y
+    center_row = (ROWS - 1) // 2
+    center_col = (COLS - 1) // 2
+    board[center_row][center_col] = PLAYER_Y
+    board[center_row][center_col + 1] = PLAYER_X
+    board[center_row + 1][center_col] = PLAYER_X
+    board[center_row + 1][center_col + 1] = PLAYER_Y
     return board
 
 
@@ -411,29 +482,38 @@ def determine_winner(board):
 # and not on the cell's absolute position: the table is exactly
 # V[ring(row)][ring(col)] for the symmetric 4x4 matrix _RING_WEIGHTS
 # below. An 8x8 board has 4 distinct ring values per axis (0..3), each
-# ring spanning two rows/cols (0&7, 1&6, 2&5, 3&4). A 7x7 board *also*
-# has exactly 4 distinct ring values per axis (0..3) -- rings 0-2 each
-# still span two rows/cols (0&6, 1&5, 2&4), and ring 3 collapses to the
-# single middle row/col (index 3), since 7 is odd. Because both board
-# sizes share the same 4-ring structure, resizing the table to 7x7 is
-# done here by reusing the identical ring-value matrix and re-evaluating
-# it at each of the 7x7 board's (row, col) ring pairs, rather than by
-# inventing new weights: every cell keeps the same qualitative role
-# (corner, X-square, edge, "C-square", or interior) and the same
-# numeric value it would have had on an 8x8 board's corresponding ring,
-# just mapped onto a smaller grid. (This ring-based resizing technique
-# itself is not drawn from the cited literature, which only covers 8x8;
-# it is this evaluator's own generalization, built directly from the
-# structure visible in the cited 8x8 table above.) The resulting 7x7
-# table is:
+# ring spanning two rows/cols (0&7, 1&6, 2&5, 3&4). The 7x7 evaluator
+# (eval.py) resized this table to 7x7 by reusing the identical ring-value
+# matrix and re-evaluating it at each of the smaller board's (row, col)
+# ring pairs, rather than by inventing new weights: every cell keeps the
+# same qualitative role (corner, X-square, edge, "C-square", or interior)
+# and the same numeric value it would have had on an 8x8 board's
+# corresponding ring. (This ring-based resizing technique itself is not
+# drawn from the cited literature, which only covers 8x8; it is the 7x7
+# evaluator's own generalization, built directly from the structure
+# visible in the cited 8x8 table above.)
 #
-#     [20, -3, 11,  8, 11, -3, 20],
-#     [-3, -7, -4,  1, -4, -7, -3],
-#     [11, -4,  2,  2,  2, -4, 11],
-#     [ 8,  1,  2, -3,  2,  1,  8],
-#     [11, -4,  2,  2,  2, -4, 11],
-#     [-3, -7, -4,  1, -4, -7, -3],
-#     [20, -3, 11,  8, 11, -3, 20],
+# This 5x6 evaluator keeps that construction completely unchanged.
+# Because _ring_index() is applied separately to the row index (against
+# ROWS) and the column index (against COLS), it already works on a
+# non-square board:
+#   * 5 rows    -> rings 0,1,2,1,0   (ring 2 is the single middle row,
+#                                     since 5 is odd)
+#   * 6 columns -> rings 0,1,2,2,1,0
+# Only rings 0..2 occur on either axis, so the 8x8 table's innermost ring
+# (the -3 center squares and the 8-valued "B-square" edge cells) simply
+# does not appear on 5x6. The resulting 5x6 table is:
+#
+#     [20, -3, 11, 11, -3, 20],
+#     [-3, -7, -4, -4, -7, -3],
+#     [11, -4,  2,  2, -4, 11],
+#     [-3, -7, -4, -4, -7, -3],
+#     [20, -3, 11, 11, -3, 20],
+#
+# (Caveat, this evaluator's own observation: the weight *values* were
+# hand-tuned for 8x8, where most cells are interior; on 5x6, 18 of the 30
+# cells are edge cells and 12 are corner-adjacent, so the table is a
+# reasonable but untuned approximation on this board.)
 #
 # Note this table only supports board sizes up to 8x8 (ring indices 0..3);
 # a board larger than 8x8 would need _RING_WEIGHTS extended with
@@ -569,12 +649,18 @@ WIN_SCORE = 10_000_000  # dwarfs any possible _evaluate_heuristic() magnitude
 
 _EXACT, _LOWER, _UPPER = 0, 1, 2
 
-# One ply deeper than the 8x8 evaluator would use by default: a 7x7
-# static evaluation is cheaper per node (49 vs. 64 cells to scan, and
-# smaller legal-move lists to generate), and the game itself is shorter
-# (at most 45 plies vs. 60), so the same rough per-match time budget can
-# afford a bit more depth. NODE_BUDGET is left as-is since it bounds
-# nodes, not cells-per-node.
+# Kept IDENTICAL to the 7x7 evaluator (eval.py), deliberately, so the
+# built-in opponent's search settings are the same across both variants.
+# (eval.py chose depth 5 -- one ply deeper than an 8x8 evaluator would use
+# -- because a 7x7 static evaluation is cheaper per node and the game is
+# shorter; a 5x6 game is shorter still -- at most 26 plies, 30 cells per
+# static evaluation -- so these settings are, if anything, comfortably
+# within the per-match time budget here.) NODE_BUDGET bounds nodes per
+# iterative-deepening iteration (the counter is reset for each depth),
+# not cells-per-node. Near the end of the game, _search_best_move()
+# searches to (empty cells + 2) plies once 5 or fewer cells are empty.
+# These exact limits are disclosed to test takers in prompt_5x6.md for
+# fairness -- keep the two files in sync if you change them.
 MAX_SEARCH_DEPTH = 5
 NODE_BUDGET = 8_000
 
