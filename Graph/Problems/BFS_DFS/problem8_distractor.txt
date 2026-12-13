@@ -7,7 +7,7 @@ PARTICIPANTS:
 
 FINCH: Alright Sarah, let's look at the "Behemoth" codebase. This monolithic architecture has been running the city's power grid for forty years, and nobody has a complete map of its module dependencies anymore. Yesterday, I saw an intern trying to use a bipartite matching algorithm to pair up front-end modules with back-end databases. 
 
-JENKINS: I saw that. They were obsessing over the file sizes in gigabytes and the exact compilation timestamps, treating it like we needed to perfectly pair up every single worker thread to a unique memory address. It was ridiculous. Another team was arguing about a travelling salesperson problem, trying to find one massive, continuous execution loop that runs through every single script exactly once without crashing.
+JENKINS: I saw that. They were obsessing over the file sizes in gigabytes and the exact compilation timestamps, treating it like we needed to perfectly pair up every single worker thread to a unique memory address. It was ridiculous. Another team was arguing about a closed tour through every location, trying to find one massive, continuous execution loop that runs through every single script exactly once without crashing.
 
 FINCH: Complete nonsense. Let me guess, they thought if they just found the most optimal execution loop, they could rewrite the entire grid overnight?
 

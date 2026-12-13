@@ -1,5 +1,5 @@
 DIRECTED
-11 16
+11 17
 A B -10
 A G 4
 B C 15
@@ -16,3 +16,4 @@ I J 7
 J K 15
 K A 3
 K E -2
+A A 1

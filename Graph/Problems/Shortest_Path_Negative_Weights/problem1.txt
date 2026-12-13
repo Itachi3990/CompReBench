@@ -1,0 +1,3 @@
+A freight company needs to move a shipment from depot A to depot B through a directed network of transfer stations. Each connection has a signed cost. Some connections have negative costs because a carrier rebate exceeds the transfer fee.
+
+The dispatcher needs the route with the smallest total signed cost, including any intermediate stations. The network has no directed closed loop with a negative total cost. Which algorithm should the dispatcher use?

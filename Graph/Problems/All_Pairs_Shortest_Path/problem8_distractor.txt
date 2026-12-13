@@ -5,7 +5,7 @@ PARTICIPANTS:
 - ELARA VOSS (Chief Technology Officer)
 - MARCUS TRENT (Lead Network Architect)
 
-VOSS: Alright, Marcus, let's get into this. We have over three hundred regional data centers now. The internal corporate intranet is a mess. I was told yesterday that some of our junior analysts spent a week trying to calculate the absolute minimum length of fiber-optic cabling required to create a single, continuous travelling salesperson problem loop that visits every single one of our offices exactly once. 
+VOSS: Alright, Marcus, let's get into this. We have over three hundred regional data centers now. The internal corporate intranet is a mess. I was told yesterday that some of our junior analysts spent a week trying to calculate the absolute minimum length of fiber-optic cabling required to create a single, continuous loop that visits every single one of our offices exactly once. 
 
 TRENT: Yeah, I shut that down. They were obsessed with finding a perfect Eulerian circuit, thinking that if we just had one massive, unbroken ring of data flow, all our latency issues would vanish. They even factored in the physical network cable distances in millimeters and the specific employee badge IDs authorized at each location as some kind of bizarre weighting metric. Complete waste of time.
 

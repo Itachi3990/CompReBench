@@ -1,5 +1,5 @@
 UNDIRECTED
-15 95
+15 96
 A B -1
 A C 10
 A D 2
@@ -95,3 +95,4 @@ L O 4
 M N 5
 M O 10
 N O 2
+A A 1

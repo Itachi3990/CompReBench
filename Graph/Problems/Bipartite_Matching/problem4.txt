@@ -4,4 +4,4 @@ A lab director is assigning interns to projects. Interns appear on one side of t
 
 The director wants the largest possible set of valid intern-project assignments. Because some interns have very few acceptable projects, the selection has to be careful. A locally reasonable match can be bad if it prevents a more constrained intern from being placed later. The final answer should maximize the number of one-to-one assignments overall.
 
-This is a compatibility pairing problem between two distinct sets, with the goal of maximum disjoint matching.
+This is a compatibility pairing problem between two distinct sets, with the goal of largest set of compatible assignments without overlap.

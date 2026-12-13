@@ -454,7 +454,11 @@ class Graph:
         graph = cls(directed=is_directed)
         for edge_line in edge_lines:
             tokens = edge_line.split()
-            if len(tokens) < 2:
+            if len(tokens) == 1:
+                # A standalone vertex declares a vertex without an edge.
+                graph.add_vertex(tokens[0])
+                continue
+            if not tokens:
                 continue
             u, v = tokens[0], tokens[1]
             if len(tokens) >= 3:
@@ -468,7 +472,7 @@ class Graph:
             graph.add_edge(u, v, weight)
         return graph
 
-    def twinport_description(self):
+    def twinport_description(self, compressed=False):
         """
         Build a TWINPORT-encoded graph description (Vanilla Twin-Port).
 
@@ -542,6 +546,8 @@ class Graph:
         for ticket in edge_tickets:
             lines.append(f"  {ticket}")
         lines.append("")
+        if compressed:
+            return "\n".join(lines)
         lines.append("INCIDENCE LEDGER:")
         for v in vertices:
             if self.directed:
@@ -563,56 +569,3 @@ class Graph:
 
         return "\n".join(lines)
 
-    def incident_description(self):
-        """Build the natural-language graph description directly from a Graph object using incident encoding method."""
-        vertices = sorted(self.vertices, key=Graph._natural_sort_key)
-        graph_type = "DIRECTED" if self.directed else "UNDIRECTED"
-        vertex_word = "vertex" if len(vertices) == 1 else "vertices"
-
-        description = (
-            f"Graph: a {graph_type.lower()} weighted graph with {len(vertices)} {vertex_word}. "
-            f"The vertices are {', '.join(vertices)}.\n"
-        )
-        num_edges = self.get_number_of_edges()
-        description += f"The graph contains {num_edges} {'edge' if num_edges == 1 else 'edges'}.\n"
-        description += "Edge information:\n"
-
-        if self.directed:
-            adjacency = self.adjacency
-            for vertex in vertices:
-                outgoing = sorted(adjacency.get(vertex, {}).items(), key=lambda item: Graph._natural_sort_key(item[0]))
-                if not outgoing:
-                    description += f"- Vertex {vertex} has no outgoing edges.\n"
-                    continue
-
-                edge_descriptions = [f"{neighbor} with weight {weight}" for neighbor, weight in outgoing]
-                if len(edge_descriptions) == 1:
-                    description += f"- Vertex {vertex} has an outgoing edge to {edge_descriptions[0]}.\n"
-                else:
-                    edge_text = ", ".join(edge_descriptions[:-1]) + f", and {edge_descriptions[-1]}"
-                    description += f"- Vertex {vertex} has outgoing edges to {edge_text}.\n"
-        else:
-            seen = set()
-            neighbors = {vertex: [] for vertex in vertices}
-            for u, v, weight in self.get_edge_list():
-                pair = tuple(sorted((u, v)))
-                if pair in seen:
-                    continue
-                seen.add(pair)
-                neighbors[u].append((v, weight))
-                neighbors[v].append((u, weight))
-
-            for vertex in vertices:
-                incident = sorted(neighbors.get(vertex, []), key=lambda item: Graph._natural_sort_key(item[0]))
-                if not incident:
-                    description += f"- Vertex {vertex} is not connected to any other vertex.\n"
-                    continue
-
-                edge_descriptions = [f"{neighbor} with weight {weight}" for neighbor, weight in incident]
-                if len(edge_descriptions) == 1:
-                    description += f"- Vertex {vertex} is connected to {edge_descriptions[0]}.\n"
-                else:
-                    edge_text = ", ".join(edge_descriptions[:-1]) + f", and {edge_descriptions[-1]}"
-                    description += f"- Vertex {vertex} is connected to {edge_text}.\n"
-
-        return description

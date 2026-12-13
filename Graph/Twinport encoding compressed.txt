@@ -1,0 +1,22 @@
+COMPRESSED TWINPORT
+
+Compressed TWINPORT uses only Twin-Port Edge Tickets. It omits the incidence
+ledger. Each edge is represented once with its edge identifier, endpoint-local
+ports, direction (when directed), and weight.
+
+Directed ticket:   E01: A:p01 -> B:p01 (wt: 7)
+Undirected ticket: E01: A:p01 <-> B:p01 (wt: 7)
+
+The graph type and a complete vertex list must accompany the tickets. A vertex
+in the list that does not appear in any ticket is isolated. Port numbers are
+local to each vertex and identify edge endpoints.
+
+Example:
+
+GRAPH TYPE: DIRECTED
+VERTEX ORDER: A, B, C
+
+EDGE TICKETS:
+  E01: A:p01 -> B:p01 (wt: 7)
+  E02: A:p02 -> C:p01 (wt: 7)
+  E03: B:p02 -> C:p02 (wt: 3)

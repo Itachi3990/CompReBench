@@ -1,0 +1,9 @@
+DIRECTOR: Our research archive must send one data package from the central server to the coastal laboratory. The allowed transfers are one-way connections, and each has a signed operating cost.
+
+ANALYST: Should I calculate the largest volume the whole network can carry each hour? I can also prepare a build plan connecting every laboratory with the least total cable cost.
+
+DIRECTOR: We only need a route for this one package. Some transfers receive a subsidy larger than their processing fee, so their costs are negative. Other transfers have positive costs.
+
+ANALYST: Then the cheapest first transfer might not lead to the cheapest complete journey.
+
+DIRECTOR: Exactly. Find a route from the central server to the coastal laboratory whose transfer costs sum to the smallest possible value. The network has no directed closed loop with negative total cost. Which algorithm should we use?

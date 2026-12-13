@@ -5,7 +5,7 @@ PARTICIPANTS:
 - DIRECTOR VANCE (Head of Cyber Intelligence)
 - AGENT CARTER (Lead Cryptanalyst)
 
-VANCE: Agent Carter, I'm looking at your team's preliminary report on the 'Crimson Dawn' communication network, and I'm deeply concerned. Your analysts spent the entire week trying to map a "travelling salesperson route" for their encrypted data packets. They were obsessing over the precise bit lengths of the encryption keys and the physical distance between the offshore proxy servers, trying to find a single, continuous loop that a message could take to visit every single compromised terminal exactly once. 
+VANCE: Agent Carter, I'm looking at your team's preliminary report on the 'Crimson Dawn' communication network, and I'm deeply concerned. Your analysts spent the entire week trying to map a "closed tour through every location" for their encrypted data packets. They were obsessing over the precise bit lengths of the encryption keys and the physical distance between the offshore proxy servers, trying to find a single, continuous loop that a message could take to visit every single compromised terminal exactly once. 
 
 CARTER: Sir, that was a junior analyst's initiative. We've already corrected their trajectory. Another team was trying to establish a "topological sequence of decryption." They assumed the enemy was using a layered protocol and spent forty hours trying to perfectly order the compromised servers chronologically, thinking that server A had to decrypt the message before server B could even receive it. 
 
@@ -17,7 +17,7 @@ VANCE: They operate using directed, one-way digital dead-drops. Operative X can 
 
 CARTER: Right. So we aren't trying to trace a single message's path. 
 
-VANCE: Absolutely not. I want to be perfectly clear. We are NOT trying to find a travelling salesperson route through their servers. We are NOT trying to chronologically sort their decryption protocols, and we are NOT looking for the shortest path between any two specific spies. 
+VANCE: Absolutely not. I want to be perfectly clear. We are NOT trying to find a closed tour through every location through their servers. We are NOT trying to chronologically sort their decryption protocols, and we are NOT looking for the shortest path between any two specific spies. 
 
 CARTER: Understood. 
 

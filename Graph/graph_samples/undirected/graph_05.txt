@@ -1,5 +1,5 @@
 UNDIRECTED
-7 10
+7 11
 A B -1
 A C 1
 A D 15
@@ -10,3 +10,4 @@ D E 20
 E F 8
 E G 1
 F G 10
+A A 1

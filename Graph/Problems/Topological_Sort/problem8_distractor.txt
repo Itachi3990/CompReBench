@@ -5,7 +5,7 @@ PARTICIPANTS:
 - CHEF BOURDAIN (Head of Culinary Arts)
 - REMY (Lead Logistics Apprentice)
 
-BOURDAIN: Remy, the Imperial Banquet is tonight. We have five hundred dignitaries expecting a twelve-course meal, and your junior sous-chefs are running around like headless chickens. I just caught one of them trying to map out a "travelling salesperson route for the waiters." He was trying to find a single, continuous loop through the dining hall that would allow a waiter to visit every single table exactly once without crossing their own path. 
+BOURDAIN: Remy, the Imperial Banquet is tonight. We have five hundred dignitaries expecting a twelve-course meal, and your junior sous-chefs are running around like headless chickens. I just caught one of them trying to map out a "closed tour through every location for the waiters." He was trying to find a single, continuous loop through the dining hall that would allow a waiter to visit every single table exactly once without crossing their own path. 
 
 REMY: I apologize, Chef. They were trying to optimize the delivery speed. Another apprentice was in the pantry calculating the "all pairs shortest path between the kitchens." He spent three hours measuring the exact physical distance in paces between the meat lockers, the pastry ovens, and the spice racks, trying to find the absolute shortest distance for a cook to walk between any two stations. He was even factoring in the precise weight of the flour sacks in grams to calculate fatigue. 
 
@@ -17,7 +17,7 @@ BOURDAIN: Precisely! A twelve-course banquet is a symphony of hundreds of indivi
 
 REMY: So we have a massive web of prerequisite steps that must be followed. 
 
-BOURDAIN: Yes. And if a junior chef tries to start the reduction before the stock is ready, the entire dish is ruined. Let me be perfectly clear: We are NOT trying to find a travelling salesperson route for the waiters. We are NOT calculating the shortest path between the ovens, and we are NOT trying to perfectly pair up specific chefs with specific knives. 
+BOURDAIN: Yes. And if a junior chef tries to start the reduction before the stock is ready, the entire dish is ruined. Let me be perfectly clear: We are NOT trying to find a closed tour through every location for the waiters. We are NOT calculating the shortest path between the ovens, and we are NOT trying to perfectly pair up specific chefs with specific knives. 
 
 REMY: Yes, Chef. 
 

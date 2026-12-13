@@ -1,0 +1,3 @@
+An energy planner must send power from a generating station to a hospital through a directed grid. Each link has a numerical cost. Some costs are negative because recovering energy on those links earns a credit larger than the operating charge.
+
+Find a route from the generating station to the hospital that minimizes the sum of link costs. Negative link costs may occur anywhere in the grid, and no directed closed loop has a negative total cost. Which algorithm is suitable?

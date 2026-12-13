@@ -1,5 +1,5 @@
 UNDIRECTED
-18 65
+18 66
 A B -5
 A H -2
 A L 12
@@ -65,3 +65,4 @@ N Q 4
 O P -4
 P Q 20
 Q R 7
+A A 1

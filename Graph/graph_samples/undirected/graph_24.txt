@@ -1,5 +1,5 @@
 UNDIRECTED
-20 175
+20 176
 A B -4
 A C 1
 A D 3
@@ -175,3 +175,4 @@ Q T -1
 R S 12
 R T -5
 S T -3
+A A 1

@@ -1,7 +1,8 @@
 DIRECTED
-4 5
+4 6
 A B 2
 A D 2
 B C 1
 C D 4
 D B 3
+A A 1

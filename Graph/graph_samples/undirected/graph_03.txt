@@ -1,5 +1,5 @@
 UNDIRECTED
-6 13
+6 14
 P Q 1
 P R 1
 P T 1
@@ -13,3 +13,4 @@ R U 1
 S T 1
 S U 1
 T U 1
+P P 1
