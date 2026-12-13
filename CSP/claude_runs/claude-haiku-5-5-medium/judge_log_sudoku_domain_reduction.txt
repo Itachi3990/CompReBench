@@ -1,0 +1,3007 @@
+================================================================================
+SUDOKU DOMAIN REDUCTION JUDGE — DETAILED LOG
+================================================================================
+
+================================================================================
+[1] PUZZLE: 4x4_1 (4x4)   Move #1: R2C1=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C1, R2C1, R2C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[2] PUZZLE: 4x4_1 (4x4)   Move #2: R3C3=2   Attempt: 1
+TOTAL SCORE: 96.86 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.50  [15/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C1, R3C2, R3C3, R4C3]
+  Digit F1             (30): 29.36  [P=1.000 R=0.958; wrongly removed=1, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C1: [3, 4] -> [2, 3, 4]
+
+================================================================================
+[3] PUZZLE: 4x4_2 (4x4)   Move #1: R1C4=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R1C3, R1C4, R2C3, R2C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[4] PUZZLE: 4x4_2 (4x4)   Move #2: R2C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R2C1, R2C3, R2C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[5] PUZZLE: 4x4_3 (4x4)   Move #1: R2C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R2C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[6] PUZZLE: 4x4_3 (4x4)   Move #2: R3C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C1, R3C3, R3C4, R4C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[7] PUZZLE: 4x4_4 (4x4)   Move #1: R1C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R1C2, R1C3, R2C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[8] PUZZLE: 4x4_4 (4x4)   Move #2: R2C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C1, R2C1, R2C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[9] PUZZLE: 4x4_5 (4x4)   Move #1: R3C2=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R3C2, R3C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[10] PUZZLE: 4x4_5 (4x4)   Move #2: R2C4=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R2C4, R4C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[11] PUZZLE: 4x4_6 (4x4)   Move #1: R3C1=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R3C1, R3C3, R4C1, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[12] PUZZLE: 4x4_6 (4x4)   Move #2: R4C4=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R4C3, R4C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[13] PUZZLE: 4x4_7 (4x4)   Move #1: R2C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R2C1, R2C4, R3C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[14] PUZZLE: 4x4_7 (4x4)   Move #2: R1C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C1, R1C3, R1C4, R2C1, R3C1, R4C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[15] PUZZLE: 4x4_8 (4x4)   Move #1: R2C2=4   Attempt: 1
+TOTAL SCORE: 96.93 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.50  [15/16 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R2C2]
+  Digit F1             (30): 29.43  [P=1.000 R=0.963; wrongly removed=1, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C2: [1] -> [1, 3]
+
+================================================================================
+[16] PUZZLE: 4x4_8 (4x4)   Move #2: R1C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R1C2, R2C1, R2C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[17] PUZZLE: 4x4_9 (4x4)   Move #1: R3C1=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C1, R3C1, R3C2, R3C3, R3C4, R4C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[18] PUZZLE: 4x4_9 (4x4)   Move #2: R3C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C3, R3C3, R3C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[19] PUZZLE: 4x4_10 (4x4)   Move #1: R2C2=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C1, R2C2, R3C2, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[20] PUZZLE: 4x4_10 (4x4)   Move #2: R4C4=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R1C4, R4C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[21] PUZZLE: 4x4_11 (4x4)   Move #1: R1C4=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C3, R1C4, R3C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[22] PUZZLE: 4x4_11 (4x4)   Move #2: R3C4=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C4, R2C4, R3C1, R3C2, R3C4, R4C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[23] PUZZLE: 4x4_12 (4x4)   Move #1: R4C3=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R4C1, R4C2, R4C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[24] PUZZLE: 4x4_12 (4x4)   Move #2: R4C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C1, R4C1, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[25] PUZZLE: 4x4_13 (4x4)   Move #1: R2C2=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R2C1, R2C2, R2C4, R3C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[26] PUZZLE: 4x4_13 (4x4)   Move #2: R4C2=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R2C2, R4C1, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[27] PUZZLE: 4x4_14 (4x4)   Move #1: R4C1=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R4C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[28] PUZZLE: 4x4_14 (4x4)   Move #2: R1C4=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R1C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[29] PUZZLE: 4x4_15 (4x4)   Move #1: R1C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C1, R3C1, R4C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[30] PUZZLE: 4x4_15 (4x4)   Move #2: R3C2=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C2, R3C3, R3C4, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[31] PUZZLE: 4x4_16 (4x4)   Move #1: R1C2=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R1C2, R1C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[32] PUZZLE: 4x4_16 (4x4)   Move #2: R2C4=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R2C1, R2C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[33] PUZZLE: 4x4_17 (4x4)   Move #1: R3C4=2   Attempt: 1
+TOTAL SCORE: 96.47 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.50  [15/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C2, R3C4, R4C4]
+  Digit F1             (30): 28.97  [P=0.933 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R3C3: [1, 2, 3, 4] -> [1, 3]
+
+================================================================================
+[34] PUZZLE: 4x4_17 (4x4)   Move #2: R1C2=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C2, R1C4, R2C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[35] PUZZLE: 4x4_18 (4x4)   Move #1: R4C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R2C1, R4C1, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[36] PUZZLE: 4x4_18 (4x4)   Move #2: R2C3=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C3, R2C1, R2C2, R2C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[37] PUZZLE: 4x4_19 (4x4)   Move #1: R2C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R2C3, R2C4, R3C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[38] PUZZLE: 4x4_19 (4x4)   Move #2: R2C4=1   Attempt: 1
+TOTAL SCORE: 96.83 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.50  [15/16 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R2C4]
+  Digit F1             (30): 29.33  [P=1.000 R=0.957; wrongly removed=1, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R2C3: [4] -> [3, 4]
+
+================================================================================
+[39] PUZZLE: 4x4_20 (4x4)   Move #1: R1C3=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C3, R1C4, R2C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[40] PUZZLE: 4x4_20 (4x4)   Move #2: R3C2=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [16/16 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R2C2, R3C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[41] PUZZLE: 6x6_1 (6x6)   Move #1: R5C6=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C6, R4C6, R5C5, R5C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[42] PUZZLE: 6x6_1 (6x6)   Move #2: R3C5=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C4, R3C5, R5C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[43] PUZZLE: 6x6_2 (6x6)   Move #1: R6C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C4, R4C4, R6C4, R6C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[44] PUZZLE: 6x6_2 (6x6)   Move #2: R4C5=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C4, R4C5, R4C6, R5C5, R6C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[45] PUZZLE: 6x6_3 (6x6)   Move #1: R6C5=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R5C5, R5C6, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[46] PUZZLE: 6x6_3 (6x6)   Move #2: R5C6=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C6, R5C4, R5C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[47] PUZZLE: 6x6_4 (6x6)   Move #1: R4C3=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C3, R4C1, R4C3, R5C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[48] PUZZLE: 6x6_4 (6x6)   Move #2: R4C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R3C6, R4C1, R4C3, R4C4, R4C6, R5C4, R6C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[49] PUZZLE: 6x6_5 (6x6)   Move #1: R2C2=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R1C2, R2C1, R2C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[50] PUZZLE: 6x6_5 (6x6)   Move #2: R5C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C4, R3C4, R5C1, R5C4, R5C5, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[51] PUZZLE: 6x6_6 (6x6)   Move #1: R6C5=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C5, R2C5, R4C5, R6C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[52] PUZZLE: 6x6_6 (6x6)   Move #2: R2C3=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C3, R2C1, R2C3, R2C4, R2C5, R2C6, R5C3, R6C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[53] PUZZLE: 6x6_7 (6x6)   Move #1: R6C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R6C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[54] PUZZLE: 6x6_7 (6x6)   Move #2: R5C2=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C2, R3C2, R5C1, R5C2, R5C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[55] PUZZLE: 6x6_8 (6x6)   Move #1: R3C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C1, R3C2, R6C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[56] PUZZLE: 6x6_8 (6x6)   Move #2: R6C1=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C1, R6C1, R6C2, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[57] PUZZLE: 6x6_9 (6x6)   Move #1: R6C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R5C1, R5C3, R6C1, R6C3, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[58] PUZZLE: 6x6_9 (6x6)   Move #2: R1C4=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R1C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[59] PUZZLE: 6x6_10 (6x6)   Move #1: R3C6=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C6, R3C4, R3C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[60] PUZZLE: 6x6_10 (6x6)   Move #2: R5C6=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C6, R5C2, R5C3, R5C5, R5C6, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[61] PUZZLE: 6x6_11 (6x6)   Move #1: R2C2=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R2C1, R2C2, R2C5, R5C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[62] PUZZLE: 6x6_11 (6x6)   Move #2: R6C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C1, R2C1, R5C1, R5C2, R6C1, R6C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[63] PUZZLE: 6x6_12 (6x6)   Move #1: R1C3=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R1C3, R5C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[64] PUZZLE: 6x6_12 (6x6)   Move #2: R6C6=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R2C6, R3C6, R5C6, R6C2, R6C4, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[65] PUZZLE: 6x6_13 (6x6)   Move #1: R5C6=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R4C6, R5C4, R5C5, R5C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[66] PUZZLE: 6x6_13 (6x6)   Move #2: R4C6=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R4C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[67] PUZZLE: 6x6_14 (6x6)   Move #1: R1C3=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R1C2, R1C3, R1C4, R2C1, R2C3, R6C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[68] PUZZLE: 6x6_14 (6x6)   Move #2: R4C4=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R4C4, R6C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[69] PUZZLE: 6x6_15 (6x6)   Move #1: R6C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R6C1, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[70] PUZZLE: 6x6_15 (6x6)   Move #2: R3C1=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C1, R3C1, R3C6, R4C1, R4C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[71] PUZZLE: 6x6_16 (6x6)   Move #1: R5C2=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C2, R4C2, R5C2, R6C1, R6C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[72] PUZZLE: 6x6_16 (6x6)   Move #2: R4C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C4, R2C4, R3C5, R4C1, R4C2, R4C3, R4C4, R4C6, R6C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[73] PUZZLE: 6x6_17 (6x6)   Move #1: R2C6=6   Attempt: 1
+TOTAL SCORE: 91.05 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 36.67  [33/36 cells exact]
+  Move impact accuracy (30): 25.00  [5/6 changed cells exact: R1C5, R2C1, R2C5, R2C6, R3C6, R4C6]
+  Digit F1             (30): 29.38  [P=1.000 R=0.960; wrongly removed=3, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C4: [1] -> [1, 3]
+    R4C5: [1, 5, 6] -> [1, 3, 5, 6]
+    R4C6: [5] -> [3, 5]
+
+================================================================================
+[74] PUZZLE: 6x6_17 (6x6)   Move #2: R1C5=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C5, R3C5, R4C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[75] PUZZLE: 6x6_18 (6x6)   Move #1: R1C6=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R1C3, R1C4, R1C6, R2C4, R2C6, R4C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[76] PUZZLE: 6x6_18 (6x6)   Move #2: R6C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R3C1, R4C1, R6C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[77] PUZZLE: 6x6_19 (6x6)   Move #1: R3C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R3C1, R3C3, R3C4, R3C5, R4C3, R5C3, R6C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[78] PUZZLE: 6x6_19 (6x6)   Move #2: R2C5=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C5, R1C6, R2C1, R2C3, R2C5, R2C6, R3C5, R4C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[79] PUZZLE: 6x6_20 (6x6)   Move #1: R3C3=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R2C3, R3C1, R3C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[80] PUZZLE: 6x6_20 (6x6)   Move #2: R2C5=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C4, R2C5, R2C6, R5C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[81] PUZZLE: 6x6_21 (6x6)   Move #1: R6C5=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C5, R6C4, R6C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[82] PUZZLE: 6x6_21 (6x6)   Move #2: R3C2=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C2, R3C1, R3C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[83] PUZZLE: 6x6_22 (6x6)   Move #1: R4C2=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C2, R3C1, R3C2, R3C3, R4C2, R4C3, R4C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[84] PUZZLE: 6x6_22 (6x6)   Move #2: R6C3=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C3, R2C3, R5C3, R6C3, R6C4, R6C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[85] PUZZLE: 6x6_23 (6x6)   Move #1: R5C6=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C6, R5C1, R5C6, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[86] PUZZLE: 6x6_23 (6x6)   Move #2: R6C5=2   Attempt: 1
+TOTAL SCORE: 90.66 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.78  [34/36 cells exact]
+  Move impact accuracy (30): 24.55  [9/11 changed cells exact: R1C5, R2C5, R3C5, R4C5, R5C6, R6C1, R6C2, R6C3, R6C4, R6C5, R6C6]
+  Digit F1             (30): 28.33  [P=0.971 R=0.919; wrongly removed=6, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R6C2: [6] -> [3, 4, 5]
+    R6C3: [4] -> [3, 5, 6]
+
+================================================================================
+[87] PUZZLE: 6x6_24 (6x6)   Move #1: R4C4=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C4, R2C4, R4C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[88] PUZZLE: 6x6_24 (6x6)   Move #2: R1C1=3   Attempt: 1
+TOTAL SCORE: 98.54 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 38.89  [35/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R1C2, R1C4, R1C5, R1C6, R2C1, R6C1]
+  Digit F1             (30): 29.65  [P=0.977 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C4: [1, 2, 3, 5, 6] -> [1, 3, 6]
+
+================================================================================
+[89] PUZZLE: 6x6_25 (6x6)   Move #1: R1C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R1C2, R1C6, R2C1, R2C2, R4C1, R6C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[90] PUZZLE: 6x6_25 (6x6)   Move #2: R4C5=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R3C6, R4C1, R4C2, R4C3, R4C5, R5C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[91] PUZZLE: 6x6_26 (6x6)   Move #1: R4C6=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C1, R4C2, R4C5, R4C6, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[92] PUZZLE: 6x6_26 (6x6)   Move #2: R5C6=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C6, R5C1, R5C4, R5C6, R6C4, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[93] PUZZLE: 6x6_27 (6x6)   Move #1: R6C6=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R3C6, R4C6, R5C4, R5C5, R5C6, R6C2, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[94] PUZZLE: 6x6_27 (6x6)   Move #2: R5C1=5   Attempt: 1
+TOTAL SCORE: 97.39 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.78  [34/36 cells exact]
+  Move impact accuracy (30): 30.00  [1/1 changed cells exact: R5C1]
+  Digit F1             (30): 29.61  [P=1.000 R=0.974; wrongly removed=2, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C1: [1, 4, 6] -> [1, 3, 4, 6]
+    R4C3: [1, 2, 6] -> [1, 2, 3, 6]
+
+================================================================================
+[95] PUZZLE: 6x6_28 (6x6)   Move #1: R5C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C4, R3C4, R5C1, R5C3, R5C4, R5C5, R5C6, R6C4, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[96] PUZZLE: 6x6_28 (6x6)   Move #2: R3C4=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C4, R3C4, R5C4, R6C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[97] PUZZLE: 6x6_29 (6x6)   Move #1: R6C3=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R4C3, R5C3, R6C1, R6C3, R6C4, R6C5, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[98] PUZZLE: 6x6_29 (6x6)   Move #2: R6C2=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C2, R3C2, R6C1, R6C2, R6C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[99] PUZZLE: 6x6_30 (6x6)   Move #1: R5C5=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R3C5, R5C1, R5C2, R5C5, R6C4, R6C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[100] PUZZLE: 6x6_30 (6x6)   Move #2: R4C2=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [36/36 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R4C2, R4C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[101] PUZZLE: nhk2212m_modified (9x9)   Move #1: R6C1=4   Attempt: 1
+TOTAL SCORE: 98.87 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R3C1, R4C1, R4C3, R6C1, R6C5, R6C6]
+  Digit F1             (30): 29.86  [P=0.991 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C6: [2, 4, 5, 6, 9] -> [4, 5, 6, 9]
+    R5C6: [1, 2, 5, 6] -> [1, 5, 6]
+
+================================================================================
+[102] PUZZLE: nhk2212m_modified (9x9)   Move #2: R9C9=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R8C8, R9C3, R9C8, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[103] PUZZLE: nhk2311h1_modified (9x9)   Move #1: R7C2=5   Attempt: 1
+TOTAL SCORE: 96.80 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.53  [76/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R2C2, R3C2, R5C2, R7C1, R7C2, R7C4, R7C6, R8C2, R8C3]
+  Digit F1             (30): 29.27  [P=0.976 R=0.976; wrongly removed=5, wrongly kept=5]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C8: [8] -> [2, 3, 7]
+    R1C9: [3, 5] -> [8]
+    R7C8: [2] -> [2, 8]
+    R7C9: [6, 8, 9] -> [6, 9]
+    R9C9: [4, 8, 9] -> [4, 9]
+
+================================================================================
+[104] PUZZLE: nhk2311h1_modified (9x9)   Move #2: R1C3=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C1, R1C3, R1C6, R2C1, R2C2, R2C3, R3C1, R3C2, R5C3, R8C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[105] PUZZLE: nhk2210e_modified (9x9)   Move #1: R3C4=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C5, R2C5, R3C3, R3C4, R3C5, R3C7, R4C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[106] PUZZLE: nhk2210e_modified (9x9)   Move #2: R5C4=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [12/12 changed cells exact: R3C4, R4C4, R4C5, R4C6, R5C4, R5C6, R5C7, R5C9, R6C5, R6C6, R7C4, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[107] PUZZLE: nhk2403h3_modified (9x9)   Move #1: R4C3=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [12/12 changed cells exact: R2C3, R3C3, R4C2, R4C3, R4C4, R4C7, R4C8, R5C1, R5C3, R6C1, R6C2, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[108] PUZZLE: nhk2403h3_modified (9x9)   Move #2: R8C9=2   Attempt: 1
+TOTAL SCORE: 96.10 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 26.67  [8/9 changed cells exact: R2C9, R5C9, R6C9, R7C7, R7C8, R8C4, R8C6, R8C8, R8C9]
+  Digit F1             (30): 29.93  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R7C8: [4, 6, 7, 8] -> [4, 6, 7]
+
+================================================================================
+[109] PUZZLE: nhk2204m_modified (9x9)   Move #1: R9C9=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R5C9, R6C9, R8C8, R9C5, R9C6, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[110] PUZZLE: nhk2204m_modified (9x9)   Move #2: R9C7=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [2/2 changed cells exact: R3C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[111] PUZZLE: nhk2206e_modified (9x9)   Move #1: R2C7=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R2C2, R2C7, R2C8, R3C8, R4C7, R5C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[112] PUZZLE: nhk2206e_modified (9x9)   Move #2: R1C1=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C1, R1C2, R9C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[113] PUZZLE: nhk2009h1_modified (9x9)   Move #1: R8C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C1, R2C1, R3C1, R6C1, R7C2, R7C3, R8C1, R8C2, R8C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[114] PUZZLE: nhk2009h1_modified (9x9)   Move #2: R6C1=9   Attempt: 1
+TOTAL SCORE: 98.87 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R5C3, R6C1, R6C8, R8C1, R9C1]
+  Digit F1             (30): 29.86  [P=0.991 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C9: [1, 6, 8] -> [6, 8]
+    R5C8: [1, 3, 5, 9] -> [3, 5, 9]
+
+================================================================================
+[115] PUZZLE: nhk2403h2_modified (9x9)   Move #1: R9C3=8   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C3, R2C3, R8C1, R8C3, R9C3, R9C7, R9C8]
+  Digit F1             (30): 29.94  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C9: [1, 4, 8] -> [4, 8]
+
+================================================================================
+[116] PUZZLE: nhk2403h2_modified (9x9)   Move #2: R4C2=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R3C2, R4C2, R4C3, R4C9, R6C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[117] PUZZLE: nhk2402m_modified (9x9)   Move #1: R5C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R3C3, R4C3, R5C3, R5C4, R5C6, R5C8, R5C9, R6C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[118] PUZZLE: nhk2402m_modified (9x9)   Move #2: R9C3=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R2C3, R4C3, R7C2, R7C3, R8C2, R8C3, R9C1, R9C2, R9C3, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[119] PUZZLE: nhk2012h2_modified (9x9)   Move #1: R2C9=2   Attempt: 1
+TOTAL SCORE: 84.28 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 32.59  [66/81 cells exact]
+  Move impact accuracy (30): 23.33  [7/9 changed cells exact: R1C7, R1C9, R2C2, R2C4, R2C9, R3C7, R3C9, R7C9, R9C9]
+  Digit F1             (30): 28.36  [P=0.941 R=0.950; wrongly removed=11, wrongly kept=13]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R2C5: [9] -> [3, 4, 5, 7]
+    R2C6: [8] -> [9]
+    R2C7: [3, 4, 6] -> [8]
+    R3C7: [3, 6, 8, 9] -> [3, 6, 9]
+    R3C8: [1, 6, 7, 8, 9] -> [1, 6, 7, 9]
+    R3C9: [1, 3, 6, 7, 8] -> [1, 3, 6, 7]
+    R5C5: [3, 5, 7] -> [3, 5, 7, 9]
+    R5C6: [2, 3, 5, 7, 9] -> [2, 3, 5, 7, 8]
+    R5C7: [3, 4, 5, 8, 9] -> [3, 4, 5, 9]
+    R6C6: [3, 5, 7, 9] -> [3, 5, 7]
+    R7C5: [5] -> [5, 9]
+    R8C6: [6] -> [6, 8]
+    R8C7: [4, 6, 8] -> [4, 6]
+    R9C5: [1, 3, 5] -> [1, 3, 5, 9]
+    R9C6: [3, 5, 6, 9] -> [3, 5, 6]
+
+================================================================================
+[120] PUZZLE: nhk2012h2_modified (9x9)   Move #2: R7C2=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C2, R2C2, R7C1, R7C2, R7C9, R9C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[121] PUZZLE: nhk2311h2_modified (9x9)   Move #1: R7C3=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R4C3, R5C3, R7C2, R7C3, R7C7, R7C8, R9C1, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[122] PUZZLE: nhk2311h2_modified (9x9)   Move #2: R3C7=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C7, R1C9, R2C9, R3C2, R3C3, R3C5, R3C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[123] PUZZLE: nhk2401h2_modified (9x9)   Move #1: R4C8=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C4, R4C6, R4C8, R5C7, R7C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[124] PUZZLE: nhk2401h2_modified (9x9)   Move #2: R3C1=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C1, R3C2, R4C1, R8C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[125] PUZZLE: nhk2208m_modified (9x9)   Move #1: R8C1=4   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R2C1, R7C2, R8C1, R8C2]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R9C3: [1, 3, 8] -> [1, 8]
+
+================================================================================
+[126] PUZZLE: nhk2208m_modified (9x9)   Move #2: R9C3=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R4C3, R6C3, R7C2, R7C3, R9C3, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[127] PUZZLE: nhk2401h3_modified (9x9)   Move #1: R4C9=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [12/12 changed cells exact: R4C1, R4C2, R4C3, R4C4, R4C6, R4C9, R5C8, R5C9, R6C8, R6C9, R8C9, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[128] PUZZLE: nhk2401h3_modified (9x9)   Move #2: R3C2=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C1, R1C2, R3C2, R3C3, R3C4, R3C5, R4C2, R5C2, R7C2, R8C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[129] PUZZLE: nhk2009h2_modified (9x9)   Move #1: R3C8=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C7, R3C8, R4C8, R7C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[130] PUZZLE: nhk2009h2_modified (9x9)   Move #2: R1C5=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C3, R1C5, R1C6, R1C8, R2C4, R2C6, R3C4, R3C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[131] PUZZLE: nhk2110h2_modified (9x9)   Move #1: R9C7=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R5C7, R6C7, R8C9, R9C2, R9C7, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[132] PUZZLE: nhk2110h2_modified (9x9)   Move #2: R9C4=5   Attempt: 1
+TOTAL SCORE: 99.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R4C4, R6C4, R7C6, R9C4, R9C6, R9C7]
+  Digit F1             (30): 29.92  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C3: [5, 7] -> [7]
+
+================================================================================
+[133] PUZZLE: nhk2109h2_modified (9x9)   Move #1: R2C7=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C7, R1C9, R2C4, R2C7, R2C8, R4C7, R5C7, R7C7, R8C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[134] PUZZLE: nhk2109h2_modified (9x9)   Move #2: R3C9=3   Attempt: 1
+TOTAL SCORE: 94.06 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 25.71  [6/7 changed cells exact: R1C7, R1C9, R3C5, R3C8, R3C9, R5C9, R8C9]
+  Digit F1             (30): 29.34  [P=0.980 R=0.976; wrongly removed=5, wrongly kept=4]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C7: [7] -> [1, 2, 5, 6]
+    R1C8: [1, 5, 6] -> [7]
+
+================================================================================
+[135] PUZZLE: nhk2209m_modified (9x9)   Move #1: R9C8=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C8, R7C7, R7C8, R8C7, R8C8, R9C3, R9C5, R9C6, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[136] PUZZLE: nhk2209m_modified (9x9)   Move #2: R6C2=5   Attempt: 1
+TOTAL SCORE: 99.29 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [13/13 changed cells exact: R2C2, R4C2, R4C3, R5C2, R5C3, R6C1, R6C2, R6C4, R6C5, R6C7, R6C8, R8C2, R9C2]
+  Digit F1             (30): 29.78  [P=0.986 R=1.000; wrongly removed=0, wrongly kept=3]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R3C1: [1, 4, 5, 6, 9] -> [1, 4]
+
+================================================================================
+[137] PUZZLE: nhk2211h3_modified (9x9)   Move #1: R9C4=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R4C4, R5C4, R8C6, R9C4, R9C8, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[138] PUZZLE: nhk2211h3_modified (9x9)   Move #2: R8C5=1   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R3C5, R8C2, R8C3, R8C5, R9C4, R9C5]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R8C9: [2, 4, 8, 9] -> [2, 4, 8]
+
+================================================================================
+[139] PUZZLE: nhk2403m_modified (9x9)   Move #1: R7C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C1, R7C1, R7C4, R7C6, R9C1, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[140] PUZZLE: nhk2403m_modified (9x9)   Move #2: R7C9=8   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R2C9, R3C9, R5C9, R6C9, R7C1, R7C7, R7C9, R9C7, R9C8, R9C9]
+  Digit F1             (30): 29.93  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C6: [2, 3, 4, 7, 9] -> [3, 4, 7, 9]
+
+================================================================================
+[141] PUZZLE: nhk2205m_modified (9x9)   Move #1: R5C8=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [13/13 changed cells exact: R1C8, R3C8, R4C7, R4C9, R5C2, R5C4, R5C6, R5C8, R5C9, R6C7, R6C8, R7C8, R8C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[142] PUZZLE: nhk2205m_modified (9x9)   Move #2: R7C8=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R3C8, R7C3, R7C8, R8C8, R8C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[143] PUZZLE: nhk2207e_modified (9x9)   Move #1: R4C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R4C1, R4C3, R4C6, R4C7, R5C1, R5C2, R6C2, R6C3, R7C1, R9C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[144] PUZZLE: nhk2207e_modified (9x9)   Move #2: R4C5=5   Attempt: 1
+TOTAL SCORE: 96.36 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 27.50  [11/12 changed cells exact: R2C5, R4C1, R4C3, R4C5, R4C6, R4C8, R5C4, R5C6, R6C4, R6C5, R6C6, R8C5]
+  Digit F1             (30): 29.85  [P=1.000 R=0.990; wrongly removed=2, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C3: [4] -> [2, 4]
+    R9C8: [5] -> [5, 9]
+
+================================================================================
+[145] PUZZLE: nhk2208h1_modified (9x9)   Move #1: R1C7=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R1C3, R1C4, R1C5, R1C6, R1C7, R3C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[146] PUZZLE: nhk2208h1_modified (9x9)   Move #2: R6C6=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [12/12 changed cells exact: R1C6, R4C4, R4C6, R5C4, R5C6, R6C1, R6C2, R6C5, R6C6, R6C9, R8C6, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[147] PUZZLE: nhk2301m_modified (9x9)   Move #1: R6C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R4C1, R5C3, R6C1, R6C3, R6C7, R6C8, R6C9, R7C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[148] PUZZLE: nhk2301m_modified (9x9)   Move #2: R8C8=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R4C8, R6C8, R7C9, R8C1, R8C2, R8C6, R8C8, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[149] PUZZLE: nhk2309h2_modified (9x9)   Move #1: R9C4=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R3C4, R7C4, R7C5, R8C5, R8C6, R9C1, R9C4, R9C6, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[150] PUZZLE: nhk2309h2_modified (9x9)   Move #2: R6C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R4C1, R5C3, R6C1, R6C3, R6C5, R6C7, R6C8, R6C9, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[151] PUZZLE: nhk2402h1_modified (9x9)   Move #1: R5C8=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R4C8, R5C1, R5C2, R5C7, R5C8, R8C8, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[152] PUZZLE: nhk2402h1_modified (9x9)   Move #2: R3C9=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R2C7, R2C9, R3C3, R3C9, R4C9, R5C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[153] PUZZLE: nhk1907h1_modified (9x9)   Move #1: R2C7=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C1, R2C3, R2C7, R3C9, R4C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[154] PUZZLE: nhk1907h1_modified (9x9)   Move #2: R1C9=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C4, R1C6, R1C9, R2C8, R5C9, R6C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[155] PUZZLE: nhk1902h-2_modified (9x9)   Move #1: R1C7=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C6, R1C7, R2C7, R2C8, R8C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[156] PUZZLE: nhk1902h-2_modified (9x9)   Move #2: R9C9=3   Attempt: 1
+TOTAL SCORE: 93.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 24.00  [4/5 changed cells exact: R5C9, R8C8, R9C4, R9C6, R9C9]
+  Digit F1             (30): 29.93  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R9C6: [4, 6, 7] -> [4, 6]
+
+================================================================================
+[157] PUZZLE: nhk2304e_modified (9x9)   Move #1: R5C5=2   Attempt: 1
+TOTAL SCORE: 95.14 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 25.71  [6/7 changed cells exact: R1C5, R2C5, R4C6, R5C5, R5C6, R5C7, R5C8]
+  Digit F1             (30): 29.92  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C6: [2, 3] -> [3]
+
+================================================================================
+[158] PUZZLE: nhk2304e_modified (9x9)   Move #2: R5C8=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R5C5, R5C6, R5C8, R6C9, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[159] PUZZLE: nhk2306m_modified (9x9)   Move #1: R6C9=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R5C7, R6C6, R6C9, R7C9, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[160] PUZZLE: nhk2306m_modified (9x9)   Move #2: R9C8=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R2C8, R3C8, R8C7, R8C8, R9C5, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[161] PUZZLE: nhk2310m_modified (9x9)   Move #1: R2C2=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C2, R2C2, R2C3, R2C4, R2C7, R3C3, R4C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[162] PUZZLE: nhk2310m_modified (9x9)   Move #2: R4C1=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R4C1, R4C2, R4C5, R4C6, R6C1, R6C2, R7C1, R8C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[163] PUZZLE: nhk2202m_modified (9x9)   Move #1: R9C3=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R2C3, R4C3, R5C3, R8C1, R9C1, R9C3, R9C5, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[164] PUZZLE: nhk2202m_modified (9x9)   Move #2: R4C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C3, R4C3, R4C5, R6C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[165] PUZZLE: nhk2107m_modified (9x9)   Move #1: R4C6=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C6, R2C6, R4C1, R4C2, R4C3, R4C4, R4C6, R5C4, R5C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[166] PUZZLE: nhk2107m_modified (9x9)   Move #2: R3C2=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C1, R1C2, R3C2, R3C4, R3C5, R7C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[167] PUZZLE: 170714_sd_easy_modified (9x9)   Move #1: R3C6=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C5, R3C6, R3C7, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[168] PUZZLE: 170714_sd_easy_modified (9x9)   Move #2: R3C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C6, R3C4, R3C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[169] PUZZLE: nhk2111m_modified (9x9)   Move #1: R4C3=8   Attempt: 1
+TOTAL SCORE: 99.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C3, R4C3, R5C1]
+  Digit F1             (30): 29.92  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R6C9: [1, 6, 7] -> [6, 7]
+
+================================================================================
+[170] PUZZLE: nhk2111m_modified (9x9)   Move #2: R6C6=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R5C5, R6C5, R6C6, R6C8, R6C9, R8C6, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[171] PUZZLE: nhk2309h1_modified (9x9)   Move #1: R4C7=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R1C7, R4C1, R4C3, R4C6, R4C7, R5C8, R5C9, R6C7, R6C9, R7C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[172] PUZZLE: nhk2309h1_modified (9x9)   Move #2: R8C4=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R6C4, R7C4, R7C5, R8C4, R8C7, R8C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[173] PUZZLE: nhk1907h2_modified (9x9)   Move #1: R3C8=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C8, R2C8, R3C1, R3C2, R3C5, R3C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[174] PUZZLE: nhk1907h2_modified (9x9)   Move #2: R6C6=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R6C2, R6C4, R6C6, R6C8, R6C9, R7C6, R8C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[175] PUZZLE: nhk1912e_modified (9x9)   Move #1: R4C2=6   Attempt: 1
+TOTAL SCORE: 88.52 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 36.54  [74/81 cells exact]
+  Move impact accuracy (30): 22.50  [3/4 changed cells exact: R4C2, R4C4, R4C5, R6C2]
+  Digit F1             (30): 29.48  [P=0.966 R=1.000; wrongly removed=0, wrongly kept=7]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R2C3: [1, 2, 3, 8] -> [1, 2, 8]
+    R3C2: [2, 3, 4, 8] -> [2, 4, 8]
+    R4C5: [1, 2, 3, 4] -> [1, 3, 4]
+    R5C5: [1, 2, 3, 6] -> [1, 3, 6]
+    R5C6: [1, 2, 3, 6, 8] -> [1, 3, 6, 8]
+    R8C6: [1, 2, 6, 8, 9] -> [1, 2, 6, 9]
+    R8C9: [4, 7, 8, 9] -> [4, 7, 8]
+
+================================================================================
+[176] PUZZLE: nhk1912e_modified (9x9)   Move #2: R2C3=1   Attempt: 1
+TOTAL SCORE: 85.02 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 35.06  [71/81 cells exact]
+  Move impact accuracy (30): 21.43  [5/7 changed cells exact: R1C2, R1C3, R2C3, R2C4, R2C5, R2C6, R9C3]
+  Digit F1             (30): 28.53  [P=0.953 R=0.949; wrongly removed=10, wrongly kept=9]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C6: [1, 4, 6, 9] -> [1, 6, 9]
+    R2C5: [2, 3] -> [2, 3, 4]
+    R2C6: [2, 3, 4] -> [2, 3]
+    R3C5: [2, 3, 7, 9] -> [2, 3, 4, 7, 9]
+    R3C6: [2, 3, 4, 9] -> [2, 3, 9]
+    R4C5: [1, 3, 6] -> [1, 3, 4, 6]
+    R6C5: [5, 6, 9] -> [4, 5, 6, 9]
+    R6C6: [4, 5, 6, 8, 9] -> [5, 6, 8, 9]
+    R7C5: [4] -> [2, 3, 5, 7, 9]
+    R7C6: [2, 3, 5, 9] -> [4]
+
+================================================================================
+[177] PUZZLE: nhk2110m_modified (9x9)   Move #1: R3C8=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R3C7, R3C8, R4C8, R7C8, R8C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[178] PUZZLE: nhk2110m_modified (9x9)   Move #2: R3C6=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C5, R2C6, R3C1, R3C5, R3C6, R3C8, R5C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[179] PUZZLE: nhk2106m_modified (9x9)   Move #1: R1C8=6   Attempt: 1
+TOTAL SCORE: 96.64 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.04  [75/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C1, R1C3, R1C8, R3C8]
+  Digit F1             (30): 29.61  [P=0.974 R=1.000; wrongly removed=0, wrongly kept=6]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R3C3: [3, 4, 6, 7] -> [3, 6, 7]
+    R5C5: [1, 2, 3, 5, 7, 8] -> [1, 3, 5, 7, 8]
+    R7C6: [1, 2, 4, 5, 8] -> [1, 2, 5, 8]
+    R7C9: [1, 2, 4, 5, 8] -> [1, 4, 5, 8]
+    R8C5: [1, 2, 3, 4, 5, 8] -> [1, 2, 3, 5, 8]
+    R9C9: [1, 3, 8] -> [1, 8]
+
+================================================================================
+[180] PUZZLE: nhk2106m_modified (9x9)   Move #2: R6C2=7   Attempt: 1
+TOTAL SCORE: 67.84 / 100   (ok; parsed via: lenient)
+================================================================================
+  Cell accuracy        (40): 22.72  [46/81 cells exact]
+  Move impact accuracy (30): 22.50  [9/12 changed cells exact: R3C2, R4C1, R5C2, R5C3, R6C1, R6C2, R6C3, R6C4, R6C5, R6C7, R6C8, R7C2]
+  Digit F1             (30): 22.63  [P=0.957 R=0.622; wrongly removed=82, wrongly kept=6]
+  Format check (0-10, not scored): 5.00  [missing cells=28, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C8: [2, 6, 9] -> [2, 6, 8, 9]
+    R2C7: [3, 4, 8, 9] -> [3, 4, 9]
+    R2C8: [4, 9] -> [4, 8, 9]
+    R4C7: [4, 7] -> [8]
+    R4C8: [8] -> [1, 4, 7]
+    R6C7: [3, 4, 5] -> [3, 4]
+    R6C8: [1, 2, 4, 5, 7] -> [1, 2, 4, 5]
+    R6C9: None -> [9]
+    R7C1: None -> [9]
+    R7C2: None -> [1, 2, 8]
+    R7C3: None -> [1, 4, 7, 8]
+    R7C4: None -> [5, 8]
+    R7C5: None -> [6]
+    R7C6: None -> [1, 2, 5, 8]
+    R7C7: None -> [4, 7]
+    R7C8: None -> [3]
+    R7C9: None -> [1, 4, 5, 8]
+    R8C1: None -> [1, 2, 3]
+    R8C2: None -> [1, 2, 8]
+    R8C3: None -> [1, 3, 4, 8]
+    R8C4: None -> [3, 5, 8, 9]
+    R8C5: None -> [1, 2, 3, 5, 8]
+    R8C6: None -> [7]
+    R8C7: None -> [4, 9]
+    R8C8: None -> [1, 4, 5, 8, 9]
+    R8C9: None -> [6]
+    R9C1: None -> [1, 3, 6, 7]
+    R9C2: None -> [5]
+    R9C3: None -> [1, 3, 6, 7, 8]
+    R9C4: None -> [4]
+    R9C5: None -> [1, 3, 8]
+    R9C6: None -> [1, 3, 8, 9]
+    R9C7: None -> [2]
+    R9C8: None -> [1, 7, 8, 9]
+    R9C9: None -> [1, 8]
+
+================================================================================
+[181] PUZZLE: nhk2212h3_modified (9x9)   Move #1: R7C1=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R4C1, R6C1, R7C1, R7C5, R7C6, R7C8, R7C9, R9C1, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[182] PUZZLE: nhk2212h3_modified (9x9)   Move #2: R3C2=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R3C1, R3C2, R3C7, R6C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[183] PUZZLE: nhk2203m_modified (9x9)   Move #1: R1C8=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C8, R2C8, R2C9, R8C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[184] PUZZLE: nhk2203m_modified (9x9)   Move #2: R2C2=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R2C2, R2C8, R2C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[185] PUZZLE: nhk2311m_modified (9x9)   Move #1: R4C5=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R4C1, R4C2, R4C5, R4C7, R4C8, R4C9, R5C4, R5C5, R6C4, R8C5, R9C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[186] PUZZLE: nhk2311m_modified (9x9)   Move #2: R8C1=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R4C1, R6C1, R7C3, R8C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[187] PUZZLE: nhk2307m_modified (9x9)   Move #1: R1C1=7   Attempt: 1
+TOTAL SCORE: 99.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R1C7, R2C3, R5C1, R6C1]
+  Digit F1             (30): 29.93  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R7C8: [1, 2, 3, 5, 7] -> [1, 2, 3, 7]
+
+================================================================================
+[188] PUZZLE: nhk2307m_modified (9x9)   Move #2: R5C8=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R3C8, R4C8, R5C2, R5C8, R5C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[189] PUZZLE: nhk2209h2_modified (9x9)   Move #1: R4C3=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C3, R4C1, R4C3, R4C8, R4C9, R6C2, R6C3, R8C3, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[190] PUZZLE: nhk2209h2_modified (9x9)   Move #2: R4C9=6   Attempt: 1
+TOTAL SCORE: 99.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R3C9, R4C1, R4C3, R4C5, R4C8, R4C9, R5C8, R6C9]
+  Digit F1             (30): 29.93  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C7: [1, 3, 9] -> [1, 9]
+
+================================================================================
+[191] PUZZLE: nhk2104h2_modified (9x9)   Move #1: R6C4=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R5C6, R6C4, R6C6, R6C8, R6C9, R8C4, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[192] PUZZLE: nhk2104h2_modified (9x9)   Move #2: R8C8=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C8, R4C8, R7C8, R7C9, R8C2, R8C7, R8C8, R9C7, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[193] PUZZLE: nhk2109m_modified (9x9)   Move #1: R2C5=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C6, R2C5, R2C6, R2C7, R2C8, R3C5, R4C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[194] PUZZLE: nhk2109m_modified (9x9)   Move #2: R2C7=9   Attempt: 1
+TOTAL SCORE: 98.30 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 38.52  [78/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R2C4, R2C5, R2C6, R2C7, R2C8, R2C9, R3C7, R3C9, R6C7, R8C7]
+  Digit F1             (30): 29.78  [P=0.995 R=0.990; wrongly removed=2, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C8: [1, 3, 4, 8] -> [1, 3, 4, 7, 8]
+    R6C8: [1, 9] -> [1, 7, 9]
+    R9C5: [3, 7, 9] -> [7, 9]
+
+================================================================================
+[195] PUZZLE: nhk2301h3_modified (9x9)   Move #1: R6C9=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R6C8, R6C9, R7C9, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[196] PUZZLE: nhk2301h3_modified (9x9)   Move #2: R4C1=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R2C1, R4C1, R4C2, R4C7, R5C1, R6C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[197] PUZZLE: nhk2002h1_modified (9x9)   Move #1: R9C3=2   Attempt: 1
+TOTAL SCORE: 46.09 / 100   (ok; parsed via: python)
+================================================================================
+  Cell accuracy        (40): 24.20  [49/81 cells exact]
+  Move impact accuracy (30): 0.00  [0/6 changed cells exact: R7C3, R8C3, R9C3, R9C4, R9C7, R9C9]
+  Digit F1             (30): 21.90  [P=1.000 R=0.575; wrongly removed=94, wrongly kept=0]
+  Format check (0-10, not scored): 5.00  [missing cells=31, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R6C5: [] -> [2, 3, 6]
+    R6C6: None -> [1, 6]
+    R6C7: None -> [2, 3, 6, 8]
+    R6C8: None -> [4]
+    R6C9: None -> [7]
+    R7C1: None -> [1, 4, 5]
+    R7C2: None -> [4, 5, 6]
+    R7C3: None -> [1, 4, 5, 6]
+    R7C4: None -> [2, 4, 6, 7, 8]
+    R7C5: None -> [2, 5, 6, 7]
+    R7C6: None -> [3]
+    R7C7: None -> [2, 4, 7, 8]
+    R7C8: None -> [1, 5, 7, 8]
+    R7C9: None -> [9]
+    R8C1: None -> [1, 3, 4, 5, 9]
+    R8C2: None -> [8]
+    R8C3: None -> [1, 4, 5]
+    R8C4: None -> [2, 4, 7]
+    R8C5: None -> [2, 5, 7, 9]
+    R8C6: None -> [4, 5, 7, 9]
+    R8C7: None -> [2, 3, 4, 7]
+    R8C8: None -> [6]
+    R8C9: None -> [2, 3, 4, 5]
+    R9C1: None -> [7]
+    R9C2: None -> [3, 4, 5, 6, 9]
+    R9C3: None -> [2]
+    R9C4: None -> [4, 6, 8]
+    R9C5: None -> [1]
+    R9C6: None -> [4, 5, 6, 9]
+    R9C7: None -> [3, 4, 8]
+    R9C8: None -> [3, 5, 8]
+    R9C9: None -> [3, 4, 5, 8]
+
+================================================================================
+[198] PUZZLE: nhk2002h1_modified (9x9)   Move #2: R4C9=3   Attempt: 1
+TOTAL SCORE: 93.31 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 38.52  [78/81 cells exact]
+  Move impact accuracy (30): 25.00  [10/12 changed cells exact: R2C9, R3C9, R4C4, R4C5, R4C7, R4C8, R4C9, R5C8, R5C9, R6C7, R8C9, R9C9]
+  Digit F1             (30): 29.79  [P=0.986 R=1.000; wrongly removed=0, wrongly kept=3]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R3C3: [1, 4, 7, 8] -> [4, 7, 8]
+    R4C4: [2, 6, 7] -> [6, 7]
+    R4C5: [2, 6, 7, 9] -> [6, 7, 9]
+
+================================================================================
+[199] PUZZLE: nhk1908m_modified (9x9)   Move #1: R4C9=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R2C9, R3C9, R4C4, R4C6, R4C7, R4C8, R4C9, R5C7, R5C9, R7C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[200] PUZZLE: nhk1908m_modified (9x9)   Move #2: R7C4=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R6C4, R7C1, R7C4, R7C6, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[201] PUZZLE: nhk2303h1_modified (9x9)   Move #1: R3C6=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C6, R2C6, R3C1, R3C2, R3C6, R3C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[202] PUZZLE: nhk2303h1_modified (9x9)   Move #2: R9C5=2   Attempt: 1
+TOTAL SCORE: 99.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C5, R2C5, R3C5, R6C5, R7C4, R7C6, R9C5, R9C8]
+  Digit F1             (30): 29.92  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R9C9: [3, 7, 8] -> [3, 7]
+
+================================================================================
+[203] PUZZLE: nhk1909h_modified (9x9)   Move #1: R2C1=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C2, R2C1, R2C2, R2C4, R2C5, R5C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[204] PUZZLE: nhk1909h_modified (9x9)   Move #2: R7C8=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C8, R3C8, R7C8, R7C9, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[205] PUZZLE: nhk2308m_modified (9x9)   Move #1: R9C6=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C6, R7C6, R9C6, R9C7, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[206] PUZZLE: nhk2308m_modified (9x9)   Move #2: R4C1=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R3C1, R4C1, R4C2, R6C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[207] PUZZLE: nhk2106h1_modified (9x9)   Move #1: R9C1=7   Attempt: 1
+TOTAL SCORE: 90.83 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 36.05  [73/81 cells exact]
+  Move impact accuracy (30): 25.71  [6/7 changed cells exact: R6C1, R8C1, R8C2, R9C1, R9C6, R9C7, R9C9]
+  Digit F1             (30): 29.07  [P=0.962 R=0.976; wrongly removed=5, wrongly kept=8]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C8: [1] -> [3, 5]
+    R1C9: [3, 4, 6] -> [1]
+    R4C8: [2, 8] -> [1, 2, 8]
+    R4C9: [1, 6, 8] -> [6, 8]
+    R5C9: [1, 7, 8, 9] -> [7, 8, 9]
+    R8C8: [5, 8] -> [1, 5, 8]
+    R8C9: [1, 7, 8] -> [7, 8]
+    R9C9: [1, 3, 9] -> [3, 9]
+
+================================================================================
+[208] PUZZLE: nhk2106h1_modified (9x9)   Move #2: R7C3=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R5C3, R7C3, R7C8, R9C1, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[209] PUZZLE: nhk2205h1_modified (9x9)   Move #1: R9C9=1   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R8C9, R9C2, R9C3, R9C6, R9C9]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R8C3: [1, 3, 4, 5, 9] -> [1, 3, 5, 9]
+
+================================================================================
+[210] PUZZLE: nhk2205h1_modified (9x9)   Move #2: R8C3=9   Attempt: 1
+TOTAL SCORE: 99.23 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R5C3, R6C3, R7C2, R8C2, R8C3, R8C4, R8C5, R8C8, R8C9, R9C2, R9C3]
+  Digit F1             (30): 29.72  [P=0.995 R=0.986; wrongly removed=3, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C1: [4] -> [3, 6, 8]
+
+================================================================================
+[211] PUZZLE: nhk2105m_modified (9x9)   Move #1: R1C7=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C7, R1C9, R4C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[212] PUZZLE: nhk2105m_modified (9x9)   Move #2: R7C9=2   Attempt: 1
+TOTAL SCORE: 94.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 25.00  [5/6 changed cells exact: R5C9, R7C2, R7C3, R7C7, R7C9, R9C7]
+  Digit F1             (30): 29.93  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C9: [1, 3, 7, 9] -> [1, 3, 9]
+
+================================================================================
+[213] PUZZLE: nhk2202e_modified (9x9)   Move #1: R1C2=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C2, R1C4, R1C5, R1C6, R1C7, R1C8, R3C2, R3C3, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[214] PUZZLE: nhk2202e_modified (9x9)   Move #2: R4C8=9   Attempt: 1
+TOTAL SCORE: 91.70 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.53  [76/81 cells exact]
+  Move impact accuracy (30): 24.55  [9/11 changed cells exact: R1C8, R3C8, R4C5, R4C6, R4C7, R4C8, R6C7, R6C8, R7C8, R8C8, R9C8]
+  Digit F1             (30): 29.63  [P=0.995 R=0.980; wrongly removed=4, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C8: [2, 4, 5, 7] -> [4, 5, 7]
+    R5C7: [7, 8] -> [6, 7, 8]
+    R6C7: [1, 7] -> [1, 6, 7]
+    R7C7: [1, 5, 7, 9] -> [1, 5, 6, 7, 9]
+    R8C7: [4, 7, 8, 9] -> [4, 6, 7, 8, 9]
+
+================================================================================
+[215] PUZZLE: nhk1905h_modified (9x9)   Move #1: R8C2=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R3C2, R7C1, R7C2, R8C2, R8C4, R8C5, R9C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[216] PUZZLE: nhk1905h_modified (9x9)   Move #2: R1C1=5   Attempt: 1
+TOTAL SCORE: 98.88 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C1, R7C1, R9C1]
+  Digit F1             (30): 29.87  [P=0.991 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R7C7: [1, 4, 5, 6, 7] -> [4, 5, 6, 7]
+    R7C9: [1, 3, 4, 6, 7] -> [3, 4, 6, 7]
+
+================================================================================
+[217] PUZZLE: nhk2312m_modified (9x9)   Move #1: R1C7=1   Attempt: 1
+TOTAL SCORE: 98.86 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R1C7, R1C9, R2C7, R2C8, R4C7, R7C7]
+  Digit F1             (30): 29.85  [P=0.990 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C8: [1, 6, 8, 9] -> [6, 8, 9]
+    R5C9: [1, 3, 5, 8] -> [3, 5, 8]
+
+================================================================================
+[218] PUZZLE: nhk2312m_modified (9x9)   Move #2: R3C6=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R2C5, R2C6, R3C3, R3C4, R3C6, R4C6, R5C6, R7C6, R8C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[219] PUZZLE: nhk2310e_modified (9x9)   Move #1: R6C8=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C8, R2C8, R5C8, R5C9, R6C2, R6C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[220] PUZZLE: nhk2310e_modified (9x9)   Move #2: R7C4=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R1C4, R3C4, R4C4, R7C4, R7C6, R7C9, R8C4, R8C5, R9C4, R9C5, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[221] PUZZLE: nhk2304m_modified (9x9)   Move #1: R9C4=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R4C4, R5C4, R7C4, R7C5, R9C4, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[222] PUZZLE: nhk2304m_modified (9x9)   Move #2: R4C4=6   Attempt: 1
+TOTAL SCORE: 98.88 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R4C1, R4C3, R4C4, R4C6, R7C4, R9C4]
+  Digit F1             (30): 29.86  [P=0.991 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C7: [1, 4, 7, 8] -> [1, 4, 7]
+    R5C9: [1, 5, 7, 8, 9] -> [1, 5, 7, 9]
+
+================================================================================
+[223] PUZZLE: nhk2006h3_modified (9x9)   Move #1: R8C5=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C5, R5C5, R8C1, R8C5, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[224] PUZZLE: nhk2006h3_modified (9x9)   Move #2: R2C5=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C6, R2C5, R2C9, R4C5, R5C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[225] PUZZLE: nhk2305m_modified (9x9)   Move #1: R3C8=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C8, R3C6, R3C8, R3C9, R7C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[226] PUZZLE: nhk2305m_modified (9x9)   Move #2: R4C3=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C3, R4C3, R4C4, R5C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[227] PUZZLE: nhk2307h3_modified (9x9)   Move #1: R4C2=2   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R4C1, R4C2, R4C8, R4C9, R5C2, R8C2, R9C2]
+  Digit F1             (30): 29.94  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R7C9: [1, 2, 3, 9] -> [2, 3, 9]
+
+================================================================================
+[228] PUZZLE: nhk2307h3_modified (9x9)   Move #2: R6C1=7   Attempt: 1
+TOTAL SCORE: 96.60 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.04  [75/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C1, R2C1, R3C1, R6C1, R6C3, R7C1, R8C1]
+  Digit F1             (30): 29.56  [P=0.971 R=1.000; wrongly removed=0, wrongly kept=7]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R2C9: [3, 4, 6, 9] -> [3, 4, 9]
+    R5C9: [2, 3, 4, 6, 8] -> [2, 4, 6, 8]
+    R6C8: [1, 3, 4, 8] -> [1, 4, 8]
+    R7C9: [2, 3, 4, 6, 9] -> [2, 3, 9]
+    R8C5: [1, 4, 7, 8] -> [1, 4, 7]
+    R9C6: [1, 3, 5, 9] -> [1, 3, 9]
+
+================================================================================
+[229] PUZZLE: nhk1910h1_modified (9x9)   Move #1: R9C2=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C2, R2C2, R3C2, R7C1, R9C2, R9C7, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[230] PUZZLE: nhk1910h1_modified (9x9)   Move #2: R9C8=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C8, R9C8, R9C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[231] PUZZLE: nhk2203e_modified (9x9)   Move #1: R5C8=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R4C9, R5C1, R5C2, R5C3, R5C5, R5C8, R6C9, R7C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[232] PUZZLE: nhk2203e_modified (9x9)   Move #2: R9C5=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C5, R9C3, R9C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[233] PUZZLE: nhk1912h2_modified (9x9)   Move #1: R4C2=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C1, R4C2, R4C6, R5C2, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[234] PUZZLE: nhk1912h2_modified (9x9)   Move #2: R8C1=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C1, R8C1, R8C9, R9C1, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[235] PUZZLE: nhk170929sd_modified (9x9)   Move #1: R4C5=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C5, R4C6, R6C4, R6C5, R8C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[236] PUZZLE: nhk170929sd_modified (9x9)   Move #2: R3C8=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C8, R7C8, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[237] PUZZLE: nhk2307h2_modified (9x9)   Move #1: R8C4=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C4, R2C4, R7C4, R7C6, R8C4, R8C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[238] PUZZLE: nhk2307h2_modified (9x9)   Move #2: R4C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R4C1, R4C6, R4C8, R5C2, R5C3, R6C1, R6C2, R7C1, R8C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[239] PUZZLE: nhk2112m_modified (9x9)   Move #1: R2C4=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C4, R1C6, R2C1, R2C2, R2C4, R2C6, R4C4, R6C4, R8C4, R9C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[240] PUZZLE: nhk2112m_modified (9x9)   Move #2: R4C4=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R1C4, R4C4, R4C6, R4C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[241] PUZZLE: nhk2309m_modified (9x9)   Move #1: R9C7=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C7, R7C8, R9C2, R9C3, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[242] PUZZLE: nhk2309m_modified (9x9)   Move #2: R3C9=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R3C4, R3C6, R3C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[243] PUZZLE: nhk2102h1_modified (9x9)   Move #1: R5C1=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R5C1, R5C2, R5C7, R6C2, R6C3, R7C1, R8C1, R9C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[244] PUZZLE: nhk2102h1_modified (9x9)   Move #2: R5C6=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C6, R4C4, R5C6, R5C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[245] PUZZLE: nhk1908h_modified (9x9)   Move #1: R2C2=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C2, R2C3, R7C2, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[246] PUZZLE: nhk1908h_modified (9x9)   Move #2: R2C3=7   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C3, R2C5, R2C6, R2C7, R3C3]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R8C9: [1, 4, 5, 6] -> [4, 5, 6]
+
+================================================================================
+[247] PUZZLE: nhk2201h2_modified (9x9)   Move #1: R5C4=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R3C4, R4C6, R5C1, R5C2, R5C3, R5C4, R5C7, R5C9, R6C4, R6C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[248] PUZZLE: nhk2201h2_modified (9x9)   Move #2: R5C7=9   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R1C7, R2C7, R5C7]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R9C6: [2, 3, 4, 8] -> [2, 3, 4]
+
+================================================================================
+[249] PUZZLE: nhk2108m_modified (9x9)   Move #1: R8C2=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [16/16 changed cells exact: R1C2, R3C2, R4C2, R5C2, R7C1, R7C2, R8C1, R8C2, R8C3, R8C4, R8C6, R8C7, R8C8, R9C1, R9C2, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[250] PUZZLE: nhk2108m_modified (9x9)   Move #2: R6C3=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [13/13 changed cells exact: R1C3, R2C3, R4C2, R4C3, R5C1, R5C2, R5C3, R6C1, R6C3, R6C4, R6C7, R8C3, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[251] PUZZLE: nhk2305h3_modified (9x9)   Move #1: R4C7=1   Attempt: 1
+TOTAL SCORE: 91.02 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 22.50  [6/8 changed cells exact: R4C1, R4C2, R4C3, R4C6, R4C7, R5C7, R6C8, R9C7]
+  Digit F1             (30): 29.50  [P=0.977 R=0.991; wrongly removed=2, wrongly kept=5]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C7: [1, 2, 3, 5, 6] -> [2, 4, 9]
+    R9C7: [3, 4, 8, 9] -> [4, 8, 9]
+
+================================================================================
+[252] PUZZLE: nhk2305h3_modified (9x9)   Move #2: R7C9=3   Attempt: 1
+TOTAL SCORE: 96.62 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.04  [75/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R7C1, R7C3, R7C4, R7C6, R7C9, R9C9]
+  Digit F1             (30): 29.58  [P=0.973 R=1.000; wrongly removed=0, wrongly kept=6]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R2C3: [1, 4, 5, 8] -> [1, 4, 5]
+    R2C5: [1, 2, 4, 5, 6] -> [1, 4, 5, 6]
+    R2C9: [2, 4, 6, 8] -> [2, 6, 8]
+    R6C9: [2, 6, 8] -> [2, 6]
+    R8C8: [6, 7, 9] -> [7, 9]
+    R9C3: [1, 3, 4, 8] -> [1, 3, 8]
+
+================================================================================
+[253] PUZZLE: nhk2204e_modified (9x9)   Move #1: R6C1=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R3C1, R4C1, R4C3, R5C3, R6C1, R6C4, R6C5, R6C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[254] PUZZLE: nhk2204e_modified (9x9)   Move #2: R4C9=6   Attempt: 1
+TOTAL SCORE: 98.86 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R1C9, R2C9, R4C1, R4C3, R4C5, R4C6, R4C7, R4C8, R4C9, R5C7, R6C7]
+  Digit F1             (30): 29.85  [P=0.990 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R7C1: [2, 6] -> [2]
+    R9C3: [1, 3, 4, 6, 7] -> [1, 3, 4, 7]
+
+================================================================================
+[255] PUZZLE: nhk2206m_modified (9x9)   Move #1: R3C8=3   Attempt: 1
+TOTAL SCORE: 92.92 / 100   (ok; parsed via: python)
+================================================================================
+  Cell accuracy        (40): 34.57  [70/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C9, R3C3, R3C8, R4C8]
+  Digit F1             (30): 28.35  [P=0.957 R=0.934; wrongly removed=14, wrongly kept=9]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C4: [3] -> [1, 2, 4, 8, 9]
+    R1C5: [7] -> [3]
+    R1C6: [4, 5, 8] -> [7]
+    R4C4: [4, 7, 9] -> [3, 4, 7, 9]
+    R4C6: [3, 4, 5, 7] -> [3, 4, 5]
+    R5C5: [5, 8] -> [5, 7, 8]
+    R6C5: [3, 5, 8, 9] -> [5, 8, 9]
+    R7C3: [] -> [2, 6, 8]
+    R8C5: [2, 3, 8] -> [2, 7, 8]
+    R9C4: [2, 8] -> [2, 3, 8]
+    R9C5: [2, 3, 8] -> [2, 8]
+
+================================================================================
+[256] PUZZLE: nhk2206m_modified (9x9)   Move #2: R6C7=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C7, R2C7, R5C8, R5C9, R6C7, R6C9, R8C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[257] PUZZLE: nhk1903h_modified (9x9)   Move #1: R2C6=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C4, R2C2, R2C4, R2C6, R2C7, R2C8, R3C4, R3C6, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[258] PUZZLE: nhk1903h_modified (9x9)   Move #2: R8C1=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C1, R8C1, R8C4, R9C1, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[259] PUZZLE: nhk2302m_modified (9x9)   Move #1: R6C7=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R5C7, R5C8, R6C4, R6C7, R9C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[260] PUZZLE: nhk2302m_modified (9x9)   Move #2: R8C5=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R5C5, R7C5, R8C3, R8C4, R8C5, R8C8, R9C4, R9C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[261] PUZZLE: nhk2302h3_modified (9x9)   Move #1: R5C2=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C2, R3C2, R4C3, R5C2, R5C3, R5C4, R5C5, R5C9, R6C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[262] PUZZLE: nhk2302h3_modified (9x9)   Move #2: R9C1=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C1, R2C1, R7C3, R9C1, R9C4, R9C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[263] PUZZLE: nhk2210m_modified (9x9)   Move #1: R6C8=8   Attempt: 1
+TOTAL SCORE: 87.62 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 37.04  [75/81 cells exact]
+  Move impact accuracy (30): 21.00  [7/10 changed cells exact: R2C8, R4C8, R4C9, R5C8, R5C9, R6C1, R6C2, R6C4, R6C6, R6C8]
+  Digit F1             (30): 29.58  [P=0.973 R=1.000; wrongly removed=0, wrongly kept=6]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R2C8: [2, 4, 5, 7] -> [4, 5, 7]
+    R5C5: [1, 2, 6, 8] -> [2, 6, 8]
+    R5C8: [2, 4, 7] -> [2, 4]
+    R6C6: [1, 3, 5] -> [3, 5]
+    R9C3: [1, 2, 3, 7] -> [1, 2, 3]
+    R9C5: [1, 2, 8, 9] -> [1, 8, 9]
+
+================================================================================
+[264] PUZZLE: nhk2210m_modified (9x9)   Move #2: R2C5=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C2, R2C3, R2C5, R3C4, R5C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[265] PUZZLE: nhk2206h1_modified (9x9)   Move #1: R7C7=1   Attempt: 1
+TOTAL SCORE: 98.87 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.01  [79/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C7, R3C7, R7C2, R7C3, R7C6, R7C7, R7C9, R8C7, R8C9, R9C7]
+  Digit F1             (30): 29.86  [P=0.991 R=1.000; wrongly removed=0, wrongly kept=2]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R4C7: [2, 3, 4, 5, 6, 9] -> [3, 4, 5, 6, 9]
+    R5C9: [2, 4, 5] -> [4, 5]
+
+================================================================================
+[266] PUZZLE: nhk2206h1_modified (9x9)   Move #2: R1C8=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C5, R1C7, R1C8, R2C7, R2C9, R3C7, R3C8, R3C9, R4C8, R8C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[267] PUZZLE: nhk2208e_modified (9x9)   Move #1: R6C1=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R5C1, R5C2, R6C1, R6C4, R7C1, R9C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[268] PUZZLE: nhk2208e_modified (9x9)   Move #2: R8C3=1   Attempt: 1
+TOTAL SCORE: 99.43 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R3C3, R8C3, R8C4, R8C6, R9C3]
+  Digit F1             (30): 29.92  [P=0.995 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R5C8: [1, 4, 7] -> [1, 7]
+
+================================================================================
+[269] PUZZLE: nhk2107h1_modified (9x9)   Move #1: R5C6=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R2C6, R3C6, R5C5, R5C6, R5C7, R6C4, R6C5, R8C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[270] PUZZLE: nhk2107h1_modified (9x9)   Move #2: R7C5=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R1C5, R3C5, R7C3, R7C5, R9C4, R9C5]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[271] PUZZLE: nhk1911h2_modified (9x9)   Move #1: R2C2=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R2C1, R2C2, R2C3, R2C9, R3C2, R3C3, R5C2, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[272] PUZZLE: nhk1911h2_modified (9x9)   Move #2: R1C3=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C3, R1C5, R1C6, R2C2, R2C3, R7C3, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[273] PUZZLE: nhk2209e_modified (9x9)   Move #1: R6C8=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R4C9, R6C3, R6C8, R6C9, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[274] PUZZLE: nhk2209e_modified (9x9)   Move #2: R7C3=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R6C3, R7C3, R7C7, R7C8, R7C9, R8C2, R8C3, R9C2, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[275] PUZZLE: nhk2304h2_modified (9x9)   Move #1: R7C8=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R7C3, R7C5, R7C6, R7C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[276] PUZZLE: nhk2304h2_modified (9x9)   Move #2: R3C9=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R2C7, R2C9, R3C9, R5C9, R6C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[277] PUZZLE: nhk2211m_modified (9x9)   Move #1: R1C1=8   Attempt: 1
+TOTAL SCORE: 95.52 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 36.05  [73/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C1, R1C8, R2C1, R2C2, R4C1]
+  Digit F1             (30): 29.47  [P=0.965 R=1.000; wrongly removed=0, wrongly kept=8]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R3C3: [2, 5, 6, 7] -> [2, 5, 7]
+    R5C3: [2, 5, 7] -> [5, 7]
+    R5C6: [1, 2, 5, 7] -> [1, 2, 7]
+    R5C9: [1, 3, 5, 8] -> [1, 3, 5]
+    R6C6: [2, 4, 7, 9] -> [2, 4, 7]
+    R6C9: [3, 4, 6] -> [3, 6]
+    R9C5: [1, 2, 3, 4, 9] -> [1, 3, 4, 9]
+    R9C6: [1, 2, 4, 5, 9] -> [1, 4, 5, 9]
+
+================================================================================
+[278] PUZZLE: nhk2211m_modified (9x9)   Move #2: R2C9=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R1C8, R2C1, R2C2, R2C8, R2C9, R7C9, R8C9]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[279] PUZZLE: nhk2103h2_modified (9x9)   Move #1: R3C4=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C5, R2C4, R3C1, R3C3, R3C4, R3C5, R3C8, R3C9, R4C4, R5C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[280] PUZZLE: nhk2103h2_modified (9x9)   Move #2: R5C3=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [5/5 changed cells exact: R1C3, R5C2, R5C3, R7C3, R8C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[281] PUZZLE: nhk2303m_modified (9x9)   Move #1: R5C6=4   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R4C5, R4C6, R5C3, R5C4, R5C5, R5C6, R5C9, R6C4, R6C6, R8C6, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[282] PUZZLE: nhk2303m_modified (9x9)   Move #2: R8C1=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [11/11 changed cells exact: R2C1, R7C1, R7C3, R8C1, R8C2, R8C3, R8C6, R8C7, R8C8, R9C1, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[283] PUZZLE: nhk2202h2_modified (9x9)   Move #1: R3C8=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C7, R2C7, R2C8, R3C2, R3C6, R3C7, R3C8, R8C8, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[284] PUZZLE: nhk2202h2_modified (9x9)   Move #2: R2C6=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C5, R2C1, R2C2, R2C5, R2C6, R2C7, R2C8, R3C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[285] PUZZLE: nhk1810h_modified (9x9)   Move #1: R3C3=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R1C2, R1C3, R2C1, R2C2, R2C3, R3C1, R3C3, R3C8, R3C9, R8C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[286] PUZZLE: nhk1810h_modified (9x9)   Move #2: R2C1=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R2C1, R2C3, R2C7, R3C1, R3C3, R8C1]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[287] PUZZLE: nhk2205e_modified (9x9)   Move #1: R5C3=7   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R2C3, R4C1, R4C3, R5C1, R5C3, R5C5, R5C7, R5C9, R6C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[288] PUZZLE: nhk2205e_modified (9x9)   Move #2: R3C4=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [3/3 changed cells exact: R2C4, R3C4, R3C7]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[289] PUZZLE: nhk2207m_modified (9x9)   Move #1: R9C3=5   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R2C3, R6C3, R7C1, R7C2, R7C3, R9C1, R9C3, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[290] PUZZLE: nhk2207m_modified (9x9)   Move #2: R6C8=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R1C8, R3C8, R5C8, R5C9, R6C6, R6C8, R6C9, R8C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[291] PUZZLE: nhk2304h1_modified (9x9)   Move #1: R4C4=8   Attempt: 1
+TOTAL SCORE: 97.75 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 38.02  [77/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R4C2, R4C3, R4C4, R4C5, R6C4, R6C5, R7C4, R9C4]
+  Digit F1             (30): 29.73  [P=1.000 R=0.982; wrongly removed=4, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R1C7: [2, 8] -> [2, 8, 9]
+    R3C1: [5, 9] -> [5, 6, 9]
+    R3C2: [2, 3, 5] -> [2, 3, 5, 6]
+    R7C7: [2, 3, 4, 8] -> [2, 3, 4, 8, 9]
+
+================================================================================
+[292] PUZZLE: nhk2304h1_modified (9x9)   Move #2: R5C6=3   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R2C6, R5C4, R5C6, R6C4]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R6C3: [1, 3, 4, 5, 6, 8] -> [1, 4, 5, 6, 8]
+
+================================================================================
+[293] PUZZLE: nhk2306h2_modified (9x9)   Move #1: R4C4=2   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C4, R2C4, R4C4, R4C7, R4C8, R6C5, R6C6, R7C4, R8C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[294] PUZZLE: nhk2306h2_modified (9x9)   Move #2: R4C3=1   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [9/9 changed cells exact: R1C3, R4C1, R4C3, R4C8, R5C2, R6C2, R6C3, R7C3, R8C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[295] PUZZLE: nhk2007h2_modified (9x9)   Move #1: R8C1=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [8/8 changed cells exact: R2C1, R3C1, R7C1, R8C1, R8C5, R8C7, R8C8, R9C3]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[296] PUZZLE: nhk2007h2_modified (9x9)   Move #2: R7C2=7   Attempt: 1
+TOTAL SCORE: 99.44 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 39.51  [80/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R7C2, R7C5, R7C9, R8C2]
+  Digit F1             (30): 29.93  [P=0.996 R=1.000; wrongly removed=0, wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+  Wrong cells (LLM -> expected):
+    R8C8: [3, 6, 7, 8, 9] -> [6, 7, 8, 9]
+
+================================================================================
+[297] PUZZLE: nhk2401m_modified (9x9)   Move #1: R3C2=8   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [10/10 changed cells exact: R2C1, R2C2, R2C3, R3C2, R3C3, R3C4, R3C6, R7C2, R8C2, R9C2]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[298] PUZZLE: nhk2401m_modified (9x9)   Move #2: R6C4=3   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [4/4 changed cells exact: R4C6, R6C4, R6C9, R7C4]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[299] PUZZLE: nhk2101h1_modified (9x9)   Move #1: R9C6=9   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [7/7 changed cells exact: R4C6, R7C5, R7C6, R8C6, R9C1, R9C3, R9C6]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+[300] PUZZLE: nhk2101h1_modified (9x9)   Move #2: R9C4=6   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok; parsed via: json)
+================================================================================
+  Cell accuracy        (40): 40.00  [81/81 cells exact]
+  Move impact accuracy (30): 30.00  [6/6 changed cells exact: R7C4, R8C4, R9C1, R9C4, R9C7, R9C8]
+  Digit F1             (30): 30.00  [P=1.000 R=1.000; wrongly removed=0, wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [missing cells=0, extra cells=0]
+
+================================================================================
+FINAL STATISTICS
+================================================================================
+Total rows        : 300
+Judged            : 300
+Unjudged (errors) : 0
+Unparseable       : 0
+Repaired (lenient): 1  (not valid JSON, but cells were still read and scored)
+Average score     : 99.04 / 100
+Perfect (100/100) : 243  (81.0%)
+≥ 80 / 100        : 298  (99.3%)
+
+============================================================================================
+COMPARATIVE ANALYSIS BY GRID SIZE
+============================================================================================
+Size     Judged   Avg Total   Perfect        Cells     Impact    F1       Format*  Parse Fail
+--------------------------------------------------------------------------------------------
+4x4      40       99.68       36 (90%)       39.75     30.00     29.93    10.00    0         
+6x6      60       99.63       56 (93%)       39.85     29.83     29.95    10.00    0         
+9x9      200      98.74       151 (76%)      39.48     29.42     29.85    9.95     0         
+* Format = format check (0-10), reported only, not part of the score
+============================================================================================

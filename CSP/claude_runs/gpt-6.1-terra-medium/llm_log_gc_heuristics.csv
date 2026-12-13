@@ -1,0 +1,1239 @@
+Attempt,Graph ID,Item #,Tier,Density,Vertices,Edges,Colors,Encoding,Colored Vertices,Coloring,LCV Vertex,Expected MRV Vertex,MRV Remaining Colors,MRV Tie Break,Expected LCV Order,LCV Counts,LCV Informative,Part Order,Example Values,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),MRV Score (50),LCV Score (50),"Format Check (0-10, not scored)",LLM MRV Vertex,MRV Correct,LLM LCV Order,LCV Exact,LCV Set Correct,LCV Pairs In Order,LCV Vertex Colors,LCV Vertex Position,Parsed,Judge Note
+1,gc_small_sparse_01,1,small,sparse,6,6,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V4"": ""Blue"", ""V6"": ""Red""}",V1,V5,1,none,"[""Red"", ""Green""]","{""Red"": 0, ""Green"": 1}",True,lcv_first,"{""mrv"": ""V3"", ""lcv"": [""Blue"", ""Red""]}",6.48,2870,289,"V1 has Red and Green remaining, and its only uncolored neighbor, V5, has only Green remaining. Thus Red constrains zero uncolored neighbors, while Green constrains one. V5 is the only uncolored vertex with just one remaining color.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_small_sparse_01,1,small,sparse,6,6,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V4"": ""Blue"", ""V6"": ""Red""}",V1,V5,1,none,"[""Red"", ""Green""]","{""Red"": 0, ""Green"": 1}",True,lcv_first,"{""mrv"": ""V3"", ""lcv"": [""Blue"", ""Red""]}",7.82,2776,272,"V1 has Red and Green remaining; its only uncolored neighbor, V5, can use Green but not Red. Thus the LCV counts are 0 for Red and 1 for Green. V5 has only one remaining color, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_small_sparse_01,2,small,sparse,6,6,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V2"": ""Blue"", ""V3"": ""Green""}",V4,V5,2,degree,"[""Blue"", ""Red""]","{""Red"": 2, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V3"", ""lcv"": [""Red"", ""Blue""]}",6.88,2872,239,"V4 and V5 each have two remaining colors, but V5 has more uncolored neighbors: three versus two. For V4, Blue would be lost by one uncolored neighbor, while Red would be lost by two.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V5,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_01,2,small,sparse,6,6,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V2"": ""Blue"", ""V3"": ""Green""}",V4,V5,2,degree,"[""Blue"", ""Red""]","{""Red"": 2, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V3"", ""lcv"": [""Red"", ""Blue""]}",7.01,2778,299,"V4 and V5 each have two remaining colors, while V1 and V6 each have three. V5 wins the tie because it has three uncolored neighbors, compared with V4’s two. For V4, Blue would be lost by one uncolored neighbor, while Red would be lost by two.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V5,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_02,1,small,sparse,6,6,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V1"": ""Yellow"", ""V4"": ""Green"", ""V5"": ""Blue""}",V3,V2,2,name,"[""Green"", ""Red""]","{""Red"": 1, ""Green"": 0}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Green"", ""Yellow""]}",6.53,2882,270,"V2 and V3 each have two remaining colors and one uncolored neighbor, so V2 wins the MRV tie by vertex number. For V3, Green would eliminate no colors from its uncolored neighbor V2, while Red would eliminate one.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Green"", ""Red""]",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_02,1,small,sparse,6,6,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V1"": ""Yellow"", ""V4"": ""Green"", ""V5"": ""Blue""}",V3,V2,2,name,"[""Green"", ""Red""]","{""Red"": 1, ""Green"": 0}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Green"", ""Yellow""]}",6.67,2787,287,"V2 and V3 each have two remaining colors and one uncolored neighbor, so the smaller-numbered vertex, V2, wins the MRV tie. For V3, Green would remove a color from zero uncolored neighbors, while Red would remove a color from one.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Green"", ""Red""]",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_02,2,small,sparse,6,6,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V2"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Blue""}",V1,V3,2,none,"[""Red"", ""Green"", ""Yellow""]","{""Red"": 0, ""Green"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Green"", ""Yellow""]}",7.4,2878,306,"V1’s remaining colors are Red, Green, and Yellow. Its only uncolored neighbor, V3, can still use Green and Yellow but not Red, so the counts are 0, 1, and 1 respectively. V3 has two remaining colors, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Yellow""]",True,True,3/3,3,early,True,ok
+1,gc_small_sparse_02,2,small,sparse,6,6,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V2"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Blue""}",V1,V3,2,none,"[""Red"", ""Green"", ""Yellow""]","{""Red"": 0, ""Green"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Green"", ""Yellow""]}",6.67,2783,289,"V1’s remaining colors are Red, Green, and Yellow. Its only uncolored neighbor, V3, has Green and Yellow remaining, so the respective LCV counts are 0, 1, and 1. V3 has the fewest remaining colors among uncolored vertices.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Yellow""]",True,True,3/3,3,early,True,ok
+1,gc_small_sparse_03,1,small,sparse,7,8,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V1"": ""Green"", ""V2"": ""Green"", ""V3"": ""Blue"", ""V7"": ""Red""}",V5,V6,1,degree,"[""Red"", ""Green"", ""Blue""]","{""Red"": 0, ""Green"": 0, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",7.24,2919,275,"V5’s only uncolored neighbor is V6, whose only remaining color is Blue; thus Red and Green each have count 0, and Blue has count 1. V4 and V6 each have one remaining color, but V6 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_small_sparse_03,1,small,sparse,7,8,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V1"": ""Green"", ""V2"": ""Green"", ""V3"": ""Blue"", ""V7"": ""Red""}",V5,V6,1,degree,"[""Red"", ""Green"", ""Blue""]","{""Red"": 0, ""Green"": 0, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",6.75,2803,312,"V5 has all three colors remaining, and its only uncolored neighbor, V6, has only Blue remaining. Thus Red and Green each have a count of 0, while Blue has a count of 1. V4 and V6 each have one remaining color, but V6 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_small_sparse_03,2,small,sparse,7,8,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V1"": ""Green"", ""V5"": ""Green""}",V7,V3,2,name,"[""Green"", ""Red"", ""Blue""]","{""Red"": 2, ""Green"": 1, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V4"", ""lcv"": [""Green"", ""Red""]}",6.71,2930,335,"V3 and V6 each have two remaining colors and two uncolored neighbors, so the number tie-break selects V3. V7’s uncolored neighbors are V2 and V6; Green would constrain one of them, while Red and Blue would each constrain both. Red precedes Blue in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_small_sparse_03,2,small,sparse,7,8,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V1"": ""Green"", ""V5"": ""Green""}",V7,V3,2,name,"[""Green"", ""Red"", ""Blue""]","{""Red"": 2, ""Green"": 1, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V4"", ""lcv"": [""Green"", ""Red""]}",6.97,2814,320,"V3 and V6 each have two remaining colors and two uncolored neighbors, so V3 wins the numerical tie-break. For V7, Green would be lost by one uncolored neighbor, while Red and Blue would each be lost by two; Red comes before Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_small_sparse_04,1,small,sparse,7,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V4"": ""Green"", ""V5"": ""Blue"", ""V6"": ""Yellow""}",V2,V3,2,none,"[""Green"", ""Blue"", ""Yellow"", ""Red""]","{""Red"": 2, ""Green"": 1, ""Blue"": 1, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Blue"", ""Green""]}",7.37,2938,327,"V3 has two remaining colors, fewer than any other uncolored vertex. V2’s uncolored neighbors are V1 and V3: Red appears in both their remaining-color sets, while Green, Blue, and Yellow each appear in one. The tied colors follow the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow"", ""Red""]",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Blue"", ""Yellow"", ""Red""]",True,True,6/6,4+,early,True,ok
+1,gc_small_sparse_04,1,small,sparse,7,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V4"": ""Green"", ""V5"": ""Blue"", ""V6"": ""Yellow""}",V2,V3,2,none,"[""Green"", ""Blue"", ""Yellow"", ""Red""]","{""Red"": 2, ""Green"": 1, ""Blue"": 1, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Blue"", ""Green""]}",6.57,2819,295,"V3 has two remaining colors, fewer than any other uncolored vertex. For V2, Green, Blue, and Yellow each appear in one uncolored neighbor’s remaining colors, while Red appears in both; ties follow the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow"", ""Red""]",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Blue"", ""Yellow"", ""Red""]",True,True,6/6,4+,early,True,ok
+1,gc_small_sparse_04,2,small,sparse,7,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,2,"{""V2"": ""Green"", ""V3"": ""Red""}",V4,V1,3,degree,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 2, ""Green"": 2, ""Blue"": 3, ""Yellow"": 3}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Blue"", ""Red""]}",7.27,2938,321,"V4 has three uncolored neighbors: V1, V5, and V7. Red and Green each appear in two of their remaining-color sets; Blue and Yellow each appear in all three. V1, V5, and V6 each have three remaining colors, but V1 has the most uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,middle,True,ok
+1,gc_small_sparse_04,2,small,sparse,7,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,2,"{""V2"": ""Green"", ""V3"": ""Red""}",V4,V1,3,degree,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 2, ""Green"": 2, ""Blue"": 3, ""Yellow"": 3}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Blue"", ""Red""]}",7.44,2819,316,"V4’s uncolored neighbors are V1, V5, and V7. Red and Green each appear in two of their remaining-color sets; Blue and Yellow each appear in all three. V1, V5, and V6 each have three remaining colors, but V1 has the most uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,middle,True,ok
+1,gc_small_sparse_05,1,small,sparse,8,9,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V3"": ""Red"", ""V8"": ""Green""}",V7,V4,2,name,"[""Green"", ""Blue""]","{""Green"": 1, ""Blue"": 2}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",8.04,2956,288,"V7 has Green and Blue remaining; Green would be lost by one uncolored neighbor, and Blue by two. V4, V5, V6, and V7 each have two remaining colors. V4, V6, and V7 each have two uncolored neighbors, so V4 wins the final tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_small_sparse_05,1,small,sparse,8,9,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V3"": ""Red"", ""V8"": ""Green""}",V7,V4,2,name,"[""Green"", ""Blue""]","{""Green"": 1, ""Blue"": 2}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",7.77,2827,307,"V7 has Green and Blue remaining; Green would be lost by one uncolored neighbor, while Blue would be lost by two. All uncolored vertices have two remaining colors, and V4, V6, and V7 each have two uncolored neighbors, so V4 wins the final tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_small_sparse_05,2,small,sparse,8,9,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V4"": ""Red"", ""V7"": ""Green""}",V3,V6,1,none,"[""Red"", ""Green"", ""Blue""]","{""Red"": 2, ""Green"": 2, ""Blue"": 3}",True,mrv_first,"{""mrv"": ""V7"", ""lcv"": [""Green"", ""Red""]}",7.42,2967,319,"V6 has only Blue remaining, fewer than any other uncolored vertex. V3’s uncolored neighbors are V2, V5, and V6; Red and Green each appear in two of their remaining-color sets, while Blue appears in all three. Red precedes Green in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,early,True,ok
+1,gc_small_sparse_05,2,small,sparse,8,9,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V4"": ""Red"", ""V7"": ""Green""}",V3,V6,1,none,"[""Red"", ""Green"", ""Blue""]","{""Red"": 2, ""Green"": 2, ""Blue"": 3}",True,mrv_first,"{""mrv"": ""V7"", ""lcv"": [""Green"", ""Red""]}",6.79,2838,334,"V6 has only Blue remaining, fewer colors than any other uncolored vertex. V3’s uncolored neighbors are V2, V5, and V6; Red and Green each appear in two of their remaining-color lists, while Blue appears in all three. Red comes before Green in the specified color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,early,True,ok
+1,gc_small_sparse_06,1,small,sparse,8,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,4,"{""V1"": ""Green"", ""V3"": ""Yellow"", ""V4"": ""Green"", ""V7"": ""Red""}",V5,V6,2,degree,"[""Yellow"", ""Blue""]","{""Blue"": 1, ""Yellow"": 0}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Red"", ""Yellow""]}",7.02,2950,329,"V5 and V6 each have two remaining colors, the fewest among the uncolored vertices. V6 wins the tie because it has three uncolored neighbors, while V5 has one. V5’s remaining colors are Blue and Yellow; its only uncolored neighbor, V6, has Blue but not Yellow available.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Yellow"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Yellow"", ""Blue""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_06,1,small,sparse,8,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,4,"{""V1"": ""Green"", ""V3"": ""Yellow"", ""V4"": ""Green"", ""V7"": ""Red""}",V5,V6,2,degree,"[""Yellow"", ""Blue""]","{""Blue"": 1, ""Yellow"": 0}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Red"", ""Yellow""]}",6.83,2832,285,"V5 and V6 each have two remaining colors, the fewest among uncolored vertices. V6 has three uncolored neighbors, while V5 has one, so V6 wins the MRV tie. For V5, Yellow affects no uncolored neighbors, while Blue affects one.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Yellow"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Yellow"", ""Blue""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_06,2,small,sparse,8,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V6"": ""Red"", ""V7"": ""Red"", ""V8"": ""Blue""}",V5,V4,3,name,"[""Green"", ""Blue"", ""Yellow""]","{""Green"": 1, ""Blue"": 1, ""Yellow"": 1}",False,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Yellow"", ""Green""]}",6.98,2952,311,"V5 can use Green, Blue, or Yellow; each would remove that color from its only uncolored neighbor, V4. All uncolored vertices have three remaining colors, and V4 and V5 have the most uncolored neighbors. V4 wins the final tie by vertex number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_small_sparse_06,2,small,sparse,8,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V6"": ""Red"", ""V7"": ""Red"", ""V8"": ""Blue""}",V5,V4,3,name,"[""Green"", ""Blue"", ""Yellow""]","{""Green"": 1, ""Blue"": 1, ""Yellow"": 1}",False,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Yellow"", ""Green""]}",7.28,2834,336,"V5’s remaining colors are Green, Blue, and Yellow. Its only uncolored neighbor, V4, has all three remaining, so each has an LCV count of 1. All uncolored vertices have three remaining colors; V4 and V5 have the most uncolored neighbors, and V4 has the smaller number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_small_sparse_07,1,small,sparse,9,10,"[""Red"", ""Green"", ""Blue""]",weighted,5,"{""V1"": ""Blue"", ""V2"": ""Blue"", ""V6"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Green""}",V3,V7,1,none,"[""Green"", ""Red""]","{""Red"": 2, ""Green"": 1}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",6.89,2990,262,"V3 has Red and Green remaining. Its uncolored neighbors, V4 and V7, both have Red remaining, but only V4 has Green remaining. V7 is the only uncolored vertex with just one remaining color, so it wins MRV.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V7",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_small_sparse_07,1,small,sparse,9,10,"[""Red"", ""Green"", ""Blue""]",unweighted,5,"{""V1"": ""Blue"", ""V2"": ""Blue"", ""V6"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Green""}",V3,V7,1,none,"[""Green"", ""Red""]","{""Red"": 2, ""Green"": 1}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",6.99,2850,270,"V3 has Red and Green remaining. Among its uncolored neighbors, Green remains available at V4, while Red remains available at both V4 and V7. V7 has only one remaining color, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V7",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_small_sparse_07,2,small,sparse,9,10,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V1"": ""Blue"", ""V6"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Green""}",V5,V4,2,degree,"[""Blue"", ""Green""]","{""Green"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V3"", ""lcv"": [""Red"", ""Blue""]}",8.15,2994,312,"V4, V5, and V7 each have two remaining colors; V4 has the most uncolored neighbors, with three. V5 can be Green or Blue, and its only uncolored neighbor, V4, has Green but not Blue remaining. Thus Blue constrains zero neighbors and Green constrains one.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V4,True,"[""Blue"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_07,2,small,sparse,9,10,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V1"": ""Blue"", ""V6"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Green""}",V5,V4,2,degree,"[""Blue"", ""Green""]","{""Green"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V3"", ""lcv"": [""Red"", ""Blue""]}",7.38,2854,266,"V4, V5, and V7 each have two remaining colors. V4 has the most uncolored neighbors among them, with three. For V5, Blue would eliminate a color from zero uncolored neighbors, while Green would eliminate one.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V4,True,"[""Blue"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_08,1,small,sparse,9,9,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,5,"{""V1"": ""Green"", ""V3"": ""Red"", ""V5"": ""Blue"", ""V7"": ""Yellow"", ""V9"": ""Red""}",V8,V6,3,name,"[""Yellow"", ""Green"", ""Blue""]","{""Green"": 2, ""Blue"": 2, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V7"", ""lcv"": [""Yellow"", ""Blue""]}",7.99,2980,366,"V2, V6, and V8 each have three remaining colors; V6 and V8 tie with two uncolored neighbors, so V6 wins by vertex number. For V8, Yellow would be removed from one uncolored neighbor’s remaining colors, while Green and Blue would each be removed from two; Green comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Yellow"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Yellow"", ""Green"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_small_sparse_08,1,small,sparse,9,9,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,5,"{""V1"": ""Green"", ""V3"": ""Red"", ""V5"": ""Blue"", ""V7"": ""Yellow"", ""V9"": ""Red""}",V8,V6,3,name,"[""Yellow"", ""Green"", ""Blue""]","{""Green"": 2, ""Blue"": 2, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V7"", ""lcv"": [""Yellow"", ""Blue""]}",8.39,2852,343,"V2, V6, and V8 each have three remaining colors; V6 and V8 each have two uncolored neighbors, so V6 wins the final tie-break. For V8, Yellow would be lost by one uncolored neighbor, while Green and Blue would each be lost by two. Green precedes Blue in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Yellow"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Yellow"", ""Green"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_small_sparse_08,2,small,sparse,9,9,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,2,"{""V7"": ""Yellow"", ""V8"": ""Green""}",V1,V6,2,none,"[""Green"", ""Red"", ""Blue"", ""Yellow""]","{""Red"": 1, ""Green"": 0, ""Blue"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Red"", ""Blue""]}",7.22,2994,282,"V1’s only neighbor is V3, whose remaining colors are Red, Blue, and Yellow. Thus Green has an LCV count of 0, while the other colors each have a count of 1. V6 has the fewest remaining colors: Red and Blue.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Green"", ""Red"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_small_sparse_08,2,small,sparse,9,9,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,2,"{""V7"": ""Yellow"", ""V8"": ""Green""}",V1,V6,2,none,"[""Green"", ""Red"", ""Blue"", ""Yellow""]","{""Red"": 1, ""Green"": 0, ""Blue"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Red"", ""Blue""]}",6.79,2866,280,"V1’s only neighbor is V3, which cannot use Green; therefore Green has count 0 and the other colors have count 1. V6 has the fewest remaining colors because its colored neighbors rule out Green and Yellow.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Green"", ""Red"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_small_sparse_09,1,small,sparse,10,10,"[""Red"", ""Green"", ""Blue""]",weighted,6,"{""V2"": ""Blue"", ""V4"": ""Red"", ""V6"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Green""}",V5,V3,1,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 1, ""Green"": 0, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Green"", ""Red""]}",8.07,3010,264,"V5’s only neighbor is uncolored V3, whose only remaining color is Red, so the LCV counts are Green 0, Blue 0, and Red 1. V1 and V3 each have one remaining color, but V3 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,middle,True,ok
+1,gc_small_sparse_09,1,small,sparse,10,10,"[""Red"", ""Green"", ""Blue""]",unweighted,6,"{""V2"": ""Blue"", ""V4"": ""Red"", ""V6"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Green""}",V5,V3,1,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 1, ""Green"": 0, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Green"", ""Red""]}",6.96,2867,291,"V5’s only neighbor is uncolored V3, whose only remaining color is Red. Thus Green and Blue each have an LCV count of 0, while Red has a count of 1. V1 and V3 each have one remaining color, but V3 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,middle,True,ok
+1,gc_small_sparse_09,2,small,sparse,10,10,"[""Red"", ""Green"", ""Blue""]",weighted,3,"{""V4"": ""Red"", ""V6"": ""Red"", ""V8"": ""Green""}",V10,V1,1,name,"[""Green"", ""Red"", ""Blue""]","{""Red"": 1, ""Green"": 0, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",7.39,3030,345,"V1 and V2 each have only Blue remaining and no uncolored neighbors, so the numeric tie-break selects V1. V10’s only neighbor is uncolored V3, whose remaining colors are Red and Blue. Thus Green has count 0, while Red and Blue each have count 1; Red comes first in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V1,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_small_sparse_09,2,small,sparse,10,10,"[""Red"", ""Green"", ""Blue""]",unweighted,3,"{""V4"": ""Red"", ""V6"": ""Red"", ""V8"": ""Green""}",V10,V1,1,name,"[""Green"", ""Red"", ""Blue""]","{""Red"": 1, ""Green"": 0, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",8.62,2887,442,"V1, V2, V3, and V7 each have only one or two remaining colors; V1 and V2 each have only Blue, so they tie for the fewest. Neither has an uncolored neighbor, so the smaller-numbered V1 wins. V10’s only uncolored neighbor is V3, which has Red and Blue remaining but not Green. Thus Green has count 0, while Red and Blue each have count 1 and are ordered by the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V1,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_small_sparse_10,1,small,sparse,10,13,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,5,"{""V1"": ""Yellow"", ""V4"": ""Blue"", ""V7"": ""Red"", ""V8"": ""Red"", ""V9"": ""Green""}",V5,V3,1,none,"[""Blue"", ""Yellow""]","{""Blue"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Yellow"", ""Green""]}",6.95,3083,293,"V3 has only Green remaining, fewer colors than any other uncolored vertex. V5 has Blue and Yellow remaining, and its only uncolored neighbor is V2. Blue would remove no color from V2’s remaining colors, while Yellow would remove one.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V3,True,"[""Blue"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_10,1,small,sparse,10,13,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,5,"{""V1"": ""Yellow"", ""V4"": ""Blue"", ""V7"": ""Red"", ""V8"": ""Red"", ""V9"": ""Green""}",V5,V3,1,none,"[""Blue"", ""Yellow""]","{""Blue"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Yellow"", ""Green""]}",7.25,2909,263,"V3 has only one remaining color, Green, so it has the fewest. V5 has Blue and Yellow remaining; its only uncolored neighbor, V2, can use Yellow but not Blue. Thus Blue has count 0 and Yellow has count 1.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V3,True,"[""Blue"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_small_sparse_10,2,small,sparse,10,13,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,6,"{""V3"": ""Green"", ""V4"": ""Blue"", ""V6"": ""Red"", ""V8"": ""Red"", ""V9"": ""Green"", ""V10"": ""Green""}",V2,V5,2,degree,"[""Red"", ""Yellow""]","{""Red"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Yellow"", ""Red""]}",8.28,3075,254,"V2 has Red and Yellow remaining; its only uncolored neighbor, V5, would lose Yellow but not Red. V1, V2, and V5 each have two remaining colors, and V5 has the most uncolored neighbors among them.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_small_sparse_10,2,small,sparse,10,13,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,6,"{""V3"": ""Green"", ""V4"": ""Blue"", ""V6"": ""Red"", ""V8"": ""Red"", ""V9"": ""Green"", ""V10"": ""Green""}",V2,V5,2,degree,"[""Red"", ""Yellow""]","{""Red"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Yellow"", ""Red""]}",8.4,2901,265,"V2 has Red and Yellow remaining; Red appears in no uncolored neighbor’s remaining colors, while Yellow appears in one. V1, V2, and V5 each have two remaining colors, but V5 has the most uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_01,1,small,dense,6,9,"[""Red"", ""Green"", ""Blue""]",weighted,3,"{""V1"": ""Red"", ""V3"": ""Red"", ""V5"": ""Blue""}",V6,V2,1,none,"[""Blue"", ""Green""]","{""Green"": 2, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Green"", ""Red""]}",6.36,2923,226,"V6 has Green and Blue remaining. Its uncolored neighbors would lose Green in two cases and Blue in one. V2 has only one remaining color, while V4 and V6 each have two.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Blue"", ""Green""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_01,1,small,dense,6,9,"[""Red"", ""Green"", ""Blue""]",unweighted,3,"{""V1"": ""Red"", ""V3"": ""Red"", ""V5"": ""Blue""}",V6,V2,1,none,"[""Blue"", ""Green""]","{""Green"": 2, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Green"", ""Red""]}",7.18,2795,236,"V6 has Green and Blue remaining; its uncolored neighbors V2 and V4 would lose Green in two cases and Blue in one. V2 has only one remaining color, while V4 and V6 each have two.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Blue"", ""Green""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_01,2,small,dense,6,9,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V1"": ""Red"", ""V5"": ""Blue""}",V3,V6,2,degree,"[""Red"", ""Blue"", ""Green""]","{""Red"": 1, ""Green"": 3, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V4"", ""lcv"": [""Red"", ""Blue""]}",7.39,2928,203,"V2, V4, and V6 each have two remaining colors; V6 has the most uncolored neighbors. For V3, the counts are Red: 1, Green: 3, and Blue: 2.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,middle,True,ok
+1,gc_small_dense_01,2,small,dense,6,9,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V1"": ""Red"", ""V5"": ""Blue""}",V3,V6,2,degree,"[""Red"", ""Blue"", ""Green""]","{""Red"": 1, ""Green"": 3, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V4"", ""lcv"": [""Red"", ""Blue""]}",7.12,2800,296,"V6 has only one remaining color, Green, so it is the MRV choice. Among V3’s uncolored neighbors, Red and Blue each remain available to one vertex, while Green remains available to three. Red precedes Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,middle,True,ok
+1,gc_small_dense_02,1,small,dense,6,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,2,"{""V1"": ""Red"", ""V5"": ""Yellow""}",V3,V2,3,name,"[""Yellow"", ""Green"", ""Blue""]","{""Green"": 2, ""Blue"": 2, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Red"", ""Blue""]}",7.66,2920,348,"All four uncolored vertices have three remaining colors. V2, V3, and V6 each have two uncolored neighbors, so the numerical tie-break selects V2. For V3, Yellow constrains one uncolored neighbor, while Green and Blue each constrain two; Green comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Yellow"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V2,True,"[""Yellow"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_small_dense_02,1,small,dense,6,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,2,"{""V1"": ""Red"", ""V5"": ""Yellow""}",V3,V2,3,name,"[""Yellow"", ""Green"", ""Blue""]","{""Green"": 2, ""Blue"": 2, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Red"", ""Blue""]}",8.06,2802,343,"Each uncolored vertex has three remaining colors. V2, V3, and V6 each have two uncolored neighbors, so V2 wins the MRV tie by vertex number. For V3, Yellow constrains one uncolored neighbor, while Green and Blue each constrain two; Green comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Yellow"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V2,True,"[""Yellow"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_small_dense_02,2,small,dense,6,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V4"": ""Green""}",V5,V3,2,none,"[""Blue"", ""Green"", ""Yellow""]","{""Green"": 1, ""Blue"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Red"", ""Green""]}",7.74,2915,343,"V5 has Green, Blue, and Yellow remaining; its only uncolored neighbor, V6, has Red, Green, and Yellow remaining. Blue therefore eliminates no option from V6, while Green and Yellow each eliminate one. V3 has two remaining colors, fewer than V5 and V6, which each have three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Blue"", ""Green"", ""Yellow""]",True,True,3/3,3,late,True,ok
+1,gc_small_dense_02,2,small,dense,6,8,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V4"": ""Green""}",V5,V3,2,none,"[""Blue"", ""Green"", ""Yellow""]","{""Green"": 1, ""Blue"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Red"", ""Green""]}",7.46,2797,303,"V5’s remaining colors are Green, Blue, and Yellow. Its only uncolored neighbor, V6, has Green and Yellow remaining but not Blue, so the counts are 1, 0, and 1 respectively. V3 has two remaining colors, while V5 and V6 each have three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Blue"", ""Green"", ""Yellow""]",True,True,3/3,3,late,True,ok
+1,gc_small_dense_03,1,small,dense,7,12,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V1"": ""Green"", ""V5"": ""Blue""}",V3,V4,2,degree,"[""Blue"", ""Red""]","{""Red"": 3, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Green"", ""Blue""]}",8.58,3011,299,"V3’s remaining colors are Blue and Red; Blue would be removed from one uncolored neighbor’s options, while Red would be removed from three. V2, V3, V4, and V6 each have two remaining colors, and V4 has the most uncolored neighbors among them.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Blue"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_03,1,small,dense,7,12,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V1"": ""Green"", ""V5"": ""Blue""}",V3,V4,2,degree,"[""Blue"", ""Red""]","{""Red"": 3, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Green"", ""Blue""]}",8.03,2847,269,"V3 can use Red or Blue; Red is available to three of its uncolored neighbors, while Blue is available to one. V2, V3, V4, and V6 each have two remaining colors, and V4 has the most uncolored neighbors among them.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Blue"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_03,2,small,dense,7,12,"[""Red"", ""Green"", ""Blue""]",weighted,3,"{""V2"": ""Red"", ""V3"": ""Blue"", ""V4"": ""Green""}",V5,V1,1,name,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Red"", ""Blue""]}",7.68,3003,268,"V1, V6, and V7 each have one remaining color. V1 and V6 each have one uncolored neighbor, while V7 has none, so V1 wins the final tie-break. For V5, Blue would be lost by zero uncolored neighbors and Red by one.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V1,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_dense_03,2,small,dense,7,12,"[""Red"", ""Green"", ""Blue""]",unweighted,3,"{""V2"": ""Red"", ""V3"": ""Blue"", ""V4"": ""Green""}",V5,V1,1,name,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Red"", ""Blue""]}",6.91,2839,299,"V1, V6, and V7 each have one remaining color. V1 and V6 each have one uncolored neighbor, so V1 wins the tie by vertex number. For V5, Blue would be removed from zero uncolored neighbors’ remaining colors, while Red would be removed from one.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V1,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_dense_04,1,small,dense,7,12,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,2,"{""V2"": ""Green"", ""V6"": ""Blue""}",V7,V4,2,none,"[""Green"", ""Red"", ""Blue"", ""Yellow""]","{""Red"": 2, ""Green"": 0, ""Blue"": 2, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Blue"", ""Red""]}",7.69,3016,343,"V4 has the fewest remaining colors: Red and Yellow. V7’s uncolored neighbors, V3 and V5, both have Red, Blue, and Yellow available, but not Green. Thus Green has an LCV count of 0, while the other colors each have a count of 2 and are ordered by the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Green"", ""Red"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Red"", ""Blue"", ""Yellow""]",True,True,6/6,4+,late,True,ok
+1,gc_small_dense_04,1,small,dense,7,12,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,2,"{""V2"": ""Green"", ""V6"": ""Blue""}",V7,V4,2,none,"[""Green"", ""Red"", ""Blue"", ""Yellow""]","{""Red"": 2, ""Green"": 0, ""Blue"": 2, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Blue"", ""Red""]}",7.96,2853,312,"V4 has two remaining colors, fewer than any other uncolored vertex. V7’s uncolored neighbors are V3 and V5: neither has Green remaining, while both have Red, Blue, and Yellow remaining. The tied colors follow the given color-list order.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Green"", ""Red"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Red"", ""Blue"", ""Yellow""]",True,True,6/6,4+,late,True,ok
+1,gc_small_dense_04,2,small,dense,7,12,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,4,"{""V1"": ""Green"", ""V4"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Blue""}",V2,V3,2,degree,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Red"", ""Yellow""]}",7.72,3007,306,"V2 has Green and Yellow remaining; its only uncolored neighbor, V3, has Yellow but not Green remaining. V2 and V3 each have two remaining colors, while V7 has three. V3 wins the tie because it has two uncolored neighbors, compared with V2’s one.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_04,2,small,dense,7,12,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,4,"{""V1"": ""Green"", ""V4"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Blue""}",V2,V3,2,degree,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Red"", ""Yellow""]}",7.28,2844,243,"V2 has Green and Yellow remaining; its only uncolored neighbor, V3, has Yellow but not Green remaining. V2 and V3 each have two remaining colors, but V3 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_05,1,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,4,"{""V1"": ""Yellow"", ""V2"": ""Red"", ""V3"": ""Yellow"", ""V8"": ""Blue""}",V6,V4,2,name,"[""Blue"", ""Green""]","{""Green"": 1, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Yellow""]}",8.26,3090,320,"V6 has Green and Blue remaining; its only uncolored neighbor, V4, has Green but not Blue remaining. Thus Blue has count 0 and Green has count 1. All four uncolored vertices have two remaining colors and one uncolored neighbor, so the final tie-break selects V4.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Blue"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_small_dense_05,1,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,4,"{""V1"": ""Yellow"", ""V2"": ""Red"", ""V3"": ""Yellow"", ""V8"": ""Blue""}",V6,V4,2,name,"[""Blue"", ""Green""]","{""Green"": 1, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Yellow""]}",7.92,2889,270,"V6 has Green and Blue remaining; its only uncolored neighbor, V4, can use Green but not Blue. All four uncolored vertices have two remaining colors and one uncolored neighbor, so the smallest-numbered one is V4.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Blue"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_small_dense_05,2,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,4,"{""V2"": ""Red"", ""V3"": ""Yellow"", ""V4"": ""Green"", ""V7"": ""Green""}",V8,V6,1,none,"[""Red"", ""Blue""]","{""Red"": 1, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",6.99,3089,246,"V6 has only Blue remaining, fewer colors than any other uncolored vertex. V8 has Red and Blue remaining; Red appears in one uncolored neighbor’s remaining colors, while Blue appears in two.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_05,2,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,4,"{""V2"": ""Red"", ""V3"": ""Yellow"", ""V4"": ""Green"", ""V7"": ""Green""}",V8,V6,1,none,"[""Red"", ""Blue""]","{""Red"": 1, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",6.34,2888,249,"V6 has only Blue remaining, fewer than any other uncolored vertex. V8’s remaining colors are Red and Blue; Red appears in one uncolored neighbor’s remaining colors, while Blue appears in both.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_06,1,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,4,"{""V1"": ""Green"", ""V2"": ""Purple"", ""V4"": ""Green"", ""V5"": ""Red""}",V3,V6,3,degree,"[""Purple"", ""Blue"", ""Yellow""]","{""Blue"": 1, ""Yellow"": 1, ""Purple"": 0}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Green""]}",8.03,3093,343,"All four uncolored vertices have three remaining colors. V7 and V8 each have two uncolored neighbors, so V7 wins the final tie by vertex number. V3’s only uncolored neighbor is V6: Purple would remove no remaining color from V6, while Blue and Yellow would each remove one.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Purple"", ""Blue"", ""Yellow""]",50.0,0.0,50.0,10.0,V7,False,"[""Purple"", ""Blue"", ""Yellow""]",True,True,3/3,3,early,True,ok
+1,gc_small_dense_06,1,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,4,"{""V1"": ""Green"", ""V2"": ""Purple"", ""V4"": ""Green"", ""V5"": ""Red""}",V3,V6,3,degree,"[""Purple"", ""Blue"", ""Yellow""]","{""Blue"": 1, ""Yellow"": 1, ""Purple"": 0}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Green""]}",7.99,2896,299,"All four uncolored vertices have three remaining colors. V6 has the most uncolored neighbors, so it wins the MRV tie. V3’s only uncolored neighbor is V6: Purple has an LCV count of 0, while Blue and Yellow each have a count of 1.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Purple"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V6,True,"[""Purple"", ""Blue"", ""Yellow""]",True,True,3/3,3,early,True,ok
+1,gc_small_dense_06,2,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,4,"{""V4"": ""Green"", ""V6"": ""Red"", ""V7"": ""Yellow"", ""V8"": ""Blue""}",V5,V3,3,name,"[""Red"", ""Green"", ""Purple""]","{""Red"": 0, ""Green"": 0, ""Purple"": 1}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",8.86,3092,368,"V5 has Red, Green, and Purple remaining. Its only uncolored neighbor, V3, has Purple but not Red or Green remaining, giving counts of 0, 0, and 1. All four uncolored vertices have three remaining colors; V3 and V5 each have one uncolored neighbor, so the smaller-numbered V3 wins the final tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Purple""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Purple""]",True,True,3/3,3,middle,True,ok
+1,gc_small_dense_06,2,small,dense,8,15,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,4,"{""V4"": ""Green"", ""V6"": ""Red"", ""V7"": ""Yellow"", ""V8"": ""Blue""}",V5,V3,3,name,"[""Red"", ""Green"", ""Purple""]","{""Red"": 0, ""Green"": 0, ""Purple"": 1}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Green""]}",8.32,2895,307,"V5’s remaining colors are Red, Green, and Purple; their LCV counts are 0, 0, and 1, respectively. All four uncolored vertices have three remaining colors. V3 and V5 each have one uncolored neighbor, so the smaller-numbered V3 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Purple""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Purple""]",True,True,3/3,3,middle,True,ok
+1,gc_small_dense_07,1,small,dense,9,21,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V4"": ""Red"", ""V7"": ""Green""}",V9,V5,1,none,"[""Green"", ""Blue""]","{""Green"": 0, ""Blue"": 4}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Blue""]}",7.6,3219,234,"V9 has only Blue remaining, and all four of its uncolored neighbors have Blue available. V5 and V9 each have one remaining color, but V9 has four uncolored neighbors versus V5’s three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue""]
+MRV_VERTEX: V9",10.0,0.0,10.0,10.0,V9,False,"[""Blue""]",False,False,0/1,2,late,True,ok
+1,gc_small_dense_07,1,small,dense,9,21,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V4"": ""Red"", ""V7"": ""Green""}",V9,V5,1,none,"[""Green"", ""Blue""]","{""Green"": 0, ""Blue"": 4}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Blue""]}",8.57,2952,235,"V9 cannot be Red because V4 is Red. None of V9’s uncolored neighbors can use Green, while all four can use Blue. V5 has only one remaining color, Blue, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Green"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_07,2,small,dense,9,21,"[""Red"", ""Green"", ""Blue""]",weighted,2,"{""V5"": ""Blue"", ""V8"": ""Red""}",V1,V6,2,degree,"[""Red"", ""Blue"", ""Green""]","{""Red"": 2, ""Green"": 4, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Blue""]}",9.88,3218,307,"V6 has two remaining colors and five uncolored neighbors, the most among vertices with two remaining colors. For V1, Red and Blue each constrain two uncolored neighbors, while Green constrains four. Red precedes Blue in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,early,True,ok
+1,gc_small_dense_07,2,small,dense,9,21,"[""Red"", ""Green"", ""Blue""]",unweighted,2,"{""V5"": ""Blue"", ""V8"": ""Red""}",V1,V6,2,degree,"[""Red"", ""Blue"", ""Green""]","{""Red"": 2, ""Green"": 4, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V2"", ""lcv"": [""Red"", ""Blue""]}",7.42,2951,301,"V7 has only Green remaining, fewer colors than any other uncolored vertex. For V1’s uncolored neighbors, Red appears in 2 remaining-color sets, Green in 4, and Blue in 2. Red precedes Blue in the given color list, so it wins their tie.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",50.0,0.0,50.0,10.0,V7,False,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,early,True,ok
+1,gc_small_dense_08,1,small,dense,9,21,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,2,"{""V5"": ""Purple"", ""V7"": ""Red""}",V6,V3,3,name,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 3, ""Blue"": 3, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V9"", ""lcv"": [""Yellow"", ""Blue""]}",9.0,3241,352,"V3 and V4 each have three remaining colors and four uncolored neighbors, so the smaller-numbered V3 wins the MRV tie. V6’s uncolored neighbors are V1, V4, and V9: none can take Red, while all three can take Green, Blue, or Yellow. The tied colors follow the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,middle,True,ok
+1,gc_small_dense_08,1,small,dense,9,21,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,2,"{""V5"": ""Purple"", ""V7"": ""Red""}",V6,V3,3,name,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 3, ""Blue"": 3, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V9"", ""lcv"": [""Yellow"", ""Blue""]}",9.41,2972,378,"V3 and V4 each have three remaining colors and four uncolored neighbors, so the smaller-numbered vertex, V3, wins the MRV tie. V6’s uncolored neighbors are V1, V4, and V9: none has Red remaining, while all three have Green, Blue, and Yellow remaining. The tied colors follow the given color-list order.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,middle,True,ok
+1,gc_small_dense_08,2,small,dense,9,21,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,3,"{""V1"": ""Green"", ""V6"": ""Red"", ""V8"": ""Blue""}",V7,V9,2,none,"[""Red"", ""Blue"", ""Yellow"", ""Purple""]","{""Red"": 2, ""Blue"": 4, ""Yellow"": 5, ""Purple"": 5}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Red"", ""Yellow""]}",7.99,3234,257,"V7’s remaining colors are Red, Blue, Yellow, and Purple; their LCV counts are 2, 5, 5, and 5, respectively. V9 has only two remaining colors, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue"", ""Yellow"", ""Purple""]
+MRV_VERTEX: V9",100.0,50.0,50.0,10.0,V9,True,"[""Red"", ""Blue"", ""Yellow"", ""Purple""]",True,True,6/6,4+,late,True,ok
+1,gc_small_dense_08,2,small,dense,9,21,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,3,"{""V1"": ""Green"", ""V6"": ""Red"", ""V8"": ""Blue""}",V7,V9,2,none,"[""Red"", ""Blue"", ""Yellow"", ""Purple""]","{""Red"": 2, ""Blue"": 4, ""Yellow"": 5, ""Purple"": 5}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Red"", ""Yellow""]}",8.36,2965,257,"V7’s remaining colors are Red, Blue, Yellow, and Purple; their LCV counts are 2, 4, 5, and 5, respectively. V9 has only two remaining colors, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue"", ""Yellow"", ""Purple""]
+MRV_VERTEX: V9",100.0,50.0,50.0,10.0,V9,True,"[""Red"", ""Blue"", ""Yellow"", ""Purple""]",True,True,6/6,4+,late,True,ok
+1,gc_small_dense_09,1,small,dense,10,27,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,4,"{""V1"": ""Blue"", ""V2"": ""Yellow"", ""V7"": ""Red"", ""V10"": ""Green""}",V4,V3,2,degree,"[""Green"", ""Purple""]","{""Green"": 1, ""Purple"": 2}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Yellow"", ""Purple""]}",8.26,3374,251,"V4 has Green and Purple remaining; they would eliminate a color from 1 and 2 uncolored neighbors, respectively. V3 and V4 each have two remaining colors, but V3 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Purple""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Purple""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_09,1,small,dense,10,27,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,4,"{""V1"": ""Blue"", ""V2"": ""Yellow"", ""V7"": ""Red"", ""V10"": ""Green""}",V4,V3,2,degree,"[""Green"", ""Purple""]","{""Green"": 1, ""Purple"": 2}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Yellow"", ""Purple""]}",7.93,3039,254,"V4 has Green and Purple remaining; Green is available to one uncolored neighbor, while Purple is available to two. V3 and V4 each have two remaining colors, but V3 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Purple""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Purple""]",True,True,1/1,2,early,True,ok
+1,gc_small_dense_09,2,small,dense,10,27,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,5,"{""V1"": ""Blue"", ""V3"": ""Purple"", ""V4"": ""Purple"", ""V5"": ""Yellow"", ""V10"": ""Green""}",V6,V7,2,name,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Purple"", ""Blue""]}",9.27,3372,301,"V6, V7, V8, and V9 each have two remaining colors. V7 and V9 tie for the most uncolored neighbors, so V7 wins by vertex number. V6’s only uncolored neighbor is V9, which has Red but not Blue remaining; the counts are therefore Blue 0 and Red 1.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V7,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_dense_09,2,small,dense,10,27,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,5,"{""V1"": ""Blue"", ""V3"": ""Purple"", ""V4"": ""Purple"", ""V5"": ""Yellow"", ""V10"": ""Green""}",V6,V7,2,name,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Purple"", ""Blue""]}",10.76,3037,268,"V6, V7, V8, and V9 each have two remaining colors. V7 and V9 each have three uncolored neighbors, so the vertex-number tie-break selects V7. V6’s only uncolored neighbor is V9, which would lose Red but not Blue.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V7,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_small_dense_10,1,small,dense,10,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,6,"{""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V7"": ""Green"", ""V8"": ""Red"", ""V10"": ""Yellow""}",V9,V6,1,none,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Green""]}",10.58,3334,281,"V6 has only Blue remaining, fewer colors than any other uncolored vertex. V9’s remaining colors are Green and Yellow; Green appears in the remaining colors of one uncolored neighbor, while Yellow appears in those of two.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V6,True,"[""Green"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_10,1,small,dense,10,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,6,"{""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V7"": ""Green"", ""V8"": ""Red"", ""V10"": ""Yellow""}",V9,V6,1,none,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Green""]}",7.74,3007,241,"V6 has only one remaining color, Blue, so it is the MRV choice. V9 can use Green or Yellow; Green appears in one uncolored neighbor’s remaining colors, while Yellow appears in two.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V6,True,"[""Green"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_small_dense_10,2,small,dense,10,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V5"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Yellow""}",V2,V8,1,degree,"[""Blue"", ""Yellow"", ""Red""]","{""Red"": 4, ""Blue"": 1, ""Yellow"": 2}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Blue"", ""Yellow""]}",9.71,3353,226,"V2’s remaining colors have LCV counts Blue: 1, Yellow: 2, and Red: 4. V3 and V8 each have only Red remaining, but V8 has more uncolored neighbors (4 versus 3).
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow"", ""Red""]
+MRV_VERTEX: V8",100.0,50.0,50.0,10.0,V8,True,"[""Blue"", ""Yellow"", ""Red""]",True,True,3/3,3,early,True,ok
+1,gc_small_dense_10,2,small,dense,10,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V5"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Yellow""}",V2,V8,1,degree,"[""Blue"", ""Yellow"", ""Red""]","{""Red"": 4, ""Blue"": 1, ""Yellow"": 2}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Blue"", ""Yellow""]}",9.22,3026,318,"V2’s remaining colors are Blue, Yellow, and Red; they would be removed from 1, 2, and 4 uncolored neighbors’ domains, respectively. V3, V6, and V8 each have one remaining color; V6 and V8 have the most uncolored neighbors, so V6 wins by vertex number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow"", ""Red""]
+MRV_VERTEX: V6",50.0,0.0,50.0,10.0,V6,False,"[""Blue"", ""Yellow"", ""Red""]",True,True,3/3,3,early,True,ok
+1,gc_medium_sparse_01,1,medium,sparse,11,17,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V2"": ""Green"", ""V8"": ""Red"", ""V9"": ""Red"", ""V11"": ""Green""}",V5,V1,1,none,"[""Red"", ""Green"", ""Blue""]","{""Red"": 1, ""Green"": 1, ""Blue"": 2}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Blue"", ""Red""]}",7.47,3178,340,"V5’s uncolored neighbors are V4, with Green and Blue remaining, and V6, with Red and Blue remaining. Thus Red and Green each have a count of 1, while Blue has a count of 2; Red comes first in the tie. V1 has only Blue remaining, fewer colors than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_sparse_01,1,medium,sparse,11,17,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V2"": ""Green"", ""V8"": ""Red"", ""V9"": ""Red"", ""V11"": ""Green""}",V5,V1,1,none,"[""Red"", ""Green"", ""Blue""]","{""Red"": 1, ""Green"": 1, ""Blue"": 2}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Blue"", ""Red""]}",8.49,2957,299,"V5’s uncolored neighbors are V4 and V6. Red and Green each appear in one neighbor’s remaining colors, while Blue appears in both; the color-list order breaks the tie. V1 has only Blue remaining, so it has the fewest remaining colors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_sparse_01,2,medium,sparse,11,17,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V3"": ""Green"", ""V5"": ""Red"", ""V8"": ""Red"", ""V9"": ""Red""}",V10,V1,1,degree,"[""Red"", ""Green"", ""Blue""]","{""Red"": 1, ""Green"": 2, ""Blue"": 3}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Blue"", ""Red""]}",7.55,3182,283,"V1 has only Blue remaining, while every other uncolored vertex has at least two remaining colors. V10’s uncolored neighbors are V1, V7, and V11; Red, Green, and Blue are available to 1, 2, and 3 of them, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_01,2,medium,sparse,11,17,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V3"": ""Green"", ""V5"": ""Red"", ""V8"": ""Red"", ""V9"": ""Red""}",V10,V1,1,degree,"[""Red"", ""Green"", ""Blue""]","{""Red"": 1, ""Green"": 2, ""Blue"": 3}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Blue"", ""Red""]}",8.12,2961,243,"V1 and V6 each have only Blue remaining. V1 has three uncolored neighbors, while V6 has two, so V1 wins the MRV tie-break. For V10, the counts are Red: 1, Green: 2, and Blue: 3.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_02,1,medium,sparse,13,21,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V5"": ""Green"", ""V8"": ""Red"", ""V13"": ""Red""}",V2,V1,3,name,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 1, ""Green"": 2, ""Blue"": 2, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V11"", ""lcv"": [""Green"", ""Red""]}",8.95,3316,370,"The fewest remaining colors is three; V1 and V3 tie with four uncolored neighbors each, so V1 wins by vertex number. V2’s uncolored neighbors are V1 and V10: Red is available to one of them, while Green, Blue, and Yellow are available to both. The tied colors follow the given color-list order.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_medium_sparse_02,1,medium,sparse,13,21,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V5"": ""Green"", ""V8"": ""Red"", ""V13"": ""Red""}",V2,V1,3,name,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 1, ""Green"": 2, ""Blue"": 2, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V11"", ""lcv"": [""Green"", ""Red""]}",9.52,3049,291,"V1 and V3 each have three remaining colors and four uncolored neighbors, so V1 wins the numerical tie-break. For V2, the counts are Red: 1, Green: 2, Blue: 2, and Yellow: 2; tied colors follow the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V1
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_medium_sparse_02,2,medium,sparse,13,21,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,3,"{""V2"": ""Blue"", ""V4"": ""Green"", ""V5"": ""Green""}",V9,V10,2,none,"[""Green"", ""Red"", ""Blue"", ""Yellow""]","{""Red"": 4, ""Green"": 2, ""Blue"": 4, ""Yellow"": 4}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Green"", ""Red""]}",7.99,3318,324,"V9’s uncolored neighbors are V6, V7, V11, and V13. Green remains available to two of them; each other color remains available to all four, so those colors follow list order. V10 has only two remaining colors, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V10",100.0,50.0,50.0,10.0,V10,True,"[""Green"", ""Red"", ""Blue"", ""Yellow""]",True,True,6/6,4+,middle,True,ok
+1,gc_medium_sparse_02,2,medium,sparse,13,21,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,3,"{""V2"": ""Blue"", ""V4"": ""Green"", ""V5"": ""Green""}",V9,V10,2,none,"[""Green"", ""Red"", ""Blue"", ""Yellow""]","{""Red"": 4, ""Green"": 2, ""Blue"": 4, ""Yellow"": 4}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Green"", ""Red""]}",8.86,3051,285,"V9’s uncolored neighbors are V6, V7, V11, and V13; Green is available to two of them, while each other color is available to all four. V10 has only two remaining colors, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V10",100.0,50.0,50.0,10.0,V10,True,"[""Green"", ""Red"", ""Blue"", ""Yellow""]",True,True,6/6,4+,middle,True,ok
+1,gc_medium_sparse_03,1,medium,sparse,14,21,"[""Red"", ""Green"", ""Blue""]",weighted,6,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V3"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Red"", ""V11"": ""Blue""}",V12,V5,1,degree,"[""Green"", ""Red""]","{""Red"": 1, ""Green"": 0}",True,lcv_first,"{""mrv"": ""V14"", ""lcv"": [""Green"", ""Blue""]}",8.32,3324,238,"V12 can be Red or Green; its only uncolored neighbor, V13, can take Red but not Green. V5 and V6 each have one remaining color, but V5 has one uncolored neighbor while V6 has none.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Green"", ""Red""]",True,True,1/1,2,late,True,ok
+1,gc_medium_sparse_03,1,medium,sparse,14,21,"[""Red"", ""Green"", ""Blue""]",unweighted,6,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V3"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Red"", ""V11"": ""Blue""}",V12,V5,1,degree,"[""Green"", ""Red""]","{""Red"": 1, ""Green"": 0}",True,lcv_first,"{""mrv"": ""V14"", ""lcv"": [""Green"", ""Blue""]}",9.27,3055,227,"V12 can be Green or Red; its only uncolored neighbor, V13, has Red but not Green available. V5 and V6 each have one remaining color, but V5 has more uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Green"", ""Red""]",True,True,1/1,2,late,True,ok
+1,gc_medium_sparse_03,2,medium,sparse,14,21,"[""Red"", ""Green"", ""Blue""]",weighted,6,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V3"": ""Red"", ""V5"": ""Red"", ""V11"": ""Blue"", ""V12"": ""Green""}",V4,V7,1,name,"[""Green"", ""Red"", ""Blue""]","{""Red"": 1, ""Green"": 0, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V12"", ""lcv"": [""Red"", ""Green""]}",8.79,3318,261,"V6, V7, and V10 each have one remaining color. V7 and V10 each have three uncolored neighbors, so V7 wins the final tie-break. For V4, Green would be lost by 0 neighbors, Red by 1, and Blue by 2.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,early,True,ok
+1,gc_medium_sparse_03,2,medium,sparse,14,21,"[""Red"", ""Green"", ""Blue""]",unweighted,6,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V3"": ""Red"", ""V5"": ""Red"", ""V11"": ""Blue"", ""V12"": ""Green""}",V4,V7,1,name,"[""Green"", ""Red"", ""Blue""]","{""Red"": 1, ""Green"": 0, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V12"", ""lcv"": [""Red"", ""Green""]}",9.63,3049,268,"V6, V7, and V10 each have one remaining color. V7 and V10 each have three uncolored neighbors, so the numerical tie-break selects V7. For V4, Green would be lost by 0 neighbors, Red by 1, and Blue by 2.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,early,True,ok
+1,gc_medium_sparse_04,1,medium,sparse,16,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,8,"{""V1"": ""Red"", ""V2"": ""Green"", ""V4"": ""Yellow"", ""V8"": ""Blue"", ""V11"": ""Green"", ""V13"": ""Yellow"", ""V14"": ""Red"", ""V15"": ""Red""}",V10,V6,1,none,"[""Blue"", ""Yellow""]","{""Blue"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V7"", ""lcv"": [""Blue"", ""Green""]}",7.83,3469,240,"V6 has only one remaining color, so it is the MRV choice. V10 has Blue and Yellow remaining; Blue is available to one of its uncolored neighbors, while Yellow is available to both.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V6,True,"[""Blue"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_sparse_04,1,medium,sparse,16,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,8,"{""V1"": ""Red"", ""V2"": ""Green"", ""V4"": ""Yellow"", ""V8"": ""Blue"", ""V11"": ""Green"", ""V13"": ""Yellow"", ""V14"": ""Red"", ""V15"": ""Red""}",V10,V6,1,none,"[""Blue"", ""Yellow""]","{""Blue"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V7"", ""lcv"": [""Blue"", ""Green""]}",8.75,3143,231,"V6 has only one remaining color, Green, so it is the MRV choice. V10 can use Blue or Yellow: Blue would constrain one uncolored neighbor, while Yellow would constrain two.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V6,True,"[""Blue"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_sparse_04,2,medium,sparse,16,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,7,"{""V1"": ""Red"", ""V3"": ""Green"", ""V7"": ""Red"", ""V8"": ""Blue"", ""V9"": ""Blue"", ""V15"": ""Red"", ""V16"": ""Red""}",V12,V10,2,degree,"[""Red"", ""Yellow""]","{""Red"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V6"", ""lcv"": [""Red"", ""Green""]}",9.57,3467,296,"V12 has Red and Yellow remaining; its only uncolored neighbor, V10, can use Yellow but not Red, giving counts of 0 and 1 respectively. V6, V10, and V12 each have two remaining colors, but V10 has the most uncolored neighbors among them.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V10",100.0,50.0,50.0,10.0,V10,True,"[""Red"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_medium_sparse_04,2,medium,sparse,16,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,7,"{""V1"": ""Red"", ""V3"": ""Green"", ""V7"": ""Red"", ""V8"": ""Blue"", ""V9"": ""Blue"", ""V15"": ""Red"", ""V16"": ""Red""}",V12,V10,2,degree,"[""Red"", ""Yellow""]","{""Red"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V6"", ""lcv"": [""Red"", ""Green""]}",10.4,3141,292,"V12 has Red and Yellow remaining. Its only uncolored neighbor, V10, can use Yellow but not Red, giving counts of 0 and 1 respectively. V6, V10, and V12 each have two remaining colors; V10 has the most uncolored neighbors among them.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V10",100.0,50.0,50.0,10.0,V10,True,"[""Red"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_medium_sparse_05,1,medium,sparse,17,22,"[""Red"", ""Green"", ""Blue""]",weighted,7,"{""V2"": ""Red"", ""V3"": ""Red"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Blue"", ""V11"": ""Red""}",V6,V5,1,name,"[""Blue"", ""Green""]","{""Green"": 2, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V12"", ""lcv"": [""Green"", ""Red""]}",9.71,3387,296,"V6 has Green and Blue remaining; Green would constrain 2 uncolored neighbors, while Blue would constrain 1. V4, V5, and V13 each have one remaining color. V5 and V13 each have two uncolored neighbors, so the numeric tie-break selects V5.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_medium_sparse_05,1,medium,sparse,17,22,"[""Red"", ""Green"", ""Blue""]",unweighted,7,"{""V2"": ""Red"", ""V3"": ""Red"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Blue"", ""V11"": ""Red""}",V6,V5,1,name,"[""Blue"", ""Green""]","{""Green"": 2, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V12"", ""lcv"": [""Green"", ""Red""]}",10.06,3112,331,"V6 has Green and Blue remaining; Blue would eliminate a color from one uncolored neighbor, while Green would eliminate one from two. V4, V5, and V13 each have one remaining color. V5 and V13 each have two uncolored neighbors, so the smaller-numbered V5 wins the final tie.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V5",100.0,50.0,50.0,10.0,V5,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_medium_sparse_05,2,medium,sparse,17,22,"[""Red"", ""Green"", ""Blue""]",weighted,6,"{""V4"": ""Blue"", ""V6"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Blue"", ""V15"": ""Blue"", ""V16"": ""Green""}",V8,V5,1,none,"[""Blue"", ""Red""]","{""Red"": 2, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V15"", ""lcv"": [""Green"", ""Blue""]}",8.26,3398,229,"V5 has only one remaining color, Red, so it is the MRV choice. V8 can be Red or Blue; its uncolored neighbors V5 and V13 would both lose Red, while neither would lose Blue.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V5,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_sparse_05,2,medium,sparse,17,22,"[""Red"", ""Green"", ""Blue""]",unweighted,6,"{""V4"": ""Blue"", ""V6"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Blue"", ""V15"": ""Blue"", ""V16"": ""Green""}",V8,V5,1,none,"[""Blue"", ""Red""]","{""Red"": 2, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V15"", ""lcv"": [""Green"", ""Blue""]}",9.25,3123,201,"V5 has only Red remaining, so it is the MRV vertex. V8’s uncolored neighbors are V5 and V13: both can still use Red, while neither can use Blue.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V5,True,"[""Blue"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_sparse_06,1,medium,sparse,19,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,5,"{""V5"": ""Green"", ""V9"": ""Yellow"", ""V12"": ""Red"", ""V18"": ""Yellow"", ""V19"": ""Blue""}",V17,V7,3,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 2, ""Green"": 1, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V12"", ""lcv"": [""Green"", ""Blue""]}",11.37,3556,353,"The fewest remaining colors is three; among the tied vertices, V7 has the most uncolored neighbors, with five. V17’s uncolored neighbors are V3 and V7: Green and Blue each appear in one neighbor’s remaining colors, while Red appears in both. Green precedes Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_06,1,medium,sparse,19,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,5,"{""V5"": ""Green"", ""V9"": ""Yellow"", ""V12"": ""Red"", ""V18"": ""Yellow"", ""V19"": ""Blue""}",V17,V7,3,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 2, ""Green"": 1, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V12"", ""lcv"": [""Green"", ""Blue""]}",11.34,3227,368,"The minimum remaining domain size is three colors. Among the vertices with three remaining colors, V7 has the most uncolored neighbors: five. V17’s uncolored neighbors are V3 and V7; Red is available to both, while Green and Blue are each available to one. Green precedes Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_06,2,medium,sparse,19,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,5,"{""V4"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Red"", ""V13"": ""Red"", ""V18"": ""Yellow""}",V6,V3,2,name,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 0, ""Blue"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V10"", ""lcv"": [""Blue"", ""Green""]}",9.37,3547,351,"V6 has all four colors available; its only neighbor, V19, has Blue and Yellow available, so those two colors each have an LCV count of 1 and the others have a count of 0. V3 and V19 each have two remaining colors and three uncolored neighbors, so V3 wins the final tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_medium_sparse_06,2,medium,sparse,19,26,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,5,"{""V4"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Red"", ""V13"": ""Red"", ""V18"": ""Yellow""}",V6,V3,2,name,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 0, ""Blue"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V10"", ""lcv"": [""Blue"", ""Green""]}",9.67,3218,382,"V6 has all four colors available. Its only neighbor, V19, has Blue and Yellow available, so Red and Green each have count 0, while Blue and Yellow each have count 1. V3, V14, V17, and V19 each have two remaining colors. V3 and V19 each have three uncolored neighbors, so the numerical tie-break selects V3.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_medium_sparse_07,1,medium,sparse,20,25,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V4"": ""Red"", ""V8"": ""Blue"", ""V13"": ""Blue"", ""V14"": ""Red""}",V12,V6,1,none,"[""Blue"", ""Red"", ""Green""]","{""Red"": 5, ""Green"": 5, ""Blue"": 3}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Green"", ""Red""]}",8.23,3546,231,"V12’s neighbors would lose Blue in 3 cases and Red or Green in 5 cases each. Red comes before Green in the given color order. V6 has only one remaining color, Green.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red"", ""Green""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Blue"", ""Red"", ""Green""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_sparse_07,1,medium,sparse,20,25,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V4"": ""Red"", ""V8"": ""Blue"", ""V13"": ""Blue"", ""V14"": ""Red""}",V12,V6,1,none,"[""Blue"", ""Red"", ""Green""]","{""Red"": 5, ""Green"": 5, ""Blue"": 3}",True,lcv_first,"{""mrv"": ""V2"", ""lcv"": [""Green"", ""Red""]}",8.56,3231,286,"V12’s uncolored neighbors have Red available in 5 cases, Green in 5, and Blue in 3. Red precedes Green in the specified color order, so it wins their tie. V6 has only one remaining color, Green, making it the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red"", ""Green""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Blue"", ""Red"", ""Green""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_sparse_07,2,medium,sparse,20,25,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V2"": ""Green"", ""V9"": ""Green"", ""V10"": ""Red"", ""V20"": ""Blue""}",V18,V6,2,degree,"[""Red"", ""Green"", ""Blue""]","{""Red"": 2, ""Green"": 4, ""Blue"": 4}",True,mrv_first,"{""mrv"": ""V16"", ""lcv"": [""Blue"", ""Green""]}",8.83,3551,301,"V6, V12, V14, V17, and V4 each have two remaining colors; V6 wins the tie with five uncolored neighbors. V18’s neighbors would lose Red in 2 cases, Green in 4 cases, and Blue in 4 cases. Green comes before Blue in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_07,2,medium,sparse,20,25,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V2"": ""Green"", ""V9"": ""Green"", ""V10"": ""Red"", ""V20"": ""Blue""}",V18,V6,2,degree,"[""Red"", ""Green"", ""Blue""]","{""Red"": 2, ""Green"": 4, ""Blue"": 4}",True,mrv_first,"{""mrv"": ""V16"", ""lcv"": [""Blue"", ""Green""]}",9.25,3236,326,"V6, V4, V12, V14, and V17 each have two remaining colors. V6 has the most uncolored neighbors among them, with five. V18’s colors would constrain its uncolored neighbors by these counts: Red 2, Green 4, and Blue 4. Green precedes Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_08,1,medium,sparse,22,27,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,12,"{""V1"": ""Green"", ""V2"": ""Green"", ""V5"": ""Blue"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Red"", ""V11"": ""Yellow"", ""V12"": ""Red"", ""V15"": ""Green"", ""V16"": ""Blue"", ""V17"": ""Red"", ""V19"": ""Blue""}",V6,V3,2,name,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Blue""]}",11.75,3594,355,"V3, V6, and V13 each have two remaining colors and one uncolored neighbor, so the smallest-numbered vertex, V3, wins the MRV tie. V6’s remaining colors are Green and Yellow; its only uncolored neighbor, V13, has Yellow but not Green available. Thus Green has LCV count 0 and Yellow has count 1.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_medium_sparse_08,1,medium,sparse,22,27,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,12,"{""V1"": ""Green"", ""V2"": ""Green"", ""V5"": ""Blue"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Red"", ""V11"": ""Yellow"", ""V12"": ""Red"", ""V15"": ""Green"", ""V16"": ""Blue"", ""V17"": ""Red"", ""V19"": ""Blue""}",V6,V3,2,name,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Blue""]}",9.08,3260,351,"V3, V6, and V13 each have two remaining colors and one uncolored neighbor, so the smallest-numbered vertex, V3, wins the MRV tie. V6 can take Green or Yellow; its only uncolored neighbor, V13, has Yellow but not Green available. Thus Green has an LCV count of 0 and Yellow has a count of 1.
+
+FINAL ANSWER:
+MRV_VERTEX: V3
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V3,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_medium_sparse_08,2,medium,sparse,22,27,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,8,"{""V2"": ""Green"", ""V4"": ""Yellow"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V11"": ""Yellow"", ""V13"": ""Red"", ""V15"": ""Green"", ""V22"": ""Blue""}",V12,V19,1,none,"[""Red"", ""Yellow""]","{""Red"": 3, ""Yellow"": 4}",True,lcv_first,"{""mrv"": ""V10"", ""lcv"": [""Blue"", ""Green""]}",8.39,3626,248,"V12’s remaining colors are Red and Yellow. Among its uncolored neighbors, 3 have Red available and 4 have Yellow available. V19 has only one remaining color, Blue, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V19",100.0,50.0,50.0,10.0,V19,True,"[""Red"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_sparse_08,2,medium,sparse,22,27,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,8,"{""V2"": ""Green"", ""V4"": ""Yellow"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V11"": ""Yellow"", ""V13"": ""Red"", ""V15"": ""Green"", ""V22"": ""Blue""}",V12,V19,1,none,"[""Red"", ""Yellow""]","{""Red"": 3, ""Yellow"": 4}",True,lcv_first,"{""mrv"": ""V10"", ""lcv"": [""Blue"", ""Green""]}",8.22,3292,290,"V12’s colored neighbors rule out Green and Blue, leaving Red and Yellow. Red remains available to 3 uncolored neighbors of V12, while Yellow remains available to 4. V19 has only one remaining color, Blue, making it the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V19",100.0,50.0,50.0,10.0,V19,True,"[""Red"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_sparse_09,1,medium,sparse,23,31,"[""Red"", ""Green"", ""Blue""]",weighted,12,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V3"": ""Green"", ""V4"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Green"", ""V10"": ""Green"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V17"": ""Blue"", ""V20"": ""Green""}",V18,V16,1,degree,"[""Green"", ""Red""]","{""Red"": 2, ""Green"": 0}",True,lcv_first,"{""mrv"": ""V23"", ""lcv"": [""Blue"", ""Green""]}",10.77,3695,347,"V18 can be Red or Green. Its uncolored neighbors V5 and V14 can both still be Red, but neither can be Green, so the respective counts are 2 and 0. V6, V16, and V21 each have only one remaining color; V16 wins the tie because it has two uncolored neighbors, while the others each have one.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V16",100.0,50.0,50.0,10.0,V16,True,"[""Green"", ""Red""]",True,True,1/1,2,late,True,ok
+1,gc_medium_sparse_09,1,medium,sparse,23,31,"[""Red"", ""Green"", ""Blue""]",unweighted,12,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V3"": ""Green"", ""V4"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Green"", ""V10"": ""Green"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V17"": ""Blue"", ""V20"": ""Green""}",V18,V16,1,degree,"[""Green"", ""Red""]","{""Red"": 2, ""Green"": 0}",True,lcv_first,"{""mrv"": ""V23"", ""lcv"": [""Blue"", ""Green""]}",9.91,3314,302,"V18 has Red and Green remaining. Green would be removed from zero uncolored neighbors’ remaining colors, while Red would be removed from two. V6, V16, and V21 each have only one remaining color; V16 has the most uncolored neighbors among them.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V16",100.0,50.0,50.0,10.0,V16,True,"[""Green"", ""Red""]",True,True,1/1,2,late,True,ok
+1,gc_medium_sparse_09,2,medium,sparse,23,31,"[""Red"", ""Green"", ""Blue""]",weighted,11,"{""V1"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Blue"", ""V10"": ""Green"", ""V12"": ""Green"", ""V14"": ""Red"", ""V15"": ""Blue"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V21"": ""Red"", ""V23"": ""Red""}",V2,V8,1,name,"[""Red"", ""Blue"", ""Green""]","{""Red"": 0, ""Green"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V19"", ""lcv"": [""Red"", ""Blue""]}",10.1,3685,376,"V8, V11, and V18 each have only Green remaining. V8 and V11 each have one uncolored neighbor, so the smaller-numbered V8 wins the tie. V2’s only neighbor is V8, which has only Green remaining. Thus Red and Blue each constrain zero neighbors, while Green constrains one; Red comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V8
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V8,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,early,True,ok
+1,gc_medium_sparse_09,2,medium,sparse,23,31,"[""Red"", ""Green"", ""Blue""]",unweighted,11,"{""V1"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Blue"", ""V10"": ""Green"", ""V12"": ""Green"", ""V14"": ""Red"", ""V15"": ""Blue"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V21"": ""Red"", ""V23"": ""Red""}",V2,V8,1,name,"[""Red"", ""Blue"", ""Green""]","{""Red"": 0, ""Green"": 1, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V19"", ""lcv"": [""Red"", ""Blue""]}",10.34,3304,373,"V8, V11, and V18 each have only Green remaining. V8 and V11 each have one uncolored neighbor, while V18 has none; V8 wins the final tie by vertex number. V2’s only uncolored neighbor is V8, so Red and Blue each constrain zero neighbors, while Green constrains one. Red precedes Blue in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V8
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V8,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,early,True,ok
+1,gc_medium_sparse_10,1,medium,sparse,25,35,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,11,"{""V6"": ""Green"", ""V9"": ""Red"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V14"": ""Green"", ""V15"": ""Green"", ""V17"": ""Yellow"", ""V18"": ""Yellow"", ""V19"": ""Red"", ""V21"": ""Red"", ""V22"": ""Green""}",V10,V4,1,none,"[""Green"", ""Blue"", ""Yellow""]","{""Green"": 1, ""Blue"": 3, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V20"", ""lcv"": [""Red"", ""Green""]}",9.79,3835,339,"V4 has only one remaining color, Blue, making it the MRV choice. V10’s remaining colors are Green, Blue, and Yellow. Among its uncolored neighbors, Green remains available to 1, while Blue and Yellow each remain available to 3; Blue comes first in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_sparse_10,1,medium,sparse,25,35,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,11,"{""V6"": ""Green"", ""V9"": ""Red"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V14"": ""Green"", ""V15"": ""Green"", ""V17"": ""Yellow"", ""V18"": ""Yellow"", ""V19"": ""Red"", ""V21"": ""Red"", ""V22"": ""Green""}",V10,V4,1,none,"[""Green"", ""Blue"", ""Yellow""]","{""Green"": 1, ""Blue"": 3, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V20"", ""lcv"": [""Red"", ""Green""]}",10.32,3405,338,"V4 has only Blue remaining, so it is the MRV choice. V10 can use Green, Blue, or Yellow; these colors occur in the remaining-color lists of 1, 3, and 3 of its uncolored neighbors, respectively. Blue precedes Yellow in the given color list, so it comes first in the tie.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_sparse_10,2,medium,sparse,25,35,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,9,"{""V2"": ""Yellow"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V8"": ""Green"", ""V15"": ""Green"", ""V17"": ""Yellow"", ""V18"": ""Yellow"", ""V19"": ""Red"", ""V21"": ""Red""}",V23,V14,2,degree,"[""Blue"", ""Yellow"", ""Green""]","{""Green"": 2, ""Blue"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V25"", ""lcv"": [""Green"", ""Yellow""]}",11.81,3849,321,"V23 can be Green, Blue, or Yellow. Its uncolored neighbors, V14 and V24, would lose Green in both cases, Yellow in one case, and Blue in neither. For MRV, V3, V14, and V24 each have two remaining colors; V14 wins the tie with four uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow"", ""Green""]
+MRV_VERTEX: V14",100.0,50.0,50.0,10.0,V14,True,"[""Blue"", ""Yellow"", ""Green""]",True,True,3/3,3,late,True,ok
+1,gc_medium_sparse_10,2,medium,sparse,25,35,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,9,"{""V2"": ""Yellow"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V8"": ""Green"", ""V15"": ""Green"", ""V17"": ""Yellow"", ""V18"": ""Yellow"", ""V19"": ""Red"", ""V21"": ""Red""}",V23,V14,2,degree,"[""Blue"", ""Yellow"", ""Green""]","{""Green"": 2, ""Blue"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V25"", ""lcv"": [""Green"", ""Yellow""]}",12.18,3419,317,"V23 has three remaining colors: Green, Blue, and Yellow. Its uncolored neighbors V14 and V24 would lose Green twice, Blue zero times, and Yellow once. V3, V14, and V24 each have two remaining colors; V14 wins the tie with four uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow"", ""Green""]
+MRV_VERTEX: V14",100.0,50.0,50.0,10.0,V14,True,"[""Blue"", ""Yellow"", ""Green""]",True,True,3/3,3,late,True,ok
+1,gc_medium_dense_01,1,medium,dense,11,32,"[""Red"", ""Green"", ""Blue""]",weighted,3,"{""V4"": ""Red"", ""V7"": ""Red"", ""V11"": ""Blue""}",V3,V1,1,name,"[""Blue"", ""Green""]","{""Green"": 5, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V9"", ""lcv"": [""Red"", ""Blue""]}",10.97,3481,300,"V3 has Green and Blue remaining. Its five uncolored neighbors all have Green available, while none has Blue available. V1, V2, V8, and V9 each have one remaining color; V1, V8, and V9 tie with three uncolored neighbors, so V1 wins by number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_medium_dense_01,1,medium,dense,11,32,"[""Red"", ""Green"", ""Blue""]",unweighted,3,"{""V4"": ""Red"", ""V7"": ""Red"", ""V11"": ""Blue""}",V3,V1,1,name,"[""Blue"", ""Green""]","{""Green"": 5, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V9"", ""lcv"": [""Red"", ""Blue""]}",11.03,3088,302,"V3 has Green and Blue remaining. Among its uncolored neighbors, five can still take Green and none can take Blue. V1, V2, V8, and V9 each have one remaining color; V1, V8, and V9 tie with three uncolored neighbors, so V1 wins by vertex number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_medium_dense_01,2,medium,dense,11,32,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V2"": ""Green"", ""V3"": ""Blue"", ""V10"": ""Blue"", ""V11"": ""Blue""}",V8,V7,1,degree,"[""Green"", ""Red""]","{""Red"": 4, ""Green"": 2}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Blue"", ""Red""]}",8.19,3480,265,"V6 and V7 each have only Red remaining; V7 has more uncolored neighbors, three versus one. For V8, Green would be removed from two uncolored neighbors’ remaining colors, while Red would be removed from four.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Green"", ""Red""]",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_dense_01,2,medium,dense,11,32,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V2"": ""Green"", ""V3"": ""Blue"", ""V10"": ""Blue"", ""V11"": ""Blue""}",V8,V7,1,degree,"[""Green"", ""Red""]","{""Red"": 4, ""Green"": 2}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Blue"", ""Red""]}",8.59,3087,270,"V6 and V7 each have only Red remaining; V7 has more uncolored neighbors, so it wins the MRV tie-break. For V8, Green appears in the remaining colors of two uncolored neighbors, while Red appears in those of four.
+
+FINAL ANSWER:
+MRV_VERTEX: V7
+LCV_ORDER: [""Green"", ""Red""]",100.0,50.0,50.0,10.0,V7,True,"[""Green"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_dense_02,1,medium,dense,13,41,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,3,"{""V2"": ""Green"", ""V4"": ""Blue"", ""V12"": ""Blue""}",V11,V8,3,name,"[""Blue"", ""Red"", ""Yellow"", ""Purple""]","{""Red"": 6, ""Blue"": 0, ""Yellow"": 6, ""Purple"": 6}",True,mrv_first,"{""mrv"": ""V12"", ""lcv"": [""Green"", ""Blue""]}",10.18,3735,324,"V8 and V9 each have three remaining colors and five uncolored neighbors, so the lower-numbered V8 wins the MRV tie. V11’s six uncolored neighbors cannot use Blue, but all can use Red, Yellow, and Purple; their respective counts are 0, 6, 6, and 6.
+
+FINAL ANSWER:
+MRV_VERTEX: V8
+LCV_ORDER: [""Blue"", ""Red"", ""Yellow"", ""Purple""]",100.0,50.0,50.0,10.0,V8,True,"[""Blue"", ""Red"", ""Yellow"", ""Purple""]",True,True,6/6,4+,late,True,ok
+1,gc_medium_dense_02,1,medium,dense,13,41,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,3,"{""V2"": ""Green"", ""V4"": ""Blue"", ""V12"": ""Blue""}",V11,V8,3,name,"[""Blue"", ""Red"", ""Yellow"", ""Purple""]","{""Red"": 6, ""Blue"": 0, ""Yellow"": 6, ""Purple"": 6}",True,mrv_first,"{""mrv"": ""V12"", ""lcv"": [""Green"", ""Blue""]}",9.93,3239,311,"V3, V8, V9, V11, and V13 each have three remaining colors; V11 has the most uncolored neighbors among them, with six. Each remaining color of V11 is available to all six of its uncolored neighbors, so the original color order breaks the tie.
+
+FINAL ANSWER:
+MRV_VERTEX: V11
+LCV_ORDER: [""Red"", ""Yellow"", ""Purple""]",30.0,0.0,30.0,10.0,V11,False,"[""Red"", ""Yellow"", ""Purple""]",False,False,3/6,4+,late,True,ok
+1,gc_medium_dense_02,2,medium,dense,13,41,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,6,"{""V3"": ""Yellow"", ""V5"": ""Green"", ""V6"": ""Green"", ""V8"": ""Purple"", ""V11"": ""Red"", ""V12"": ""Blue""}",V4,V2,1,none,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V12"", ""lcv"": [""Yellow"", ""Purple""]}",9.13,3721,249,"V4 has Blue and Red remaining. Blue appears in none of its uncolored neighbors’ remaining colors, while Red appears in one. V2 has only one remaining color, the fewest of any uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Blue"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_medium_dense_02,2,medium,dense,13,41,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,6,"{""V3"": ""Yellow"", ""V5"": ""Green"", ""V6"": ""Green"", ""V8"": ""Purple"", ""V11"": ""Red"", ""V12"": ""Blue""}",V4,V2,1,none,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V12"", ""lcv"": [""Yellow"", ""Purple""]}",9.89,3225,251,"V4’s remaining colors are Red and Blue. Among its uncolored neighbors, one can still use Red and none can use Blue. V2 has only one remaining color, Green, fewer than any other uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Blue"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_medium_dense_03,1,medium,dense,14,47,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,5,"{""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Green"", ""V13"": ""Yellow"", ""V14"": ""Red""}",V7,V12,2,degree,"[""Green"", ""Purple""]","{""Green"": 2, ""Purple"": 4}",True,lcv_first,"{""mrv"": ""V9"", ""lcv"": [""Blue"", ""Red""]}",10.06,3859,295,"V7’s remaining colors are Green and Purple; they would be removed from 2 and 4 uncolored neighbors’ options, respectively. V1, V7, V8, and V12 each have two remaining colors; V12 has the most uncolored neighbors among them, with six.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Purple""]
+MRV_VERTEX: V12",100.0,50.0,50.0,10.0,V12,True,"[""Green"", ""Purple""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_dense_03,1,medium,dense,14,47,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,5,"{""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Green"", ""V13"": ""Yellow"", ""V14"": ""Red""}",V7,V12,2,degree,"[""Green"", ""Purple""]","{""Green"": 2, ""Purple"": 4}",True,lcv_first,"{""mrv"": ""V9"", ""lcv"": [""Blue"", ""Red""]}",11.44,3291,279,"V7 can take Green or Purple. Green remains available to 2 of its uncolored neighbors, while Purple remains available to 4. V1, V7, V8, and V12 each have 2 remaining colors; V12 wins the tie with 6 uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Purple""]
+MRV_VERTEX: V12",100.0,50.0,50.0,10.0,V12,True,"[""Green"", ""Purple""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_dense_03,2,medium,dense,14,47,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,8,"{""V2"": ""Blue"", ""V3"": ""Red"", ""V5"": ""Green"", ""V7"": ""Purple"", ""V8"": ""Purple"", ""V11"": ""Yellow"", ""V12"": ""Yellow"", ""V14"": ""Red""}",V13,V4,1,name,"[""Yellow"", ""Blue""]","{""Blue"": 1, ""Yellow"": 0}",True,mrv_first,"{""mrv"": ""V2"", ""lcv"": [""Yellow"", ""Green""]}",11.25,3860,338,"V1, V4, and V6 each have one remaining color; V4 and V6 each have four uncolored neighbors, so the smaller-numbered V4 wins the tie. V13 has Blue and Yellow remaining: Blue would be removed from one uncolored neighbor’s remaining colors, while Yellow would be removed from none.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Yellow"", ""Blue""]",100.0,50.0,50.0,10.0,V4,True,"[""Yellow"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_medium_dense_03,2,medium,dense,14,47,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,8,"{""V2"": ""Blue"", ""V3"": ""Red"", ""V5"": ""Green"", ""V7"": ""Purple"", ""V8"": ""Purple"", ""V11"": ""Yellow"", ""V12"": ""Yellow"", ""V14"": ""Red""}",V13,V4,1,name,"[""Yellow"", ""Blue""]","{""Blue"": 1, ""Yellow"": 0}",True,mrv_first,"{""mrv"": ""V2"", ""lcv"": [""Yellow"", ""Green""]}",9.61,3292,309,"V1, V4, and V6 each have one remaining color. V4 and V6 each have four uncolored neighbors, so the vertex-number tie-break selects V4. For V13, Yellow would remove a color from zero uncolored neighbors, while Blue would remove one from one neighbor.
+
+FINAL ANSWER:
+MRV_VERTEX: V4
+LCV_ORDER: [""Yellow"", ""Blue""]",100.0,50.0,50.0,10.0,V4,True,"[""Yellow"", ""Blue""]",True,True,1/1,2,late,True,ok
+1,gc_medium_dense_04,1,medium,dense,16,70,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,8,"{""V1"": ""Blue"", ""V3"": ""Red"", ""V4"": ""Yellow"", ""V7"": ""Red"", ""V8"": ""Blue"", ""V9"": ""Green"", ""V12"": ""Blue"", ""V14"": ""Blue""}",V6,V5,1,degree,"[""Red"", ""Yellow"", ""Green""]","{""Red"": 1, ""Green"": 3, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Yellow"", ""Green""]}",10.98,4364,270,"V5, V11, and V16 each have one remaining color; V5 has the most uncolored neighbors. V6’s remaining colors affect 1 neighbor for Red, 3 for Green, and 1 for Yellow, with Red preceding Yellow in the tie.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Red"", ""Yellow"", ""Green""]",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Yellow"", ""Green""]",True,True,3/3,3,early,True,ok
+1,gc_medium_dense_04,1,medium,dense,16,70,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,8,"{""V1"": ""Blue"", ""V3"": ""Red"", ""V4"": ""Yellow"", ""V7"": ""Red"", ""V8"": ""Blue"", ""V9"": ""Green"", ""V12"": ""Blue"", ""V14"": ""Blue""}",V6,V5,1,degree,"[""Red"", ""Yellow"", ""Green""]","{""Red"": 1, ""Green"": 3, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Yellow"", ""Green""]}",15.31,3528,303,"V5, V11, and V16 each have one remaining color; V5 wins the tie with seven uncolored neighbors. For V6, Red and Yellow each affect one uncolored neighbor, while Green affects three. Red comes before Yellow in the specified color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Red"", ""Yellow"", ""Green""]",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Yellow"", ""Green""]",True,True,3/3,3,early,True,ok
+1,gc_medium_dense_04,2,medium,dense,16,70,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,6,"{""V5"": ""Blue"", ""V6"": ""Red"", ""V8"": ""Blue"", ""V14"": ""Blue"", ""V15"": ""Red"", ""V16"": ""Green""}",V7,V1,2,degree,"[""Red"", ""Green"", ""Yellow""]","{""Red"": 0, ""Green"": 3, ""Yellow"": 4}",True,lcv_first,"{""mrv"": ""V13"", ""lcv"": [""Green"", ""Red""]}",14.53,4370,300,"V7’s remaining colors are Red, Green, and Yellow; they occur in the domains of 0, 3, and 4 uncolored neighbors, respectively. For MRV, V1 is tied for the fewest remaining colors and has the most uncolored neighbors among those tied.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Yellow""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_dense_04,2,medium,dense,16,70,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,6,"{""V5"": ""Blue"", ""V6"": ""Red"", ""V8"": ""Blue"", ""V14"": ""Blue"", ""V15"": ""Red"", ""V16"": ""Green""}",V7,V1,2,degree,"[""Red"", ""Green"", ""Yellow""]","{""Red"": 0, ""Green"": 3, ""Yellow"": 4}",True,lcv_first,"{""mrv"": ""V13"", ""lcv"": [""Green"", ""Red""]}",13.71,3534,296,"V7’s remaining colors are Red, Green, and Yellow; they occur in 0, 3, and 4 uncolored neighbors’ remaining-color sets, respectively. The minimum remaining-color count is two, and V12 wins the tie with seven uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Yellow""]
+MRV_VERTEX: V12",50.0,0.0,50.0,10.0,V12,False,"[""Red"", ""Green"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_dense_05,1,medium,dense,17,79,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,4,"{""V1"": ""Blue"", ""V12"": ""Red"", ""V15"": ""Red"", ""V17"": ""Green""}",V16,V3,1,name,"[""Blue"", ""Green"", ""Yellow""]","{""Green"": 4, ""Blue"": 3, ""Yellow"": 7}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",13.89,4593,279,"V16’s remaining colors are Green, Blue, and Yellow; their LCV counts are 4, 3, and 7, respectively. V3 and V5 each have only one remaining color and seven uncolored neighbors, so the final tie-break selects V3.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Blue"", ""Green"", ""Yellow""]",True,True,3/3,3,late,True,ok
+1,gc_medium_dense_05,1,medium,dense,17,79,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,4,"{""V1"": ""Blue"", ""V12"": ""Red"", ""V15"": ""Red"", ""V17"": ""Green""}",V16,V3,1,name,"[""Blue"", ""Green"", ""Yellow""]","{""Green"": 4, ""Blue"": 3, ""Yellow"": 7}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",11.64,3655,308,"V16’s remaining colors are Green, Blue, and Yellow; they occur in 4, 3, and 7 uncolored neighbors’ remaining-color sets, respectively. V3 and V5 each have only one remaining color and seven uncolored neighbors, so the final tie goes to V3.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Yellow""]
+MRV_VERTEX: V3",100.0,50.0,50.0,10.0,V3,True,"[""Blue"", ""Green"", ""Yellow""]",True,True,3/3,3,late,True,ok
+1,gc_medium_dense_05,2,medium,dense,17,79,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,4,"{""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Red"", ""V13"": ""Red""}",V1,V2,1,none,"[""Red"", ""Blue"", ""Green"", ""Yellow""]","{""Red"": 1, ""Green"": 5, ""Blue"": 1, ""Yellow"": 7}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Green"", ""Red""]}",13.26,4588,299,"V2 has only Yellow remaining, fewer than any other uncolored vertex. For V1, the counts of uncolored neighbors that would lose each color are Red 1, Green 5, Blue 1, and Yellow 7. Red precedes Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Red"", ""Blue"", ""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V2,True,"[""Red"", ""Blue"", ""Green"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_medium_dense_05,2,medium,dense,17,79,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,4,"{""V7"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Red"", ""V13"": ""Red""}",V1,V2,1,none,"[""Red"", ""Blue"", ""Green"", ""Yellow""]","{""Red"": 1, ""Green"": 5, ""Blue"": 1, ""Yellow"": 7}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Green"", ""Red""]}",11.03,3650,303,"V2 is the only uncolored vertex with one remaining color, Yellow. V1’s uncolored neighbors have Red available once, Green five times, Blue once, and Yellow seven times. Red precedes Blue in the color list, so it wins their tie.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Red"", ""Blue"", ""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V2,True,"[""Red"", ""Blue"", ""Green"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_medium_dense_06,1,medium,dense,19,100,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,5,"{""V3"": ""Blue"", ""V4"": ""Purple"", ""V12"": ""Purple"", ""V13"": ""Yellow"", ""V17"": ""Red""}",V9,V15,2,degree,"[""Red"", ""Yellow"", ""Green"", ""Orange""]","{""Red"": 2, ""Green"": 7, ""Yellow"": 3, ""Orange"": 7}",True,mrv_first,"{""mrv"": ""V14"", ""lcv"": [""Red"", ""Yellow""]}",15.11,5084,290,"V10, V14, and V15 each have two remaining colors; V15 wins the tie with nine uncolored neighbors. For V9, the counts are Red 2, Yellow 3, Green 7, and Orange 7; Green comes before Orange in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V15
+LCV_ORDER: [""Red"", ""Yellow"", ""Green"", ""Orange""]",100.0,50.0,50.0,10.0,V15,True,"[""Red"", ""Yellow"", ""Green"", ""Orange""]",True,True,6/6,4+,middle,True,ok
+1,gc_medium_dense_06,1,medium,dense,19,100,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,5,"{""V3"": ""Blue"", ""V4"": ""Purple"", ""V12"": ""Purple"", ""V13"": ""Yellow"", ""V17"": ""Red""}",V9,V15,2,degree,"[""Red"", ""Yellow"", ""Green"", ""Orange""]","{""Red"": 2, ""Green"": 7, ""Yellow"": 3, ""Orange"": 7}",True,mrv_first,"{""mrv"": ""V14"", ""lcv"": [""Red"", ""Yellow""]}",14.7,3907,286,"V10, V14, and V15 each have two remaining colors; V15 wins the tie with nine uncolored neighbors. For V9, the counts are Red 2, Yellow 3, Green 7, and Orange 7. Green precedes Orange in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V15
+LCV_ORDER: [""Red"", ""Yellow"", ""Green"", ""Orange""]",100.0,50.0,50.0,10.0,V15,True,"[""Red"", ""Yellow"", ""Green"", ""Orange""]",True,True,6/6,4+,middle,True,ok
+1,gc_medium_dense_06,2,medium,dense,19,100,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,8,"{""V1"": ""Yellow"", ""V2"": ""Orange"", ""V3"": ""Blue"", ""V4"": ""Purple"", ""V12"": ""Purple"", ""V13"": ""Yellow"", ""V16"": ""Red"", ""V17"": ""Red""}",V18,V10,1,name,"[""Red"", ""Blue"", ""Orange"", ""Green""]","{""Red"": 0, ""Green"": 7, ""Blue"": 2, ""Orange"": 3}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Yellow"", ""Green""]}",13.09,5079,276,"V18’s remaining colors are Red, Green, Blue, and Orange. Their counts among its uncolored neighbors are 0, 7, 2, and 3, respectively. V15 has only one remaining color, Green, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue"", ""Orange"", ""Green""]
+MRV_VERTEX: V15",50.0,0.0,50.0,10.0,V15,False,"[""Red"", ""Blue"", ""Orange"", ""Green""]",True,True,6/6,4+,late,True,ok
+1,gc_medium_dense_06,2,medium,dense,19,100,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,8,"{""V1"": ""Yellow"", ""V2"": ""Orange"", ""V3"": ""Blue"", ""V4"": ""Purple"", ""V12"": ""Purple"", ""V13"": ""Yellow"", ""V16"": ""Red"", ""V17"": ""Red""}",V18,V10,1,name,"[""Red"", ""Blue"", ""Orange"", ""Green""]","{""Red"": 0, ""Green"": 7, ""Blue"": 2, ""Orange"": 3}",True,lcv_first,"{""mrv"": ""V4"", ""lcv"": [""Yellow"", ""Green""]}",15.83,3902,309,"V18’s remaining colors are Red, Green, Blue, and Orange; their LCV counts are 0, 7, 2, and 3, respectively. V10 and V15 each have only Green remaining and each has six uncolored neighbors, so the vertex-number tie-break selects V10.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue"", ""Orange"", ""Green""]
+MRV_VERTEX: V10",100.0,50.0,50.0,10.0,V10,True,"[""Red"", ""Blue"", ""Orange"", ""Green""]",True,True,6/6,4+,late,True,ok
+1,gc_medium_dense_07,1,medium,dense,20,103,"[""Red"", ""Green"", ""Blue""]",weighted,9,"{""V2"": ""Blue"", ""V4"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V13"": ""Green"", ""V14"": ""Red"", ""V17"": ""Green"", ""V20"": ""Red""}",V5,V18,1,degree,"[""Blue"", ""Green""]","{""Green"": 3, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V13"", ""lcv"": [""Green"", ""Blue""]}",17.88,5120,265,"V5’s remaining colors are Green and Blue. Among its uncolored neighbors, 3 can still use Green and 0 can still use Blue. The minimum remaining-color count is 1; V18 wins the tie with 8 uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V18",100.0,50.0,50.0,10.0,V18,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_medium_dense_07,1,medium,dense,20,103,"[""Red"", ""Green"", ""Blue""]",unweighted,9,"{""V2"": ""Blue"", ""V4"": ""Red"", ""V7"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V13"": ""Green"", ""V14"": ""Red"", ""V17"": ""Green"", ""V20"": ""Red""}",V5,V18,1,degree,"[""Blue"", ""Green""]","{""Green"": 3, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V13"", ""lcv"": [""Green"", ""Blue""]}",15.6,3912,253,"V5 has Green and Blue remaining. Green appears in the remaining colors of three uncolored neighbors, while Blue appears in none. V18 has no remaining colors, the fewest of any uncolored vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V18",100.0,50.0,50.0,10.0,V18,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_medium_dense_07,2,medium,dense,20,103,"[""Red"", ""Green"", ""Blue""]",weighted,4,"{""V8"": ""Red"", ""V9"": ""Blue"", ""V10"": ""Green"", ""V12"": ""Blue""}",V11,V2,1,degree,"[""Green"", ""Blue""]","{""Green"": 1, ""Blue"": 4}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Red"", ""Blue""]}",16.23,5151,282,"Several vertices have only one remaining color; V2 has the most uncolored neighbors among them, with 11. For V11, Green would be removed from one uncolored neighbor’s remaining colors, while Blue would be removed from four.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Blue""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_dense_07,2,medium,dense,20,103,"[""Red"", ""Green"", ""Blue""]",unweighted,4,"{""V8"": ""Red"", ""V9"": ""Blue"", ""V10"": ""Green"", ""V12"": ""Blue""}",V11,V2,1,degree,"[""Green"", ""Blue""]","{""Green"": 1, ""Blue"": 4}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Red"", ""Blue""]}",18.67,3943,286,"Several uncolored vertices have just one remaining color; among them, V2 has the most uncolored neighbors, at 11. V11’s remaining colors are Green and Blue, which would be removed from 1 and 4 uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Green"", ""Blue""]",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Blue""]",True,True,1/1,2,middle,True,ok
+1,gc_medium_dense_08,1,medium,dense,22,120,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,13,"{""V3"": ""Yellow"", ""V4"": ""Yellow"", ""V5"": ""Red"", ""V6"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Yellow"", ""V15"": ""Green"", ""V16"": ""Green"", ""V17"": ""Blue"", ""V19"": ""Red"", ""V20"": ""Red"", ""V21"": ""Yellow"", ""V22"": ""Green""}",V18,V11,2,name,"[""Blue"", ""Purple""]","{""Blue"": 2, ""Purple"": 4}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Blue"", ""Green""]}",17.49,5528,299,"V11 and V14 each have two remaining colors and six uncolored neighbors, so the smaller-numbered vertex, V11, wins the MRV tie. V18 has Blue and Purple remaining; they occur in the domains of two and four uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V11
+LCV_ORDER: [""Blue"", ""Purple""]",100.0,50.0,50.0,10.0,V11,True,"[""Blue"", ""Purple""]",True,True,1/1,2,late,True,ok
+1,gc_medium_dense_08,1,medium,dense,22,120,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,13,"{""V3"": ""Yellow"", ""V4"": ""Yellow"", ""V5"": ""Red"", ""V6"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Yellow"", ""V15"": ""Green"", ""V16"": ""Green"", ""V17"": ""Blue"", ""V19"": ""Red"", ""V20"": ""Red"", ""V21"": ""Yellow"", ""V22"": ""Green""}",V18,V11,2,name,"[""Blue"", ""Purple""]","{""Blue"": 2, ""Purple"": 4}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Blue"", ""Green""]}",11.91,4129,282,"V12 has only Purple remaining; every other uncolored vertex has at least two remaining colors. V18’s uncolored neighbors are V10, V11, V13, and V14. Of these, two have Blue remaining, while all four have Purple remaining.
+
+FINAL ANSWER:
+MRV_VERTEX: V12
+LCV_ORDER: [""Blue"", ""Purple""]",50.0,0.0,50.0,10.0,V12,False,"[""Blue"", ""Purple""]",True,True,1/1,2,late,True,ok
+1,gc_medium_dense_08,2,medium,dense,22,120,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,5,"{""V1"": ""Blue"", ""V7"": ""Purple"", ""V12"": ""Green"", ""V19"": ""Red"", ""V22"": ""Green""}",V8,V13,1,none,"[""Blue"", ""Purple"", ""Yellow""]","{""Blue"": 2, ""Yellow"": 6, ""Purple"": 3}",True,lcv_first,"{""mrv"": ""V20"", ""lcv"": [""Yellow"", ""Green""]}",14.24,5559,288,"V8 has Blue, Yellow, and Purple remaining. Among its uncolored neighbors, those colors remain available to 2, 6, and 3 vertices, respectively. V13 has only one remaining color, Yellow, making it the unique MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Purple"", ""Yellow""]
+MRV_VERTEX: V13",100.0,50.0,50.0,10.0,V13,True,"[""Blue"", ""Purple"", ""Yellow""]",True,True,3/3,3,early,True,ok
+1,gc_medium_dense_08,2,medium,dense,22,120,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,5,"{""V1"": ""Blue"", ""V7"": ""Purple"", ""V12"": ""Green"", ""V19"": ""Red"", ""V22"": ""Green""}",V8,V13,1,none,"[""Blue"", ""Purple"", ""Yellow""]","{""Blue"": 2, ""Yellow"": 6, ""Purple"": 3}",True,lcv_first,"{""mrv"": ""V20"", ""lcv"": [""Yellow"", ""Green""]}",13.81,4160,262,"V8 has Blue, Yellow, and Purple remaining. Its uncolored neighbors would lose Blue in 2 cases, Purple in 3, and Yellow in 6. V13 has only one remaining color, Yellow, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Purple"", ""Yellow""]
+MRV_VERTEX: V13",100.0,50.0,50.0,10.0,V13,True,"[""Blue"", ""Purple"", ""Yellow""]",True,True,3/3,3,early,True,ok
+1,gc_medium_dense_09,1,medium,dense,23,142,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,5,"{""V3"": ""Yellow"", ""V7"": ""Blue"", ""V10"": ""Purple"", ""V11"": ""Blue"", ""V21"": ""Red""}",V12,V20,2,degree,"[""Red"", ""Yellow"", ""Green""]","{""Red"": 4, ""Green"": 11, ""Yellow"": 6}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Yellow"", ""Blue""]}",22.19,6048,337,"V12’s remaining colors are Red, Green, and Yellow. Among its uncolored neighbors, 4 can still use Red, 11 can use Green, and 6 can use Yellow. The fewest remaining colors for any uncolored vertex is two; among those tied, V20 has the most uncolored neighbors, with 15.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow"", ""Green""]
+MRV_VERTEX: V20",100.0,50.0,50.0,10.0,V20,True,"[""Red"", ""Yellow"", ""Green""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_dense_09,1,medium,dense,23,142,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,5,"{""V3"": ""Yellow"", ""V7"": ""Blue"", ""V10"": ""Purple"", ""V11"": ""Blue"", ""V21"": ""Red""}",V12,V20,2,degree,"[""Red"", ""Yellow"", ""Green""]","{""Red"": 4, ""Green"": 11, ""Yellow"": 6}",True,lcv_first,"{""mrv"": ""V1"", ""lcv"": [""Yellow"", ""Blue""]}",22.88,4382,289,"V12’s remaining colors are Red, Green, and Yellow; their counts of affected uncolored neighbors are 4, 11, and 6, respectively. V20 has two remaining colors and, among the tied vertices, the most uncolored neighbors: 15.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow"", ""Green""]
+MRV_VERTEX: V20",100.0,50.0,50.0,10.0,V20,True,"[""Red"", ""Yellow"", ""Green""]",True,True,3/3,3,middle,True,ok
+1,gc_medium_dense_09,2,medium,dense,23,142,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,10,"{""V1"": ""Blue"", ""V3"": ""Yellow"", ""V4"": ""Yellow"", ""V6"": ""Yellow"", ""V8"": ""Red"", ""V9"": ""Red"", ""V11"": ""Blue"", ""V14"": ""Purple"", ""V15"": ""Green"", ""V23"": ""Purple""}",V18,V5,1,name,"[""Red"", ""Blue"", ""Green""]","{""Red"": 1, ""Green"": 5, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V20"", ""lcv"": [""Purple"", ""Green""]}",20.52,6031,345,"V5, V20, and V22 each have one remaining color and ten uncolored neighbors, so V5 wins the final tie by vertex number. V18’s remaining colors are Red, Green, and Blue; their respective counts among its uncolored neighbors are 1, 4, and 1. Red comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,late,True,ok
+1,gc_medium_dense_09,2,medium,dense,23,142,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,10,"{""V1"": ""Blue"", ""V3"": ""Yellow"", ""V4"": ""Yellow"", ""V6"": ""Yellow"", ""V8"": ""Red"", ""V9"": ""Red"", ""V11"": ""Blue"", ""V14"": ""Purple"", ""V15"": ""Green"", ""V23"": ""Purple""}",V18,V5,1,name,"[""Red"", ""Blue"", ""Green""]","{""Red"": 1, ""Green"": 5, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V20"", ""lcv"": [""Purple"", ""Green""]}",24.22,4365,348,"V5, V20, and V22 each have one remaining color and 10 uncolored neighbors, so the numerical tie-break selects V5. V18’s remaining colors are Red, Green, and Blue; they would constrain 1, 5, and 1 uncolored neighbors, respectively. Red comes before Blue in the specified color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Red"", ""Blue"", ""Green""]",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Blue"", ""Green""]",True,True,3/3,3,late,True,ok
+1,gc_medium_dense_10,1,medium,dense,25,152,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,5,"{""V4"": ""Red"", ""V7"": ""Green"", ""V12"": ""Yellow"", ""V18"": ""Red"", ""V24"": ""Yellow""}",V11,V8,1,none,"[""Green"", ""Yellow"", ""Red"", ""Blue""]","{""Red"": 4, ""Green"": 2, ""Blue"": 8, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V14"", ""lcv"": [""Blue"", ""Green""]}",16.28,6291,370,"V8 and V21 each have only Blue remaining; V21 wins the tie with 10 uncolored neighbors, compared with V8’s 7. All four colors remain available to V11. Its uncolored neighbors would lose Red in 3 cases, Green in 2, Blue in 8, and Yellow in 2. Green precedes Yellow in the specified color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V21
+LCV_ORDER: [""Green"", ""Yellow"", ""Red"", ""Blue""]",50.0,0.0,50.0,10.0,V21,False,"[""Green"", ""Yellow"", ""Red"", ""Blue""]",True,True,6/6,4+,middle,True,ok
+1,gc_medium_dense_10,1,medium,dense,25,152,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,5,"{""V4"": ""Red"", ""V7"": ""Green"", ""V12"": ""Yellow"", ""V18"": ""Red"", ""V24"": ""Yellow""}",V11,V8,1,none,"[""Green"", ""Yellow"", ""Red"", ""Blue""]","{""Red"": 4, ""Green"": 2, ""Blue"": 8, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V14"", ""lcv"": [""Blue"", ""Green""]}",18.77,4516,356,"V8, V21, and V25 each have only Blue remaining. V21 and V25 each have 10 uncolored neighbors, so the vertex-number tie-break selects V21. V11 has all four colors remaining; its uncolored neighbors would lose Red, Green, Blue, and Yellow in counts of 2, 2, 8, and 2, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V21
+LCV_ORDER: [""Red"", ""Green"", ""Yellow"", ""Blue""]",40.0,0.0,40.0,10.0,V21,False,"[""Red"", ""Green"", ""Yellow"", ""Blue""]",False,True,4/6,4+,middle,True,ok
+1,gc_medium_dense_10,2,medium,dense,25,152,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,6,"{""V5"": ""Green"", ""V7"": ""Green"", ""V15"": ""Blue"", ""V18"": ""Red"", ""V20"": ""Green"", ""V24"": ""Yellow""}",V11,V16,1,degree,"[""Green"", ""Yellow"", ""Red"", ""Blue""]","{""Red"": 4, ""Green"": 0, ""Blue"": 6, ""Yellow"": 2}",True,lcv_first,"{""mrv"": ""V18"", ""lcv"": [""Red"", ""Yellow""]}",26.2,6287,332,"V11 has all four colors remaining. Its uncolored neighbors would lose Red in 4 cases, Green in 0, Blue in 6, and Yellow in 2. The fewest remaining colors for any uncolored vertex is one; among those vertices, V16 has the most uncolored neighbors, with 12.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow"", ""Red"", ""Blue""]
+MRV_VERTEX: V16",100.0,50.0,50.0,10.0,V16,True,"[""Green"", ""Yellow"", ""Red"", ""Blue""]",True,True,6/6,4+,middle,True,ok
+1,gc_medium_dense_10,2,medium,dense,25,152,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,6,"{""V5"": ""Green"", ""V7"": ""Green"", ""V15"": ""Blue"", ""V18"": ""Red"", ""V20"": ""Green"", ""V24"": ""Yellow""}",V11,V16,1,degree,"[""Green"", ""Yellow"", ""Red"", ""Blue""]","{""Red"": 4, ""Green"": 0, ""Blue"": 6, ""Yellow"": 2}",True,lcv_first,"{""mrv"": ""V18"", ""lcv"": [""Red"", ""Yellow""]}",23.96,4512,337,"V11 has all four colors remaining. Its uncolored neighbors would lose Red, Green, Blue, and Yellow in counts of 4, 0, 6, and 2, respectively. The minimum number of remaining colors is one; among vertices with one, V16 has the most uncolored neighbors, with 12.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow"", ""Red"", ""Blue""]
+MRV_VERTEX: V16",100.0,50.0,50.0,10.0,V16,True,"[""Green"", ""Yellow"", ""Red"", ""Blue""]",True,True,6/6,4+,middle,True,ok
+1,gc_large_sparse_01,1,large,sparse,26,37,"[""Red"", ""Green"", ""Blue""]",weighted,11,"{""V1"": ""Green"", ""V7"": ""Green"", ""V8"": ""Green"", ""V10"": ""Blue"", ""V11"": ""Red"", ""V16"": ""Green"", ""V17"": ""Red"", ""V22"": ""Blue"", ""V24"": ""Red"", ""V25"": ""Blue"", ""V26"": ""Red""}",V19,V2,1,none,"[""Blue"", ""Green""]","{""Green"": 4, ""Blue"": 2}",True,lcv_first,"{""mrv"": ""V11"", ""lcv"": [""Green"", ""Red""]}",10.17,3874,278,"V19 has Red as a colored neighbor, so its remaining colors are Green and Blue. Among its uncolored neighbors, four can still take Green and two can still take Blue. V2 has only Green remaining, making it the MRV vertex.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Blue"", ""Green""]",True,True,1/1,2,late,True,ok
+1,gc_large_sparse_01,1,large,sparse,26,37,"[""Red"", ""Green"", ""Blue""]",unweighted,11,"{""V1"": ""Green"", ""V7"": ""Green"", ""V8"": ""Green"", ""V10"": ""Blue"", ""V11"": ""Red"", ""V16"": ""Green"", ""V17"": ""Red"", ""V22"": ""Blue"", ""V24"": ""Red"", ""V25"": ""Blue"", ""V26"": ""Red""}",V19,V2,1,none,"[""Blue"", ""Green""]","{""Green"": 4, ""Blue"": 2}",True,lcv_first,"{""mrv"": ""V11"", ""lcv"": [""Green"", ""Red""]}",10.27,3424,226,"V19 has Green and Blue remaining. Among its uncolored neighbors, 3 have Green remaining and 2 have Blue remaining. V2 has no remaining colors, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Blue"", ""Green""]",True,True,1/1,2,late,True,ok
+1,gc_large_sparse_01,2,large,sparse,26,37,"[""Red"", ""Green"", ""Blue""]",weighted,7,"{""V1"": ""Green"", ""V8"": ""Green"", ""V10"": ""Blue"", ""V17"": ""Red"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V26"": ""Red""}",V3,V9,1,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 2, ""Green"": 0, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Green"", ""Blue""]}",10.29,3887,322,"V9 has only Red remaining and six uncolored neighbors, so it wins the MRV tie-break. V3 can use all three colors; Green and Blue would each constrain zero uncolored neighbors, while Red would constrain two. Green comes before Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V9
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V9,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,early,True,ok
+1,gc_large_sparse_01,2,large,sparse,26,37,"[""Red"", ""Green"", ""Blue""]",unweighted,7,"{""V1"": ""Green"", ""V8"": ""Green"", ""V10"": ""Blue"", ""V17"": ""Red"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V26"": ""Red""}",V3,V9,1,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 2, ""Green"": 0, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Green"", ""Blue""]}",10.43,3437,374,"V2, V9, and V24 each have only one remaining color. They have 5, 6, and 2 uncolored neighbors respectively, so MRV selects V9. V3’s uncolored neighbors, V9 and V24, can each still use only Red. Thus Green and Blue each constrain 0 neighbors, while Red constrains 2; Green comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V9
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V9,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,early,True,ok
+1,gc_large_sparse_02,1,large,sparse,29,36,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,12,"{""V3"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Red"", ""V10"": ""Red"", ""V15"": ""Red"", ""V17"": ""Red"", ""V18"": ""Blue"", ""V19"": ""Red"", ""V20"": ""Yellow"", ""V22"": ""Blue"", ""V27"": ""Red"", ""V28"": ""Green""}",V13,V11,2,name,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V14"", ""lcv"": [""Green"", ""Blue""]}",10.1,3923,296,"V11 and V29 each have two remaining colors and two uncolored neighbors, so V11 wins the numerical tie-break. V13 has Green and Yellow remaining; Green appears in one uncolored neighbor’s remaining colors, while Yellow appears in both.
+
+FINAL ANSWER:
+MRV_VERTEX: V11
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V11,True,"[""Green"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_02,1,large,sparse,29,36,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,12,"{""V3"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Red"", ""V10"": ""Red"", ""V15"": ""Red"", ""V17"": ""Red"", ""V18"": ""Blue"", ""V19"": ""Red"", ""V20"": ""Yellow"", ""V22"": ""Blue"", ""V27"": ""Red"", ""V28"": ""Green""}",V13,V11,2,name,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V14"", ""lcv"": [""Green"", ""Blue""]}",12.49,3483,304,"V2, V11, V26, and V29 each have two remaining colors. V11 and V29 have the most uncolored neighbors among them, so V11 wins by vertex number. V13 can be Green or Yellow. Among its uncolored neighbors, one can use Green and two can use Yellow.
+
+FINAL ANSWER:
+MRV_VERTEX: V11
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V11,True,"[""Green"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_02,2,large,sparse,29,36,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,15,"{""V1"": ""Green"", ""V3"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Yellow"", ""V10"": ""Red"", ""V11"": ""Green"", ""V12"": ""Green"", ""V14"": ""Blue"", ""V15"": ""Red"", ""V16"": ""Yellow"", ""V18"": ""Blue"", ""V19"": ""Red"", ""V21"": ""Blue"", ""V22"": ""Blue"", ""V25"": ""Red""}",V26,V29,1,none,"[""Blue"", ""Yellow""]","{""Blue"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V19"", ""lcv"": [""Blue"", ""Red""]}",10.46,3912,280,"V26 has Blue and Yellow remaining. Its only uncolored neighbor, V6, has Yellow but not Blue remaining, so their LCV counts are 0 and 1, respectively. V29 is the only uncolored vertex with just one remaining color, Blue.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow""]
+MRV_VERTEX: V29",100.0,50.0,50.0,10.0,V29,True,"[""Blue"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_large_sparse_02,2,large,sparse,29,36,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,15,"{""V1"": ""Green"", ""V3"": ""Blue"", ""V8"": ""Green"", ""V9"": ""Yellow"", ""V10"": ""Red"", ""V11"": ""Green"", ""V12"": ""Green"", ""V14"": ""Blue"", ""V15"": ""Red"", ""V16"": ""Yellow"", ""V18"": ""Blue"", ""V19"": ""Red"", ""V21"": ""Blue"", ""V22"": ""Blue"", ""V25"": ""Red""}",V26,V29,1,none,"[""Blue"", ""Yellow""]","{""Blue"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V19"", ""lcv"": [""Blue"", ""Red""]}",11.73,3472,267,"V26 has Blue and Yellow remaining. Its only uncolored neighbor, V6, can use Yellow but not Blue, so the respective LCV counts are 0 and 1. V29 has only Blue remaining, giving it the fewest remaining colors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow""]
+MRV_VERTEX: V29",100.0,50.0,50.0,10.0,V29,True,"[""Blue"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_large_sparse_03,1,large,sparse,31,51,"[""Red"", ""Green"", ""Blue""]",weighted,11,"{""V2"": ""Red"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Green"", ""V11"": ""Red"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V23"": ""Blue"", ""V25"": ""Green"", ""V31"": ""Blue""}",V5,V24,1,degree,"[""Blue"", ""Green""]","{""Green"": 3, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Green"", ""Blue""]}",13.12,4269,316,"V5 can be Green or Blue. Its three uncolored neighbors can all still be Green, but none can still be Blue, so Blue is less constraining.
+
+V8, V12, V24, and V30 each have only one remaining color. V24 has the most uncolored neighbors among them, with three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V24",100.0,50.0,50.0,10.0,V24,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_03,1,large,sparse,31,51,"[""Red"", ""Green"", ""Blue""]",unweighted,11,"{""V2"": ""Red"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Green"", ""V11"": ""Red"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V23"": ""Blue"", ""V25"": ""Green"", ""V31"": ""Blue""}",V5,V24,1,degree,"[""Blue"", ""Green""]","{""Green"": 3, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Green"", ""Blue""]}",13.66,3654,309,"V5 can be Green or Blue. Green would be lost by all three of its uncolored neighbors, while Blue would be lost by none. The vertices with only one remaining color are V8, V12, V24, and V30. Of these, V24 has the most uncolored neighbors, with three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green""]
+MRV_VERTEX: V24",100.0,50.0,50.0,10.0,V24,True,"[""Blue"", ""Green""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_03,2,large,sparse,31,51,"[""Red"", ""Green"", ""Blue""]",weighted,17,"{""V2"": ""Red"", ""V6"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Green"", ""V11"": ""Red"", ""V12"": ""Green"", ""V13"": ""Green"", ""V14"": ""Blue"", ""V15"": ""Green"", ""V21"": ""Blue"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V24"": ""Green"", ""V26"": ""Red"", ""V27"": ""Green"", ""V28"": ""Blue"", ""V31"": ""Blue""}",V18,V5,1,name,"[""Red"", ""Blue""]","{""Red"": 2, ""Blue"": 3}",True,mrv_first,"{""mrv"": ""V31"", ""lcv"": [""Green"", ""Blue""]}",10.46,4250,320,"The fewest remaining colors is one. V5, V16, and V30 each have one remaining color and two uncolored neighbors, so V5 wins the final tie-break.
+
+V18 can be Red or Blue. Red would remove a color from two uncolored neighbors, while Blue would remove one from three.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Blue""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_03,2,large,sparse,31,51,"[""Red"", ""Green"", ""Blue""]",unweighted,17,"{""V2"": ""Red"", ""V6"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Green"", ""V11"": ""Red"", ""V12"": ""Green"", ""V13"": ""Green"", ""V14"": ""Blue"", ""V15"": ""Green"", ""V21"": ""Blue"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V24"": ""Green"", ""V26"": ""Red"", ""V27"": ""Green"", ""V28"": ""Blue"", ""V31"": ""Blue""}",V18,V5,1,name,"[""Red"", ""Blue""]","{""Red"": 2, ""Blue"": 3}",True,mrv_first,"{""mrv"": ""V31"", ""lcv"": [""Green"", ""Blue""]}",11.39,3635,287,"V5, V16, and V30 each have one remaining color and two uncolored neighbors, so V5 wins the numerical tie-break. V18 can be Red or Blue. Red would remove a color from two uncolored neighbors, while Blue would remove one from three.
+
+FINAL ANSWER:
+MRV_VERTEX: V5
+LCV_ORDER: [""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V5,True,"[""Red"", ""Blue""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_04,1,large,sparse,34,40,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,7,"{""V3"": ""Red"", ""V5"": ""Red"", ""V8"": ""Red"", ""V12"": ""Red"", ""V15"": ""Red"", ""V24"": ""Blue"", ""V25"": ""Green""}",V28,V27,2,none,"[""Red"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Blue"": 3, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V11"", ""lcv"": [""Yellow"", ""Green""]}",8.72,4146,329,"V27 has two remaining colors, Blue and Yellow; every other uncolored vertex has at least three. V28’s uncolored neighbors are V9, V27, and V30. Of these, none can use Red, while all three can use Blue or Yellow. Blue comes before Yellow in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V27
+LCV_ORDER: [""Red"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V27,True,"[""Red"", ""Blue"", ""Yellow""]",True,True,3/3,3,late,True,ok
+1,gc_large_sparse_04,1,large,sparse,34,40,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,7,"{""V3"": ""Red"", ""V5"": ""Red"", ""V8"": ""Red"", ""V12"": ""Red"", ""V15"": ""Red"", ""V24"": ""Blue"", ""V25"": ""Green""}",V28,V27,2,none,"[""Red"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Blue"": 3, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V11"", ""lcv"": [""Yellow"", ""Green""]}",9.77,3655,352,"V27 has two remaining colors, Blue and Yellow; every other uncolored vertex has at least three. V28’s remaining colors are Red, Blue, and Yellow. Among its uncolored neighbors, none can use Red, while all three can use Blue or Yellow. Blue comes before Yellow in the given color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V27
+LCV_ORDER: [""Red"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V27,True,"[""Red"", ""Blue"", ""Yellow""]",True,True,3/3,3,late,True,ok
+1,gc_large_sparse_04,2,large,sparse,34,40,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,14,"{""V2"": ""Red"", ""V3"": ""Red"", ""V5"": ""Red"", ""V6"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V10"": ""Green"", ""V13"": ""Green"", ""V16"": ""Green"", ""V18"": ""Red"", ""V23"": ""Green"", ""V24"": ""Blue"", ""V29"": ""Blue"", ""V34"": ""Green""}",V4,V25,2,degree,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 1, ""Blue"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V3"", ""lcv"": [""Blue"", ""Yellow""]}",12.43,4107,351,"V4 has one neighbor, V27, whose remaining colors are Green, Blue, and Yellow. Thus Red has an LCV count of 0, and the other three each have a count of 1. V7, V25, and V26 each have the minimum of two remaining colors; V25 wins the tie because it has two uncolored neighbors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V25",100.0,50.0,50.0,10.0,V25,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_large_sparse_04,2,large,sparse,34,40,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,14,"{""V2"": ""Red"", ""V3"": ""Red"", ""V5"": ""Red"", ""V6"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V10"": ""Green"", ""V13"": ""Green"", ""V16"": ""Green"", ""V18"": ""Red"", ""V23"": ""Green"", ""V24"": ""Blue"", ""V29"": ""Blue"", ""V34"": ""Green""}",V4,V25,2,degree,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 1, ""Blue"": 1, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V3"", ""lcv"": [""Blue"", ""Yellow""]}",12.03,3616,431,"V4 has all four colors available, and its only neighbor is the uncolored V27. V27 cannot use Red but can use the other three colors, so the LCV counts are 0 for Red and 1 for each other color.
+
+The fewest remaining colors for any uncolored vertex is two. V25 has two uncolored neighbors, more than the other vertices tied for the fewest remaining colors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]
+MRV_VERTEX: V25",100.0,50.0,50.0,10.0,V25,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,early,True,ok
+1,gc_large_sparse_05,1,large,sparse,37,47,"[""Red"", ""Green"", ""Blue""]",weighted,12,"{""V3"": ""Blue"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Red"", ""V15"": ""Green"", ""V19"": ""Blue"", ""V23"": ""Green"", ""V25"": ""Green"", ""V26"": ""Green"", ""V33"": ""Blue"", ""V36"": ""Blue""}",V16,V1,1,name,"[""Red"", ""Green"", ""Blue""]","{""Red"": 0, ""Green"": 0, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V31"", ""lcv"": [""Green"", ""Red""]}",13.09,4315,373,"V16 has all three colors remaining. Its only neighbor, V1, is uncolored and has only Blue remaining, so Red and Green each have count 0 and Blue has count 1.
+
+For MRV, V1, V20, V21, and V30 each have one remaining color. V1 and V30 each have three uncolored neighbors, so the numerical tie-break selects V1.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_large_sparse_05,1,large,sparse,37,47,"[""Red"", ""Green"", ""Blue""]",unweighted,12,"{""V3"": ""Blue"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V7"": ""Green"", ""V10"": ""Red"", ""V15"": ""Green"", ""V19"": ""Blue"", ""V23"": ""Green"", ""V25"": ""Green"", ""V26"": ""Green"", ""V33"": ""Blue"", ""V36"": ""Blue""}",V16,V1,1,name,"[""Red"", ""Green"", ""Blue""]","{""Red"": 0, ""Green"": 0, ""Blue"": 1}",True,lcv_first,"{""mrv"": ""V31"", ""lcv"": [""Green"", ""Red""]}",14.02,3751,370,"V16’s only neighbor is V1, whose only remaining color is Blue. Thus Red and Green each constrain zero uncolored neighbors, while Blue constrains one; the tie puts Red first.
+
+V1, V20, V21, and V30 each have one remaining color. V1 and V30 each have three uncolored neighbors, so the final tie goes to V1.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Blue""]
+MRV_VERTEX: V1",100.0,50.0,50.0,10.0,V1,True,"[""Red"", ""Green"", ""Blue""]",True,True,3/3,3,middle,True,ok
+1,gc_large_sparse_05,2,large,sparse,37,47,"[""Red"", ""Green"", ""Blue""]",weighted,17,"{""V1"": ""Blue"", ""V5"": ""Blue"", ""V8"": ""Blue"", ""V10"": ""Red"", ""V11"": ""Blue"", ""V12"": ""Blue"", ""V13"": ""Green"", ""V17"": ""Red"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V23"": ""Green"", ""V24"": ""Red"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V30"": ""Green"", ""V32"": ""Red"", ""V35"": ""Green""}",V37,V15,1,none,"[""Blue"", ""Red"", ""Green""]","{""Red"": 2, ""Green"": 2, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V27"", ""lcv"": [""Red"", ""Blue""]}",13.54,4285,367,"V15 has only Green remaining, fewer colors than any other uncolored vertex. V37 has all three colors remaining. Its uncolored neighbors are V2 and V34: both could take Red or Green, but only V2 could take Blue. Thus Blue has count 1, while Red and Green each have count 2; Red comes first in the tie.
+
+FINAL ANSWER:
+MRV_VERTEX: V15
+LCV_ORDER: [""Blue"", ""Red"", ""Green""]",100.0,50.0,50.0,10.0,V15,True,"[""Blue"", ""Red"", ""Green""]",True,True,3/3,3,late,True,ok
+1,gc_large_sparse_05,2,large,sparse,37,47,"[""Red"", ""Green"", ""Blue""]",unweighted,17,"{""V1"": ""Blue"", ""V5"": ""Blue"", ""V8"": ""Blue"", ""V10"": ""Red"", ""V11"": ""Blue"", ""V12"": ""Blue"", ""V13"": ""Green"", ""V17"": ""Red"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V23"": ""Green"", ""V24"": ""Red"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V30"": ""Green"", ""V32"": ""Red"", ""V35"": ""Green""}",V37,V15,1,none,"[""Blue"", ""Red"", ""Green""]","{""Red"": 2, ""Green"": 2, ""Blue"": 1}",True,mrv_first,"{""mrv"": ""V27"", ""lcv"": [""Red"", ""Blue""]}",14.15,3721,371,"V15 has only Green remaining, the fewest of any uncolored vertex. V37 has all three colors remaining; its uncolored neighbors are V2, which can take all three, and V34, which can take Red or Green. Thus Blue has a count of 1, while Red and Green each have a count of 2; Red comes first in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V15
+LCV_ORDER: [""Blue"", ""Red"", ""Green""]",100.0,50.0,50.0,10.0,V15,True,"[""Blue"", ""Red"", ""Green""]",True,True,3/3,3,late,True,ok
+1,gc_large_sparse_06,1,large,sparse,39,60,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,15,"{""V4"": ""Green"", ""V5"": ""Red"", ""V9"": ""Blue"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V19"": ""Red"", ""V20"": ""Green"", ""V22"": ""Red"", ""V25"": ""Red"", ""V26"": ""Yellow"", ""V28"": ""Blue"", ""V33"": ""Blue"", ""V34"": ""Red"", ""V35"": ""Yellow"", ""V36"": ""Red""}",V7,V38,2,degree,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V39"", ""lcv"": [""Red"", ""Blue""]}",14.75,4627,288,"V13, V16, and V37 each have two remaining colors and two uncolored neighbors, so V13 wins the numerical tie-break. V7’s remaining colors are Green and Yellow; they would constrain one and two uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V13
+LCV_ORDER: [""Green"", ""Yellow""]",50.0,0.0,50.0,10.0,V13,False,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_06,1,large,sparse,39,60,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,15,"{""V4"": ""Green"", ""V5"": ""Red"", ""V9"": ""Blue"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V19"": ""Red"", ""V20"": ""Green"", ""V22"": ""Red"", ""V25"": ""Red"", ""V26"": ""Yellow"", ""V28"": ""Blue"", ""V33"": ""Blue"", ""V34"": ""Red"", ""V35"": ""Yellow"", ""V36"": ""Red""}",V7,V38,2,degree,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 2}",True,mrv_first,"{""mrv"": ""V39"", ""lcv"": [""Red"", ""Blue""]}",13.87,3904,276,"V38 has only Yellow remaining, the fewest of any uncolored vertex. V7 can be Green or Yellow; its uncolored neighbors are V10 and V17. Green remains available to one of them, while Yellow remains available to both.
+
+FINAL ANSWER:
+MRV_VERTEX: V38
+LCV_ORDER: [""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V38,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_06,2,large,sparse,39,60,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,19,"{""V1"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Green"", ""V5"": ""Red"", ""V10"": ""Blue"", ""V13"": ""Green"", ""V15"": ""Blue"", ""V16"": ""Green"", ""V18"": ""Green"", ""V20"": ""Green"", ""V21"": ""Green"", ""V24"": ""Red"", ""V25"": ""Red"", ""V33"": ""Blue"", ""V34"": ""Red"", ""V35"": ""Yellow"", ""V36"": ""Red"", ""V37"": ""Green"", ""V38"": ""Red""}",V26,V7,2,name,"[""Red"", ""Yellow""]","{""Red"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V30"", ""lcv"": [""Yellow"", ""Red""]}",13.56,4618,384,"V26 has Red and Yellow remaining. Its only uncolored neighbor, V8, can use Yellow but not Red, so their LCV counts are 1 and 0 respectively.
+
+The fewest remaining colors for any uncolored vertex is two. V7 and V9 each have two uncolored neighbors, the most among vertices with two remaining colors; V7 has the smaller number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V7",100.0,50.0,50.0,10.0,V7,True,"[""Red"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_06,2,large,sparse,39,60,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,19,"{""V1"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Green"", ""V5"": ""Red"", ""V10"": ""Blue"", ""V13"": ""Green"", ""V15"": ""Blue"", ""V16"": ""Green"", ""V18"": ""Green"", ""V20"": ""Green"", ""V21"": ""Green"", ""V24"": ""Red"", ""V25"": ""Red"", ""V33"": ""Blue"", ""V34"": ""Red"", ""V35"": ""Yellow"", ""V36"": ""Red"", ""V37"": ""Green"", ""V38"": ""Red""}",V26,V7,2,name,"[""Red"", ""Yellow""]","{""Red"": 0, ""Yellow"": 1}",True,lcv_first,"{""mrv"": ""V30"", ""lcv"": [""Yellow"", ""Red""]}",13.38,3895,375,"V26 has Red and Yellow remaining. Its only uncolored neighbor, V8, can use Yellow but not Red, so their LCV counts are 1 and 0, respectively.
+
+The fewest remaining colors for any uncolored vertex is two. V7 and V9 each have two remaining colors and two uncolored neighbors, so the vertex-number tie-break selects V7.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Yellow""]
+MRV_VERTEX: V7",100.0,50.0,50.0,10.0,V7,True,"[""Red"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_07,1,large,sparse,42,73,"[""Red"", ""Green"", ""Blue""]",weighted,9,"{""V9"": ""Blue"", ""V14"": ""Green"", ""V17"": ""Green"", ""V18"": ""Green"", ""V22"": ""Green"", ""V27"": ""Green"", ""V28"": ""Red"", ""V32"": ""Red"", ""V36"": ""Green""}",V30,V2,1,none,"[""Green"", ""Red""]","{""Red"": 2, ""Green"": 1}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Blue"", ""Red""]}",14.07,4976,276,"V30’s remaining colors are Red and Green. Its uncolored neighbors are V6 and V7: both can use Red, but only V6 can use Green. V2 has only Green remaining; every other uncolored vertex has at least two remaining colors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Red""]",True,True,1/1,2,late,True,ok
+1,gc_large_sparse_07,1,large,sparse,42,73,"[""Red"", ""Green"", ""Blue""]",unweighted,9,"{""V9"": ""Blue"", ""V14"": ""Green"", ""V17"": ""Green"", ""V18"": ""Green"", ""V22"": ""Green"", ""V27"": ""Green"", ""V28"": ""Red"", ""V32"": ""Red"", ""V36"": ""Green""}",V30,V2,1,none,"[""Green"", ""Red""]","{""Red"": 2, ""Green"": 1}",True,lcv_first,"{""mrv"": ""V7"", ""lcv"": [""Blue"", ""Red""]}",16.01,4110,322,"V30 cannot be Blue because V9 is Blue. Its uncolored neighbors are V6 and V7: both can be Red, but only V6 can be Green. Thus Green constrains fewer neighbors than Red. V2 has only Green remaining, and no other uncolored vertex has fewer than two remaining colors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Red""]",True,True,1/1,2,late,True,ok
+1,gc_large_sparse_07,2,large,sparse,42,73,"[""Red"", ""Green"", ""Blue""]",weighted,14,"{""V7"": ""Blue"", ""V15"": ""Green"", ""V16"": ""Red"", ""V17"": ""Green"", ""V18"": ""Green"", ""V20"": ""Blue"", ""V21"": ""Red"", ""V25"": ""Blue"", ""V26"": ""Blue"", ""V29"": ""Red"", ""V32"": ""Red"", ""V33"": ""Green"", ""V36"": ""Green"", ""V38"": ""Blue""}",V6,V8,1,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 3, ""Green"": 2, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V36"", ""lcv"": [""Red"", ""Green""]}",16.26,4944,344,"V8 and V13 each have only Red remaining. V8 has two uncolored neighbors, while V13 has one, so V8 wins the MRV tie-break.
+
+V6 has all three colors remaining. Its uncolored neighbors would lose Red in 3 cases, Green in 2, and Blue in 2. Green comes before Blue in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V8
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]",100.0,50.0,50.0,10.0,V8,True,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,early,True,ok
+1,gc_large_sparse_07,2,large,sparse,42,73,"[""Red"", ""Green"", ""Blue""]",unweighted,14,"{""V7"": ""Blue"", ""V15"": ""Green"", ""V16"": ""Red"", ""V17"": ""Green"", ""V18"": ""Green"", ""V20"": ""Blue"", ""V21"": ""Red"", ""V25"": ""Blue"", ""V26"": ""Blue"", ""V29"": ""Red"", ""V32"": ""Red"", ""V33"": ""Green"", ""V36"": ""Green"", ""V38"": ""Blue""}",V6,V8,1,degree,"[""Green"", ""Blue"", ""Red""]","{""Red"": 3, ""Green"": 2, ""Blue"": 2}",True,mrv_first,"{""mrv"": ""V36"", ""lcv"": [""Red"", ""Green""]}",16.84,4078,368,"V8, V13, and V39 each have only one remaining color. V39 has the most uncolored neighbors among them, with three.
+
+V6 can use all three colors. Red would be removed from three neighbors’ remaining colors, while Green and Blue would each be removed from two; Green comes first in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V39
+LCV_ORDER: [""Green"", ""Blue"", ""Red""]",50.0,0.0,50.0,10.0,V39,False,"[""Green"", ""Blue"", ""Red""]",True,True,3/3,3,early,True,ok
+1,gc_large_sparse_08,1,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,19,"{""V2"": ""Green"", ""V5"": ""Yellow"", ""V9"": ""Red"", ""V13"": ""Green"", ""V16"": ""Blue"", ""V19"": ""Green"", ""V20"": ""Red"", ""V22"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Yellow"", ""V29"": ""Green"", ""V31"": ""Green"", ""V32"": ""Green"", ""V34"": ""Green"", ""V37"": ""Yellow"", ""V38"": ""Green"", ""V40"": ""Green"", ""V42"": ""Yellow"", ""V43"": ""Green""}",V25,V18,1,name,"[""Blue"", ""Red"", ""Yellow""]","{""Red"": 1, ""Blue"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Green"", ""Blue""]}",15.43,4913,281,"V18 and V33 each have one remaining color and one uncolored neighbor, so V18 wins the final tie-break. V25 has Red, Blue, and Yellow remaining; its only uncolored neighbor, V7, can use Red and Yellow but not Blue.
+
+FINAL ANSWER:
+MRV_VERTEX: V18
+LCV_ORDER: [""Blue"", ""Red"", ""Yellow""]",100.0,50.0,50.0,10.0,V18,True,"[""Blue"", ""Red"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_large_sparse_08,1,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,19,"{""V2"": ""Green"", ""V5"": ""Yellow"", ""V9"": ""Red"", ""V13"": ""Green"", ""V16"": ""Blue"", ""V19"": ""Green"", ""V20"": ""Red"", ""V22"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Yellow"", ""V29"": ""Green"", ""V31"": ""Green"", ""V32"": ""Green"", ""V34"": ""Green"", ""V37"": ""Yellow"", ""V38"": ""Green"", ""V40"": ""Green"", ""V42"": ""Yellow"", ""V43"": ""Green""}",V25,V18,1,name,"[""Blue"", ""Red"", ""Yellow""]","{""Red"": 1, ""Blue"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V6"", ""lcv"": [""Green"", ""Blue""]}",13.7,4105,367,"V18 and V33 each have only Red remaining and one uncolored neighbor, so V18 wins the numerical tie.
+
+V25 has Red, Blue, and Yellow remaining. Its only uncolored neighbor, V7, has Red and Yellow available but not Blue, giving counts of 1, 0, and 1 respectively. Red precedes Yellow in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V18
+LCV_ORDER: [""Blue"", ""Red"", ""Yellow""]",100.0,50.0,50.0,10.0,V18,True,"[""Blue"", ""Red"", ""Yellow""]",True,True,3/3,3,middle,True,ok
+1,gc_large_sparse_08,2,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,10,"{""V1"": ""Red"", ""V3"": ""Blue"", ""V5"": ""Yellow"", ""V7"": ""Green"", ""V13"": ""Green"", ""V20"": ""Red"", ""V26"": ""Green"", ""V28"": ""Yellow"", ""V34"": ""Green"", ""V38"": ""Green""}",V33,V2,2,none,"[""Green"", ""Red"", ""Blue""]","{""Red"": 3, ""Green"": 2, ""Blue"": 4}",True,lcv_first,"{""mrv"": ""V25"", ""lcv"": [""Yellow"", ""Blue""]}",14.97,4950,295,"V33 cannot be Yellow because V5 is Yellow. Among V33’s uncolored neighbors, Green remains available to 2, Red to 3, and Blue to 4. V2 has only two remaining colors, Green and Blue; every other uncolored vertex has at least three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_large_sparse_08,2,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,10,"{""V1"": ""Red"", ""V3"": ""Blue"", ""V5"": ""Yellow"", ""V7"": ""Green"", ""V13"": ""Green"", ""V20"": ""Red"", ""V26"": ""Green"", ""V28"": ""Yellow"", ""V34"": ""Green"", ""V38"": ""Green""}",V33,V2,2,none,"[""Green"", ""Red"", ""Blue""]","{""Red"": 3, ""Green"": 2, ""Blue"": 4}",True,lcv_first,"{""mrv"": ""V25"", ""lcv"": [""Yellow"", ""Blue""]}",14.09,4142,306,"V33’s remaining colors are Red, Green, and Blue. They would be removed from 3, 2, and 4 uncolored neighbors’ remaining colors, respectively.
+
+V2 has only two remaining colors, Green and Blue; every other uncolored vertex has at least three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]
+MRV_VERTEX: V2",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_large_sparse_09,1,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",weighted,26,"{""V2"": ""Blue"", ""V4"": ""Blue"", ""V6"": ""Red"", ""V9"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Blue"", ""V13"": ""Green"", ""V14"": ""Blue"", ""V15"": ""Red"", ""V18"": ""Blue"", ""V20"": ""Red"", ""V22"": ""Blue"", ""V24"": ""Red"", ""V26"": ""Green"", ""V28"": ""Blue"", ""V29"": ""Green"", ""V30"": ""Blue"", ""V31"": ""Red"", ""V33"": ""Green"", ""V34"": ""Green"", ""V37"": ""Red"", ""V39"": ""Green"", ""V41"": ""Red"", ""V45"": ""Blue"", ""V46"": ""Blue"", ""V47"": ""Blue""}",V5,V8,1,degree,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V22"", ""lcv"": [""Green"", ""Red""]}",13.34,5119,296,"V5’s remaining colors are Red and Blue. Its only uncolored neighbor, V19, can use Red but not Blue, so Blue is less constraining.
+
+V19 has one remaining color and four uncolored neighbors, the most among vertices with one remaining color.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red""]
+MRV_VERTEX: V19",50.0,0.0,50.0,10.0,V19,False,"[""Blue"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_09,1,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",unweighted,26,"{""V2"": ""Blue"", ""V4"": ""Blue"", ""V6"": ""Red"", ""V9"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Blue"", ""V13"": ""Green"", ""V14"": ""Blue"", ""V15"": ""Red"", ""V18"": ""Blue"", ""V20"": ""Red"", ""V22"": ""Blue"", ""V24"": ""Red"", ""V26"": ""Green"", ""V28"": ""Blue"", ""V29"": ""Green"", ""V30"": ""Blue"", ""V31"": ""Red"", ""V33"": ""Green"", ""V34"": ""Green"", ""V37"": ""Red"", ""V39"": ""Green"", ""V41"": ""Red"", ""V45"": ""Blue"", ""V46"": ""Blue"", ""V47"": ""Blue""}",V5,V8,1,degree,"[""Blue"", ""Red""]","{""Red"": 1, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V22"", ""lcv"": [""Green"", ""Red""]}",15.06,4185,323,"V5 can be Red or Blue. Its only uncolored neighbor, V19, can be Red but not Blue, so Blue is less constraining.
+
+The uncolored vertices with just one remaining color are V3, V7, V8, V27, V32, V42, and V44. Among them, V8 has the most uncolored neighbors, with three.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Red""]
+MRV_VERTEX: V8",100.0,50.0,50.0,10.0,V8,True,"[""Blue"", ""Red""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_09,2,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",weighted,21,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V7"": ""Red"", ""V9"": ""Blue"", ""V14"": ""Blue"", ""V16"": ""Green"", ""V17"": ""Blue"", ""V19"": ""Green"", ""V20"": ""Red"", ""V21"": ""Red"", ""V23"": ""Red"", ""V24"": ""Red"", ""V26"": ""Green"", ""V27"": ""Green"", ""V31"": ""Red"", ""V33"": ""Green"", ""V34"": ""Green"", ""V39"": ""Green"", ""V42"": ""Green"", ""V44"": ""Green"", ""V46"": ""Blue""}",V29,V11,1,name,"[""Red"", ""Green""]","{""Red"": 1, ""Green"": 2}",True,mrv_first,"{""mrv"": ""V3"", ""lcv"": [""Green"", ""Blue""]}",16.9,5154,302,"V11 and V47 each have one remaining color and two uncolored neighbors, so the numerical tie-break selects V11.
+V29 can be Red or Green; Red would be removed from one uncolored neighbor’s remaining colors, while Green would be removed from two.
+
+FINAL ANSWER:
+MRV_VERTEX: V11
+LCV_ORDER: [""Red"", ""Green""]",100.0,50.0,50.0,10.0,V11,True,"[""Red"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_09,2,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",unweighted,21,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V7"": ""Red"", ""V9"": ""Blue"", ""V14"": ""Blue"", ""V16"": ""Green"", ""V17"": ""Blue"", ""V19"": ""Green"", ""V20"": ""Red"", ""V21"": ""Red"", ""V23"": ""Red"", ""V24"": ""Red"", ""V26"": ""Green"", ""V27"": ""Green"", ""V31"": ""Red"", ""V33"": ""Green"", ""V34"": ""Green"", ""V39"": ""Green"", ""V42"": ""Green"", ""V44"": ""Green"", ""V46"": ""Blue""}",V29,V11,1,name,"[""Red"", ""Green""]","{""Red"": 1, ""Green"": 2}",True,mrv_first,"{""mrv"": ""V3"", ""lcv"": [""Green"", ""Blue""]}",14.23,4220,266,"V11 and V47 each have one remaining color and two uncolored neighbors, so V11 wins the final tie-break. For V29, Red would remove a color from one uncolored neighbor, while Green would remove one from three.
+
+FINAL ANSWER:
+MRV_VERTEX: V11
+LCV_ORDER: [""Red"", ""Green""]",100.0,50.0,50.0,10.0,V11,True,"[""Red"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_large_sparse_10,1,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,22,"{""V3"": ""Blue"", ""V4"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Red"", ""V13"": ""Green"", ""V14"": ""Blue"", ""V16"": ""Blue"", ""V17"": ""Red"", ""V18"": ""Blue"", ""V21"": ""Blue"", ""V24"": ""Red"", ""V31"": ""Green"", ""V32"": ""Yellow"", ""V34"": ""Red"", ""V40"": ""Yellow"", ""V41"": ""Yellow"", ""V46"": ""Blue"", ""V49"": ""Green""}",V47,V37,1,none,"[""Blue"", ""Red"", ""Green"", ""Yellow""]","{""Red"": 2, ""Green"": 2, ""Blue"": 1, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V44"", ""lcv"": [""Yellow"", ""Blue""]}",15.82,5458,331,"V37 has only one remaining color, Red, so it is the MRV choice. V47’s uncolored neighbors are V15, V35, and V39. Blue would be removed from one neighbor, Red and Green from two each, and Yellow from three. Red comes before Green in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V37
+LCV_ORDER: [""Blue"", ""Red"", ""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V37,True,"[""Blue"", ""Red"", ""Green"", ""Yellow""]",True,True,6/6,4+,late,True,ok
+1,gc_large_sparse_10,1,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,22,"{""V3"": ""Blue"", ""V4"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Red"", ""V13"": ""Green"", ""V14"": ""Blue"", ""V16"": ""Blue"", ""V17"": ""Red"", ""V18"": ""Blue"", ""V21"": ""Blue"", ""V24"": ""Red"", ""V31"": ""Green"", ""V32"": ""Yellow"", ""V34"": ""Red"", ""V40"": ""Yellow"", ""V41"": ""Yellow"", ""V46"": ""Blue"", ""V49"": ""Green""}",V47,V37,1,none,"[""Blue"", ""Red"", ""Green"", ""Yellow""]","{""Red"": 2, ""Green"": 2, ""Blue"": 1, ""Yellow"": 3}",True,mrv_first,"{""mrv"": ""V44"", ""lcv"": [""Yellow"", ""Blue""]}",19.18,4396,294,"V37 has only Red remaining, so it is the MRV choice. For V47, the counts for Red, Green, Blue, and Yellow are 2, 2, 1, and 3, respectively. Red precedes Green in their tie because it appears earlier in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V37
+LCV_ORDER: [""Blue"", ""Red"", ""Green"", ""Yellow""]",100.0,50.0,50.0,10.0,V37,True,"[""Blue"", ""Red"", ""Green"", ""Yellow""]",True,True,6/6,4+,late,True,ok
+1,gc_large_sparse_10,2,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,15,"{""V2"": ""Red"", ""V4"": ""Blue"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V15"": ""Red"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V27"": ""Red"", ""V28"": ""Red"", ""V38"": ""Green"", ""V41"": ""Yellow"", ""V42"": ""Blue"", ""V47"": ""Blue"", ""V48"": ""Yellow"", ""V50"": ""Green""}",V5,V31,2,degree,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 3}",True,lcv_first,"{""mrv"": ""V19"", ""lcv"": [""Yellow"", ""Blue""]}",20.74,5481,316,"V5’s remaining colors are Green and Yellow. Among its uncolored neighbors, Green remains available to 1 and Yellow to 3.
+
+The minimum number of remaining colors for an uncolored vertex is 2. Among those tied, V31 has the most uncolored neighbors, with 4.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow""]
+MRV_VERTEX: V31",100.0,50.0,50.0,10.0,V31,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_large_sparse_10,2,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,15,"{""V2"": ""Red"", ""V4"": ""Blue"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V15"": ""Red"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V27"": ""Red"", ""V28"": ""Red"", ""V38"": ""Green"", ""V41"": ""Yellow"", ""V42"": ""Blue"", ""V47"": ""Blue"", ""V48"": ""Yellow"", ""V50"": ""Green""}",V5,V31,2,degree,"[""Green"", ""Yellow""]","{""Green"": 1, ""Yellow"": 3}",True,lcv_first,"{""mrv"": ""V19"", ""lcv"": [""Yellow"", ""Blue""]}",19.96,4419,308,"V5 has Green and Yellow remaining. Green appears in the remaining colors of one uncolored neighbor, while Yellow appears in those of all three. V31 has two remaining colors, tied for the fewest, and its four uncolored neighbors win the tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow""]
+MRV_VERTEX: V31",100.0,50.0,50.0,10.0,V31,True,"[""Green"", ""Yellow""]",True,True,1/1,2,early,True,ok
+1,gc_large_dense_01,1,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",weighted,6,"{""V1"": ""Blue"", ""V18"": ""Red"", ""V22"": ""Green"", ""V23"": ""Blue"", ""V24"": ""Blue"", ""V26"": ""Blue""}",V25,V6,1,degree,"[""Blue"", ""Green"", ""Red""]","{""Red"": 11, ""Green"": 9, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Green"", ""Red""]}",24.89,7158,323,"V25 has all three colors available. Among its uncolored neighbors, 11 can still use Red, 9 can use Green, and none can use Blue. The minimum remaining domain size is one; among vertices with one remaining color, V6 has the most uncolored neighbors, with 15.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Red""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Blue"", ""Green"", ""Red""]",True,True,3/3,3,late,True,ok
+1,gc_large_dense_01,1,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",unweighted,6,"{""V1"": ""Blue"", ""V18"": ""Red"", ""V22"": ""Green"", ""V23"": ""Blue"", ""V24"": ""Blue"", ""V26"": ""Blue""}",V25,V6,1,degree,"[""Blue"", ""Green"", ""Red""]","{""Red"": 11, ""Green"": 9, ""Blue"": 0}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Green"", ""Red""]}",23.42,4905,309,"V25 has all three colors available. Its uncolored neighbors would lose Blue in 0 cases, Green in 6, and Red in 11. The minimum remaining-color count is one; among vertices with one remaining color, V6 has the most uncolored neighbors, with 15.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Red""]
+MRV_VERTEX: V6",100.0,50.0,50.0,10.0,V6,True,"[""Blue"", ""Green"", ""Red""]",True,True,3/3,3,late,True,ok
+1,gc_large_dense_01,2,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",weighted,7,"{""V3"": ""Green"", ""V5"": ""Green"", ""V10"": ""Green"", ""V13"": ""Blue"", ""V19"": ""Red"", ""V23"": ""Blue"", ""V25"": ""Blue""}",V22,V6,1,degree,"[""Green"", ""Red"", ""Blue""]","{""Red"": 6, ""Green"": 0, ""Blue"": 6}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",19.47,7155,327,"V9 has no remaining colors because its colored neighbors include Red, Green, and Blue. V22 has all three colors available; among its uncolored neighbors, Green appears in 0 remaining-color sets, while Red and Blue each appear in 6. The tie puts Red before Blue.
+
+FINAL ANSWER:
+MRV_VERTEX: V9
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",50.0,0.0,50.0,10.0,V9,False,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_large_dense_01,2,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",unweighted,7,"{""V3"": ""Green"", ""V5"": ""Green"", ""V10"": ""Green"", ""V13"": ""Blue"", ""V19"": ""Red"", ""V23"": ""Blue"", ""V25"": ""Blue""}",V22,V6,1,degree,"[""Green"", ""Red"", ""Blue""]","{""Red"": 6, ""Green"": 0, ""Blue"": 6}",True,mrv_first,"{""mrv"": ""V5"", ""lcv"": [""Red"", ""Green""]}",24.9,4902,338,"V6 has one remaining color and 13 uncolored neighbors, winning the MRV tie-break. V22 has all three colors available; Green appears in 3 of its uncolored neighbors’ remaining-color lists, while Red and Blue each appear in 6. Red comes before Blue in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Green"", ""Red"", ""Blue""]",100.0,50.0,50.0,10.0,V6,True,"[""Green"", ""Red"", ""Blue""]",True,True,3/3,3,late,True,ok
+1,gc_large_dense_02,1,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,7,"{""V9"": ""Blue"", ""V19"": ""Yellow"", ""V20"": ""Green"", ""V22"": ""Purple"", ""V24"": ""Yellow"", ""V27"": ""Red"", ""V28"": ""Red""}",V10,V14,1,name,"[""Yellow"", ""Purple"", ""Blue""]","{""Blue"": 9, ""Yellow"": 0, ""Purple"": 5}",True,mrv_first,"{""mrv"": ""V17"", ""lcv"": [""Yellow"", ""Blue""]}",24.33,8131,328,"V14, V15, V26, and V29 each have one remaining color. V14, V15, and V26 each have 13 uncolored neighbors, so V14 wins the final tie-break.
+
+V10 has Blue, Yellow, and Purple remaining. Their counts among its uncolored neighbors are 9, 0, and 5, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V14
+LCV_ORDER: [""Yellow"", ""Purple"", ""Blue""]",100.0,50.0,50.0,10.0,V14,True,"[""Yellow"", ""Purple"", ""Blue""]",True,True,3/3,3,early,True,ok
+1,gc_large_dense_02,1,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,7,"{""V9"": ""Blue"", ""V19"": ""Yellow"", ""V20"": ""Green"", ""V22"": ""Purple"", ""V24"": ""Yellow"", ""V27"": ""Red"", ""V28"": ""Red""}",V10,V14,1,name,"[""Yellow"", ""Purple"", ""Blue""]","{""Blue"": 9, ""Yellow"": 0, ""Purple"": 5}",True,mrv_first,"{""mrv"": ""V17"", ""lcv"": [""Yellow"", ""Blue""]}",27.38,5395,302,"V14, V15, V26, and V29 each have one remaining color. V14, V15, and V26 tie with 13 uncolored neighbors, so V14 wins by vertex number. For V10, Yellow would remove a color from 0 uncolored neighbors, Purple from 5, and Blue from 9.
+
+FINAL ANSWER:
+MRV_VERTEX: V14
+LCV_ORDER: [""Yellow"", ""Purple"", ""Blue""]",100.0,50.0,50.0,10.0,V14,True,"[""Yellow"", ""Purple"", ""Blue""]",True,True,3/3,3,early,True,ok
+1,gc_large_dense_02,2,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,12,"{""V3"": ""Blue"", ""V4"": ""Green"", ""V5"": ""Red"", ""V6"": ""Blue"", ""V7"": ""Yellow"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V12"": ""Green"", ""V18"": ""Green"", ""V25"": ""Blue"", ""V26"": ""Blue"", ""V29"": ""Green""}",V11,V14,2,degree,"[""Yellow"", ""Red"", ""Purple""]","{""Red"": 4, ""Yellow"": 2, ""Purple"": 10}",True,lcv_first,"{""mrv"": ""V6"", ""lcv"": [""Blue"", ""Purple""]}",37.83,8104,332,"V11’s remaining colors are Yellow, Red, and Purple; respectively, 2, 4, and 10 of its uncolored neighbors could lose those colors. The fewest remaining colors for any uncolored vertex is 2, and among those tied vertices, V14 has the most uncolored neighbors: 14.
+
+FINAL ANSWER:
+LCV_ORDER: [""Yellow"", ""Red"", ""Purple""]
+MRV_VERTEX: V14",100.0,50.0,50.0,10.0,V14,True,"[""Yellow"", ""Red"", ""Purple""]",True,True,3/3,3,middle,True,ok
+1,gc_large_dense_02,2,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,12,"{""V3"": ""Blue"", ""V4"": ""Green"", ""V5"": ""Red"", ""V6"": ""Blue"", ""V7"": ""Yellow"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V12"": ""Green"", ""V18"": ""Green"", ""V25"": ""Blue"", ""V26"": ""Blue"", ""V29"": ""Green""}",V11,V14,2,degree,"[""Yellow"", ""Red"", ""Purple""]","{""Red"": 4, ""Yellow"": 2, ""Purple"": 10}",True,lcv_first,"{""mrv"": ""V6"", ""lcv"": [""Blue"", ""Purple""]}",38.24,5368,358,"V11 has three remaining colors: Yellow, Red, and Purple. They would be removed from 3, 4, and 11 uncolored neighbors’ remaining-color sets, respectively. The fewest remaining colors for any uncolored vertex is two; among those tied vertices, V14 has the most uncolored neighbors, with 14.
+
+FINAL ANSWER:
+LCV_ORDER: [""Yellow"", ""Red"", ""Purple""]
+MRV_VERTEX: V14",100.0,50.0,50.0,10.0,V14,True,"[""Yellow"", ""Red"", ""Purple""]",True,True,3/3,3,middle,True,ok
+1,gc_large_dense_03,1,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,12,"{""V2"": ""Red"", ""V4"": ""Blue"", ""V7"": ""Purple"", ""V8"": ""Green"", ""V9"": ""Yellow"", ""V10"": ""Blue"", ""V11"": ""Yellow"", ""V14"": ""Purple"", ""V17"": ""Yellow"", ""V21"": ""Red"", ""V24"": ""Blue"", ""V30"": ""Red""}",V28,V23,1,degree,"[""Red"", ""Green"", ""Purple""]","{""Red"": 0, ""Green"": 4, ""Purple"": 6}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Yellow"", ""Green""]}",36.17,8971,269,"V28 has Red, Green, and Purple remaining. Their LCV counts are 0, 4, and 6, respectively. The minimum remaining-domain size is one; among those vertices, V23 has the most uncolored neighbors, with 14.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Purple""]
+MRV_VERTEX: V23",100.0,50.0,50.0,10.0,V23,True,"[""Red"", ""Green"", ""Purple""]",True,True,3/3,3,late,True,ok
+1,gc_large_dense_03,1,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,12,"{""V2"": ""Red"", ""V4"": ""Blue"", ""V7"": ""Purple"", ""V8"": ""Green"", ""V9"": ""Yellow"", ""V10"": ""Blue"", ""V11"": ""Yellow"", ""V14"": ""Purple"", ""V17"": ""Yellow"", ""V21"": ""Red"", ""V24"": ""Blue"", ""V30"": ""Red""}",V28,V23,1,degree,"[""Red"", ""Green"", ""Purple""]","{""Red"": 0, ""Green"": 4, ""Purple"": 6}",True,lcv_first,"{""mrv"": ""V5"", ""lcv"": [""Yellow"", ""Green""]}",32.39,5794,324,"V28 has Red, Green, and Purple remaining. Those colors occur in the remaining-color sets of 0, 4, and 6 uncolored neighbors, respectively. Several uncolored vertices have only one remaining color; among them, V23 has the most uncolored neighbors, with 14.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green"", ""Purple""]
+MRV_VERTEX: V23",100.0,50.0,50.0,10.0,V23,True,"[""Red"", ""Green"", ""Purple""]",True,True,3/3,3,late,True,ok
+1,gc_large_dense_03,2,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,8,"{""V8"": ""Green"", ""V10"": ""Blue"", ""V13"": ""Green"", ""V21"": ""Red"", ""V25"": ""Purple"", ""V27"": ""Yellow"", ""V28"": ""Red"", ""V30"": ""Red""}",V9,V16,1,name,"[""Purple"", ""Green"", ""Yellow"", ""Blue""]","{""Green"": 3, ""Blue"": 6, ""Yellow"": 3, ""Purple"": 2}",True,mrv_first,"{""mrv"": ""V24"", ""lcv"": [""Blue"", ""Green""]}",37.95,8979,344,"The smallest remaining domain has one color. V16 and V23 tie for the most uncolored neighbors among those vertices, with 16 each, so V16 wins by vertex number. For V9, the counts are Purple 2, Green 3, Yellow 3, and Blue 6; Green precedes Yellow in the color list.
+
+FINAL ANSWER:
+MRV_VERTEX: V16
+LCV_ORDER: [""Purple"", ""Green"", ""Yellow"", ""Blue""]",100.0,50.0,50.0,10.0,V16,True,"[""Purple"", ""Green"", ""Yellow"", ""Blue""]",True,True,6/6,4+,early,True,ok
+1,gc_large_dense_03,2,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,8,"{""V8"": ""Green"", ""V10"": ""Blue"", ""V13"": ""Green"", ""V21"": ""Red"", ""V25"": ""Purple"", ""V27"": ""Yellow"", ""V28"": ""Red"", ""V30"": ""Red""}",V9,V16,1,name,"[""Purple"", ""Green"", ""Yellow"", ""Blue""]","{""Green"": 3, ""Blue"": 6, ""Yellow"": 3, ""Purple"": 2}",True,mrv_first,"{""mrv"": ""V24"", ""lcv"": [""Blue"", ""Green""]}",35.61,5802,315,"The fewest remaining colors is one. V16 and V23 each have 16 uncolored neighbors, so the smaller-numbered V16 wins the tie. For V9, the counts are Purple 2, Green 3, Yellow 3, and Blue 5; Green precedes Yellow in the given color order.
+
+FINAL ANSWER:
+MRV_VERTEX: V16
+LCV_ORDER: [""Purple"", ""Green"", ""Yellow"", ""Blue""]",100.0,50.0,50.0,10.0,V16,True,"[""Purple"", ""Green"", ""Yellow"", ""Blue""]",True,True,6/6,4+,early,True,ok
+1,gc_large_dense_04,1,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,9,"{""V5"": ""Blue"", ""V7"": ""Blue"", ""V12"": ""Red"", ""V17"": ""Red"", ""V25"": ""Green"", ""V27"": ""Red"", ""V30"": ""Green"", ""V32"": ""Yellow"", ""V33"": ""Red""}",V29,V15,1,degree,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 8, ""Blue"": 9, ""Yellow"": 10}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Blue"", ""Green""]}",42.03,9536,286,"The minimum remaining-domain size is one. Among the vertices tied at that size, V15 has the most uncolored neighbors: 15. For V29, the counts for Red, Green, Blue, and Yellow are 0, 7, 9, and 10, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V15
+LCV_ORDER: [""Red"", ""Green"", ""Blue"", ""Yellow""]",100.0,50.0,50.0,10.0,V15,True,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",True,True,6/6,4+,late,True,ok
+1,gc_large_dense_04,1,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,9,"{""V5"": ""Blue"", ""V7"": ""Blue"", ""V12"": ""Red"", ""V17"": ""Red"", ""V25"": ""Green"", ""V27"": ""Red"", ""V30"": ""Green"", ""V32"": ""Yellow"", ""V33"": ""Red""}",V29,V15,1,degree,"[""Red"", ""Green"", ""Blue"", ""Yellow""]","{""Red"": 0, ""Green"": 8, ""Blue"": 9, ""Yellow"": 10}",True,mrv_first,"{""mrv"": ""V1"", ""lcv"": [""Blue"", ""Green""]}",37.38,6084,246,"V15 has one remaining color and 15 uncolored neighbors, the most among the vertices tied for fewest remaining colors. For V29, the counts are Green: 8, Blue: 9, and Yellow: 10.
+
+FINAL ANSWER:
+MRV_VERTEX: V15
+LCV_ORDER: [""Green"", ""Blue"", ""Yellow""]",80.0,50.0,30.0,10.0,V15,True,"[""Green"", ""Blue"", ""Yellow""]",False,False,3/6,4+,late,True,ok
+1,gc_large_dense_04,2,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,7,"{""V2"": ""Yellow"", ""V3"": ""Red"", ""V5"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Red"", ""V18"": ""Yellow"", ""V26"": ""Blue""}",V24,V19,1,degree,"[""Blue"", ""Yellow"", ""Red"", ""Green""]","{""Red"": 9, ""Green"": 17, ""Blue"": 0, ""Yellow"": 0}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Green""]}",38.33,9546,329,"V24 has all four colors available. Its uncolored neighbors would lose Blue 0 times, Yellow 0 times, Red 9 times, and Green 17 times. For MRV, V19 has only Green remaining and has 16 uncolored neighbors, the most among vertices with one remaining color.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow"", ""Red"", ""Green""]
+MRV_VERTEX: V19",100.0,50.0,50.0,10.0,V19,True,"[""Blue"", ""Yellow"", ""Red"", ""Green""]",True,True,6/6,4+,late,True,ok
+1,gc_large_dense_04,2,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,7,"{""V2"": ""Yellow"", ""V3"": ""Red"", ""V5"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Red"", ""V18"": ""Yellow"", ""V26"": ""Blue""}",V24,V19,1,degree,"[""Blue"", ""Yellow"", ""Red"", ""Green""]","{""Red"": 9, ""Green"": 17, ""Blue"": 0, ""Yellow"": 0}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Red"", ""Green""]}",38.35,6094,348,"V24 has all four colors remaining. Among its uncolored neighbors, the counts that can still use Red, Green, Blue, and Yellow are 9, 17, 0, and 0, respectively. The minimum domain size is one color; among those tied vertices, V19 has the most uncolored neighbors, with 16.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Yellow"", ""Red"", ""Green""]
+MRV_VERTEX: V19",100.0,50.0,50.0,10.0,V19,True,"[""Blue"", ""Yellow"", ""Red"", ""Green""]",True,True,6/6,4+,late,True,ok
+1,gc_large_dense_05,1,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,8,"{""V5"": ""Green"", ""V10"": ""Blue"", ""V16"": ""Yellow"", ""V17"": ""Yellow"", ""V18"": ""Yellow"", ""V23"": ""Green"", ""V24"": ""Yellow"", ""V25"": ""Red""}",V3,V20,1,name,"[""Red"", ""Blue""]","{""Red"": 3, ""Blue"": 11}",True,lcv_first,"{""mrv"": ""V37"", ""lcv"": [""Blue"", ""Green""]}",44.81,11532,308,"V3’s remaining colors are Red and Blue. Red would be lost by 3 uncolored neighbors, and Blue by 11. The fewest remaining colors for any uncolored vertex is one; V19 wins the uncolored-neighbor tie-break, with 19, and then the vertex-number tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue""]
+MRV_VERTEX: V19",50.0,0.0,50.0,10.0,V19,False,"[""Red"", ""Blue""]",True,True,1/1,2,early,True,ok
+1,gc_large_dense_05,1,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,8,"{""V5"": ""Green"", ""V10"": ""Blue"", ""V16"": ""Yellow"", ""V17"": ""Yellow"", ""V18"": ""Yellow"", ""V23"": ""Green"", ""V24"": ""Yellow"", ""V25"": ""Red""}",V3,V20,1,name,"[""Red"", ""Blue""]","{""Red"": 3, ""Blue"": 11}",True,lcv_first,"{""mrv"": ""V37"", ""lcv"": [""Blue"", ""Green""]}",39.75,7035,275,"V3 has Red and Blue remaining. Red would be removed from 3 uncolored neighbors’ remaining colors, while Blue would be removed from 11. V26 has one remaining color and 19 uncolored neighbors, winning the MRV tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue""]
+MRV_VERTEX: V26",50.0,0.0,50.0,10.0,V26,False,"[""Red"", ""Blue""]",True,True,1/1,2,early,True,ok
+1,gc_large_dense_05,2,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,12,"{""V2"": ""Green"", ""V5"": ""Green"", ""V6"": ""Yellow"", ""V7"": ""Green"", ""V8"": ""Red"", ""V9"": ""Green"", ""V10"": ""Blue"", ""V11"": ""Blue"", ""V16"": ""Yellow"", ""V22"": ""Blue"", ""V24"": ""Yellow"", ""V34"": ""Blue""}",V23,V37,1,degree,"[""Green"", ""Red""]","{""Red"": 7, ""Green"": 1}",True,mrv_first,"{""mrv"": ""V28"", ""lcv"": [""Yellow"", ""Blue""]}",41.88,11519,275,"V37 has one remaining color and 19 uncolored neighbors, the most among the vertices tied for MRV. For V23, Green would be removed from one uncolored neighbor’s remaining colors, while Red would be removed from seven.
+
+FINAL ANSWER:
+MRV_VERTEX: V37
+LCV_ORDER: [""Green"", ""Red""]",100.0,50.0,50.0,10.0,V37,True,"[""Green"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_large_dense_05,2,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,12,"{""V2"": ""Green"", ""V5"": ""Green"", ""V6"": ""Yellow"", ""V7"": ""Green"", ""V8"": ""Red"", ""V9"": ""Green"", ""V10"": ""Blue"", ""V11"": ""Blue"", ""V16"": ""Yellow"", ""V22"": ""Blue"", ""V24"": ""Yellow"", ""V34"": ""Blue""}",V23,V37,1,degree,"[""Green"", ""Red""]","{""Red"": 7, ""Green"": 1}",True,mrv_first,"{""mrv"": ""V28"", ""lcv"": [""Yellow"", ""Blue""]}",45.4,7022,304,"The fewest remaining colors is one; among the vertices with one remaining color, V37 has the most uncolored neighbors, with 19. V23 can take Red or Green: Red remains available to 7 of its uncolored neighbors, while Green remains available to 1.
+
+FINAL ANSWER:
+MRV_VERTEX: V37
+LCV_ORDER: [""Green"", ""Red""]",100.0,50.0,50.0,10.0,V37,True,"[""Green"", ""Red""]",True,True,1/1,2,middle,True,ok
+1,gc_large_dense_06,1,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,14,"{""V1"": ""Green"", ""V4"": ""Blue"", ""V5"": ""Red"", ""V7"": ""Green"", ""V8"": ""Green"", ""V9"": ""Yellow"", ""V12"": ""Yellow"", ""V13"": ""Yellow"", ""V22"": ""Purple"", ""V24"": ""Red"", ""V28"": ""Red"", ""V35"": ""Yellow"", ""V36"": ""Red"", ""V37"": ""Purple""}",V31,V14,2,degree,"[""Blue"", ""Orange""]","{""Blue"": 5, ""Orange"": 15}",True,mrv_first,"{""mrv"": ""V19"", ""lcv"": [""Blue"", ""Green""]}",56.67,11581,295,"The minimum remaining domain has two colors. Among the vertices tied at that minimum, V14 has the most uncolored neighbors: 17. For V31, Blue would be removed from 5 uncolored neighbors’ domains, while Orange would be removed from 15.
+
+FINAL ANSWER:
+MRV_VERTEX: V14
+LCV_ORDER: [""Blue"", ""Orange""]",100.0,50.0,50.0,10.0,V14,True,"[""Blue"", ""Orange""]",True,True,1/1,2,late,True,ok
+1,gc_large_dense_06,1,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,14,"{""V1"": ""Green"", ""V4"": ""Blue"", ""V5"": ""Red"", ""V7"": ""Green"", ""V8"": ""Green"", ""V9"": ""Yellow"", ""V12"": ""Yellow"", ""V13"": ""Yellow"", ""V22"": ""Purple"", ""V24"": ""Red"", ""V28"": ""Red"", ""V35"": ""Yellow"", ""V36"": ""Red"", ""V37"": ""Purple""}",V31,V14,2,degree,"[""Blue"", ""Orange""]","{""Blue"": 5, ""Orange"": 15}",True,mrv_first,"{""mrv"": ""V19"", ""lcv"": [""Blue"", ""Green""]}",31.12,7076,273,"V6 has only Orange remaining, so it has the minimum possible number of remaining colors. V31 has Blue and Orange remaining; they appear in the remaining colors of 5 and 15 of its uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V6
+LCV_ORDER: [""Blue"", ""Orange""]",50.0,0.0,50.0,10.0,V6,False,"[""Blue"", ""Orange""]",True,True,1/1,2,late,True,ok
+1,gc_large_dense_06,2,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,19,"{""V2"": ""Green"", ""V6"": ""Red"", ""V9"": ""Yellow"", ""V10"": ""Purple"", ""V12"": ""Yellow"", ""V13"": ""Yellow"", ""V16"": ""Orange"", ""V17"": ""Purple"", ""V19"": ""Yellow"", ""V23"": ""Green"", ""V24"": ""Red"", ""V26"": ""Purple"", ""V30"": ""Yellow"", ""V31"": ""Blue"", ""V33"": ""Orange"", ""V34"": ""Green"", ""V35"": ""Yellow"", ""V37"": ""Purple"", ""V39"": ""Blue""}",V7,V4,1,name,"[""Green"", ""Blue"", ""Orange""]","{""Green"": 1, ""Blue"": 5, ""Orange"": 5}",True,lcv_first,"{""mrv"": ""V33"", ""lcv"": [""Orange"", ""Green""]}",47.79,11566,398,"V7’s remaining colors are Green, Blue, and Orange. Their counts among its uncolored neighbors are 1, 5, and 5, respectively; Blue comes before Orange in the color list.
+
+The fewest remaining colors for any uncolored vertex is one. V4 and V38 tie among those vertices with 11 uncolored neighbors each, so V4 wins by vertex number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue"", ""Orange""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue"", ""Orange""]",True,True,3/3,3,early,True,ok
+1,gc_large_dense_06,2,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,19,"{""V2"": ""Green"", ""V6"": ""Red"", ""V9"": ""Yellow"", ""V10"": ""Purple"", ""V12"": ""Yellow"", ""V13"": ""Yellow"", ""V16"": ""Orange"", ""V17"": ""Purple"", ""V19"": ""Yellow"", ""V23"": ""Green"", ""V24"": ""Red"", ""V26"": ""Purple"", ""V30"": ""Yellow"", ""V31"": ""Blue"", ""V33"": ""Orange"", ""V34"": ""Green"", ""V35"": ""Yellow"", ""V37"": ""Purple"", ""V39"": ""Blue""}",V7,V4,1,name,"[""Green"", ""Blue"", ""Orange""]","{""Green"": 1, ""Blue"": 5, ""Orange"": 5}",True,lcv_first,"{""mrv"": ""V33"", ""lcv"": [""Orange"", ""Green""]}",39.49,7061,369,"V7’s remaining colors are Green, Blue, and Orange. Their LCV counts are 1, 5, and 5, respectively, so Blue precedes Orange by the given color order.
+
+The minimum remaining-domain size is one. V4 and V38 have the most uncolored neighbors among those tied, with 11 each, so V4 wins the final tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Blue"", ""Orange""]
+MRV_VERTEX: V4",100.0,50.0,50.0,10.0,V4,True,"[""Green"", ""Blue"", ""Orange""]",True,True,3/3,3,early,True,ok
+1,gc_large_dense_07,1,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",weighted,9,"{""V3"": ""Red"", ""V5"": ""Blue"", ""V7"": ""Blue"", ""V16"": ""Red"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V24"": ""Red"", ""V35"": ""Red"", ""V40"": ""Blue""}",V17,V14,1,name,"[""Red"", ""Green""]","{""Red"": 0, ""Green"": 19}",True,lcv_first,"{""mrv"": ""V16"", ""lcv"": [""Blue"", ""Red""]}",63.5,14124,363,"V17 has no red neighbor, but it has blue neighbors, so its remaining colors are Red and Green. None of its 19 uncolored neighbors can use Red, while all 19 can use Green. For MRV, V14 has only Green remaining and has 18 uncolored neighbors; it wins the numerical tie-break among vertices with that count.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green""]
+MRV_VERTEX: V14",100.0,50.0,50.0,10.0,V14,True,"[""Red"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_large_dense_07,1,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",unweighted,9,"{""V3"": ""Red"", ""V5"": ""Blue"", ""V7"": ""Blue"", ""V16"": ""Red"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V24"": ""Red"", ""V35"": ""Red"", ""V40"": ""Blue""}",V17,V14,1,name,"[""Red"", ""Green""]","{""Red"": 0, ""Green"": 19}",True,lcv_first,"{""mrv"": ""V16"", ""lcv"": [""Blue"", ""Red""]}",58.89,8261,341,"V17 has Red and Green remaining. None of its 19 uncolored neighbors can take Red, while all 19 can take Green.
+
+The fewest remaining colors for any uncolored vertex is one. V14, V26, and V38 tie with one remaining color and 18 uncolored neighbors each, so V14 wins by vertex number.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Green""]
+MRV_VERTEX: V14",100.0,50.0,50.0,10.0,V14,True,"[""Red"", ""Green""]",True,True,1/1,2,middle,True,ok
+1,gc_large_dense_07,2,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",weighted,12,"{""V1"": ""Red"", ""V3"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Blue"", ""V12"": ""Red"", ""V13"": ""Red"", ""V16"": ""Red"", ""V22"": ""Blue"", ""V23"": ""Blue"", ""V35"": ""Red"", ""V37"": ""Green""}",V40,V24,1,degree,"[""Blue"", ""Green""]","{""Green"": 12, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V26"", ""lcv"": [""Green"", ""Blue""]}",37.68,14112,294,"V17 and V42 have no remaining colors; V17 wins the tie with 17 uncolored neighbors, compared with 16 for V42. V40’s remaining colors are Green and Blue; they occur in the remaining colors of 11 and 0 uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V17
+LCV_ORDER: [""Blue"", ""Green""]",50.0,0.0,50.0,10.0,V17,False,"[""Blue"", ""Green""]",True,True,1/1,2,late,True,ok
+1,gc_large_dense_07,2,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",unweighted,12,"{""V1"": ""Red"", ""V3"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Blue"", ""V12"": ""Red"", ""V13"": ""Red"", ""V16"": ""Red"", ""V22"": ""Blue"", ""V23"": ""Blue"", ""V35"": ""Red"", ""V37"": ""Green""}",V40,V24,1,degree,"[""Blue"", ""Green""]","{""Green"": 12, ""Blue"": 0}",True,mrv_first,"{""mrv"": ""V26"", ""lcv"": [""Green"", ""Blue""]}",34.59,8249,269,"V26 and V42 have no remaining colors and each has 17 uncolored neighbors, so the numerical tie-break selects V26. For V40, Blue would be removed from 0 uncolored neighbors’ remaining colors, and Green from 10.
+
+FINAL ANSWER:
+MRV_VERTEX: V26
+LCV_ORDER: [""Blue"", ""Green""]",50.0,0.0,50.0,10.0,V26,False,"[""Blue"", ""Green""]",True,True,1/1,2,late,True,ok
+1,gc_large_dense_08,1,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,9,"{""V5"": ""Green"", ""V9"": ""Green"", ""V11"": ""Green"", ""V25"": ""Yellow"", ""V28"": ""Blue"", ""V29"": ""Blue"", ""V32"": ""Yellow"", ""V40"": ""Red"", ""V45"": ""Yellow""}",V14,V2,2,name,"[""Green"", ""Blue"", ""Red"", ""Purple""]","{""Red"": 11, ""Green"": 0, ""Blue"": 5, ""Purple"": 19}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Purple"", ""Yellow""]}",58.06,15781,227,"V2 has two remaining colors and 25 uncolored neighbors; it wins the MRV tie-breaks. For V14, the LCV counts are Green 0, Blue 5, Red 11, and Purple 19.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Green"", ""Blue"", ""Red"", ""Purple""]",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Blue"", ""Red"", ""Purple""]",True,True,6/6,4+,early,True,ok
+1,gc_large_dense_08,1,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,9,"{""V5"": ""Green"", ""V9"": ""Green"", ""V11"": ""Green"", ""V25"": ""Yellow"", ""V28"": ""Blue"", ""V29"": ""Blue"", ""V32"": ""Yellow"", ""V40"": ""Red"", ""V45"": ""Yellow""}",V14,V2,2,name,"[""Green"", ""Blue"", ""Red"", ""Purple""]","{""Red"": 11, ""Green"": 0, ""Blue"": 5, ""Purple"": 19}",True,mrv_first,"{""mrv"": ""V10"", ""lcv"": [""Purple"", ""Yellow""]}",57.81,9055,226,"V2 has two remaining colors and 25 uncolored neighbors, winning the MRV tie-break. For V14, the counts are Green: 0, Blue: 5, Red: 11, and Purple: 19.
+
+FINAL ANSWER:
+MRV_VERTEX: V2
+LCV_ORDER: [""Green"", ""Blue"", ""Red"", ""Purple""]",100.0,50.0,50.0,10.0,V2,True,"[""Green"", ""Blue"", ""Red"", ""Purple""]",True,True,6/6,4+,early,True,ok
+1,gc_large_dense_08,2,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,11,"{""V2"": ""Yellow"", ""V3"": ""Red"", ""V6"": ""Red"", ""V10"": ""Red"", ""V18"": ""Red"", ""V19"": ""Yellow"", ""V22"": ""Blue"", ""V36"": ""Yellow"", ""V42"": ""Green"", ""V44"": ""Yellow"", ""V45"": ""Yellow""}",V23,V7,2,name,"[""Yellow"", ""Green"", ""Blue"", ""Purple""]","{""Green"": 11, ""Blue"": 12, ""Yellow"": 0, ""Purple"": 24}",True,lcv_first,"{""mrv"": ""V25"", ""lcv"": [""Blue"", ""Red""]}",31.88,15765,280,"V23’s remaining colors would be lost by 0 neighbors for Yellow, 10 for Green, 12 for Blue, and 23 for Purple.
+V25 has only Purple remaining because its colored neighbors include all four other colors.
+
+FINAL ANSWER:
+LCV_ORDER: [""Yellow"", ""Green"", ""Blue"", ""Purple""]
+MRV_VERTEX: V25",50.0,0.0,50.0,10.0,V25,False,"[""Yellow"", ""Green"", ""Blue"", ""Purple""]",True,True,6/6,4+,middle,True,ok
+1,gc_large_dense_08,2,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,11,"{""V2"": ""Yellow"", ""V3"": ""Red"", ""V6"": ""Red"", ""V10"": ""Red"", ""V18"": ""Red"", ""V19"": ""Yellow"", ""V22"": ""Blue"", ""V36"": ""Yellow"", ""V42"": ""Green"", ""V44"": ""Yellow"", ""V45"": ""Yellow""}",V23,V7,2,name,"[""Yellow"", ""Green"", ""Blue"", ""Purple""]","{""Green"": 11, ""Blue"": 12, ""Yellow"": 0, ""Purple"": 24}",True,lcv_first,"{""mrv"": ""V25"", ""lcv"": [""Blue"", ""Red""]}",41.83,9039,293,"V23 has four remaining colors. Yellow, Green, Blue, and Purple would be removed from 0, 11, 12, and 24 uncolored neighbors’ domains, respectively. V25 has only one remaining color, Purple, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [""Yellow"", ""Green"", ""Blue"", ""Purple""]
+MRV_VERTEX: V25",50.0,0.0,50.0,10.0,V25,False,"[""Yellow"", ""Green"", ""Blue"", ""Purple""]",True,True,6/6,4+,middle,True,ok
+1,gc_large_dense_09,1,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,13,"{""V5"": ""Yellow"", ""V8"": ""Green"", ""V10"": ""Yellow"", ""V14"": ""Purple"", ""V18"": ""Red"", ""V21"": ""Blue"", ""V23"": ""Blue"", ""V25"": ""Red"", ""V34"": ""Purple"", ""V37"": ""Red"", ""V40"": ""Green"", ""V43"": ""Red"", ""V44"": ""Purple""}",V35,V17,1,degree,"[""Red"", ""Blue"", ""Green"", ""Yellow""]","{""Red"": 3, ""Green"": 7, ""Blue"": 4, ""Yellow"": 8}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Blue"", ""Red""]}",70.35,15440,282,"V35 can use Red, Green, Blue, or Yellow. Their LCV counts are 3, 7, 4, and 8, respectively. The minimum remaining-color count is one; among the tied vertices, V17 has the most uncolored neighbors, with 22.
+
+FINAL ANSWER:
+LCV_ORDER: [""Red"", ""Blue"", ""Green"", ""Yellow""]
+MRV_VERTEX: V17",100.0,50.0,50.0,10.0,V17,True,"[""Red"", ""Blue"", ""Green"", ""Yellow""]",True,True,6/6,4+,late,True,ok
+1,gc_large_dense_09,1,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,13,"{""V5"": ""Yellow"", ""V8"": ""Green"", ""V10"": ""Yellow"", ""V14"": ""Purple"", ""V18"": ""Red"", ""V21"": ""Blue"", ""V23"": ""Blue"", ""V25"": ""Red"", ""V34"": ""Purple"", ""V37"": ""Red"", ""V40"": ""Green"", ""V43"": ""Red"", ""V44"": ""Purple""}",V35,V17,1,degree,"[""Red"", ""Blue"", ""Green"", ""Yellow""]","{""Red"": 3, ""Green"": 7, ""Blue"": 4, ""Yellow"": 8}",True,lcv_first,"{""mrv"": ""V8"", ""lcv"": [""Blue"", ""Red""]}",63.71,8937,245,"V35 has Blue, Green, and Yellow remaining; their LCV counts are 4, 7, and 8, respectively. V17 has one remaining color and 22 uncolored neighbors, giving it the MRV tie-break.
+
+FINAL ANSWER:
+LCV_ORDER: [""Blue"", ""Green"", ""Yellow""]
+MRV_VERTEX: V17",80.0,50.0,30.0,10.0,V17,True,"[""Blue"", ""Green"", ""Yellow""]",False,False,3/6,4+,late,True,ok
+1,gc_large_dense_09,2,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,11,"{""V1"": ""Yellow"", ""V4"": ""Purple"", ""V5"": ""Yellow"", ""V12"": ""Red"", ""V13"": ""Red"", ""V15"": ""Red"", ""V16"": ""Red"", ""V19"": ""Red"", ""V29"": ""Green"", ""V35"": ""Blue"", ""V44"": ""Purple""}",V9,V31,1,name,"[""Purple"", ""Blue""]","{""Blue"": 10, ""Purple"": 4}",True,mrv_first,"{""mrv"": ""V4"", ""lcv"": [""Blue"", ""Purple""]}",57.23,15443,305,"V31 and V42 each have one remaining color and 23 uncolored neighbors, so the smaller-numbered vertex, V31, wins the MRV tie. V9 has Purple and Blue remaining; they occur in the remaining-color sets of 4 and 10 uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V31
+LCV_ORDER: [""Purple"", ""Blue""]",100.0,50.0,50.0,10.0,V31,True,"[""Purple"", ""Blue""]",True,True,1/1,2,early,True,ok
+1,gc_large_dense_09,2,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,11,"{""V1"": ""Yellow"", ""V4"": ""Purple"", ""V5"": ""Yellow"", ""V12"": ""Red"", ""V13"": ""Red"", ""V15"": ""Red"", ""V16"": ""Red"", ""V19"": ""Red"", ""V29"": ""Green"", ""V35"": ""Blue"", ""V44"": ""Purple""}",V9,V31,1,name,"[""Purple"", ""Blue""]","{""Blue"": 10, ""Purple"": 4}",True,mrv_first,"{""mrv"": ""V4"", ""lcv"": [""Blue"", ""Purple""]}",41.01,8940,294,"V42 has one remaining color and 23 uncolored neighbors, the most among the vertices tied for fewest remaining colors. V9 has Purple and Blue remaining; they occur in the remaining colors of 4 and 10 uncolored neighbors, respectively.
+
+FINAL ANSWER:
+MRV_VERTEX: V42
+LCV_ORDER: [""Purple"", ""Blue""]",50.0,0.0,50.0,10.0,V42,False,"[""Purple"", ""Blue""]",True,True,1/1,2,early,True,ok
+1,gc_large_dense_10,1,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,25,"{""V1"": ""Green"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Red"", ""V8"": ""Blue"", ""V10"": ""Red"", ""V13"": ""Blue"", ""V16"": ""Green"", ""V17"": ""Green"", ""V19"": ""Blue"", ""V21"": ""Green"", ""V24"": ""Red"", ""V25"": ""Blue"", ""V27"": ""Blue"", ""V28"": ""Red"", ""V33"": ""Blue"", ""V36"": ""Blue"", ""V40"": ""Yellow"", ""V41"": ""Red"", ""V42"": ""Blue"", ""V43"": ""Green"", ""V44"": ""Green"", ""V47"": ""Yellow"", ""V48"": ""Red"", ""V49"": ""Green""}",V34,V37,1,degree,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V31"", ""lcv"": [""Yellow"", ""Red""]}",54.72,16884,271,"V26 has no remaining colors: its colored neighbors include all four colors. V34’s remaining colors are Green and Yellow. Among its uncolored neighbors, none can still use Green, while one can still use Yellow.
+
+FINAL ANSWER:
+MRV_VERTEX: V26
+LCV_ORDER: [""Green"", ""Yellow""]",50.0,0.0,50.0,10.0,V26,False,"[""Green"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_large_dense_10,1,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,25,"{""V1"": ""Green"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Red"", ""V8"": ""Blue"", ""V10"": ""Red"", ""V13"": ""Blue"", ""V16"": ""Green"", ""V17"": ""Green"", ""V19"": ""Blue"", ""V21"": ""Green"", ""V24"": ""Red"", ""V25"": ""Blue"", ""V27"": ""Blue"", ""V28"": ""Red"", ""V33"": ""Blue"", ""V36"": ""Blue"", ""V40"": ""Yellow"", ""V41"": ""Red"", ""V42"": ""Blue"", ""V43"": ""Green"", ""V44"": ""Green"", ""V47"": ""Yellow"", ""V48"": ""Red"", ""V49"": ""Green""}",V34,V37,1,degree,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 1}",True,mrv_first,"{""mrv"": ""V31"", ""lcv"": [""Yellow"", ""Red""]}",48.22,9587,240,"V22 has neighbors of all four colors, so it has no remaining colors. V34 has Green and Yellow remaining; among its uncolored neighbors, none can use Green and one can use Yellow.
+
+FINAL ANSWER:
+MRV_VERTEX: V22
+LCV_ORDER: [""Green"", ""Yellow""]",50.0,0.0,50.0,10.0,V22,False,"[""Green"", ""Yellow""]",True,True,1/1,2,middle,True,ok
+1,gc_large_dense_10,2,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,19,"{""V3"": ""Red"", ""V11"": ""Red"", ""V13"": ""Blue"", ""V14"": ""Red"", ""V17"": ""Green"", ""V20"": ""Red"", ""V25"": ""Blue"", ""V26"": ""Red"", ""V27"": ""Blue"", ""V28"": ""Red"", ""V29"": ""Blue"", ""V32"": ""Red"", ""V34"": ""Green"", ""V35"": ""Blue"", ""V38"": ""Red"", ""V41"": ""Red"", ""V43"": ""Green"", ""V48"": ""Red"", ""V50"": ""Green""}",V44,V22,2,degree,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 14}",True,lcv_first,"{""mrv"": ""V21"", ""lcv"": [""Red"", ""Green""]}",68.91,16903,285,"V44 has Green and Yellow remaining. None of its uncolored neighbors can use Green, while all 13 can use Yellow. The minimum remaining-color count is 2; among the tied vertices, V22 has the most uncolored neighbors, with 22.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow""]
+MRV_VERTEX: V22",100.0,50.0,50.0,10.0,V22,True,"[""Green"", ""Yellow""]",True,True,1/1,2,late,True,ok
+1,gc_large_dense_10,2,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,19,"{""V3"": ""Red"", ""V11"": ""Red"", ""V13"": ""Blue"", ""V14"": ""Red"", ""V17"": ""Green"", ""V20"": ""Red"", ""V25"": ""Blue"", ""V26"": ""Red"", ""V27"": ""Blue"", ""V28"": ""Red"", ""V29"": ""Blue"", ""V32"": ""Red"", ""V34"": ""Green"", ""V35"": ""Blue"", ""V38"": ""Red"", ""V41"": ""Red"", ""V43"": ""Green"", ""V48"": ""Red"", ""V50"": ""Green""}",V44,V22,2,degree,"[""Green"", ""Yellow""]","{""Green"": 0, ""Yellow"": 14}",True,lcv_first,"{""mrv"": ""V21"", ""lcv"": [""Red"", ""Green""]}",61.63,9606,296,"V44 has Green and Yellow remaining. None of its 13 uncolored neighbors can still use Green, while all 13 can use Yellow. The minimum remaining-color count is two; among vertices with two, V22 has the most uncolored neighbors, with 22.
+
+FINAL ANSWER:
+LCV_ORDER: [""Green"", ""Yellow""]
+MRV_VERTEX: V22",100.0,50.0,50.0,10.0,V22,True,"[""Green"", ""Yellow""]",True,True,1/1,2,late,True,ok

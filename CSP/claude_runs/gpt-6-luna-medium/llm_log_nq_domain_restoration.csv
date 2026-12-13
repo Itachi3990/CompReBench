@@ -1,0 +1,1145 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Queens,Placement,Removed Row,Removed Column,Removed Position,Scope Size,Blocked Rows,Variant,Wanted,Example Values,Expected,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),Scope Score (15),Old Domains Score (25),New Domains Score (25),Cleared Score (15),Restored Score (20),"Format Check (0-10, not scored)",Exact,Parsed,LLM Old Domains,LLM New Domains,LLM Cleared Domain,Missing Variables,Extra Variables,Judge Note,Scope Bucket
+1,nq_04_1,1,4,small,grid,2,"{""2"": 1, ""4"": 2}",2,1,top,2,"[""R3""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [2, 3], ""R3"": [2]}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R3"": [2]}
+CLEARED_DOMAIN: [3]","{""old"": {""R1"": [3, 4], ""R3"": [4]}, ""new"": {""R1"": [1, 3, 4], ""R3"": [4]}, ""cleared"": [1, 3]}",8.47,2643,346,"Before removal, the queens are at R2C1 and R4C2; after removal, only R4C2 remains. The queen-free rows other than R2 are R1 and R3, so I check each column for column or diagonal attacks from the queens present at each stage.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 4], ""R3"": [4]}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R3"": [1, 4]}
+CLEARED_DOMAIN: [1, 3]",80.83,15.0,25.0,12.5,15.0,13.33,10.0,False,True,"{""R1"": [3, 4], ""R3"": [4]}","{""R1"": [1, 3, 4], ""R3"": [1, 4]}","[1, 3]",[],[],ok,1-3
+1,nq_04_1,2,4,small,grid,2,"{""3"": 4, ""4"": 2}",3,4,middle,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R3"": []}
+NEW_DOMAINS: {""R1"": [3], ""R3"": []}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [1, 3], ""R2"": [1]}, ""new"": {""R1"": [1, 3, 4], ""R2"": [1, 3]}, ""cleared"": [4]}",7.21,2634,326,"I checked rows 1, 2, and 4, which are empty besides row 3. For each, I excluded columns attacked by the queens still on the board, and compared with the removed queen included.
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 3, 4], ""R2"": [1, 3], ""R4"": []}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R2"": [1, 3], ""R4"": []}
+CLEARED_DOMAIN: [1, 3, 4]",37.0,12.0,0.0,25.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 3, 4], ""R2"": [1, 3], ""R4"": []}","{""R1"": [1, 3, 4], ""R2"": [1, 3], ""R4"": []}","[1, 3, 4]",[],"[""R4""]",ok,1-3
+1,nq_04_2,1,4,small,grid,2,"{""2"": 1, ""4"": 2}",4,2,bottom,2,"[""R1""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [1, 2], ""R4"": [3, 4]}
+NEW_DOMAINS: {""R3"": [1, 2, 4], ""R4"": [3, 4]}
+CLEARED_DOMAIN: [1, 2, 3]","{""old"": {""R1"": [3, 4], ""R3"": [4]}, ""new"": {""R1"": [3, 4], ""R3"": [3, 4]}, ""cleared"": [2, 4]}",7.79,2655,335,"I checked the empty rows other than row 4 against the queens in rows 2 and 4 before removal, then against the remaining queen afterward. For row 4 after removal, I checked attacks from the queen in row 2.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 4], ""R3"": [3, 4]}
+NEW_DOMAINS: {""R1"": [2, 3, 4], ""R3"": [2, 3, 4]}
+CLEARED_DOMAIN: [2, 3, 4]",27.5,15.0,12.5,0.0,0.0,0.0,10.0,False,True,"{""R1"": [3, 4], ""R3"": [3, 4]}","{""R1"": [2, 3, 4], ""R3"": [2, 3, 4]}","[2, 3, 4]",[],[],ok,1-3
+1,nq_04_2,2,4,small,grid,2,"{""2"": 1, ""3"": 4}",3,4,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 3], ""R4"": []}
+NEW_DOMAINS: {""R2"": [2, 3, 4], ""R4"": []}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [3], ""R4"": [2]}, ""new"": {""R1"": [3, 4], ""R4"": [2, 4]}, ""cleared"": [3, 4]}",8.04,2641,349,"I checked each empty row’s columns against the queens still on the board, and compared that with the removed queen also present. Row 2 is the only other row without a queen; row 1 and row 4 are also empty, so I checked both.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 4], ""R4"": [2, 3]}
+NEW_DOMAINS: {""R1"": [2, 3, 4], ""R4"": [2, 3]}
+CLEARED_DOMAIN: [1, 2]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [2, 4], ""R4"": [2, 3]}","{""R1"": [2, 3, 4], ""R4"": [2, 3]}","[1, 2]",[],[],ok,1-3
+1,nq_04_3,1,4,small,grid,2,"{""2"": 4, ""4"": 3}",4,3,bottom,2,"[""R1""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R4"": [2]}
+NEW_DOMAINS: {""R2"": [2], ""R4"": [2]}
+CLEARED_DOMAIN: [2]","{""old"": {""R1"": [1, 2], ""R3"": [1]}, ""new"": {""R1"": [1, 2], ""R3"": [1, 2]}, ""cleared"": [1, 3]}",8.23,2633,341,"I checked each queen-free row against the columns and diagonals attacked by the placed queens. Removing the queen in R4 leaves only the R1 and R3 domains to compare; R4’s domain is computed from the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2], ""R3"": [1]}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R3"": [1, 3]}
+CLEARED_DOMAIN: [1, 2, 3]",40.0,15.0,25.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2], ""R3"": [1]}","{""R1"": [1, 2, 3], ""R3"": [1, 3]}","[1, 2, 3]",[],[],ok,1-3
+1,nq_04_3,2,4,small,grid,2,"{""2"": 4, ""3"": 1}",3,1,middle,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R4"": []}
+NEW_DOMAINS: {""R2"": [4], ""R4"": []}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [2], ""R4"": [3]}, ""new"": {""R1"": [1, 2], ""R4"": [1, 3]}, ""cleared"": [1, 2]}",8.65,2634,276,"I checked the empty rows other than row 3: only row 1 qualifies. Its domain changes when the queen at R3C1 is removed; row 3’s domain is determined by the remaining queen at R2C4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2]}
+NEW_DOMAINS: {""R1"": [1, 2, 3]}
+CLEARED_DOMAIN: [1, 2]",25.0,10.0,0.0,0.0,15.0,0.0,10.0,False,True,"{""R1"": [1, 2]}","{""R1"": [1, 2, 3]}","[1, 2]","[""R4""]",[],ok,1-3
+1,nq_04_4,1,4,small,grid,2,"{""1"": 2, ""4"": 3}",1,2,top,2,"[""R3""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [3, 4], ""R4"": []}
+NEW_DOMAINS: {""R2"": [1, 3, 4], ""R4"": []}
+CLEARED_DOMAIN: [3]","{""old"": {""R2"": [4], ""R3"": [1]}, ""new"": {""R2"": [2, 4], ""R3"": [1]}, ""cleared"": [1, 2, 4]}",7.82,2641,295,"I compare each empty row’s columns against the queens at R1C2 and R4C3 before removal, then against R4C3 alone afterward. The only empty rows other than row 1 are rows 2 and 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4], ""R3"": [1]}
+NEW_DOMAINS: {""R2"": [1, 4], ""R3"": [1, 2]}
+CLEARED_DOMAIN: [1, 3, 4]",40.0,15.0,25.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [4], ""R3"": [1]}","{""R2"": [1, 4], ""R3"": [1, 2]}","[1, 3, 4]",[],[],ok,1-3
+1,nq_04_4,2,4,small,grid,2,"{""3"": 1, ""4"": 3}",3,1,middle,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [], ""R4"": []}
+NEW_DOMAINS: {""R3"": [2], ""R4"": []}
+CLEARED_DOMAIN: [2, 3, 4]","{""old"": {""R1"": [2, 4], ""R2"": [4]}, ""new"": {""R1"": [1, 2, 4], ""R2"": [2, 4]}, ""cleared"": [1]}",7.3,2637,272,"The only other queen-free rows are R1 and R2. I checked each column against the queens still placed, and for the old domains also against the queen in R3C1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4], ""R2"": [4]}
+NEW_DOMAINS: {""R1"": [1, 4], ""R2"": [1, 4]}
+CLEARED_DOMAIN: [1, 4]",37.5,15.0,12.5,0.0,0.0,10.0,10.0,False,True,"{""R1"": [4], ""R2"": [4]}","{""R1"": [1, 4], ""R2"": [1, 4]}","[1, 4]",[],[],ok,1-3
+1,nq_04_5,1,4,small,grid,2,"{""1"": 2, ""3"": 1}",3,1,middle,2,"[""R2""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 3], ""R4"": [2, 4]}
+NEW_DOMAINS: {""R2"": [1, 2, 3], ""R4"": [2, 4]}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R2"": [4], ""R4"": [3, 4]}, ""new"": {""R2"": [4], ""R4"": [1, 3, 4]}, ""cleared"": [1, 3]}",8.63,2652,322,"I checked the empty rows other than row 3 (rows 2 and 4) against the queens present before and after removal. For row 3, I checked which columns are unattacked by the remaining queen in row 1.
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 3], ""R4"": [1, 3, 4]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R4"": [1, 3, 4]}
+CLEARED_DOMAIN: [1, 3, 4]",27.5,15.0,0.0,12.5,0.0,0.0,10.0,False,True,"{""R2"": [1, 3], ""R4"": [1, 3, 4]}","{""R2"": [1, 3], ""R4"": [1, 3, 4]}","[1, 3, 4]",[],[],ok,1-3
+1,nq_04_5,2,4,small,grid,2,"{""1"": 2, ""2"": 4}",2,4,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R2"": []}
+NEW_DOMAINS: {""R1"": [3], ""R2"": []}
+CLEARED_DOMAIN: [1, 3]","{""old"": {""R3"": [1], ""R4"": [1, 3]}, ""new"": {""R3"": [1, 3], ""R4"": [1, 3, 4]}, ""cleared"": [4]}",11.0,2634,368,"For each empty row other than row 2, I excluded columns attacked by the queens in rows 1 and 2; after removal, only the row 1 queen remains. For row 2 after removal, I excluded the columns and diagonals attacked by the queen in row 1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1], ""R4"": [1, 2, 3]}
+NEW_DOMAINS: {""R3"": [1, 2, 3, 4], ""R4"": [1, 3, 4]}
+CLEARED_DOMAIN: [1, 3, 4]",53.33,15.0,12.5,12.5,0.0,13.33,10.0,False,True,"{""R3"": [1], ""R4"": [1, 2, 3]}","{""R3"": [1, 2, 3, 4], ""R4"": [1, 3, 4]}","[1, 3, 4]",[],[],ok,1-3
+1,nq_04_6,1,4,small,grid,2,"{""1"": 3, ""4"": 2}",4,2,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [2, 4], ""R3"": [1]}
+NEW_DOMAINS: {""R1"": [1, 2, 4], ""R3"": [1]}
+CLEARED_DOMAIN: [2, 3, 4]","{""old"": {""R2"": [1], ""R3"": [4]}, ""new"": {""R2"": [1], ""R3"": [2, 4]}, ""cleared"": [1, 2, 4]}",7.74,2649,451,"I checked each queenless row against the queens present before removal, then recalculated after removing the queen at R4C2. Row 2 is the only queenless row other than row 4; row 3 has a queen at C2? (No: the placed queens are in rows 1 and 4, so row 3 is also queenless.) Thus the affected rows are rows 2 and 3.
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 4], ""R3"": [1, 3, 4]}
+NEW_DOMAINS: {""R2"": [1, 2, 4], ""R3"": [1, 2, 3, 4]}
+CLEARED_DOMAIN: [1, 2, 3, 4]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R2"": [1, 4], ""R3"": [1, 3, 4]}","{""R2"": [1, 2, 4], ""R3"": [1, 2, 3, 4]}","[1, 2, 3, 4]",[],[],ok,1-3
+1,nq_04_6,2,4,small,grid,2,"{""1"": 3, ""2"": 1}",2,1,top,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [3], ""R4"": [1]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R4"": [1]}
+CLEARED_DOMAIN: [1, 2, 4]","{""old"": {""R3"": [4], ""R4"": [2, 4]}, ""new"": {""R3"": [2, 4], ""R4"": [1, 2, 4]}, ""cleared"": [1]}",7.36,2643,318,"I checked the empty rows other than row 2, namely rows 3 and 4, against the queens on the board before and after the removal. I then checked row 2 against the remaining queen in row 1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1, 4], ""R4"": [1, 2, 4]}
+NEW_DOMAINS: {""R3"": [1, 2, 4], ""R4"": [1, 2, 4]}
+CLEARED_DOMAIN: [1, 2, 4]",40.83,15.0,0.0,12.5,0.0,13.33,10.0,False,True,"{""R3"": [1, 4], ""R4"": [1, 2, 4]}","{""R3"": [1, 2, 4], ""R4"": [1, 2, 4]}","[1, 2, 4]",[],[],ok,1-3
+1,nq_04_7,1,4,small,grid,2,"{""1"": 3, ""3"": 4}",1,3,top,2,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [1, 4], ""R4"": [1, 3]}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R4"": [1, 3]}
+CLEARED_DOMAIN: [2]","{""old"": {""R2"": [1], ""R4"": [1, 2]}, ""new"": {""R2"": [1, 2], ""R4"": [1, 2]}, ""cleared"": [1, 3]}",6.91,2649,326,"I checked the empty rows other than row 1 against the queens in rows 1 and 3 before removal, then against the remaining queen afterward. For row 1 after removal, I checked attacks from the queen in row 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1], ""R4"": [1]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R4"": [1, 2]}
+CLEARED_DOMAIN: [1, 2, 3, 4]",40.0,15.0,12.5,12.5,0.0,0.0,10.0,False,True,"{""R2"": [1], ""R4"": [1]}","{""R2"": [1, 3], ""R4"": [1, 2]}","[1, 2, 3, 4]",[],[],ok,1-3
+1,nq_04_7,2,4,small,grid,2,"{""2"": 1, ""3"": 4}",2,1,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [1, 3], ""R4"": [3, 4]}
+NEW_DOMAINS: {""R3"": [1, 3, 4], ""R4"": [3, 4]}
+CLEARED_DOMAIN: [3, 4]","{""old"": {""R1"": [3], ""R4"": [2]}, ""new"": {""R1"": [1, 3], ""R4"": [1, 2]}, ""cleared"": [1, 2]}",8.45,2652,415,"For rows 1, 3, and 4, I checked each column against the queens in the other rows; before removal, row 2 also blocks its column and diagonals. After removal, I checked those rows against the remaining queen and checked row 2 against both remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R3"": [], ""R4"": [1, 2]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4], ""R3"": [1, 2, 3], ""R4"": [1, 2, 3, 4]}
+CLEARED_DOMAIN: [1, 2, 3]",28.5,12.0,12.5,0.0,0.0,4.0,10.0,False,True,"{""R1"": [3], ""R3"": [], ""R4"": [1, 2]}","{""R1"": [1, 2, 3, 4], ""R3"": [1, 2, 3], ""R4"": [1, 2, 3, 4]}","[1, 2, 3]",[],"[""R3""]",ok,1-3
+1,nq_04_8,1,4,small,grid,2,"{""1"": 2, ""3"": 1}",1,2,top,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [1, 3], ""R4"": []}
+NEW_DOMAINS: {""R3"": [1, 2, 3], ""R4"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [4], ""R4"": [3, 4]}, ""new"": {""R2"": [3, 4], ""R4"": [3, 4]}, ""cleared"": [2, 4]}",9.77,2641,320,"Only rows 2 and 4 are empty besides row 1. I checked each column against the queens in rows 1 and 3 before removal, then against row 3 alone afterward; row 1’s domain is checked against row 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4], ""R4"": [2, 4]}
+NEW_DOMAINS: {""R2"": [2, 3, 4], ""R4"": [1, 2, 4]}
+CLEARED_DOMAIN: [2, 3, 4]",37.5,15.0,12.5,0.0,0.0,10.0,10.0,False,True,"{""R2"": [4], ""R4"": [2, 4]}","{""R2"": [2, 3, 4], ""R4"": [1, 2, 4]}","[2, 3, 4]",[],[],ok,1-3
+1,nq_04_8,2,4,small,grid,2,"{""2"": 4, ""3"": 1}",2,4,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [1], ""R4"": [2, 3]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R4"": [2, 3]}
+CLEARED_DOMAIN: [2, 3, 4]","{""old"": {""R1"": [2], ""R4"": [3]}, ""new"": {""R1"": [2, 4], ""R4"": [3, 4]}, ""cleared"": [3, 4]}",7.72,2649,347,"For rows 1, 3, and 4, I checked each column against all queens present before removal, then repeated the check without the row 2 queen. For row 2, I checked against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2], ""R3"": [], ""R4"": [2, 3, 4]}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R3"": [2, 3, 4], ""R4"": [1, 2, 3]}
+CLEARED_DOMAIN: [2, 3, 4]",12.0,12.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2], ""R3"": [], ""R4"": [2, 3, 4]}","{""R1"": [1, 2, 3], ""R3"": [2, 3, 4], ""R4"": [1, 2, 3]}","[2, 3, 4]",[],"[""R3""]",ok,1-3
+1,nq_05_1,1,5,small,grid,2,"{""1"": 4, ""4"": 3}",1,4,top,3,"[""R3"", ""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [5], ""R5"": [3]}
+NEW_DOMAINS: {""R2"": [1, 5], ""R5"": [3]}
+CLEARED_DOMAIN: [4, 5]","{""old"": {""R2"": [2], ""R3"": [1, 5], ""R5"": [1, 5]}, ""new"": {""R2"": [2, 4], ""R3"": [1, 5], ""R5"": [1, 5]}, ""cleared"": [1, 2, 4, 5]}",8.24,2665,388,"For each empty row other than row 1, I checked which columns were unattacked by the queens in rows 1 and 4. After removal, only the queen in row 4 constrains those rows; row 1 is constrained only by the queen in row 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R3"": [1, 5], ""R5"": [1, 5]}
+NEW_DOMAINS: {""R2"": [1, 2, 3, 5], ""R3"": [1, 2, 4, 5], ""R5"": [1, 2, 4, 5]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",46.67,15.0,16.67,0.0,15.0,0.0,10.0,False,True,"{""R2"": [], ""R3"": [1, 5], ""R5"": [1, 5]}","{""R2"": [1, 2, 3, 5], ""R3"": [1, 2, 4, 5], ""R5"": [1, 2, 4, 5]}","[1, 2, 4, 5]",[],[],ok,1-3
+1,nq_05_1,2,5,small,grid,2,"{""2"": 2, ""4"": 3}",2,2,top,3,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [], ""R4"": [1]}
+NEW_DOMAINS: {""R3"": [3], ""R4"": [1]}
+CLEARED_DOMAIN: [3, 4, 5]","{""old"": {""R1"": [4, 5], ""R3"": [5], ""R5"": [1]}, ""new"": {""R1"": [1, 2, 4, 5], ""R3"": [1, 5], ""R5"": [1, 5]}, ""cleared"": [2, 4]}",9.91,2664,429,"For rows 1, 3, 4, and 5, I excluded columns attacked by queens in rows 2 and 4. After removal, I excluded only columns attacked by the queen in row 4. For row 2 after removal, I excluded columns attacked by the queen in row 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 4, 5], ""R3"": [1, 4, 5], ""R4"": [], ""R5"": [1, 4, 5]}
+NEW_DOMAINS: {""R1"": [1, 2, 4, 5], ""R3"": [1, 2, 4, 5], ""R4"": [], ""R5"": [1, 3, 4, 5]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",26.9,12.86,0.0,8.33,0.0,5.71,10.0,False,True,"{""R1"": [1, 4, 5], ""R3"": [1, 4, 5], ""R4"": [], ""R5"": [1, 4, 5]}","{""R1"": [1, 2, 4, 5], ""R3"": [1, 2, 4, 5], ""R4"": [], ""R5"": [1, 3, 4, 5]}","[1, 2, 4, 5]",[],"[""R4""]",ok,1-3
+1,nq_05_2,1,5,small,grid,3,"{""2"": 3, ""3"": 1, ""5"": 2}",3,1,middle,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [3, 5], ""R5"": [3, 4]}
+NEW_DOMAINS: {""R4"": [3, 4, 5], ""R5"": [3, 4]}
+CLEARED_DOMAIN: [1, 2, 5]","{""old"": {""R1"": [5], ""R4"": [4]}, ""new"": {""R1"": [1, 5], ""R4"": [4]}, ""cleared"": [1, 5]}",7.91,2680,357,"I checked the empty rows other than row 3 (rows 1 and 4), excluding columns and diagonals attacked by all queens before removal. Then I removed row 3’s queen and recalculated those domains, as well as row 3’s own domain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4, 5], ""R4"": [3, 4, 5]}
+NEW_DOMAINS: {""R1"": [1, 4, 5], ""R4"": [1, 3, 4, 5]}
+CLEARED_DOMAIN: [2, 4, 5]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R1"": [4, 5], ""R4"": [3, 4, 5]}","{""R1"": [1, 4, 5], ""R4"": [1, 3, 4, 5]}","[2, 4, 5]",[],[],ok,1-3
+1,nq_05_2,2,5,small,grid,2,"{""4"": 4, ""5"": 2}",4,4,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R2"": []}
+NEW_DOMAINS: {""R1"": [5], ""R2"": []}
+CLEARED_DOMAIN: [2, 5]","{""old"": {""R1"": [3, 5], ""R2"": [1, 3], ""R3"": [1]}, ""new"": {""R1"": [1, 3, 4, 5], ""R2"": [1, 3, 4], ""R3"": [1, 3, 5]}, ""cleared"": [4, 5]}",7.86,2659,354,"I checked the affected empty rows against both queens before removal, then against the remaining queen after removal. Row 4’s new domain is determined by the queen in row 5, column 2.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 3], ""R2"": [1, 3, 5], ""R3"": [1, 5]}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R2"": [1, 3, 4, 5], ""R3"": [1, 4, 5]}
+CLEARED_DOMAIN: [1, 3, 4, 5]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R1"": [1, 3], ""R2"": [1, 3, 5], ""R3"": [1, 5]}","{""R1"": [1, 3, 4], ""R2"": [1, 3, 4, 5], ""R3"": [1, 4, 5]}","[1, 3, 4, 5]",[],[],ok,1-3
+1,nq_05_3,1,5,small,grid,3,"{""3"": 2, ""4"": 4, ""5"": 1}",5,1,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R4"": [5], ""R5"": [1]}
+NEW_DOMAINS: {""R4"": [1, 5], ""R5"": [1]}
+CLEARED_DOMAIN: [1, 4, 5]","{""old"": {""R1"": [3], ""R2"": [5]}, ""new"": {""R1"": [3, 5], ""R2"": [5]}, ""cleared"": [1]}",9.66,2668,487,"I checked the empty rows other than row 5, which are rows 1, 2, and 4. For each, I excluded columns attacked by the queens still on the board, and compared against the board before removal, when row 5’s queen also attacked along its column and diagonals. Row 5’s domain is determined using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 5], ""R2"": [1, 2, 5], ""R4"": [1, 2, 5]}
+NEW_DOMAINS: {""R1"": [1, 2, 5], ""R2"": [1, 2, 5], ""R4"": [1, 2, 5]}
+CLEARED_DOMAIN: [1, 2, 5]",12.0,12.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 5], ""R2"": [1, 2, 5], ""R4"": [1, 2, 5]}","{""R1"": [1, 2, 5], ""R2"": [1, 2, 5], ""R4"": [1, 2, 5]}","[1, 2, 5]",[],"[""R4""]",ok,1-3
+1,nq_05_3,2,5,small,grid,2,"{""3"": 2, ""4"": 4}",4,4,middle,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R3"": [], ""R4"": []}
+NEW_DOMAINS: {""R3"": [3], ""R4"": []}
+CLEARED_DOMAIN: [5]","{""old"": {""R1"": [3, 5], ""R2"": [5], ""R5"": [1]}, ""new"": {""R1"": [1, 3, 5], ""R2"": [4, 5], ""R5"": [1, 3, 5]}, ""cleared"": [4, 5]}",9.0,2656,405,"For each affected row, I excluded columns attacked by the queens in rows 3 and 4 before removal, then only row 3’s queen after removal. Row 4’s domain is computed using the remaining queen in row 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4, 5], ""R2"": [1, 2, 3, 5], ""R5"": [1, 2, 3, 5]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4, 5], ""R2"": [1, 2, 3, 4, 5], ""R5"": [1, 2, 3, 4, 5]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5]",21.67,15.0,0.0,0.0,0.0,6.67,10.0,False,True,"{""R1"": [1, 2, 3, 4, 5], ""R2"": [1, 2, 3, 5], ""R5"": [1, 2, 3, 5]}","{""R1"": [1, 2, 3, 4, 5], ""R2"": [1, 2, 3, 4, 5], ""R5"": [1, 2, 3, 4, 5]}","[1, 2, 3, 4, 5]",[],[],ok,1-3
+1,nq_05_4,1,5,small,grid,3,"{""1"": 5, ""2"": 2, ""5"": 3}",2,2,top,2,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R4"": [2, 5]}
+NEW_DOMAINS: {""R1"": [5], ""R4"": [2, 5]}
+CLEARED_DOMAIN: [1, 5]","{""old"": {""R3"": [4], ""R4"": [1]}, ""new"": {""R3"": [2, 4], ""R4"": [1]}, ""cleared"": [1, 2]}",15.16,2667,418,"I checked each candidate square against the queens still placed, excluding columns and diagonals they attack. Before removal, row 2 also attacks squares in rows 3 and 4; after removal, only the row 1 and row 5 queens remain to constrain them. I calculated row 2’s domain using those same remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [4], ""R4"": [1]}
+NEW_DOMAINS: {""R3"": [2, 4], ""R4"": [1]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [4], ""R4"": [1]}","{""R3"": [2, 4], ""R4"": [1]}","[1, 2]",[],[],ok,1-3
+1,nq_05_4,2,5,small,grid,3,"{""1"": 5, ""4"": 1, ""5"": 3}",4,1,middle,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [1, 3], ""R2"": []}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R2"": []}
+CLEARED_DOMAIN: [2, 3, 5]","{""old"": {""R2"": [2], ""R3"": [4]}, ""new"": {""R2"": [1, 2], ""R3"": [2, 4]}, ""cleared"": [1]}",7.07,2672,333,"I checked each empty row’s columns against the queens in rows 1, 4, and 5 before removal, then against the remaining queens afterward. Row 4’s domain is checked against the queens in rows 1 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2], ""R3"": [1, 3], ""R4"": [],}
+NEW_DOMAINS: {""R2"": [1, 2], ""R3"": [1, 3],}
+CLEARED_DOMAIN: [1, 2, 4, 5]",53.33,15.0,12.5,12.5,0.0,13.33,10.0,False,True,"{""R2"": [2], ""R3"": [1, 3], ""R4"": []}","{""R2"": [1, 2], ""R3"": [1, 3]}","[1, 2, 4, 5]",[],[],ok,1-3
+1,nq_05_5,1,5,small,grid,3,"{""1"": 3, ""2"": 5, ""4"": 4}",2,5,top,2,"[""R3""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [2], ""R5"": [1, 2]}
+NEW_DOMAINS: {""R4"": [2, 4], ""R5"": [1, 2]}
+CLEARED_DOMAIN: [2]","{""old"": {""R3"": [2], ""R5"": [1]}, ""new"": {""R3"": [2], ""R5"": [1, 2]}, ""cleared"": [1, 5]}",9.41,2668,399,"For each row without a queen other than row 2, I checked which columns were unattacked by the queens in rows 1, 4, and 2. For the old domains, row 2’s queen also counts as an attacker; for the new domains, it does not. Row 2’s cleared domain is computed using only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R5"": []}
+NEW_DOMAINS: {""R3"": [5], ""R5"": [5]}
+CLEARED_DOMAIN: [1, 2, 3]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [], ""R5"": []}","{""R3"": [5], ""R5"": [5]}","[1, 2, 3]",[],[],ok,1-3
+1,nq_05_5,2,5,small,grid,3,"{""1"": 3, ""3"": 2, ""4"": 4}",3,2,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [1], ""R2"": []}
+NEW_DOMAINS: {""R1"": [1, 5], ""R2"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [5], ""R5"": [1]}, ""new"": {""R2"": [1, 5], ""R5"": [1, 2]}, ""cleared"": [2]}",7.08,2660,345,"For each relevant row, I excluded columns attacked by the queens that remain, and compared that with the domain before removal, when the row 3 queen also attacked it. Row 3’s domain is based on the queens still placed in rows 1 and 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R5"": []}
+NEW_DOMAINS: {""R2"": [2], ""R5"": [2]}
+CLEARED_DOMAIN: [1, 2, 5]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R2"": [], ""R5"": []}","{""R2"": [2], ""R5"": [2]}","[1, 2, 5]",[],[],ok,1-3
+1,nq_05_6,1,5,small,grid,2,"{""3"": 4, ""5"": 5}",5,5,bottom,3,"[""R4""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R3"": [1, 3], ""R5"": []}
+NEW_DOMAINS: {""R3"": [1, 2, 3], ""R5"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R1"": [3], ""R2"": [1], ""R4"": [1, 2]}, ""new"": {""R1"": [1, 3, 5], ""R2"": [1, 2], ""R4"": [1, 2]}, ""cleared"": [1, 3, 5]}",7.67,2666,394,"For each queenless row other than row 5, I excluded squares attacked by either placed queen before removal, then recalculated using only the queen in R3. For row 5, I used that same remaining queen to find its unattacked columns.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 5], ""R2"": [1, 2], ""R4"": [1, 2]}
+NEW_DOMAINS: {""R1"": [1, 2, 5], ""R2"": [1, 2, 5], ""R4"": [1, 2, 5]}
+CLEARED_DOMAIN: [1, 2, 5]",23.33,15.0,8.33,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 5], ""R2"": [1, 2], ""R4"": [1, 2]}","{""R1"": [1, 2, 5], ""R2"": [1, 2, 5], ""R4"": [1, 2, 5]}","[1, 2, 5]",[],[],ok,1-3
+1,nq_05_6,2,5,small,grid,2,"{""2"": 1, ""3"": 4}",2,1,top,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R3"": [], ""R5"": []}
+NEW_DOMAINS: {""R3"": [4], ""R5"": []}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [3, 5], ""R4"": [2], ""R5"": [3, 5]}, ""new"": {""R1"": [1, 3, 5], ""R4"": [1, 2], ""R5"": [1, 3, 5]}, ""cleared"": [1, 2]}",8.29,2659,401,"For each queenless row other than row 2, I checked which columns were unattacked by the queens in rows 2 and 3. I then repeated the check without the removed queen to get the new domains; row 2’s domain is checked against the remaining queen in row 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R4"": [2], ""R5"": [1, 2]}
+NEW_DOMAINS: {""R1"": [1, 2], ""R4"": [1, 2], ""R5"": [1, 2]}
+CLEARED_DOMAIN: [1, 2, 3, 5]",47.66,15.0,8.33,8.33,0.0,16.0,10.0,False,True,"{""R1"": [2], ""R4"": [2], ""R5"": [1, 2]}","{""R1"": [1, 2], ""R4"": [1, 2], ""R5"": [1, 2]}","[1, 2, 3, 5]",[],[],ok,1-3
+1,nq_05_7,1,5,small,grid,2,"{""1"": 2, ""5"": 4}",1,2,top,3,"[""R3""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [1, 2], ""R4"": []}
+NEW_DOMAINS: {""R3"": [1, 2, 4], ""R4"": []}
+CLEARED_DOMAIN: [1, 5]","{""old"": {""R2"": [5], ""R3"": [1, 3, 5], ""R4"": [1]}, ""new"": {""R2"": [2, 3, 5], ""R3"": [1, 3, 5], ""R4"": [1, 2]}, ""cleared"": [1, 2, 3, 5]}",6.82,2669,363,"I checked which empty rows contain squares attacked by the queen at R1C2, then excluded squares attacked by the remaining queen at R5C4. After removal, the queen at R5C4 is the only placed queen.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4, 5], ""R3"": [1, 5], ""R4"": [1, 2]}
+NEW_DOMAINS: {""R2"": [1, 2, 3, 5], ""R3"": [1, 2, 5], ""R4"": [1, 2, 3, 5]}
+CLEARED_DOMAIN: [1, 2, 3]",23.89,15.0,0.0,0.0,0.0,8.89,10.0,False,True,"{""R2"": [4, 5], ""R3"": [1, 5], ""R4"": [1, 2]}","{""R2"": [1, 2, 3, 5], ""R3"": [1, 2, 5], ""R4"": [1, 2, 3, 5]}","[1, 2, 3]",[],[],ok,1-3
+1,nq_05_7,2,5,small,grid,3,"{""2"": 5, ""4"": 1, ""5"": 4}",2,5,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [4], ""R5"": [4, 5]}
+NEW_DOMAINS: {""R1"": [2, 4], ""R5"": [4, 5]}
+CLEARED_DOMAIN: [1, 3, 4]","{""old"": {""R1"": [2, 3], ""R3"": [3]}, ""new"": {""R1"": [2, 3, 5], ""R3"": [3, 5]}, ""cleared"": [2, 5]}",13.17,2674,352,"For each empty row, I excluded columns attacked by any queen in the relevant board state. Before removal, the row 2 queen is included; after removal, it is not. Row 2’s cleared domain is computed using only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3], ""R3"": [3]}
+NEW_DOMAINS: {""R1"": [2, 3, 5], ""R3"": [3, 5]}
+CLEARED_DOMAIN: [2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2, 3], ""R3"": [3]}","{""R1"": [2, 3, 5], ""R3"": [3, 5]}","[2, 5]",[],[],ok,1-3
+1,nq_05_8,1,5,small,grid,3,"{""2"": 4, ""3"": 1, ""4"": 3}",4,3,middle,2,"[""R1""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [3], ""R4"": []}
+NEW_DOMAINS: {""R1"": [2, 3], ""R4"": []}
+CLEARED_DOMAIN: [1, 2, 3]","{""old"": {""R1"": [2], ""R5"": [5]}, ""new"": {""R1"": [2], ""R5"": [2, 5]}, ""cleared"": [3, 5]}",6.63,2666,324,"For each empty row, I excluded columns attacked by the queens in rows 2, 3, and 4; after removal, I excluded only attacks from rows 2 and 3. For row 4, I checked attacks from the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2], ""R5"": [4, 5]}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R5"": [3, 4, 5]}
+CLEARED_DOMAIN: [2, 5]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2], ""R5"": [4, 5]}","{""R1"": [1, 2, 3], ""R5"": [3, 4, 5]}","[2, 5]",[],[],ok,1-3
+1,nq_05_8,2,5,small,grid,3,"{""1"": 2, ""3"": 1, ""4"": 3}",4,3,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [1], ""R3"": [2]}
+NEW_DOMAINS: {""R1"": [1, 4], ""R3"": [2]}
+CLEARED_DOMAIN: [3, 4, 5]","{""old"": {""R2"": [4], ""R5"": [5]}, ""new"": {""R2"": [4, 5], ""R5"": [4, 5]}, ""cleared"": [3, 4]}",7.03,2668,314,"I checked the empty rows other than row 4 against the queens in rows 1, 3, and 4 before removal, then rows 1 and 3 afterward. For row 4, I checked attacks from the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4, 5], ""R5"": [4, 5]}
+NEW_DOMAINS: {""R2"": [3, 4, 5], ""R5"": [1, 4, 5]}
+CLEARED_DOMAIN: [3, 4, 5]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [4, 5], ""R5"": [4, 5]}","{""R2"": [3, 4, 5], ""R5"": [1, 4, 5]}","[3, 4, 5]",[],[],ok,1-3
+1,nq_06_1,1,6,small,grid,4,"{""1"": 5, ""2"": 3, ""4"": 6, ""6"": 2}",2,3,top,2,"[""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [1, 6], ""R5"": []}
+NEW_DOMAINS: {""R2"": [1, 5, 6], ""R5"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [1], ""R5"": [4]}, ""new"": {""R3"": [1, 4], ""R5"": [4]}, ""cleared"": [1, 3]}",6.19,2695,339,"I checked each queenless row other than row 2 against the three queens that remain placed, then repeated the check with the removed queen included to get the old domains. For row 2, I checked only against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1], ""R5"": [1]}
+NEW_DOMAINS: {""R3"": [1, 3], ""R5"": [1, 3]}
+CLEARED_DOMAIN: [3]",27.5,15.0,12.5,0.0,0.0,0.0,10.0,False,True,"{""R3"": [1], ""R5"": [1]}","{""R3"": [1, 3], ""R5"": [1, 3]}",[3],[],[],ok,1-3
+1,nq_06_1,2,6,small,grid,4,"{""1"": 5, ""4"": 6, ""5"": 4, ""6"": 2}",1,5,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R5"": [1], ""R6"": []}
+NEW_DOMAINS: {""R5"": [1, 6], ""R6"": []}
+CLEARED_DOMAIN: [2, 4, 5]","{""old"": {""R2"": [3], ""R3"": [1]}, ""new"": {""R2"": [3, 5], ""R3"": [1, 3]}, ""cleared"": [1, 5]}",15.04,2695,364,"For each empty row, I excluded columns occupied or diagonally attacked by any queen still on the board. Before removal, I included the row 1 queen; after removal, I excluded its attacks. Row 1’s domain is computed using only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3], ""R3"": [1]}
+NEW_DOMAINS: {""R2"": [3, 5], ""R3"": [1, 3]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3], ""R3"": [1]}","{""R2"": [3, 5], ""R3"": [1, 3]}","[1, 5]",[],[],ok,1-3
+1,nq_06_2,1,6,small,grid,4,"{""1"": 4, ""2"": 1, ""3"": 5, ""6"": 3}",2,1,top,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [], ""R4"": []}
+NEW_DOMAINS: {""R3"": [3], ""R4"": []}
+CLEARED_DOMAIN: [2, 5, 6]","{""old"": {""R4"": [2], ""R5"": [6]}, ""new"": {""R4"": [2], ""R5"": [1, 6]}, ""cleared"": [1, 2]}",6.98,2691,332,"For each empty row other than row 2, I checked which columns were attacked by the queens in rows 1, 3, and 6, then compared that with the removed queen’s attacks. For row 2, I checked attacks from the queens that remain.  
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R5"": []}
+NEW_DOMAINS: {""R4"": [1], ""R5"": [1]}
+CLEARED_DOMAIN: [2, 4, 6]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R4"": [], ""R5"": []}","{""R4"": [1], ""R5"": [1]}","[2, 4, 6]",[],[],ok,1-3
+1,nq_06_2,2,6,small,grid,3,"{""1"": 4, ""3"": 5, ""6"": 3}",3,5,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R4"": [], ""R5"": []}
+NEW_DOMAINS: {""R4"": [6], ""R5"": []}
+CLEARED_DOMAIN: [2, 4, 6]","{""old"": {""R2"": [1, 2], ""R4"": [2], ""R5"": [1, 6]}, ""new"": {""R2"": [1, 2, 6], ""R4"": [2, 6], ""R5"": [1, 5, 6]}, ""cleared"": [1, 5]}",15.51,2691,335,"I checked each empty row against every queen on the board before removal, then repeated the check without the removed queen. For row 3, I checked only against the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 2], ""R4"": [2], ""R5"": [1, 6]}
+NEW_DOMAINS: {""R2"": [1, 2, 6], ""R4"": [2, 6], ""R5"": [1, 5, 6]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [1, 2], ""R4"": [2], ""R5"": [1, 6]}","{""R2"": [1, 2, 6], ""R4"": [2, 6], ""R5"": [1, 5, 6]}","[1, 5]",[],[],ok,1-3
+1,nq_06_3,1,6,small,grid,4,"{""1"": 2, ""2"": 4, ""5"": 3, ""6"": 5}",5,3,bottom,2,"[""R4""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [3, 5], ""R5"": []}
+NEW_DOMAINS: {""R1"": [3, 4, 5], ""R5"": []}
+CLEARED_DOMAIN: [1, 3, 6]","{""old"": {""R3"": [6], ""R4"": [1]}, ""new"": {""R3"": [1, 6], ""R4"": [1]}, ""cleared"": [3]}",7.98,2701,405,"For rows 3, 4, and 5, I checked each column against the queens still on the board and, for the old domains, the queen at R5C3 as well. Removing it can only free squares it attacked; row 5’s domain is checked against all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1, 6], ""R4"": [1, 6], ""R5"": [1, 6]}
+NEW_DOMAINS: {""R3"": [1, 3, 6], ""R4"": [1, 3, 6], ""R5"": [1, 2, 3, 6]}
+CLEARED_DOMAIN: [1, 2, 3, 6]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [1, 6], ""R4"": [1, 6], ""R5"": [1, 6]}","{""R3"": [1, 3, 6], ""R4"": [1, 3, 6], ""R5"": [1, 2, 3, 6]}","[1, 2, 3, 6]",[],[],ok,1-3
+1,nq_06_3,2,6,small,grid,4,"{""1"": 2, ""2"": 4, ""3"": 6, ""6"": 5}",6,5,bottom,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R4"": [3], ""R5"": [4]}
+NEW_DOMAINS: {""R4"": [3, 5], ""R5"": [4]}
+CLEARED_DOMAIN: [5]","{""old"": {""R4"": [1], ""R5"": [3]}, ""new"": {""R4"": [1, 3], ""R5"": [3, 5]}, ""cleared"": [1, 5]}",6.54,2691,337,"For each empty row, I excluded columns attacked by any queen still on the board; before removal, I also excluded squares attacked by the row 6 queen. After removal, row 6’s domain is calculated using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R5"": []}
+NEW_DOMAINS: {""R4"": [5], ""R5"": [5]}
+CLEARED_DOMAIN: [1, 2, 3]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R4"": [], ""R5"": []}","{""R4"": [5], ""R5"": [5]}","[1, 2, 3]",[],[],ok,1-3
+1,nq_06_4,1,6,small,grid,3,"{""1"": 3, ""2"": 6, ""3"": 2}",1,3,top,3,"[""R4"", ""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [4, 5], ""R6"": [6]}
+NEW_DOMAINS: {""R1"": [2, 4, 5], ""R6"": [6]}
+CLEARED_DOMAIN: [1, 4]","{""old"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}, ""new"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}, ""cleared"": [1, 3]}",8.54,2700,395,"For rows 4–6, I excluded columns attacked by the queens in rows 1 and 2 before removal, then excluded only row 2’s attacks afterward. Row 1’s cleared domain is determined by the queen in row 3.  
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1, 2, 3], ""R5"": [1, 2, 3, 4], ""R6"": [1, 2, 3, 4, 5]}
+NEW_DOMAINS: {""R4"": [1, 2, 3, 4], ""R5"": [1, 2, 3, 4, 5], ""R6"": [1, 2, 3, 4, 5]}
+CLEARED_DOMAIN: [1, 3, 4, 5, 6]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R4"": [1, 2, 3], ""R5"": [1, 2, 3, 4], ""R6"": [1, 2, 3, 4, 5]}","{""R4"": [1, 2, 3, 4], ""R5"": [1, 2, 3, 4, 5], ""R6"": [1, 2, 3, 4, 5]}","[1, 3, 4, 5, 6]",[],[],ok,1-3
+1,nq_06_4,2,6,small,grid,4,"{""2"": 6, ""3"": 2, ""4"": 5, ""5"": 1}",5,1,bottom,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R4"": [], ""R6"": [5]}
+NEW_DOMAINS: {""R4"": [5], ""R6"": [5]}
+CLEARED_DOMAIN: [3, 4, 6]","{""old"": {""R1"": [3], ""R6"": [4]}, ""new"": {""R1"": [1, 3], ""R6"": [1, 4]}, ""cleared"": [1]}",8.02,2693,350,"I checked the empty rows other than row 5: rows 1 and 6. For each, I excluded columns attacked by the queens still on the board, then compared with the removed queen included. For row 5, I used only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1], ""R6"": [2, 3, 4]}
+NEW_DOMAINS: {""R1"": [1], ""R6"": [2, 3, 4]}
+CLEARED_DOMAIN: [2, 3, 4, 6]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1], ""R6"": [2, 3, 4]}","{""R1"": [1], ""R6"": [2, 3, 4]}","[2, 3, 4, 6]",[],[],ok,1-3
+1,nq_06_5,1,6,small,grid,4,"{""2"": 6, ""3"": 2, ""4"": 5, ""6"": 4}",3,2,middle,2,"[""R1""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [], ""R5"": [1]}
+NEW_DOMAINS: {""R2"": [1], ""R5"": [1]}
+CLEARED_DOMAIN: [1, 2]","{""old"": {""R1"": [1, 3], ""R5"": [1]}, ""new"": {""R1"": [1, 3], ""R5"": [1, 2]}, ""cleared"": [2, 3]}",8.04,2690,359,"I identified the rows without queens other than row 3: rows 1 and 5. For each, I excluded columns attacked by any queen present before removal, then repeated after removing the queen at R3C2. Row 3’s domain was calculated using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R5"": []}
+NEW_DOMAINS: {""R1"": [2], ""R5"": [2]}
+CLEARED_DOMAIN: [2]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R1"": [], ""R5"": []}","{""R1"": [2], ""R5"": [2]}",[2],[],[],ok,1-3
+1,nq_06_5,2,6,small,grid,4,"{""2"": 6, ""4"": 5, ""5"": 1, ""6"": 4}",5,1,bottom,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R3"": [5, 6], ""R6"": [1]}
+NEW_DOMAINS: {""R3"": [3, 5, 6], ""R6"": [1]}
+CLEARED_DOMAIN: [2, 4]","{""old"": {""R1"": [3], ""R3"": [2]}, ""new"": {""R1"": [1, 3], ""R3"": [2, 3]}, ""cleared"": [1, 2]}",8.34,2700,383,"I checked each empty row’s columns against the queens still on the board, using column and diagonal attacks. Removing the queen in R5C1 can only free squares it attacked; R5’s domain is checked against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4], ""R3"": [], ""R5"": [], ""R6"": []}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4], ""R3"": [1], ""R6"": []}
+CLEARED_DOMAIN: [1, 2, 3]",12.0,12.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 3, 4], ""R3"": [], ""R5"": [], ""R6"": []}","{""R1"": [1, 2, 3, 4], ""R3"": [1], ""R6"": []}","[1, 2, 3]",[],"[""R6""]",ok,1-3
+1,nq_06_6,1,6,small,grid,4,"{""1"": 5, ""3"": 1, ""5"": 4, ""6"": 2}",5,4,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R4"": [1, 3], ""R5"": []}
+NEW_DOMAINS: {""R4"": [1, 2, 3], ""R5"": []}
+CLEARED_DOMAIN: [3, 5, 6]","{""old"": {""R2"": [3], ""R4"": [6]}, ""new"": {""R2"": [3], ""R4"": [3, 6]}, ""cleared"": [4, 6]}",11.2,2701,369,"For each empty row, I excluded columns attacked by any placed queen, including the queen in R5 when computing the old domains. After removal, I recomputed the affected rows and the now-empty R5 against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 3, 6], ""R4"": [1, 2, 6]}
+NEW_DOMAINS: {""R2"": [2, 3, 4, 6], ""R4"": [1, 2, 4, 6]}
+CLEARED_DOMAIN: [3, 4, 5, 6]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [2, 3, 6], ""R4"": [1, 2, 6]}","{""R2"": [2, 3, 4, 6], ""R4"": [1, 2, 4, 6]}","[3, 4, 5, 6]",[],[],ok,1-3
+1,nq_06_6,2,6,small,grid,3,"{""1"": 5, ""5"": 4, ""6"": 2}",5,4,bottom,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [2], ""R6"": [4]}
+NEW_DOMAINS: {""R2"": [2, 6], ""R6"": [4]}
+CLEARED_DOMAIN: [1, 3]","{""old"": {""R2"": [3], ""R3"": [1], ""R4"": [1, 6]}, ""new"": {""R2"": [1, 3], ""R3"": [1, 4, 6], ""R4"": [1, 3, 6]}, ""cleared"": [4, 6]}",7.75,2694,345,"I checked each empty row’s columns against all queens still on the board, excluding the removed queen for the new domains. Row 5’s cleared domain is checked against the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R6"": []}
+NEW_DOMAINS: {""R2"": [6], ""R3"": [], ""R4"": [], ""R6"": []}
+CLEARED_DOMAIN: [1, 3, 5, 6]",12.86,12.86,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R3"": [], ""R4"": [], ""R6"": []}","{""R2"": [6], ""R3"": [], ""R4"": [], ""R6"": []}","[1, 3, 5, 6]",[],"[""R6""]",ok,1-3
+1,nq_06_7,1,6,small,grid,3,"{""1"": 3, ""2"": 6, ""3"": 2}",1,3,top,3,"[""R4"", ""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R3"": []}
+NEW_DOMAINS: {""R1"": [1], ""R3"": []}
+CLEARED_DOMAIN: [2, 6]","{""old"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}, ""new"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}, ""cleared"": [1, 3]}",7.46,2688,398,"I checked each empty row’s columns against the queens in rows 2 and 3 for the old domains. After removal, I also checked row 1 against those remaining queens; the removed queen no longer attacks any square.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1, 3, 4, 5], ""R5"": [1, 3, 4, 5], ""R6"": [1, 2, 3, 4]}
+NEW_DOMAINS: {""R4"": [1, 3, 4, 5], ""R5"": [1, 3, 4, 5], ""R6"": [1, 2, 3, 4]}
+CLEARED_DOMAIN: [1, 3, 4, 5]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R4"": [1, 3, 4, 5], ""R5"": [1, 3, 4, 5], ""R6"": [1, 2, 3, 4]}","{""R4"": [1, 3, 4, 5], ""R5"": [1, 3, 4, 5], ""R6"": [1, 2, 3, 4]}","[1, 3, 4, 5]",[],[],ok,1-3
+1,nq_06_7,2,6,small,grid,2,"{""1"": 3, ""3"": 2}",1,3,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [4, 5], ""R2"": [2]}
+NEW_DOMAINS: {""R1"": [4, 5, 6], ""R2"": [2]}
+CLEARED_DOMAIN: [4, 5, 6]","{""old"": {""R2"": [5, 6], ""R4"": [4, 5], ""R5"": [1, 5, 6], ""R6"": [1, 4, 6]}, ""new"": {""R2"": [4, 5, 6], ""R4"": [4, 5, 6], ""R5"": [1, 3, 5, 6], ""R6"": [1, 3, 4, 6]}, ""cleared"": [1, 3, 5, 6]}",9.64,2703,428,"I checked each empty row against the queens in rows 1 and 3 before removal, then against only the remaining queen afterward. Row 1’s domain is checked against the queen in row 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 4, 6], ""R4"": [1, 3, 5, 6], ""R5"": [1, 3, 4, 5, 6], ""R6"": [1, 3, 4, 5, 6]}
+NEW_DOMAINS: {""R2"": [1, 3, 4, 5, 6], ""R4"": [1, 3, 4, 5, 6], ""R5"": [1, 3, 4, 5, 6], ""R6"": [1, 3, 4, 5, 6]}
+CLEARED_DOMAIN: [1, 3, 4, 5, 6]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [1, 4, 6], ""R4"": [1, 3, 5, 6], ""R5"": [1, 3, 4, 5, 6], ""R6"": [1, 3, 4, 5, 6]}","{""R2"": [1, 3, 4, 5, 6], ""R4"": [1, 3, 4, 5, 6], ""R5"": [1, 3, 4, 5, 6], ""R6"": [1, 3, 4, 5, 6]}","[1, 3, 4, 5, 6]",[],[],ok,4-6
+1,nq_06_8,1,6,small,grid,4,"{""1"": 2, ""2"": 4, ""3"": 6, ""5"": 3}",3,6,middle,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [2], ""R6"": [4]}
+CLEARED_DOMAIN: [1, 2, 5]","{""old"": {""R4"": [1], ""R6"": [1, 5]}, ""new"": {""R4"": [1], ""R6"": [1, 5, 6]}, ""cleared"": [6]}",7.53,2693,321,"I checked every queenless row other than row 3 against the placed queens’ columns and diagonals. For the new domains, I excluded the removed queen’s attacks; for row 3, I checked against the remaining queens.
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R6"": []}
+NEW_DOMAINS: {""R4"": [6], ""R6"": [6]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R4"": [], ""R6"": []}","{""R4"": [6], ""R6"": [6]}","[1, 2, 4, 5]",[],[],ok,1-3
+1,nq_06_8,2,6,small,grid,3,"{""2"": 4, ""3"": 6, ""5"": 3}",3,6,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [4], ""R5"": []}
+NEW_DOMAINS: {""R1"": [1, 4], ""R5"": []}
+CLEARED_DOMAIN: [1, 3, 6]","{""old"": {""R1"": [1, 2], ""R4"": [1], ""R6"": [1, 5]}, ""new"": {""R1"": [1, 2, 6], ""R4"": [1, 5], ""R6"": [1, 5, 6]}, ""cleared"": [2, 6]}",8.3,2695,423,"I checked each empty row against the queens still on the board to find its available columns. For the old domains, I also included the queen at R3C6; removing it can only add squares it attacked. The empty rows other than row 3 are rows 1, 4, and 6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 4, 5], ""R4"": [1, 4], ""R6"": [1, 4]}
+NEW_DOMAINS: {""R1"": [1, 2, 4, 5], ""R4"": [1, 4, 6], ""R6"": [1, 4, 6]}
+CLEARED_DOMAIN: [1, 2, 3, 4]",23.0,15.0,0.0,0.0,0.0,8.0,10.0,False,True,"{""R1"": [1, 2, 4, 5], ""R4"": [1, 4], ""R6"": [1, 4]}","{""R1"": [1, 2, 4, 5], ""R4"": [1, 4, 6], ""R6"": [1, 4, 6]}","[1, 2, 3, 4]",[],[],ok,1-3
+1,nq_07_1,1,7,medium,grid,5,"{""1"": 5, ""3"": 2, ""4"": 4, ""5"": 6, ""7"": 3}",5,6,middle,2,"[""R2""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [2], ""R3"": []}
+NEW_DOMAINS: {""R2"": [2, 5], ""R3"": []}
+CLEARED_DOMAIN: [1, 2, 4]","{""old"": {""R2"": [7], ""R6"": [1]}, ""new"": {""R2"": [7], ""R6"": [1, 7]}, ""cleared"": [6, 7]}",6.66,2728,296,"I checked each empty row’s columns against all queens still on the board, excluding the queen being removed for the new domains. For row 5, I checked against the four queens that remain.
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R6"": []}
+NEW_DOMAINS: {""R2"": [6], ""R6"": [6]}
+CLEARED_DOMAIN: [1, 4, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R6"": []}","{""R2"": [6], ""R6"": [6]}","[1, 4, 7]",[],[],ok,1-3
+1,nq_07_1,2,7,medium,grid,5,"{""1"": 5, ""2"": 7, ""3"": 2, ""6"": 1, ""7"": 3}",2,7,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [3, 7], ""R7"": [2, 7]}
+NEW_DOMAINS: {""R1"": [1, 3, 7], ""R7"": [2, 7]}
+CLEARED_DOMAIN: [2, 4, 7]","{""old"": {""R4"": [4], ""R5"": [6]}, ""new"": {""R4"": [4, 7], ""R5"": [6, 7]}, ""cleared"": [7]}",9.09,2742,394,"I checked each empty row against the columns and diagonals attacked by all queens on the board. For the before-removal domains, I included the queen in R2; for the after-removal domains, I excluded it. The empty rows other than R2 are R4 and R5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1, 3, 5], ""R5"": [2, 4, 6]}
+NEW_DOMAINS: {""R4"": [1, 3, 5, 7], ""R5"": [2, 4, 6]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R4"": [1, 3, 5], ""R5"": [2, 4, 6]}","{""R4"": [1, 3, 5, 7], ""R5"": [2, 4, 6]}","[1, 2, 3, 4, 5, 6]",[],[],ok,1-3
+1,nq_07_2,1,7,medium,grid,4,"{""1"": 6, ""3"": 7, ""4"": 1, ""5"": 3}",5,3,middle,3,"[""R2""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [], ""R5"": [5]}
+NEW_DOMAINS: {""R2"": [1], ""R5"": [5]}
+CLEARED_DOMAIN: [1, 4, 7]","{""old"": {""R2"": [2, 4], ""R6"": [5], ""R7"": [2]}, ""new"": {""R2"": [2, 4], ""R6"": [2, 5], ""R7"": [2, 5]}, ""cleared"": [3, 4]}",9.17,2726,411,"I checked each empty row against the columns and diagonals attacked by the queens still on the board. For the old domains, I also counted the queen in R5C3; for the new domains, I excluded it. The empty rows other than row 5 are rows 2, 6, and 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 4], ""R6"": [1, 4], ""R7"": [2, 4, 5]}
+NEW_DOMAINS: {""R2"": [2, 4], ""R6"": [1, 3, 4], ""R7"": [2, 4, 5]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",31.66,15.0,8.33,8.33,0.0,0.0,10.0,False,True,"{""R2"": [2, 4], ""R6"": [1, 4], ""R7"": [2, 4, 5]}","{""R2"": [2, 4], ""R6"": [1, 3, 4], ""R7"": [2, 4, 5]}","[1, 2, 4, 5]",[],[],ok,1-3
+1,nq_07_2,2,7,medium,grid,5,"{""1"": 6, ""2"": 4, ""3"": 7, ""4"": 1, ""5"": 3}",5,3,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R3"": []}
+NEW_DOMAINS: {""R1"": [1], ""R3"": []}
+CLEARED_DOMAIN: [2, 5]","{""old"": {""R6"": [5], ""R7"": [2]}, ""new"": {""R6"": [2, 5], ""R7"": [2, 5]}, ""cleared"": [3]}",7.94,2721,376,"For each empty row, I excluded columns attacked by any queen in a different row, considering both columns and diagonals. I computed the domains before and after removal, omitting the removed queen only for the latter; row 5’s domain is computed using the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [], ""R7"": []}
+NEW_DOMAINS: {""R6"": [3], ""R7"": []}
+CLEARED_DOMAIN: [3]",30.0,15.0,0.0,0.0,15.0,0.0,10.0,False,True,"{""R6"": [], ""R7"": []}","{""R6"": [3], ""R7"": []}",[3],[],[],ok,1-3
+1,nq_07_3,1,7,medium,grid,5,"{""3"": 7, ""4"": 4, ""5"": 1, ""6"": 3, ""7"": 6}",7,6,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R5"": [2]}
+NEW_DOMAINS: {""R1"": [7], ""R5"": [2]}
+CLEARED_DOMAIN: [3, 5, 7]","{""old"": {""R1"": [2], ""R2"": [5]}, ""new"": {""R1"": [2, 6], ""R2"": [5]}, ""cleared"": [5, 6]}",7.71,2726,428,"I checked the unoccupied rows other than row 7 and tested each column against every queen still on the board. For the before-removal domains, I also included the queen at R7C6; for the after-removal domains, I excluded it. The same after-removal test gives row 7’s domain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [], ""R7"": []}
+NEW_DOMAINS: {""R1"": [2, 6], ""R2"": [4], ""R3"": [], ""R7"": []}
+CLEARED_DOMAIN: [1, 4, 7]",57.0,12.0,12.5,12.5,0.0,20.0,10.0,False,True,"{""R1"": [2], ""R2"": [4], ""R3"": [], ""R7"": []}","{""R1"": [2, 6], ""R2"": [4], ""R3"": [], ""R7"": []}","[1, 4, 7]",[],"[""R3""]",ok,1-3
+1,nq_07_3,2,7,medium,grid,3,"{""4"": 4, ""6"": 3, ""7"": 6}",7,6,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R4"": [3, 7], ""R5"": [2]}
+NEW_DOMAINS: {""R4"": [3, 6, 7], ""R5"": [2]}
+CLEARED_DOMAIN: [2, 3, 6]","{""old"": {""R1"": [2, 5], ""R2"": [5], ""R3"": [1, 7], ""R5"": [1, 7]}, ""new"": {""R1"": [2, 5, 6], ""R2"": [1, 5], ""R3"": [1, 2, 7], ""R5"": [1, 6, 7]}, ""cleared"": [5, 6]}",9.04,2736,442,"I checked the empty rows other than row 7 against the three queens still placed, then compared those domains with the removed queen’s attacks. For row 7, I checked squares against the two queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 5, 7], ""R2"": [1, 2, 5, 7], ""R3"": [1, 2, 5, 7], ""R5"": [1, 2, 5, 7]}
+NEW_DOMAINS: {""R1"": [1, 2, 5, 7], ""R2"": [1, 2, 5, 7], ""R3"": [1, 2, 5, 7], ""R5"": [1, 2, 5, 7]}
+CLEARED_DOMAIN: [1, 2, 5, 6, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 5, 7], ""R2"": [1, 2, 5, 7], ""R3"": [1, 2, 5, 7], ""R5"": [1, 2, 5, 7]}","{""R1"": [1, 2, 5, 7], ""R2"": [1, 2, 5, 7], ""R3"": [1, 2, 5, 7], ""R5"": [1, 2, 5, 7]}","[1, 2, 5, 6, 7]",[],[],ok,4-6
+1,nq_07_4,1,7,medium,grid,3,"{""2"": 3, ""4"": 7, ""5"": 2}",2,3,top,4,"[""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [3], ""R4"": []}
+NEW_DOMAINS: {""R2"": [3, 5], ""R4"": []}
+CLEARED_DOMAIN: [5, 6, 7]","{""old"": {""R1"": [1, 5], ""R3"": [1, 5], ""R6"": [4, 6], ""R7"": [1, 5, 6]}, ""new"": {""R1"": [1, 3, 5], ""R3"": [1, 3, 5], ""R6"": [4, 6], ""R7"": [1, 3, 5, 6]}, ""cleared"": [1, 3, 4, 6]}",19.41,2728,401,"I checked each empty row against the columns and diagonals attacked by the queens still on the board. For the old domains, I also included attacks from the queen at R2C3; for the new domains, I excluded it.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5], ""R3"": [], ""R6"": [4, 6], ""R7"": [1, 5, 6]}
+NEW_DOMAINS: {""R1"": [1, 3, 5], ""R3"": [1, 3, 5], ""R6"": [4, 6], ""R7"": [1, 3, 5, 6]}
+CLEARED_DOMAIN: [1, 3, 4, 6]",88.75,15.0,18.75,25.0,15.0,15.0,10.0,False,True,"{""R1"": [1, 5], ""R3"": [], ""R6"": [4, 6], ""R7"": [1, 5, 6]}","{""R1"": [1, 3, 5], ""R3"": [1, 3, 5], ""R6"": [4, 6], ""R7"": [1, 3, 5, 6]}","[1, 3, 4, 6]",[],[],ok,4-6
+1,nq_07_4,2,7,medium,grid,2,"{""1"": 1, ""5"": 2}",1,1,top,5,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R6"": []}
+NEW_DOMAINS: {""R1"": [6], ""R6"": []}
+CLEARED_DOMAIN: [3, 4]","{""old"": {""R2"": [3, 4, 6, 7], ""R3"": [5, 6, 7], ""R4"": [5, 6, 7], ""R6"": [4, 5, 7], ""R7"": [3, 5, 6]}, ""new"": {""R2"": [1, 3, 4, 6, 7], ""R3"": [1, 3, 5, 6, 7], ""R4"": [4, 5, 6, 7], ""R6"": [4, 5, 6, 7], ""R7"": [1, 3, 5, 6, 7]}, ""cleared"": [1, 3, 4, 5, 7]}",10.91,2721,574,"I checked each queenless row against the queens still placed, excluding the removed queen for the after-removal domains. The queen in row 5, column 2 remains on the board, so its column and diagonals constrain every other queenless row.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 3, 4, 5, 6, 7], ""R3"": [1, 3, 4, 5, 6, 7], ""R4"": [1, 3, 4, 5, 6, 7], ""R6"": [1, 3, 4, 5, 6, 7], ""R7"": [1, 3, 4, 5, 6, 7]}
+NEW_DOMAINS: {""R2"": [1, 3, 4, 5, 6, 7], ""R3"": [1, 3, 4, 5, 6, 7], ""R4"": [1, 3, 4, 5, 6, 7], ""R6"": [1, 3, 4, 5, 6, 7], ""R7"": [1, 3, 4, 5, 6, 7]}
+CLEARED_DOMAIN: [1, 3, 4, 5, 6, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [1, 3, 4, 5, 6, 7], ""R3"": [1, 3, 4, 5, 6, 7], ""R4"": [1, 3, 4, 5, 6, 7], ""R6"": [1, 3, 4, 5, 6, 7], ""R7"": [1, 3, 4, 5, 6, 7]}","{""R2"": [1, 3, 4, 5, 6, 7], ""R3"": [1, 3, 4, 5, 6, 7], ""R4"": [1, 3, 4, 5, 6, 7], ""R6"": [1, 3, 4, 5, 6, 7], ""R7"": [1, 3, 4, 5, 6, 7]}","[1, 3, 4, 5, 6, 7]",[],[],ok,4-6
+1,nq_07_5,1,7,medium,grid,4,"{""2"": 6, ""4"": 7, ""5"": 4, ""7"": 5}",2,6,top,3,"[""R3""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [], ""R6"": [2, 7]}
+NEW_DOMAINS: {""R3"": [2], ""R6"": [2, 7]}
+CLEARED_DOMAIN: [2, 3, 7]","{""old"": {""R1"": [1, 2, 3], ""R3"": [3], ""R6"": [1]}, ""new"": {""R1"": [1, 2, 3, 6], ""R3"": [3], ""R6"": [1, 2]}, ""cleared"": [2, 3, 6]}",8.33,2732,389,"I checked the empty rows other than row 2: rows 1, 3, and 6. For each, I excluded columns attacked by any queen still on the board; the old domains also exclude attacks from the queen at R2C6. Row 2’s domain is determined by the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R3"": [], ""R6"": []}
+NEW_DOMAINS: {""R1"": [], ""R3"": [], ""R6"": []}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R3"": [], ""R6"": []}","{""R1"": [], ""R3"": [], ""R6"": []}","[1, 2, 3, 4, 5, 6, 7]",[],[],ok,1-3
+1,nq_07_5,2,7,medium,grid,5,"{""2"": 6, ""3"": 3, ""4"": 7, ""5"": 4, ""7"": 5}",2,6,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R3"": [6], ""R5"": []}
+NEW_DOMAINS: {""R3"": [4, 6], ""R5"": []}
+CLEARED_DOMAIN: [1, 3]","{""old"": {""R1"": [2], ""R6"": [1]}, ""new"": {""R1"": [2, 6], ""R6"": [1, 2]}, ""cleared"": [6]}",8.04,2725,372,"I checked each empty row against all queens present before the removal, excluding row 2’s queen for the after-removal domains. A column is in a domain only if no placed queen shares its column or diagonal. The empty rows other than row 2 are rows 1 and 6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R6"": []}
+NEW_DOMAINS: {""R1"": [6], ""R6"": [6]}
+CLEARED_DOMAIN: [1, 2, 4, 5, 7]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R1"": [], ""R6"": []}","{""R1"": [6], ""R6"": [6]}","[1, 2, 4, 5, 7]",[],[],ok,1-3
+1,nq_07_6,1,7,medium,grid,5,"{""2"": 7, ""3"": 2, ""5"": 3, ""6"": 1, ""7"": 4}",6,1,bottom,2,"[""R4""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [3], ""R3"": [7]}
+NEW_DOMAINS: {""R2"": [3, 7], ""R3"": [7]}
+CLEARED_DOMAIN: [2, 5]","{""old"": {""R1"": [5], ""R4"": [6]}, ""new"": {""R1"": [1, 5], ""R4"": [6]}, ""cleared"": [1, 6]}",7.31,2727,414,"I checked each empty row against the columns and diagonals attacked by the queens still on the board. For the old domains, I also included attacks from the queen at R6C1; for the new domains, I excluded it. I then checked row 6 against all the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4], ""R4"": [], ""R6"": [], ""R7"": []}
+NEW_DOMAINS: {""R1"": [1, 4], ""R4"": [1], ""R6"": [], ""R7"": [1]}
+CLEARED_DOMAIN: [1, 4]",22.0,12.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R1"": [4], ""R4"": [], ""R6"": [], ""R7"": []}","{""R1"": [1, 4], ""R4"": [1], ""R6"": [], ""R7"": [1]}","[1, 4]",[],"[""R7""]",ok,1-3
+1,nq_07_6,2,7,medium,grid,5,"{""3"": 2, ""4"": 6, ""5"": 3, ""6"": 1, ""7"": 4}",6,1,bottom,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R1"": [3, 5], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [3, 5, 7], ""R6"": [4]}
+CLEARED_DOMAIN: [2]","{""old"": {""R1"": [5], ""R2"": [7]}, ""new"": {""R1"": [1, 5], ""R2"": [5, 7]}, ""cleared"": [1, 7]}",7.92,2730,358,"For each empty row, I excluded columns occupied by queens and columns on their diagonals. Before removal, I also included the row 6 queen’s attacks; after removal, I did not. The rows without queens other than row 6 are rows 1 and 2.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5], ""R2"": [1, 5, 7]}
+NEW_DOMAINS: {""R1"": [5], ""R2"": [1, 5, 7]}
+CLEARED_DOMAIN: [2, 5, 7]",27.5,15.0,12.5,0.0,0.0,0.0,10.0,False,True,"{""R1"": [5], ""R2"": [1, 5, 7]}","{""R1"": [5], ""R2"": [1, 5, 7]}","[2, 5, 7]",[],[],ok,1-3
+1,nq_07_7,1,7,medium,grid,4,"{""3"": 2, ""4"": 4, ""5"": 6, ""7"": 3}",3,2,top,3,"[""R1"", ""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [2, 4], ""R7"": [3, 7]}
+NEW_DOMAINS: {""R2"": [2, 4, 6], ""R7"": [3, 7]}
+CLEARED_DOMAIN: [6]","{""old"": {""R1"": [5], ""R2"": [5, 7], ""R6"": [1]}, ""new"": {""R1"": [5], ""R2"": [1, 5, 7], ""R6"": [1]}, ""cleared"": [1, 2]}",8.76,2736,434,"I checked each queenless row against the three queens that remain, excluding the row-3 queen only for the after-removal domains. A column is included only if it is neither shared nor diagonally attacked.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7], ""R2"": [1, 3, 5, 6, 7], ""R6"": [1, 2, 3, 4, 6, 7]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7], ""R2"": [1, 2, 3, 5, 6, 7], ""R6"": [1, 2, 3, 4, 5, 6, 7]}
+CLEARED_DOMAIN: [1, 2, 4, 5, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 3, 5, 6, 7], ""R2"": [1, 3, 5, 6, 7], ""R6"": [1, 2, 3, 4, 6, 7]}","{""R1"": [1, 2, 3, 5, 6, 7], ""R2"": [1, 2, 3, 5, 6, 7], ""R6"": [1, 2, 3, 4, 5, 6, 7]}","[1, 2, 4, 5, 7]",[],[],ok,1-3
+1,nq_07_7,2,7,medium,grid,5,"{""1"": 5, ""2"": 7, ""4"": 4, ""6"": 1, ""7"": 3}",2,7,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [7], ""R3"": [7]}
+NEW_DOMAINS: {""R1"": [4, 7], ""R3"": [7]}
+CLEARED_DOMAIN: [1, 4]","{""old"": {""R3"": [2], ""R5"": [6]}, ""new"": {""R3"": [2, 6], ""R5"": [6, 7]}, ""cleared"": [7]}",7.17,2727,356,"I checked the empty rows other than row 2: R3 and R5. For each, I excluded columns attacked by any queen still on the board, and compared the result with the removed queen included. I applied the same attack checks to row 2 after removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R5"": [5]}
+NEW_DOMAINS: {""R3"": [7], ""R5"": [5, 7]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R3"": [], ""R5"": [5]}","{""R3"": [7], ""R5"": [5, 7]}","[1, 2, 4, 5]",[],[],ok,1-3
+1,nq_07_8,1,7,medium,grid,4,"{""2"": 7, ""4"": 4, ""5"": 6, ""6"": 1}",4,4,middle,3,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [1], ""R7"": [4]}
+NEW_DOMAINS: {""R2"": [1, 2], ""R7"": [4]}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [3, 5], ""R3"": [2], ""R7"": [3, 5]}, ""new"": {""R1"": [3, 4, 5], ""R3"": [2, 3, 5], ""R7"": [3, 5]}, ""cleared"": [2, 4]}",6.95,2724,369,"I checked each queenless row against the queens still placed, excluding row 4’s queen for the after-removal domains. The affected queenless rows other than row 4 are rows 1, 3, and 7. For row 4, I checked all columns against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R3"": [], ""R7"": []}
+NEW_DOMAINS: {""R1"": [], ""R3"": [], ""R7"": []}
+CLEARED_DOMAIN: [2]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R3"": [], ""R7"": []}","{""R1"": [], ""R3"": [], ""R7"": []}",[2],[],[],ok,1-3
+1,nq_07_8,2,7,medium,grid,3,"{""4"": 4, ""5"": 6, ""6"": 1}",4,4,middle,4,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [1, 2], ""R2"": []}
+NEW_DOMAINS: {""R1"": [1, 2, 5], ""R2"": []}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [3, 5], ""R2"": [7], ""R3"": [2, 7], ""R7"": [3, 5]}, ""new"": {""R1"": [3, 4, 5, 7], ""R2"": [2, 4, 7], ""R3"": [2, 3, 5, 7], ""R7"": [3, 5, 7]}, ""cleared"": [2, 4]}",8.3,2728,446,"For each empty row, I excluded columns attacked by any queen still on the board; for the old domains, I also excluded squares attacked by the row-4 queen. After removal, row 4’s domain is determined by the queens in rows 5 and 6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 5], ""R2"": [1, 2, 5], ""R3"": [1, 2, 5], ""R7"": [2, 3, 5]}
+NEW_DOMAINS: {""R1"": [2, 3, 4, 5], ""R2"": [1, 2, 4, 5], ""R3"": [1, 2, 4, 5], ""R7"": [2, 3, 4, 5]}
+CLEARED_DOMAIN: [2, 4, 5]",22.27,15.0,0.0,0.0,0.0,7.27,10.0,False,True,"{""R1"": [2, 3, 5], ""R2"": [1, 2, 5], ""R3"": [1, 2, 5], ""R7"": [2, 3, 5]}","{""R1"": [2, 3, 4, 5], ""R2"": [1, 2, 4, 5], ""R3"": [1, 2, 4, 5], ""R7"": [2, 3, 4, 5]}","[2, 4, 5]",[],[],ok,4-6
+1,nq_08_1,1,8,medium,grid,3,"{""1"": 8, ""2"": 4, ""8"": 5}",2,4,top,5,"[""R7""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [6, 7], ""R8"": [2]}
+NEW_DOMAINS: {""R1"": [1, 6, 7], ""R8"": [2]}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [1, 2, 7], ""R4"": [3, 7], ""R5"": [3, 6], ""R6"": [1, 2, 6], ""R7"": [1, 3, 7]}, ""new"": {""R3"": [1, 2, 3, 4, 7], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}, ""cleared"": [1, 2, 3, 4, 6]}",11.05,2767,622,"I checked each queenless row against the queens still on the board, excluding row 2’s queen for the “before” domains and including it for the “after” domains. Rows 3–7 are the queenless rows other than row 2. For row 2’s cleared domain, I checked attacks from the queens in rows 1 and 8.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1, 2, 6, 7], ""R4"": [1, 2, 5, 6, 7], ""R5"": [1, 2, 3, 6, 7, 8], ""R6"": [1, 2, 3, 4, 7, 8], ""R7"": [1, 2, 3, 4, 6, 7]}
+NEW_DOMAINS: {""R3"": [1, 2, 3, 6, 7], ""R4"": [1, 2, 3, 5, 6, 7], ""R5"": [1, 2, 3, 5, 6, 7, 8], ""R6"": [1, 2, 3, 4, 6, 7, 8], ""R7"": [1, 2, 3, 4, 6, 7, 8]}
+CLEARED_DOMAIN: [1, 2, 3, 5, 6, 7]",18.08,15.0,0.0,0.0,0.0,3.08,10.0,False,True,"{""R3"": [1, 2, 6, 7], ""R4"": [1, 2, 5, 6, 7], ""R5"": [1, 2, 3, 6, 7, 8], ""R6"": [1, 2, 3, 4, 7, 8], ""R7"": [1, 2, 3, 4, 6, 7]}","{""R3"": [1, 2, 3, 6, 7], ""R4"": [1, 2, 3, 5, 6, 7], ""R5"": [1, 2, 3, 5, 6, 7, 8], ""R6"": [1, 2, 3, 4, 6, 7, 8], ""R7"": [1, 2, 3, 4, 6, 7, 8]}","[1, 2, 3, 5, 6, 7]",[],[],ok,4-6
+1,nq_08_1,2,8,medium,grid,3,"{""1"": 8, ""3"": 1, ""8"": 5}",3,1,top,5,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R6"": [2, 3], ""R7"": [3, 6]}
+NEW_DOMAINS: {""R6"": [2, 3, 4], ""R7"": [3, 6]}
+CLEARED_DOMAIN: [5, 7]","{""old"": {""R2"": [3, 4, 6], ""R4"": [3, 4, 6, 7], ""R5"": [6, 7], ""R6"": [2, 6], ""R7"": [3, 7]}, ""new"": {""R2"": [1, 2, 3, 4, 6], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}, ""cleared"": [1, 2, 3, 4, 7]}",8.64,2776,457,"I checked the empty rows other than row 3: R2, R4, R5, R6, and R7. For each, I excluded columns attacked by the queens still on the board, then compared with the removed queen included for the old domains. Row 3’s domain is based only on the two queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [6], ""R4"": [3], ""R5"": [], ""R6"": [2], ""R7"": [3, 6]}
+NEW_DOMAINS: {""R2"": [6], ""R4"": [3], ""R5"": [], ""R6"": [2], ""R7"": [3, 6]}
+CLEARED_DOMAIN: [2, 3, 4, 5, 6, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [6], ""R4"": [3], ""R5"": [], ""R6"": [2], ""R7"": [3, 6]}","{""R2"": [6], ""R4"": [3], ""R5"": [], ""R6"": [2], ""R7"": [3, 6]}","[2, 3, 4, 5, 6, 7]",[],[],ok,4-6
+1,nq_08_2,1,8,medium,grid,4,"{""2"": 7, ""3"": 5, ""4"": 8, ""6"": 4}",6,4,middle,4,"[""R5""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [3, 4], ""R8"": [1, 2]}
+NEW_DOMAINS: {""R3"": [3, 4, 6], ""R8"": [1, 2]}
+CLEARED_DOMAIN: [4, 8]","{""old"": {""R1"": [1, 2], ""R5"": [1, 2, 6], ""R7"": [6], ""R8"": [3]}, ""new"": {""R1"": [1, 2, 4], ""R5"": [1, 2, 6], ""R7"": [3, 4, 6], ""R8"": [2, 3, 6]}, ""cleared"": [1, 4]}",10.17,2776,447,"For each empty row, I excluded columns attacked by any queen in the same column or diagonal. After removing the row 6 queen, I recomputed those domains; row 6’s domain uses only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7, 8], ""R5"": [1, 2, 3, 5, 6, 7], ""R7"": [1, 2, 5, 6, 7]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7, 8], ""R5"": [1, 2, 3, 5, 6, 7, 8], ""R7"": [1, 2, 5, 6, 7, 8]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8]",12.86,12.86,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 3, 5, 6, 7, 8], ""R5"": [1, 2, 3, 5, 6, 7], ""R7"": [1, 2, 5, 6, 7]}","{""R1"": [1, 2, 3, 5, 6, 7, 8], ""R5"": [1, 2, 3, 5, 6, 7, 8], ""R7"": [1, 2, 5, 6, 7, 8]}","[1, 2, 3, 4, 5, 6, 7, 8]","[""R8""]",[],ok,4-6
+1,nq_08_2,2,8,medium,grid,5,"{""2"": 7, ""4"": 8, ""5"": 1, ""7"": 6, ""8"": 3}",5,1,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [6, 7], ""R4"": [4]}
+NEW_DOMAINS: {""R1"": [1, 6, 7], ""R4"": [4]}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [2, 4], ""R3"": [4, 5], ""R6"": [4]}, ""new"": {""R1"": [1, 2, 4], ""R3"": [1, 4, 5], ""R6"": [2, 4]}, ""cleared"": [1, 2, 5]}",20.01,2770,418,"I checked each empty row against the columns and diagonals of every placed queen. For the before-removal domains, I included the queen at R5C1; for the after-removal domains, I excluded it. For R5’s cleared domain, I checked only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 4], ""R3"": [4, 5], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4], ""R3"": [1, 4, 5], ""R6"": [1, 2, 4]}
+CLEARED_DOMAIN: [1, 2, 5]",72.14,15.0,16.67,8.33,15.0,17.14,10.0,False,True,"{""R1"": [2, 3, 4], ""R3"": [4, 5], ""R6"": [4]}","{""R1"": [1, 2, 3, 4], ""R3"": [1, 4, 5], ""R6"": [1, 2, 4]}","[1, 2, 5]",[],[],ok,1-3
+1,nq_08_3,1,8,medium,grid,5,"{""2"": 7, ""3"": 3, ""4"": 6, ""6"": 5, ""8"": 4}",8,4,bottom,3,"[""R5"", ""R7""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [1], ""R8"": [4]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R8"": [4]}
+CLEARED_DOMAIN: [1, 5, 7]","{""old"": {""R1"": [2], ""R5"": [2, 8], ""R7"": [1, 8]}, ""new"": {""R1"": [2, 4], ""R5"": [2, 8], ""R7"": [1, 8]}, ""cleared"": [4]}",8.86,2767,478,"I checked the empty rows other than row 8, which are rows 1, 5, and 7. For each, I excluded columns attacked by any queen on the board; after removal, I no longer excluded squares attacked only by the row 8 queen. For row 8, I excluded columns attacked by the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 4, 5, 8], ""R5"": [1, 2, 7, 8], ""R7"": [1, 2, 7, 8]}
+NEW_DOMAINS: {""R1"": [1, 2, 4, 5, 8], ""R5"": [1, 2, 7, 8], ""R7"": [1, 2, 7, 8]}
+CLEARED_DOMAIN: [1, 2, 6, 7, 8]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 4, 5, 8], ""R5"": [1, 2, 7, 8], ""R7"": [1, 2, 7, 8]}","{""R1"": [1, 2, 4, 5, 8], ""R5"": [1, 2, 7, 8], ""R7"": [1, 2, 7, 8]}","[1, 2, 6, 7, 8]",[],[],ok,1-3
+1,nq_08_3,2,8,medium,grid,4,"{""3"": 3, ""4"": 6, ""5"": 8, ""7"": 1}",7,1,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R6"": []}
+NEW_DOMAINS: {""R2"": [7], ""R6"": []}
+CLEARED_DOMAIN: [6, 8]","{""old"": {""R1"": [2], ""R2"": [7], ""R6"": [5], ""R8"": [4, 7]}, ""new"": {""R1"": [2, 7], ""R2"": [1, 7], ""R6"": [1, 2, 5], ""R8"": [1, 4, 7]}, ""cleared"": [1, 2, 4, 5]}",7.84,2758,401,"I checked each queenless row against the occupied columns and diagonals. For the old domains, I included the queen in R7 as an attacker; for the new domains, I excluded it. Row 7’s domain was calculated using only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R2"": [], ""R6"": [], ""R8"": []}
+NEW_DOMAINS: {""R1"": [], ""R2"": [], ""R6"": [], ""R8"": []}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R2"": [], ""R6"": [], ""R8"": []}","{""R1"": [], ""R2"": [], ""R6"": [], ""R8"": []}","[1, 2, 3, 4, 5, 6, 7, 8]",[],[],ok,4-6
+1,nq_08_4,1,8,medium,grid,6,"{""1"": 5, ""2"": 7, ""3"": 1, ""6"": 6, ""7"": 4, ""8"": 2}",3,1,top,2,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R4"": [6], ""R8"": [2, 4]}
+NEW_DOMAINS: {""R4"": [5, 6], ""R8"": [2, 4]}
+CLEARED_DOMAIN: [7]","{""old"": {""R4"": [3], ""R5"": [8]}, ""new"": {""R4"": [3], ""R5"": [3, 8]}, ""cleared"": [1]}",8.03,2767,427,"For each empty row, I excluded columns occupied or diagonally attacked by the queens still on the board. Before removal, I also excluded squares attacked by the row 3 queen; after removal, those squares become available if no other queen attacks them. The empty rows other than row 3 are rows 4 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R5"": []}
+NEW_DOMAINS: {""R4"": [1], ""R5"": [1]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R4"": [], ""R5"": []}","{""R4"": [1], ""R5"": [1]}","[1, 2, 3, 4, 5, 6, 7, 8]",[],[],ok,1-3
+1,nq_08_4,2,8,medium,grid,5,"{""1"": 5, ""2"": 7, ""5"": 8, ""7"": 4, ""8"": 2}",8,2,bottom,3,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [], ""R3"": [2, 5]}
+NEW_DOMAINS: {""R2"": [7], ""R3"": [2, 5]}
+CLEARED_DOMAIN: [6]","{""old"": {""R3"": [1], ""R4"": [3], ""R6"": [1, 6]}, ""new"": {""R3"": [1, 2], ""R4"": [3, 6], ""R6"": [1, 2, 6]}, ""cleared"": [2, 6]}",8.65,2763,456,"I identified the empty rows other than row 8 as rows 3, 4, and 6. For each, I excluded columns and diagonals attacked by the queens still on the board; the “before” domains also exclude attacks from the row 8 queen. After removal, I applied the same checks without that queen, and checked row 8 against all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R4"": [], ""R6"": []}
+NEW_DOMAINS: {""R3"": [2], ""R4"": [2], ""R6"": [2]}
+CLEARED_DOMAIN: [2, 5, 6]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R3"": [], ""R4"": [], ""R6"": []}","{""R3"": [2], ""R4"": [2], ""R6"": [2]}","[2, 5, 6]",[],[],ok,1-3
+1,nq_08_5,1,8,medium,grid,5,"{""1"": 5, ""2"": 1, ""4"": 4, ""5"": 2, ""7"": 3}",4,4,middle,3,"[""R3""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [8], ""R8"": []}
+NEW_DOMAINS: {""R3"": [3, 8], ""R8"": []}
+CLEARED_DOMAIN: [1, 3, 7]","{""old"": {""R3"": [6, 8], ""R6"": [7, 8], ""R8"": [6]}, ""new"": {""R3"": [6, 8], ""R6"": [6, 7, 8], ""R8"": [6, 8]}, ""cleared"": [4, 7]}",7.52,2765,398,"I checked the empty rows other than row 4: R3, R6, and R8. For each, I excluded columns attacked by the queens still on the board; before removal, I also excluded squares attacked by the queen at R4C4. Row 4’s domain is calculated using the remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R6"": [], ""R8"": []}
+NEW_DOMAINS: {""R3"": [6], ""R6"": [6], ""R8"": [4, 6]}
+CLEARED_DOMAIN: [1, 5, 8]",21.67,15.0,0.0,0.0,0.0,6.67,10.0,False,True,"{""R3"": [], ""R6"": [], ""R8"": []}","{""R3"": [6], ""R6"": [6], ""R8"": [4, 6]}","[1, 5, 8]",[],[],ok,1-3
+1,nq_08_5,2,8,medium,grid,3,"{""1"": 5, ""4"": 4, ""7"": 3}",4,4,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [1], ""R6"": []}
+NEW_DOMAINS: {""R2"": [1, 6], ""R6"": []}
+CLEARED_DOMAIN: [1, 4, 6]","{""old"": {""R2"": [1, 7], ""R3"": [1, 2, 6, 8], ""R5"": [2, 6, 7, 8], ""R6"": [1, 7, 8], ""R8"": [1, 6, 7]}, ""new"": {""R2"": [1, 2, 7], ""R3"": [1, 2, 4, 6, 8], ""R5"": [2, 4, 6, 7, 8], ""R6"": [1, 6, 7, 8], ""R8"": [1, 6, 7, 8]}, ""cleared"": [1, 4, 7]}",9.5,2765,497,"For each empty row other than row 4, I checked which columns were unattacked by the queens in rows 1 and 7 before and after removing the queen in row 4. For row 4, I checked attacks from the two queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R3"": [1, 2, 3, 7, 8], ""R5"": [1, 2, 6, 7, 8], ""R6"": [1, 5, 6, 8], ""R8"": [1, 4, 5, 6, 8]}
+NEW_DOMAINS: {""R2"": [4], ""R3"": [1, 2, 3, 4, 7, 8], ""R5"": [1, 2, 4, 6, 7, 8], ""R6"": [1, 4, 5, 6, 8], ""R8"": [1, 4, 5, 6, 8]}
+CLEARED_DOMAIN: [1, 4, 5, 6, 8]",23.89,15.0,0.0,0.0,0.0,8.89,10.0,False,True,"{""R2"": [], ""R3"": [1, 2, 3, 7, 8], ""R5"": [1, 2, 6, 7, 8], ""R6"": [1, 5, 6, 8], ""R8"": [1, 4, 5, 6, 8]}","{""R2"": [4], ""R3"": [1, 2, 3, 4, 7, 8], ""R5"": [1, 2, 4, 6, 7, 8], ""R6"": [1, 4, 5, 6, 8], ""R8"": [1, 4, 5, 6, 8]}","[1, 4, 5, 6, 8]",[],[],ok,4-6
+1,nq_08_6,1,8,medium,grid,5,"{""2"": 2, ""3"": 4, ""5"": 8, ""6"": 3, ""7"": 1}",7,1,bottom,3,"[""R4"", ""R8""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R7"": [6, 8]}
+NEW_DOMAINS: {""R1"": [1], ""R7"": [6, 8]}
+CLEARED_DOMAIN: [8]","{""old"": {""R1"": [5], ""R4"": [6], ""R8"": [6, 7]}, ""new"": {""R1"": [5, 7], ""R4"": [6], ""R8"": [6, 7]}, ""cleared"": [1, 5]}",9.67,2763,552,"I checked each queenless row other than row 7 against the column and diagonal attacks of all queens still on the board, then compared with the removed queen included. For row 7, I checked attacks from the remaining queens only. No other rows or puzzle deductions are included.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8]}","{""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8]}","[1, 2, 3, 4, 5, 6, 7, 8]",[],[],ok,1-3
+1,nq_08_6,2,8,medium,grid,4,"{""3"": 4, ""4"": 6, ""5"": 8, ""8"": 7}",8,7,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [6], ""R5"": [2]}
+NEW_DOMAINS: {""R2"": [4, 6], ""R5"": [2]}
+CLEARED_DOMAIN: [4, 8]","{""old"": {""R1"": [1, 5], ""R2"": [2], ""R6"": [2, 3], ""R7"": [1, 2, 5]}, ""new"": {""R1"": [1, 5, 7], ""R2"": [1, 2, 7], ""R6"": [2, 3, 5], ""R7"": [1, 2, 5, 7]}, ""cleared"": [1, 3, 7]}",9.37,2764,531,"I checked the empty rows other than row 8: R1, R2, R6, and R7. For each, I excluded columns attacked by any queen still on the board to get its new domain. To get each old domain, I also excluded the square attacked by the queen at R8C7. For row 8, I excluded columns attacked by the queens in rows 3, 4, and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 5, 8], ""R2"": [1, 2, 4], ""R6"": [1, 2, 4], ""R7"": [1, 3, 5, 8]}
+NEW_DOMAINS: {""R1"": [1, 2, 5, 8], ""R2"": [1, 2, 4], ""R6"": [1, 2, 4], ""R7"": [1, 3, 5, 8]}
+CLEARED_DOMAIN: [1, 2, 4, 8]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 5, 8], ""R2"": [1, 2, 4], ""R6"": [1, 2, 4], ""R7"": [1, 3, 5, 8]}","{""R1"": [1, 2, 5, 8], ""R2"": [1, 2, 4], ""R6"": [1, 2, 4], ""R7"": [1, 3, 5, 8]}","[1, 2, 4, 8]",[],[],ok,4-6
+1,nq_08_7,1,8,medium,grid,5,"{""1"": 5, ""2"": 1, ""3"": 8, ""5"": 3, ""6"": 7}",3,8,top,3,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [2], ""R4"": [2, 6]}
+NEW_DOMAINS: {""R3"": [2, 4], ""R4"": [2, 6]}
+CLEARED_DOMAIN: [2]","{""old"": {""R4"": [6], ""R7"": [2], ""R8"": [2, 4]}, ""new"": {""R4"": [6], ""R7"": [2, 4], ""R8"": [2, 4, 8]}, ""cleared"": [6, 8]}",8.54,2767,510,"To find the affected rows, I excluded rows 3, 5, and 6, which already have queens. For each remaining row, I tested every column against the queens still on the board, also including the row 3 queen when calculating the old domains. The new domains omit attacks from the removed queen. Row 3’s cleared domain is tested against all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R2"": [], ""R4"": [], ""R7"": [], ""R8"": []}
+NEW_DOMAINS: {""R1"": [], ""R2"": [], ""R4"": [], ""R7"": [], ""R8"": []}
+CLEARED_DOMAIN: []",11.25,11.25,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R2"": [], ""R4"": [], ""R7"": [], ""R8"": []}","{""R1"": [], ""R2"": [], ""R4"": [], ""R7"": [], ""R8"": []}",[],[],"[""R1"", ""R2""]",ok,1-3
+1,nq_08_7,2,8,medium,grid,4,"{""1"": 5, ""2"": 1, ""3"": 8, ""5"": 3}",3,8,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R3"": [1, 2]}
+NEW_DOMAINS: {""R1"": [7], ""R3"": [1, 2]}
+CLEARED_DOMAIN: [3]","{""old"": {""R4"": [6], ""R6"": [6, 7], ""R7"": [2, 7], ""R8"": [2, 4]}, ""new"": {""R4"": [6, 7], ""R6"": [6, 7, 8], ""R7"": [2, 4, 7, 8], ""R8"": [2, 4, 8]}, ""cleared"": [4, 6, 8]}",9.19,2763,598,"For each empty row other than row 3, I excluded columns and diagonals attacked by the queens in rows 1, 2, and 5. Before removal, I also excluded squares attacked by the queen in row 3; after removal, those squares are available unless attacked by another queen. For row 3 after removal, I excluded only the attacks from the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1, 2, 4, 6, 7], ""R6"": [1, 4, 6, 7, 8], ""R7"": [1, 4, 6, 7, 8], ""R8"": [1, 2, 4, 6, 7]}
+NEW_DOMAINS: {""R4"": [1, 2, 4, 6, 7], ""R6"": [1, 4, 6, 7, 8], ""R7"": [1, 4, 6, 7, 8], ""R8"": [1, 2, 4, 6, 7]}
+CLEARED_DOMAIN: [2, 4, 6, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R4"": [1, 2, 4, 6, 7], ""R6"": [1, 4, 6, 7, 8], ""R7"": [1, 4, 6, 7, 8], ""R8"": [1, 2, 4, 6, 7]}","{""R4"": [1, 2, 4, 6, 7], ""R6"": [1, 4, 6, 7, 8], ""R7"": [1, 4, 6, 7, 8], ""R8"": [1, 2, 4, 6, 7]}","[2, 4, 6, 7]",[],[],ok,4-6
+1,nq_08_8,1,8,medium,grid,4,"{""3"": 2, ""5"": 5, ""6"": 1, ""8"": 6}",6,1,middle,4,"[""R1"", ""R2"", ""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [2], ""R3"": [6, 7]}
+NEW_DOMAINS: {""R1"": [2, 3], ""R3"": [6, 7]}
+CLEARED_DOMAIN: [1, 8]","{""old"": {""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [4, 8]}, ""new"": {""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [1, 4, 8]}, ""cleared"": [1, 3, 7]}",18.27,2770,441,"I checked each empty row against the columns and diagonals attacked by the queens on the board. For the old domains, I included the row 6 queen’s attacks; for the new domains, I omitted them. I then checked row 6 against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [4, 8]}
+NEW_DOMAINS: {""R1"": [3, 5, 6, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [1, 4, 8]}
+CLEARED_DOMAIN: [1, 3, 7]",80.83,15.0,18.75,18.75,15.0,13.33,10.0,False,True,"{""R1"": [3, 5, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [4, 8]}","{""R1"": [3, 5, 6, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [1, 4, 8]}","[1, 3, 7]",[],[],ok,4-6
+1,nq_08_8,2,8,medium,grid,6,"{""2"": 7, ""3"": 2, ""4"": 8, ""5"": 5, ""7"": 4, ""8"": 6}",2,7,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 6], ""R6"": [2, 3]}
+NEW_DOMAINS: {""R2"": [2, 4, 6], ""R6"": [2, 3]}
+CLEARED_DOMAIN: [1, 3, 6]","{""old"": {""R1"": [3], ""R6"": [1]}, ""new"": {""R1"": [3, 7], ""R6"": [1, 7]}, ""cleared"": [7]}",7.91,2779,453,"The rows other than row 2 without queens are R1 and R6. I checked each column in those rows against the columns and diagonals of the queens still present; for the old domains, I also included the queen at R2C7. The cleared domain checks row 2 against only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 8], ""R6"": [1, 2, 3, 6, 7]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 8], ""R6"": [1, 2, 3, 6, 7, 8]}
+CLEARED_DOMAIN: [1, 3, 6]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 3, 4, 5, 6, 8], ""R6"": [1, 2, 3, 6, 7]}","{""R1"": [1, 2, 3, 4, 5, 6, 8], ""R6"": [1, 2, 3, 6, 7, 8]}","[1, 3, 6]",[],[],ok,1-3
+1,nq_09_1,1,9,medium,grid,6,"{""1"": 3, ""2"": 6, ""3"": 9, ""5"": 1, ""6"": 4, ""9"": 8}",3,9,top,3,"[""R7"", ""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R8"": [6, 7]}
+NEW_DOMAINS: {""R1"": [9], ""R8"": [6, 7]}
+CLEARED_DOMAIN: [7]","{""old"": {""R4"": [5, 7], ""R7"": [2, 7], ""R8"": [5]}, ""new"": {""R4"": [5, 7, 9], ""R7"": [2, 7], ""R8"": [5]}, ""cleared"": [9]}",7.37,2804,376,"I used the queens remaining on the board to check each column and diagonal in every empty row. Removing the queen at R3C9 can only free squares it attacked, so I compared those domains before and after its removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R4"": [], ""R7"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R3"": [], ""R4"": [], ""R7"": [], ""R8"": [], ""R9"": []}
+CLEARED_DOMAIN: []",12.86,12.86,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [], ""R4"": [], ""R7"": [], ""R8"": [], ""R9"": []}","{""R3"": [], ""R4"": [], ""R7"": [], ""R8"": [], ""R9"": []}",[],[],"[""R9""]",ok,1-3
+1,nq_09_1,2,9,medium,grid,7,"{""1"": 3, ""2"": 6, ""3"": 9, ""4"": 7, ""5"": 1, ""6"": 4, ""7"": 2}",3,9,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [1, 9], ""R4"": [4, 8]}
+NEW_DOMAINS: {""R3"": [1, 6, 9], ""R4"": [4, 8]}
+CLEARED_DOMAIN: [4, 7]","{""old"": {""R8"": [5, 8], ""R9"": [8]}, ""new"": {""R8"": [5, 8, 9], ""R9"": [8, 9]}, ""cleared"": [9]}",18.16,2817,358,"I checked each empty row against the columns and diagonals of every queen still on the board. For rows 8 and 9, I compared the resulting domains before and after removing the queen at R3C9. For row 3, I checked attacks from all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R8"": [5, 8], ""R9"": [8]}
+NEW_DOMAINS: {""R8"": [5, 8], ""R9"": [8]}
+CLEARED_DOMAIN: [9]",55.0,15.0,25.0,0.0,15.0,0.0,10.0,False,True,"{""R8"": [5, 8], ""R9"": [8]}","{""R8"": [5, 8], ""R9"": [8]}",[9],[],[],ok,1-3
+1,nq_09_2,1,9,medium,grid,4,"{""1"": 3, ""3"": 8, ""4"": 2, ""5"": 9}",4,2,middle,5,"[""R2""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R7"": [2], ""R8"": [7, 8]}
+NEW_DOMAINS: {""R7"": [2, 7], ""R8"": [7, 8]}
+CLEARED_DOMAIN: [1, 3, 7]","{""old"": {""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6]}, ""new"": {""R2"": [1, 5], ""R6"": [1, 2, 4, 6, 7], ""R7"": [1, 2, 5, 6], ""R8"": [1, 2, 4, 5, 7], ""R9"": [1, 4, 6, 7]}, ""cleared"": [1, 2, 4, 5]}",21.95,2814,484,"I checked each empty row against the columns and diagonals attacked by every queen on the board. For the old domains, I included the queen at R4C2; for the new domains, I excluded it. I also checked row 4 against the three queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6]}
+NEW_DOMAINS: {""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 5, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6, 7]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",75.0,15.0,25.0,10.0,15.0,10.0,10.0,False,True,"{""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6]}","{""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 5, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6, 7]}","[1, 2, 4, 5]",[],[],ok,4-6
+1,nq_09_2,2,9,medium,grid,6,"{""1"": 3, ""2"": 5, ""3"": 8, ""4"": 2, ""5"": 9, ""9"": 6}",4,2,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 7], ""R5"": [2, 5]}
+NEW_DOMAINS: {""R2"": [2, 3, 7], ""R5"": [2, 5]}
+CLEARED_DOMAIN: [2, 4, 8]","{""old"": {""R6"": [7], ""R7"": [1], ""R8"": [1, 4]}, ""new"": {""R6"": [2, 4, 7], ""R7"": [1, 2], ""R8"": [1, 2, 4]}, ""cleared"": [2, 4]}",23.59,2820,366,"I checked each empty row against the columns and diagonals attacked by all placed queens. After removal, I disregarded only the attacks from the row 4 queen; squares still attacked by other queens remain excluded.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [7], ""R7"": [1], ""R8"": [1, 4]}
+NEW_DOMAINS: {""R6"": [2, 4, 7], ""R7"": [1, 2], ""R8"": [1, 2, 4]}
+CLEARED_DOMAIN: [2, 4, 8]",85.0,15.0,25.0,25.0,0.0,20.0,10.0,False,True,"{""R6"": [7], ""R7"": [1], ""R8"": [1, 4]}","{""R6"": [2, 4, 7], ""R7"": [1, 2], ""R8"": [1, 2, 4]}","[2, 4, 8]",[],[],ok,1-3
+1,nq_09_3,1,9,medium,grid,4,"{""4"": 6, ""7"": 4, ""8"": 7, ""9"": 9}",4,6,middle,5,"[""R5""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R5"": [6], ""R9"": [1]}
+NEW_DOMAINS: {""R5"": [6, 8], ""R9"": [1]}
+CLEARED_DOMAIN: [1, 6, 9]","{""old"": {""R1"": [2, 5, 8], ""R2"": [3, 5], ""R3"": [1], ""R5"": [1, 3, 8], ""R6"": [1, 2]}, ""new"": {""R1"": [2, 3, 5, 6, 8], ""R2"": [3, 5, 6, 8], ""R3"": [1, 5, 6], ""R5"": [1, 3, 8], ""R6"": [1, 2, 8]}, ""cleared"": [2, 5, 6, 8]}",13.71,2808,579,"I checked each empty row against the queens still on the board, excluding the removed queen for the new domains. For the old domains, I also included the row 4 queen; rows 1, 3, 5, 6, and 9 are the empty rows other than row 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 7, 8], ""R3"": [1, 2, 5, 8, 9], ""R5"": [1, 2, 3, 4, 7, 8], ""R6"": [1, 2, 5, 8, 9], ""R9"": [1, 2, 3, 5, 6, 7]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R3"": [1, 2, 5, 6, 8, 9], ""R5"": [1, 2, 3, 4, 6, 7, 8], ""R6"": [1, 2, 5, 6, 8, 9], ""R9"": [1, 2, 3, 5, 6, 7]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8, 9]",19.27,12.0,0.0,0.0,0.0,7.27,10.0,False,True,"{""R1"": [1, 2, 3, 4, 5, 7, 8], ""R3"": [1, 2, 5, 8, 9], ""R5"": [1, 2, 3, 4, 7, 8], ""R6"": [1, 2, 5, 8, 9], ""R9"": [1, 2, 3, 5, 6, 7]}","{""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R3"": [1, 2, 5, 6, 8, 9], ""R5"": [1, 2, 3, 4, 6, 7, 8], ""R6"": [1, 2, 5, 6, 8, 9], ""R9"": [1, 2, 3, 5, 6, 7]}","[1, 2, 3, 4, 5, 6, 7, 8, 9]","[""R2""]","[""R9""]",ok,4-6
+1,nq_09_3,2,9,medium,grid,4,"{""5"": 8, ""7"": 4, ""8"": 7, ""9"": 9}",5,8,middle,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R3"": [9], ""R5"": [8]}
+NEW_DOMAINS: {""R3"": [5, 9], ""R5"": [8]}
+CLEARED_DOMAIN: [2, 9]","{""old"": {""R1"": [2, 3, 5, 6], ""R2"": [3, 6], ""R3"": [1, 5], ""R4"": [2, 5, 6], ""R6"": [1, 2]}, ""new"": {""R1"": [2, 3, 5, 6, 8], ""R2"": [3, 5, 6, 8], ""R3"": [1, 5, 6], ""R4"": [2, 5, 6, 8], ""R6"": [1, 2, 8]}, ""cleared"": [1, 3, 8]}",8.01,2805,466,"For each queenless row other than row 5, I excluded columns attacked by the queens in rows 7, 8, and 9, then compared the results with and without the queen in row 5. For row 5, I excluded columns attacked by the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1], ""R2"": [5], ""R3"": [], ""R4"": [], ""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R1"": [1], ""R2"": [5], ""R3"": [], ""R4"": [], ""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}
+CLEARED_DOMAIN: [1, 2, 4, 5]",11.54,11.54,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1], ""R2"": [5], ""R3"": [], ""R4"": [], ""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}","{""R1"": [1], ""R2"": [5], ""R3"": [], ""R4"": [], ""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}","[1, 2, 4, 5]",[],"[""R7"", ""R8"", ""R9""]",ok,4-6
+1,nq_09_4,1,9,medium,grid,5,"{""2"": 6, ""3"": 1, ""4"": 7, ""5"": 5, ""9"": 8}",3,1,top,4,"[""R7""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [6, 8], ""R6"": [5]}
+NEW_DOMAINS: {""R3"": [3, 6, 8], ""R6"": [5]}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [2], ""R6"": [3], ""R7"": [2, 9], ""R8"": [4]}, ""new"": {""R1"": [2, 3], ""R6"": [1, 3], ""R7"": [2, 9], ""R8"": [1, 4]}, ""cleared"": [1, 4, 9]}",11.07,2808,460,"For each empty row, I excluded columns attacked by the four queens still on the board; before removal, I also excluded squares attacked by the queen at R3C1. Row 3’s domain is determined by the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 4, 8], ""R6"": [2, 3, 8], ""R7"": [1, 2, 3, 4, 8], ""R8"": [1, 2, 3, 4, 5, 8, 9]}
+NEW_DOMAINS: {""R1"": [2, 4, 8], ""R6"": [2, 3, 8], ""R7"": [2, 3, 4, 8], ""R8"": [2, 3, 4, 5, 8, 9]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 8, 9]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [2, 4, 8], ""R6"": [2, 3, 8], ""R7"": [1, 2, 3, 4, 8], ""R8"": [1, 2, 3, 4, 5, 8, 9]}","{""R1"": [2, 4, 8], ""R6"": [2, 3, 8], ""R7"": [2, 3, 4, 8], ""R8"": [2, 3, 4, 5, 8, 9]}","[1, 2, 3, 4, 5, 8, 9]",[],[],ok,4-6
+1,nq_09_4,2,9,medium,grid,3,"{""2"": 6, ""4"": 7, ""9"": 8}",2,6,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [4, 7], ""R6"": []}
+NEW_DOMAINS: {""R3"": [1, 4, 7], ""R6"": []}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [1, 2, 3, 9], ""R3"": [1, 3, 4, 9], ""R5"": [1, 2, 5], ""R6"": [1, 3, 4], ""R7"": [2, 3, 5, 9], ""R8"": [1, 2, 4, 5]}, ""new"": {""R1"": [1, 2, 3, 5, 6, 9], ""R3"": [1, 3, 4, 5, 9], ""R5"": [1, 2, 3, 5, 9], ""R6"": [1, 2, 3, 4, 6], ""R7"": [1, 2, 3, 5, 9], ""R8"": [1, 2, 4, 5, 6]}, ""cleared"": [2, 3, 4, 6]}",12.37,2806,724,"I checked each queenless row’s columns against the queens still placed on the board to get its domain after removal. For the domains before removal, I also excluded squares attacked by the queen at R2C6. Row 2’s cleared domain excludes attacks from the queens at R4C7 and R9C8.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 7, 8, 9], ""R3"": [1, 2, 3, 4, 5, 7, 8, 9], ""R5"": [1, 2, 3, 4, 5, 8, 9], ""R6"": [1, 2, 3, 4, 5, 8, 9], ""R7"": [1, 2, 3, 4, 5, 6, 9], ""R8"": [1, 2, 3, 4, 5, 6, 9]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R3"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 5, 6, 8, 9], ""R6"": [1, 2, 3, 4, 5, 6, 8, 9], ""R7"": [1, 2, 3, 4, 5, 6, 9], ""R8"": [1, 2, 3, 4, 5, 6, 9]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5]",21.15,15.0,0.0,0.0,0.0,6.15,10.0,False,True,"{""R1"": [1, 2, 3, 4, 5, 7, 8, 9], ""R3"": [1, 2, 3, 4, 5, 7, 8, 9], ""R5"": [1, 2, 3, 4, 5, 8, 9], ""R6"": [1, 2, 3, 4, 5, 8, 9], ""R7"": [1, 2, 3, 4, 5, 6, 9], ""R8"": [1, 2, 3, 4, 5, 6, 9]}","{""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R3"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 5, 6, 8, 9], ""R6"": [1, 2, 3, 4, 5, 6, 8, 9], ""R7"": [1, 2, 3, 4, 5, 6, 9], ""R8"": [1, 2, 3, 4, 5, 6, 9]}","[1, 2, 3, 4, 5]",[],[],ok,4-6
+1,nq_09_5,1,9,medium,grid,6,"{""1"": 4, ""2"": 8, ""3"": 1, ""4"": 5, ""5"": 7, ""6"": 2}",6,2,middle,3,"[""R7"", ""R8""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [3, 9], ""R6"": [2, 6]}
+NEW_DOMAINS: {""R3"": [3, 6, 9], ""R6"": [2, 6]}
+CLEARED_DOMAIN: [3, 9]","{""old"": {""R7"": [6], ""R8"": [3], ""R9"": [6, 9]}, ""new"": {""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}, ""cleared"": [2]}",8.01,2817,422,"I checked each queenless row against all queens still on the board to find its available columns. For the old domains, I also included the queen at R6C2; for the new domains, I excluded it. The queenless rows other than row 6 are R7, R8, and R9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R7"": [3, 9], ""R8"": [3, 5, 9], ""R9"": [3, 5, 8]}
+NEW_DOMAINS: {""R7"": [3, 9], ""R8"": [2, 3, 5, 9], ""R9"": [2, 3, 5, 8]}
+CLEARED_DOMAIN: [3, 4, 5, 8, 9]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R7"": [3, 9], ""R8"": [3, 5, 9], ""R9"": [3, 5, 8]}","{""R7"": [3, 9], ""R8"": [2, 3, 5, 9], ""R9"": [2, 3, 5, 8]}","[3, 4, 5, 8, 9]",[],[],ok,1-3
+1,nq_09_5,2,9,medium,grid,5,"{""1"": 4, ""2"": 8, ""3"": 1, ""4"": 5, ""5"": 7}",4,5,middle,4,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [4], ""R5"": []}
+NEW_DOMAINS: {""R1"": [4, 5], ""R5"": []}
+CLEARED_DOMAIN: [3]","{""old"": {""R6"": [2], ""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}, ""new"": {""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}, ""cleared"": [3, 5, 9]}",7.52,2800,416,"I checked each queenless row against the queens still placed, excluding row 4’s removed queen for the after-domains. Only rows 6–9 are queenless besides row 4. The removed queen could affect only columns 5 and the diagonals extending from row 4, column 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}
+CLEARED_DOMAIN: [1, 2, 3, 5, 6, 8, 9]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}","{""R6"": [], ""R7"": [], ""R8"": [], ""R9"": []}","[1, 2, 3, 5, 6, 8, 9]",[],[],ok,4-6
+1,nq_09_6,1,9,medium,grid,6,"{""1"": 7, ""3"": 1, ""6"": 3, ""7"": 6, ""8"": 9, ""9"": 2}",7,6,bottom,3,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R7"": [], ""R8"": [6]}
+NEW_DOMAINS: {""R7"": [2], ""R8"": [6]}
+CLEARED_DOMAIN: [7, 8]","{""old"": {""R2"": [4, 5], ""R4"": [8], ""R5"": [5]}, ""new"": {""R2"": [4, 5], ""R4"": [6, 8], ""R5"": [5, 8]}, ""cleared"": [6]}",7.93,2801,401,"I listed the rows without queens other than row 7: R2, R4, and R5. For each, I excluded columns attacked by the queens still on the board; before removal, I also excluded squares attacked by the row-7 queen. For row 7, I excluded columns attacked by all the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R4"": [], ""R5"": []}
+NEW_DOMAINS: {""R2"": [], ""R4"": [], ""R5"": []}
+CLEARED_DOMAIN: [4, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R4"": [], ""R5"": []}","{""R2"": [], ""R4"": [], ""R5"": []}","[4, 7]",[],[],ok,1-3
+1,nq_09_6,2,9,medium,grid,5,"{""2"": 4, ""3"": 1, ""6"": 3, ""8"": 9, ""9"": 2}",8,9,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [6, 7], ""R9"": []}
+NEW_DOMAINS: {""R2"": [4, 6, 7], ""R9"": []}
+CLEARED_DOMAIN: [3, 5, 7]","{""old"": {""R1"": [6, 7], ""R4"": [8], ""R5"": [5, 8], ""R7"": [6, 7]}, ""new"": {""R1"": [6, 7, 9], ""R4"": [8, 9], ""R5"": [5, 8, 9], ""R7"": [6, 7, 8]}, ""cleared"": [7, 8, 9]}",21.48,2812,404,"For each empty row, I excluded columns attacked by the queens still on the board; for the before-removal domains, I also excluded squares attacked by the row 8 queen. Then I checked row 8 against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [6, 7], ""R4"": [8], ""R5"": [5, 8], ""R7"": [6, 7]}
+NEW_DOMAINS: {""R1"": [6, 7, 9], ""R4"": [8, 9], ""R5"": [5, 8, 9], ""R7"": [6, 7, 8]}
+CLEARED_DOMAIN: [7, 8, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [6, 7], ""R4"": [8], ""R5"": [5, 8], ""R7"": [6, 7]}","{""R1"": [6, 7, 9], ""R4"": [8, 9], ""R5"": [5, 8, 9], ""R7"": [6, 7, 8]}","[7, 8, 9]",[],[],ok,4-6
+1,nq_09_7,1,9,medium,grid,6,"{""1"": 5, ""2"": 2, ""3"": 6, ""4"": 9, ""6"": 4, ""8"": 3}",1,5,top,3,"[""R7""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [1, 2], ""R8"": [1]}
+NEW_DOMAINS: {""R2"": [1, 2, 6], ""R8"": [1]}
+CLEARED_DOMAIN: [2, 7]","{""old"": {""R5"": [7], ""R7"": [1, 8], ""R9"": [8]}, ""new"": {""R5"": [1, 7], ""R7"": [1, 8], ""R9"": [5, 8]}, ""cleared"": [5, 7]}",22.77,2811,379,"I checked each empty row against every queen still on the board, excluding the removed queen only for the after-domains. The other empty rows are R5, R7, and R9. In R9, column 5 is blocked before removal only by the queen that is removed.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R5"": [7], ""R7"": [1, 8], ""R9"": [8]}
+NEW_DOMAINS: {""R5"": [7], ""R7"": [1, 8], ""R9"": [5, 8]}
+CLEARED_DOMAIN: [5, 7]",85.0,15.0,25.0,16.67,15.0,13.33,10.0,False,True,"{""R5"": [7], ""R7"": [1, 8], ""R9"": [8]}","{""R5"": [7], ""R7"": [1, 8], ""R9"": [5, 8]}","[5, 7]",[],[],ok,1-3
+1,nq_09_7,2,9,medium,grid,5,"{""1"": 5, ""2"": 2, ""3"": 6, ""6"": 4, ""7"": 1}",1,5,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [4], ""R5"": [9]}
+NEW_DOMAINS: {""R2"": [4, 6], ""R5"": [9]}
+CLEARED_DOMAIN: [6, 8, 9]","{""old"": {""R4"": [3, 9], ""R5"": [7], ""R8"": [3, 7, 9], ""R9"": [8]}, ""new"": {""R4"": [3, 8, 9], ""R5"": [7, 9], ""R8"": [3, 5, 7, 9], ""R9"": [5, 8]}, ""cleared"": [5]}",9.42,2808,383,"For each empty row, I excluded columns and diagonals attacked by the queens still on the board. Before removal, I also excluded attacks from the row 1 queen; after removal, I did not. The empty rows other than row 1 are rows 4, 5, 8, and 9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R5"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R4"": [], ""R5"": [], ""R8"": [], ""R9"": []}
+CLEARED_DOMAIN: [5]",30.0,15.0,0.0,0.0,15.0,0.0,10.0,False,True,"{""R4"": [], ""R5"": [], ""R8"": [], ""R9"": []}","{""R4"": [], ""R5"": [], ""R8"": [], ""R9"": []}",[5],[],[],ok,4-6
+1,nq_09_8,1,9,medium,grid,7,"{""1"": 8, ""2"": 5, ""3"": 2, ""4"": 9, ""5"": 1, ""8"": 3, ""9"": 6}",5,1,middle,2,"[""R6""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R5"": [3, 5], ""R6"": []}
+NEW_DOMAINS: {""R5"": [3, 5, 8], ""R6"": []}
+CLEARED_DOMAIN: [4, 5]","{""old"": {""R6"": [4], ""R7"": [7]}, ""new"": {""R6"": [4], ""R7"": [1, 7]}, ""cleared"": [1, 7]}",7.52,2809,411,"For each empty row, I excluded columns attacked by any queen still on the board; the before-removal domains also exclude squares attacked by the row 5 queen. After removal, only that queen’s attacks are lifted. Row 5’s domain is computed against all the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [], ""R7"": [], ""R9"": []}
+NEW_DOMAINS: {""R6"": [], ""R7"": [], ""R9"": []}
+CLEARED_DOMAIN: [1, 2, 4, 6, 7, 8]",12.0,12.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R6"": [], ""R7"": [], ""R9"": []}","{""R6"": [], ""R7"": [], ""R9"": []}","[1, 2, 4, 6, 7, 8]",[],"[""R9""]",ok,1-3
+1,nq_09_8,2,9,medium,grid,6,"{""1"": 8, ""2"": 5, ""4"": 9, ""5"": 1, ""8"": 3, ""9"": 6}",5,1,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [], ""R3"": []}
+NEW_DOMAINS: {""R2"": [1], ""R3"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [2, 7], ""R6"": [4], ""R7"": [7]}, ""new"": {""R3"": [1, 2, 7], ""R6"": [2, 4], ""R7"": [1, 7]}, ""cleared"": [1, 7]}",8.44,2796,403,"I checked rows 3, 5, 6, and 7, the rows without a queen. For rows 3, 6, and 7, I excluded columns attacked by the other queens; before removal, I also excluded squares attacked by the queen at R5C1. In row 5, I excluded columns attacked by all the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R6"": [], ""R7"": []}
+NEW_DOMAINS: {""R3"": [1], ""R6"": [1], ""R7"": [1]}
+CLEARED_DOMAIN: [1, 2, 4, 6, 7]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R3"": [], ""R6"": [], ""R7"": []}","{""R3"": [1], ""R6"": [1], ""R7"": [1]}","[1, 2, 4, 6, 7]",[],[],ok,1-3
+1,nq_10_1,1,10,large,grid,7,"{""2"": 5, ""3"": 3, ""4"": 8, ""6"": 2, ""7"": 9, ""9"": 1, ""10"": 7}",4,8,top,3,"[""R5"", ""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R4"": [2, 3], ""R9"": [4, 10]}
+NEW_DOMAINS: {""R4"": [2, 3, 10], ""R9"": [4, 10]}
+CLEARED_DOMAIN: [8]","{""old"": {""R1"": [10], ""R5"": [4, 6, 10], ""R8"": [6]}, ""new"": {""R1"": [8, 10], ""R5"": [4, 6, 10], ""R8"": [6]}, ""cleared"": [8, 10]}",9.56,2870,350,"I checked each empty row’s columns against the queens that remain, excluding row 4’s queen for the “before” domains. Removing that queen can only free squares it attacked; row 4’s domain is computed against all the other queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R5"": [], ""R8"": []}
+NEW_DOMAINS: {""R1"": [], ""R5"": [], ""R8"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R5"": [], ""R8"": []}","{""R1"": [], ""R5"": [], ""R8"": []}",[],[],[],ok,1-3
+1,nq_10_1,2,10,large,grid,8,"{""1"": 10, ""2"": 5, ""3"": 3, ""4"": 8, ""5"": 4, ""6"": 2, ""7"": 9, ""9"": 1}",2,5,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [], ""R6"": [7, 8]}
+NEW_DOMAINS: {""R3"": [9], ""R6"": [7, 8]}
+CLEARED_DOMAIN: [3]","{""old"": {""R8"": [6], ""R10"": [7]}, ""new"": {""R8"": [5, 6], ""R10"": [5, 7]}, ""cleared"": [5]}",7.11,2857,326,"I identified the empty rows other than row 2 (rows 8 and 10). For each, I excluded columns attacked by the placed queens before and after removing the queen at R2C5; row 2’s domain was computed using all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R8"": [], ""R10"": []}
+NEW_DOMAINS: {""R8"": [], ""R10"": []}
+CLEARED_DOMAIN: [5]",30.0,15.0,0.0,0.0,15.0,0.0,10.0,False,True,"{""R8"": [], ""R10"": []}","{""R8"": [], ""R10"": []}",[5],[],[],ok,1-3
+1,nq_10_2,1,10,large,grid,8,"{""1"": 4, ""3"": 1, ""4"": 10, ""5"": 7, ""6"": 5, ""8"": 2, ""9"": 9, ""10"": 3}",5,7,middle,2,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R5"": [4], ""R10"": []}
+NEW_DOMAINS: {""R5"": [4, 6], ""R10"": []}
+CLEARED_DOMAIN: [2, 7, 8]","{""old"": {""R2"": [6], ""R7"": [8]}, ""new"": {""R2"": [6, 7], ""R7"": [8]}, ""cleared"": [7]}",22.79,2861,327,"I checked each empty row against the columns and diagonals occupied by the queens. For the old domains, I included the queen at R5C7; for the new domains, I excluded it. The empty rows other than row 5 are rows 2 and 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R7"": []}
+NEW_DOMAINS: {""R2"": [6, 7], ""R7"": [9]}
+CLEARED_DOMAIN: [7]",52.5,15.0,0.0,12.5,15.0,10.0,10.0,False,True,"{""R2"": [], ""R7"": []}","{""R2"": [6, 7], ""R7"": [9]}",[7],[],[],ok,1-3
+1,nq_10_2,2,10,large,grid,5,"{""1"": 4, ""4"": 10, ""6"": 5, ""9"": 9, ""10"": 3}",6,5,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R4"": [6], ""R5"": [6]}
+NEW_DOMAINS: {""R4"": [6, 10], ""R5"": [6]}
+CLEARED_DOMAIN: [9]","{""old"": {""R2"": [6, 7], ""R3"": [1, 7], ""R5"": [1, 2, 7], ""R7"": [1, 2, 8], ""R8"": [2]}, ""new"": {""R2"": [1, 6, 7], ""R3"": [1, 5, 7, 8], ""R5"": [1, 2, 6, 7], ""R7"": [1, 2, 5, 8], ""R8"": [2, 7]}, ""cleared"": [1, 2, 5]}",11.71,2856,686,"I identified the empty rows other than row 6 as rows 2, 3, 5, 7, and 8. For each, I excluded columns attacked by any queen still on the board; the old domains also exclude attacks from the queen at R6C5. The new domains omit that queen’s attacks, and the cleared domain uses all queens remaining after removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 2, 6, 7, 8, 9, 10], ""R3"": [1, 2, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 8, 9], ""R7"": [1, 2, 3, 6, 7, 8, 9], ""R8"": [1, 2, 3, 4, 5, 6, 10]}
+NEW_DOMAINS: {""R2"": [1, 2, 6, 7, 8, 9, 10], ""R3"": [1, 2, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 8, 9], ""R7"": [1, 2, 3, 6, 7, 8, 9], ""R8"": [1, 2, 3, 4, 5, 6, 10]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 6, 7, 8, 9, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [1, 2, 6, 7, 8, 9, 10], ""R3"": [1, 2, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 8, 9], ""R7"": [1, 2, 3, 6, 7, 8, 9], ""R8"": [1, 2, 3, 4, 5, 6, 10]}","{""R2"": [1, 2, 6, 7, 8, 9, 10], ""R3"": [1, 2, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 8, 9], ""R7"": [1, 2, 3, 6, 7, 8, 9], ""R8"": [1, 2, 3, 4, 5, 6, 10]}","[1, 2, 3, 4, 6, 7, 8, 9, 10]",[],[],ok,4-6
+1,nq_10_3,1,10,large,grid,7,"{""1"": 10, ""3"": 4, ""4"": 1, ""6"": 9, ""8"": 8, ""9"": 5, ""10"": 3}",8,8,bottom,3,"[""R5"", ""R7""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R6"": [2, 10], ""R10"": [2]}
+NEW_DOMAINS: {""R6"": [2, 7, 10], ""R10"": [2]}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [6, 7], ""R5"": [7], ""R7"": [2]}, ""new"": {""R2"": [2, 6, 7, 8], ""R5"": [7], ""R7"": [2]}, ""cleared"": [2, 8]}",8.43,2865,399,"For each empty row, I excluded columns attacked by any placed queen, including diagonal attacks. I computed the domains before removal, then removed only the row-8 queen’s attacks to get the updated domains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4, 6, 8], ""R5"": [3, 5, 7, 9], ""R7"": [2, 4, 6, 10]}
+NEW_DOMAINS: {""R2"": [4, 6, 8], ""R5"": [3, 5, 7, 9], ""R7"": [2, 4, 6, 10]}
+CLEARED_DOMAIN: [1, 3, 5, 9, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [4, 6, 8], ""R5"": [3, 5, 7, 9], ""R7"": [2, 4, 6, 10]}","{""R2"": [4, 6, 8], ""R5"": [3, 5, 7, 9], ""R7"": [2, 4, 6, 10]}","[1, 3, 5, 9, 10]",[],[],ok,1-3
+1,nq_10_3,2,10,large,grid,5,"{""1"": 10, ""3"": 4, ""5"": 7, ""9"": 5, ""10"": 3}",5,7,middle,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R7"": [10], ""R8"": [1, 9]}
+NEW_DOMAINS: {""R7"": [5, 10], ""R8"": [1, 9]}
+CLEARED_DOMAIN: [4, 6, 8]","{""old"": {""R2"": [1, 2, 6, 8], ""R4"": [1, 2], ""R6"": [9], ""R7"": [1, 2], ""R8"": [2, 8]}, ""new"": {""R2"": [1, 2, 6, 7, 8], ""R4"": [1, 2, 6, 8], ""R6"": [6, 9], ""R7"": [1, 2, 9], ""R8"": [2, 7, 8]}, ""cleared"": [7]}",12.22,2869,575,"I checked the empty rows other than row 5: R2, R4, R6, R7, and R8. For each, I excluded columns attacked by any queen still on the board; the before-removal domains also exclude squares attacked by the queen at R5C7. Row 5’s domain after removal excludes attacks from all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 4, 6, 8], ""R4"": [1, 3, 5, 8, 10], ""R6"": [1, 3, 5, 8, 10], ""R7"": [1, 4, 8], ""R8"": [1, 4, 6, 8]}
+NEW_DOMAINS: {""R2"": [2, 4, 6, 8], ""R4"": [1, 3, 5, 8, 10], ""R6"": [1, 3, 5, 8, 10], ""R7"": [1, 4, 8], ""R8"": [1, 4, 6, 8]}
+CLEARED_DOMAIN: [1, 4, 6, 8, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [2, 4, 6, 8], ""R4"": [1, 3, 5, 8, 10], ""R6"": [1, 3, 5, 8, 10], ""R7"": [1, 4, 8], ""R8"": [1, 4, 6, 8]}","{""R2"": [2, 4, 6, 8], ""R4"": [1, 3, 5, 8, 10], ""R6"": [1, 3, 5, 8, 10], ""R7"": [1, 4, 8], ""R8"": [1, 4, 6, 8]}","[1, 4, 6, 8, 10]",[],[],ok,4-6
+1,nq_10_4,1,10,large,grid,5,"{""2"": 8, ""3"": 6, ""4"": 1, ""9"": 4, ""10"": 10}",4,1,top,5,"[""R1"", ""R6"", ""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [6, 9], ""R7"": []}
+NEW_DOMAINS: {""R2"": [6, 8, 9], ""R7"": []}
+CLEARED_DOMAIN: [6, 10]","{""old"": {""R1"": [2, 3, 5], ""R5"": [3, 7, 9], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}, ""new"": {""R1"": [2, 3, 5], ""R5"": [1, 2, 3, 7, 9], ""R6"": [2, 5], ""R7"": [1, 5, 9], ""R8"": [7, 9]}, ""cleared"": [1, 2, 3]}",28.41,2863,529,"For each empty row, I excluded columns occupied or diagonally attacked by the queens still on the board. For the old domains, I also excluded squares attacked by the row 4 queen; for the new domains, I did not. Row 4’s cleared domain excludes attacks from all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 5, 10], ""R5"": [3, 7, 9, 10], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 5, 10], ""R5"": [1, 2, 3, 7, 9, 10], ""R6"": [2, 5], ""R7"": [1, 5, 9], ""R8"": [7, 9]}
+CLEARED_DOMAIN: [1, 2, 3, 4]",62.14,15.0,15.0,15.0,0.0,17.14,10.0,False,True,"{""R1"": [2, 3, 5, 10], ""R5"": [3, 7, 9, 10], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}","{""R1"": [1, 2, 3, 5, 10], ""R5"": [1, 2, 3, 7, 9, 10], ""R6"": [2, 5], ""R7"": [1, 5, 9], ""R8"": [7, 9]}","[1, 2, 3, 4]",[],[],ok,4-6
+1,nq_10_4,2,10,large,grid,4,"{""2"": 8, ""4"": 1, ""8"": 7, ""9"": 4}",4,1,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [3, 4], ""R9"": []}
+NEW_DOMAINS: {""R2"": [3, 4, 8], ""R9"": []}
+CLEARED_DOMAIN: [2, 9, 10]","{""old"": {""R1"": [2, 3, 5, 6, 10], ""R3"": [3, 5, 6], ""R5"": [3, 6, 9], ""R6"": [2, 6, 10], ""R7"": [5, 9, 10], ""R10"": [2, 6, 10]}, ""new"": {""R1"": [1, 2, 3, 5, 6, 10], ""R3"": [1, 3, 5, 6], ""R5"": [1, 2, 3, 6, 9], ""R6"": [2, 3, 6, 10], ""R7"": [1, 5, 9, 10], ""R10"": [1, 2, 6, 10]}, ""cleared"": [1, 2, 5]}",12.63,2866,672,"For each empty row, I excluded columns attacked by any queen already on the board. Before removal, I also excluded squares attacked by the queen at R4C1; after removal, those squares are restored unless attacked by another queen. The empty rows other than row 4 are R1, R3, R5, R6, R7, and R10.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5, 6, 9, 10], ""R3"": [3, 5, 6, 9, 10], ""R5"": [3, 5, 6, 9, 10], ""R6"": [3, 5, 6, 9, 10], ""R7"": [3, 5, 6, 9, 10], ""R10"": [3, 5, 6, 9, 10]}
+NEW_DOMAINS: {""R1"": [3, 5, 6, 9, 10], ""R3"": [3, 5, 6, 9, 10], ""R5"": [3, 5, 6, 9, 10], ""R6"": [3, 5, 6, 9, 10], ""R7"": [3, 5, 6, 9, 10], ""R10"": [3, 5, 6, 9, 10]}
+CLEARED_DOMAIN: [2, 3, 4, 5, 6, 7, 8, 9, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [3, 5, 6, 9, 10], ""R3"": [3, 5, 6, 9, 10], ""R5"": [3, 5, 6, 9, 10], ""R6"": [3, 5, 6, 9, 10], ""R7"": [3, 5, 6, 9, 10], ""R10"": [3, 5, 6, 9, 10]}","{""R1"": [3, 5, 6, 9, 10], ""R3"": [3, 5, 6, 9, 10], ""R5"": [3, 5, 6, 9, 10], ""R6"": [3, 5, 6, 9, 10], ""R7"": [3, 5, 6, 9, 10], ""R10"": [3, 5, 6, 9, 10]}","[2, 3, 4, 5, 6, 7, 8, 9, 10]",[],[],ok,4-6
+1,nq_10_5,1,10,large,grid,6,"{""2"": 2, ""5"": 10, ""6"": 5, ""7"": 9, ""8"": 6, ""10"": 3}",7,9,middle,4,"[""R4"", ""R9""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [], ""R9"": []}
+NEW_DOMAINS: {""R4"": [4], ""R9"": []}
+CLEARED_DOMAIN: [9]","{""old"": {""R1"": [4, 7, 8], ""R3"": [4, 7], ""R4"": [1, 8], ""R9"": [1]}, ""new"": {""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R9"": [1]}, ""cleared"": [1, 9]}",9.67,2849,535,"I identified the empty rows other than row 7: rows 1, 3, 4, and 9. For each, I excluded columns and diagonals attacked by the queens still on the board; the old domains also exclude attacks from the removed queen at R7C9. Row 7’s domain excludes attacks from every queen that remains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 3, 5, 7, 9], ""R3"": [3, 5, 7, 9], ""R4"": [2, 4, 6, 8], ""R9"": [1, 4, 6, 8, 10]}
+NEW_DOMAINS: {""R1"": [1, 3, 5, 7, 9], ""R3"": [3, 5, 7, 9], ""R4"": [2, 4, 6, 8, 10], ""R9"": [1, 4, 6, 8, 10]}
+CLEARED_DOMAIN: [1, 4, 7, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 3, 5, 7, 9], ""R3"": [3, 5, 7, 9], ""R4"": [2, 4, 6, 8], ""R9"": [1, 4, 6, 8, 10]}","{""R1"": [1, 3, 5, 7, 9], ""R3"": [3, 5, 7, 9], ""R4"": [2, 4, 6, 8, 10], ""R9"": [1, 4, 6, 8, 10]}","[1, 4, 7, 10]",[],[],ok,4-6
+1,nq_10_5,2,10,large,grid,6,"{""2"": 2, ""5"": 10, ""6"": 5, ""8"": 6, ""9"": 1, ""10"": 3}",9,1,bottom,4,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [3], ""R2"": [1, 5]}
+NEW_DOMAINS: {""R1"": [3, 10], ""R2"": [1, 5]}
+CLEARED_DOMAIN: [10]","{""old"": {""R1"": [4, 7, 8], ""R3"": [4, 9], ""R4"": [8], ""R7"": [9]}, ""new"": {""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R7"": [1, 9]}, ""cleared"": [1]}",9.67,2863,507,"For each empty row other than row 9, I excluded columns attacked by any queen, including the queen in row 9. After removal, I recomputed those domains without that queen; row 9’s domain is based on the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R3"": [1, 3, 4, 5, 6, 7, 8, 9], ""R4"": [1, 2, 4, 5, 6, 7, 8], ""R7"": [1, 2, 4, 6, 7, 8, 9, 10]}
+NEW_DOMAINS: {""R1"": [], ""R3"": [1, 3, 4, 5, 6, 7, 8, 9], ""R4"": [1, 2, 4, 5, 6, 7, 8], ""R7"": [1, 2, 4, 6, 7, 8, 9, 10]}
+CLEARED_DOMAIN: [1, 4, 6, 7, 8, 9]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R3"": [1, 3, 4, 5, 6, 7, 8, 9], ""R4"": [1, 2, 4, 5, 6, 7, 8], ""R7"": [1, 2, 4, 6, 7, 8, 9, 10]}","{""R1"": [], ""R3"": [1, 3, 4, 5, 6, 7, 8, 9], ""R4"": [1, 2, 4, 5, 6, 7, 8], ""R7"": [1, 2, 4, 6, 7, 8, 9, 10]}","[1, 4, 6, 7, 8, 9]",[],[],ok,4-6
+1,nq_10_6,1,10,large,grid,8,"{""1"": 1, ""2"": 6, ""3"": 8, ""5"": 7, ""6"": 9, ""7"": 2, ""8"": 5, ""9"": 10}",9,10,bottom,2,"[""R10""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R5"": [], ""R10"": [3]}
+NEW_DOMAINS: {""R5"": [8], ""R10"": [3]}
+CLEARED_DOMAIN: [4, 6, 10]","{""old"": {""R4"": [3], ""R10"": [4]}, ""new"": {""R4"": [3, 10], ""R10"": [4]}, ""cleared"": [10]}",6.72,2861,304,"I considered each queen-free row except row 9, checking which columns were unattacked before and after removing the queen at R9C10. For row 9, I checked all columns against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R10"": []}
+NEW_DOMAINS: {""R4"": [10], ""R10"": []}
+CLEARED_DOMAIN: [1, 3]",35.0,15.0,0.0,0.0,0.0,20.0,10.0,False,True,"{""R4"": [], ""R10"": []}","{""R4"": [10], ""R10"": []}","[1, 3]",[],[],ok,1-3
+1,nq_10_6,2,10,large,grid,5,"{""1"": 1, ""3"": 8, ""6"": 9, ""7"": 2, ""8"": 5}",3,8,top,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R6"": [4, 8], ""R8"": [3, 7]}
+NEW_DOMAINS: {""R6"": [4, 5, 8], ""R8"": [3, 7]}
+CLEARED_DOMAIN: [3]","{""old"": {""R2"": [3, 4, 6, 10], ""R4"": [3, 6, 10], ""R5"": [3, 7], ""R9"": [3, 7, 10], ""R10"": [4, 6]}, ""new"": {""R2"": [3, 4, 6, 8, 10], ""R4"": [3, 6, 8, 10], ""R5"": [3, 6, 7], ""R9"": [3, 7, 8, 10], ""R10"": [4, 6, 8]}, ""cleared"": [4, 7, 8]}",9.67,2867,517,"I checked each empty row against the queens present before removal, excluding attacked columns and diagonals. After removal, I repeated the check without the queen at R3C8; row 3’s domain was calculated from the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3, 5, 7, 9], ""R4"": [2, 4, 6, 9], ""R5"": [3, 5, 7, 9], ""R9"": [3, 6, 8, 10], ""R10"": [3, 6, 8, 10]}
+NEW_DOMAINS: {""R2"": [3, 5, 7, 8, 9], ""R4"": [2, 4, 6, 8, 9], ""R5"": [3, 5, 7, 8, 9], ""R9"": [3, 6, 8, 10], ""R10"": [3, 6, 8, 10]}
+CLEARED_DOMAIN: [3, 6, 8, 10]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R2"": [3, 5, 7, 9], ""R4"": [2, 4, 6, 9], ""R5"": [3, 5, 7, 9], ""R9"": [3, 6, 8, 10], ""R10"": [3, 6, 8, 10]}","{""R2"": [3, 5, 7, 8, 9], ""R4"": [2, 4, 6, 8, 9], ""R5"": [3, 5, 7, 8, 9], ""R9"": [3, 6, 8, 10], ""R10"": [3, 6, 8, 10]}","[3, 6, 8, 10]",[],[],ok,4-6
+1,nq_10_7,1,10,large,grid,7,"{""1"": 4, ""3"": 10, ""5"": 5, ""6"": 8, ""7"": 2, ""9"": 7, ""10"": 1}",3,10,top,3,"[""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R8"": [5], ""R9"": []}
+NEW_DOMAINS: {""R8"": [4, 5], ""R9"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [6], ""R4"": [3], ""R8"": [9]}, ""new"": {""R2"": [6, 10], ""R4"": [3, 9], ""R8"": [9]}, ""cleared"": [9, 10]}",7.14,2854,439,"I checked the rows without queens (excluding row 3) against all queens still on the board to find their available columns. For the old domains, I also counted the queen at R3C10 as an attacker; for the new domains, I excluded it. Row 3’s cleared domain is computed using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R4"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R2"": [], ""R4"": [], ""R8"": [], ""R9"": []}
+CLEARED_DOMAIN: []",12.86,12.86,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R4"": [], ""R8"": [], ""R9"": []}","{""R2"": [], ""R4"": [], ""R8"": [], ""R9"": []}",[],[],"[""R9""]",ok,1-3
+1,nq_10_7,2,10,large,grid,4,"{""1"": 4, ""4"": 3, ""6"": 8, ""9"": 7}",4,3,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R5"": [10], ""R9"": [1]}
+NEW_DOMAINS: {""R5"": [5, 10], ""R9"": [1]}
+CLEARED_DOMAIN: [1, 3, 7]","{""old"": {""R2"": [2, 6, 9, 10], ""R3"": [9, 10], ""R5"": [1, 5, 6, 10], ""R7"": [1, 2], ""R8"": [1, 2, 5, 9], ""R10"": [1, 2, 5, 10]}, ""new"": {""R2"": [1, 2, 6, 9, 10], ""R3"": [3, 9, 10], ""R5"": [1, 2, 5, 6, 10], ""R7"": [1, 2, 3, 6], ""R8"": [1, 2, 3, 5, 9], ""R10"": [1, 2, 3, 5, 9, 10]}, ""cleared"": [3, 5, 9]}",15.15,2863,830,"I checked each empty row other than row 4 against the three queens that remain: rows 1, 6, and 9. Before removal, I also excluded squares attacked by the queen at R4C3; after removal, those squares are restored unless attacked by another queen. For row 4, I computed available columns using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 5, 6, 7, 8, 9, 10], ""R3"": [1, 2, 4, 5, 6, 7, 8, 9, 10], ""R5"": [1, 2, 4, 5, 6, 8, 9, 10], ""R7"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R8"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+NEW_DOMAINS: {""R2"": [1, 2, 5, 6, 7, 8, 9, 10], ""R3"": [1, 2, 4, 5, 6, 7, 8, 9, 10], ""R5"": [1, 2, 4, 5, 6, 8, 9, 10], ""R7"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R8"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+CLEARED_DOMAIN: [1, 2, 4, 5, 6, 7, 8, 9, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [1, 5, 6, 7, 8, 9, 10], ""R3"": [1, 2, 4, 5, 6, 7, 8, 9, 10], ""R5"": [1, 2, 4, 5, 6, 8, 9, 10], ""R7"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R8"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}","{""R2"": [1, 2, 5, 6, 7, 8, 9, 10], ""R3"": [1, 2, 4, 5, 6, 7, 8, 9, 10], ""R5"": [1, 2, 4, 5, 6, 8, 9, 10], ""R7"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R8"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}","[1, 2, 4, 5, 6, 7, 8, 9, 10]",[],[],ok,4-6
+1,nq_10_8,1,10,large,grid,5,"{""3"": 10, ""5"": 1, ""7"": 5, ""8"": 8, ""10"": 4}",7,5,middle,5,"[""R1"", ""R9""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R7"": [2, 6], ""R9"": [3]}
+NEW_DOMAINS: {""R7"": [2, 3, 6], ""R9"": [3]}
+CLEARED_DOMAIN: [10]","{""old"": {""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 6, 7], ""R4"": [3, 6, 7], ""R6"": [3, 9], ""R9"": [2, 6]}, ""new"": {""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 5, 6, 7], ""R4"": [3, 5, 6, 7], ""R6"": [3, 5, 9], ""R9"": [2, 6]}, ""cleared"": [2, 5]}",9.04,2862,478,"I checked each queenless row against the columns and diagonals of all queens present before the removal. For the new domains, I excluded the removed queen’s attacks; row 7’s domain is computed using only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 6, 8], ""R2"": [2, 4, 6, 8], ""R4"": [2, 6, 8], ""R6"": [2, 6, 8], ""R9"": [2, 6, 8]}
+NEW_DOMAINS: {""R1"": [2, 6, 8], ""R2"": [2, 4, 6, 8], ""R4"": [2, 6, 8], ""R6"": [2, 6, 8], ""R9"": [2, 6, 8]}
+CLEARED_DOMAIN: [1, 2, 6, 8, 9]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [2, 6, 8], ""R2"": [2, 4, 6, 8], ""R4"": [2, 6, 8], ""R6"": [2, 6, 8], ""R9"": [2, 6, 8]}","{""R1"": [2, 6, 8], ""R2"": [2, 4, 6, 8], ""R4"": [2, 6, 8], ""R6"": [2, 6, 8], ""R9"": [2, 6, 8]}","[1, 2, 6, 8, 9]",[],[],ok,4-6
+1,nq_10_8,2,10,large,grid,5,"{""1"": 7, ""3"": 10, ""5"": 1, ""7"": 5, ""8"": 8}",7,5,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R4"": [5], ""R7"": [1, 7]}
+NEW_DOMAINS: {""R4"": [3, 5], ""R7"": [1, 7]}
+CLEARED_DOMAIN: [3, 7]","{""old"": {""R2"": [3], ""R4"": [3, 6], ""R6"": [3, 9], ""R9"": [2, 6], ""R10"": [4, 9]}, ""new"": {""R2"": [3, 5], ""R4"": [3, 5, 6], ""R6"": [3, 4, 5, 9], ""R9"": [2, 3, 6], ""R10"": [2, 4, 5, 9]}, ""cleared"": [2, 4, 5]}",28.3,2864,499,"For each empty row, I marked columns occupied or diagonally attacked by the queens present before removal, then repeated without the row 7 queen. The rows other than row 7 that are empty are 2, 4, 6, 9, and 10. For row 7, I checked attacks from the four queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 3], ""R4"": [6], ""R6"": [3, 8], ""R9"": [2, 9], ""R10"": [4]}
+NEW_DOMAINS: {""R2"": [2, 3, 5], ""R4"": [5, 6, 8], ""R6"": [3, 4, 6, 8], ""R9"": [2, 3, 9], ""R10"": [2, 4, 8]}
+CLEARED_DOMAIN: [2, 4, 5, 9]",28.33,15.0,0.0,0.0,0.0,13.33,10.0,False,True,"{""R2"": [2, 3], ""R4"": [6], ""R6"": [3, 8], ""R9"": [2, 9], ""R10"": [4]}","{""R2"": [2, 3, 5], ""R4"": [5, 6, 8], ""R6"": [3, 4, 6, 8], ""R9"": [2, 3, 9], ""R10"": [2, 4, 8]}","[2, 4, 5, 9]",[],[],ok,4-6
+1,nq_11_1,1,11,large,grid,8,"{""1"": 3, ""3"": 2, ""4"": 10, ""6"": 4, ""7"": 11, ""8"": 9, ""9"": 6, ""11"": 5}",4,10,top,3,"[""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R4"": [], ""R7"": [7]}
+NEW_DOMAINS: {""R4"": [10], ""R7"": [7]}
+CLEARED_DOMAIN: [3, 5]","{""old"": {""R2"": [7], ""R5"": [1, 8], ""R10"": [1]}, ""new"": {""R2"": [7, 10], ""R5"": [1, 8], ""R10"": [1, 10]}, ""cleared"": [7, 10]}",7.53,2906,406,"I checked each queenless row against the columns and diagonals occupied by the queens still on the board. For rows other than row 4, I compared the resulting domains before and after removing the queen at R4C10. For row 4, I computed its domain using the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R5"": [], ""R10"": []}
+NEW_DOMAINS: {""R2"": [], ""R5"": [], ""R10"": []}
+CLEARED_DOMAIN: [1, 2, 6, 7]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R5"": [], ""R10"": []}","{""R2"": [], ""R5"": [], ""R10"": []}","[1, 2, 6, 7]",[],[],ok,1-3
+1,nq_11_1,2,11,large,grid,5,"{""1"": 3, ""3"": 2, ""7"": 11, ""10"": 1, ""11"": 5}",10,1,bottom,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R6"": [3, 7], ""R11"": []}
+NEW_DOMAINS: {""R6"": [3, 7, 8], ""R11"": []}
+CLEARED_DOMAIN: [1, 6, 7]","{""old"": {""R2"": [7, 8, 10], ""R4"": [4, 9, 10], ""R5"": [8, 10], ""R6"": [4, 6, 7, 9], ""R8"": [4, 6, 9], ""R9"": [4, 6, 10]}, ""new"": {""R2"": [7, 8, 9, 10], ""R4"": [4, 7, 9, 10], ""R5"": [1, 6, 8, 10], ""R6"": [1, 4, 6, 7, 9], ""R8"": [1, 4, 6, 9], ""R9"": [1, 4, 6, 10]}, ""cleared"": [1, 7, 10]}",8.95,2922,424,"For each empty row other than row 10, I checked which columns were unattacked by all queens still on the board, then repeated the check with the row 10 queen included. For row 10, I checked attacks from the remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R4"": [], ""R5"": [], ""R6"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R2"": [1], ""R4"": [1], ""R5"": [1], ""R6"": [1], ""R8"": [1], ""R9"": [1]}
+CLEARED_DOMAIN: [1, 6, 7]",27.31,15.0,0.0,0.0,0.0,12.31,10.0,False,True,"{""R2"": [], ""R4"": [], ""R5"": [], ""R6"": [], ""R8"": [], ""R9"": []}","{""R2"": [1], ""R4"": [1], ""R5"": [1], ""R6"": [1], ""R8"": [1], ""R9"": [1]}","[1, 6, 7]",[],[],ok,4-6
+1,nq_11_2,1,11,large,grid,7,"{""2"": 2, ""3"": 11, ""5"": 10, ""6"": 7, ""7"": 9, ""9"": 1, ""11"": 6}",5,10,middle,4,"[""R4"", ""R8"", ""R10""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [7], ""R9"": [3, 11]}
+NEW_DOMAINS: {""R1"": [5, 7], ""R9"": [3, 11]}
+CLEARED_DOMAIN: [1, 4, 5]","{""old"": {""R1"": [4, 5, 8], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}, ""new"": {""R1"": [4, 5, 8, 10], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}, ""cleared"": [3, 4, 10]}",7.55,2920,413,"I checked each empty row’s columns against the queens still on the board, excluding row 5’s queen when finding the new domains. For each other empty row, I compared the before and after lists; row 5’s list uses only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R4"": [], ""R8"": [], ""R10"": []}
+NEW_DOMAINS: {""R1"": [], ""R4"": [], ""R8"": [], ""R10"": []}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R4"": [], ""R8"": [], ""R10"": []}","{""R1"": [], ""R4"": [], ""R8"": [], ""R10"": []}","[1, 2, 3, 4, 5, 7, 8, 9, 10, 11]",[],[],ok,4-6
+1,nq_11_2,2,11,large,grid,5,"{""2"": 2, ""5"": 10, ""6"": 7, ""7"": 9, ""8"": 4}",5,10,middle,6,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R10"": [1, 7], ""R11"": []}
+NEW_DOMAINS: {""R10"": [1, 5, 7], ""R11"": []}
+CLEARED_DOMAIN: [5, 9]","{""old"": {""R1"": [5, 8], ""R3"": [6, 11], ""R4"": [1, 3], ""R9"": [1, 8], ""R10"": [1, 8], ""R11"": [3, 6, 8]}, ""new"": {""R1"": [5, 6, 8, 10], ""R3"": [6, 8, 11], ""R4"": [1, 3, 10, 11], ""R9"": [1, 6, 8], ""R10"": [1, 5, 8], ""R11"": [3, 6, 8, 10]}, ""cleared"": [3, 10]}",12.27,2917,727,"I checked each queen-free row other than row 5 against the four remaining queens, excluding squares sharing a column or diagonal. For the old domains, I also included attacks from the queen at R5C10; for the new domains, I omitted it. Row 5’s cleared domain is determined by the three queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 3, 5, 7, 9, 11], ""R3"": [1, 3, 5, 7, 9, 11], ""R4"": [1, 3, 5, 7, 9, 11], ""R9"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}
+NEW_DOMAINS: {""R1"": [1, 3, 5, 7, 9, 11], ""R3"": [1, 3, 5, 7, 9, 11], ""R4"": [1, 3, 5, 7, 9, 11], ""R9"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 3, 5, 7, 9, 11], ""R3"": [1, 3, 5, 7, 9, 11], ""R4"": [1, 3, 5, 7, 9, 11], ""R9"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}","{""R1"": [1, 3, 5, 7, 9, 11], ""R3"": [1, 3, 5, 7, 9, 11], ""R4"": [1, 3, 5, 7, 9, 11], ""R9"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}","[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",[],[],ok,4-6
+1,nq_11_3,1,11,large,grid,7,"{""1"": 6, ""2"": 8, ""3"": 5, ""6"": 3, ""7"": 11, ""10"": 2, ""11"": 10}",10,2,bottom,4,"[""R5""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [8, 10], ""R5"": []}
+NEW_DOMAINS: {""R1"": [2, 8, 10], ""R5"": []}
+CLEARED_DOMAIN: [5, 9]","{""old"": {""R4"": [7], ""R5"": [1], ""R8"": [9], ""R9"": [4, 7]}, ""new"": {""R4"": [2, 7], ""R5"": [1], ""R8"": [4, 9], ""R9"": [2, 4, 7]}, ""cleared"": [1, 2, 4]}",9.26,2919,562,"For each empty row, I excluded columns attacked by any queen in another row, either vertically or diagonally. Before removal, row 10 also attacks along column 2 and its diagonals; after removal, I recalculated the affected domains without those attacks. The empty rows other than row 10 are rows 4, 5, 8, and 9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1, 6, 9, 11], ""R5"": [1, 8, 9], ""R8"": [1, 4, 5, 9], ""R9"": [4, 5, 7, 9]}
+NEW_DOMAINS: {""R4"": [1, 2, 6, 9, 11], ""R5"": [1, 5, 8, 9], ""R8"": [1, 4, 5, 9], ""R9"": [4, 5, 7, 9]}
+CLEARED_DOMAIN: [1, 2, 4, 5, 6, 8, 9, 10, 11]",23.0,15.0,0.0,0.0,0.0,8.0,10.0,False,True,"{""R4"": [1, 6, 9, 11], ""R5"": [1, 8, 9], ""R8"": [1, 4, 5, 9], ""R9"": [4, 5, 7, 9]}","{""R4"": [1, 2, 6, 9, 11], ""R5"": [1, 5, 8, 9], ""R8"": [1, 4, 5, 9], ""R9"": [4, 5, 7, 9]}","[1, 2, 4, 5, 6, 8, 9, 10, 11]",[],[],ok,4-6
+1,nq_11_3,2,11,large,grid,6,"{""1"": 6, ""6"": 3, ""7"": 11, ""9"": 4, ""10"": 2, ""11"": 10}",10,2,bottom,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R10"": [7], ""R11"": []}
+NEW_DOMAINS: {""R10"": [7, 8], ""R11"": []}
+CLEARED_DOMAIN: [3, 5]","{""old"": {""R2"": [8, 9], ""R3"": [1, 5], ""R4"": [7], ""R5"": [1, 5], ""R8"": [8, 9]}, ""new"": {""R2"": [2, 8, 9], ""R3"": [1, 5, 9], ""R4"": [2, 7], ""R5"": [1, 5, 7], ""R8"": [2, 8, 9]}, ""cleared"": [1, 2]}",8.09,2915,531,"For each empty row other than row 10, I excluded columns attacked by any queen still on the board, including the queen at R10C2 for the before-removal domains. For the after-removal domains, I excluded attacks from the remaining queens only. For row 10, I checked attacks from all queens still placed after the removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R10"": [5, 8]}
+NEW_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R10"": [2, 5, 8]}
+CLEARED_DOMAIN: [5, 6, 7, 8, 9, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R10"": [5, 8]}","{""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R10"": [2, 5, 8]}","[5, 6, 7, 8, 9, 10]",[],[],ok,4-6
+1,nq_11_4,1,11,large,grid,7,"{""2"": 11, ""4"": 10, ""5"": 5, ""7"": 9, ""8"": 7, ""9"": 3, ""11"": 6}",2,11,top,4,"[""R1"", ""R3"", ""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [6], ""R6"": [6, 8]}
+NEW_DOMAINS: {""R3"": [3, 6], ""R6"": [6, 8]}
+CLEARED_DOMAIN: [6, 9, 10]","{""old"": {""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8]}, ""new"": {""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8, 11]}, ""cleared"": [11]}",8.93,2919,376,"For each queenless row other than row 2, I checked every column against the queens’ columns and diagonals. I then repeated the check without the removed queen at R2C11. For row 2, I checked against all the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R3"": [], ""R6"": [], ""R10"": []}
+NEW_DOMAINS: {""R1"": [], ""R3"": [11], ""R6"": [], ""R10"": []}
+CLEARED_DOMAIN: [9, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R3"": [], ""R6"": [], ""R10"": []}","{""R1"": [], ""R3"": [11], ""R6"": [], ""R10"": []}","[9, 11]",[],[],ok,4-6
+1,nq_11_4,2,11,large,grid,7,"{""2"": 11, ""3"": 4, ""7"": 9, ""8"": 7, ""9"": 3, ""10"": 1, ""11"": 6}",3,4,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R6"": [], ""R9"": [3, 7]}
+NEW_DOMAINS: {""R6"": [5], ""R9"": [3, 7]}
+CLEARED_DOMAIN: [8, 9]","{""old"": {""R1"": [5, 8], ""R4"": [2, 10], ""R5"": [5], ""R6"": [2]}, ""new"": {""R1"": [2, 4, 5, 8], ""R4"": [2, 4, 5, 10], ""R5"": [2, 5], ""R6"": [2, 4]}, ""cleared"": [4]}",11.21,2910,603,"I checked each queenless row against all queens still on the board, excluding the removed queen for the new domains. The queenless rows other than row 3 are rows 1, 4, 5, and 6. For row 3, I used the remaining queens to determine its available columns.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R4"": [1, 2, 6, 7, 8, 9, 10], ""R5"": [1, 2, 3, 5, 8, 10, 11], ""R6"": [1, 2, 3, 5, 8, 10, 11]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R4"": [1, 2, 6, 7, 8, 9, 10], ""R5"": [1, 2, 3, 5, 8, 10, 11], ""R6"": [1, 2, 3, 5, 8, 10, 11]}
+CLEARED_DOMAIN: [1, 2, 5, 6, 7, 8, 9, 10, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R4"": [1, 2, 6, 7, 8, 9, 10], ""R5"": [1, 2, 3, 5, 8, 10, 11], ""R6"": [1, 2, 3, 5, 8, 10, 11]}","{""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R4"": [1, 2, 6, 7, 8, 9, 10], ""R5"": [1, 2, 3, 5, 8, 10, 11], ""R6"": [1, 2, 3, 5, 8, 10, 11]}","[1, 2, 5, 6, 7, 8, 9, 10, 11]",[],[],ok,4-6
+1,nq_11_5,1,11,large,grid,6,"{""1"": 6, ""3"": 1, ""5"": 8, ""6"": 3, ""7"": 11, ""9"": 10}",6,3,middle,5,"[""R2"", ""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R9"": [3, 11], ""R11"": [1, 10]}
+NEW_DOMAINS: {""R9"": [3, 10, 11], ""R11"": [1, 10]}
+CLEARED_DOMAIN: [1, 7, 8]","{""old"": {""R2"": [4, 9], ""R4"": [4], ""R8"": [2, 4, 7], ""R10"": [2, 4, 5], ""R11"": [4, 5]}, ""new"": {""R2"": [4, 9], ""R4"": [4], ""R8"": [2, 3, 4, 7], ""R10"": [2, 4, 5, 7], ""R11"": [3, 4, 5]}, ""cleared"": [2, 3, 5]}",13.05,2930,714,"For each queenless row, I excluded columns attacked by any queen still on the board; for the old domains I also included the queen in R6. The affected queenless rows other than R6 are R2, R4, R8, R10, and R11. After removal, R6’s domain is calculated against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11], ""R4"": [2, 4, 5, 6, 8, 9, 10], ""R8"": [1, 3, 4, 5, 6, 7, 9], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R11"": [1, 2, 3, 4, 5, 6, 7, 9, 10]}
+NEW_DOMAINS: {""R2"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R4"": [2, 4, 5, 6, 8, 9, 10], ""R8"": [1, 3, 4, 5, 6, 7, 9], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R11"": [1, 2, 3, 4, 5, 6, 7, 9, 10]}
+CLEARED_DOMAIN: [1, 4, 5, 6, 7, 8, 9, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11], ""R4"": [2, 4, 5, 6, 8, 9, 10], ""R8"": [1, 3, 4, 5, 6, 7, 9], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R11"": [1, 2, 3, 4, 5, 6, 7, 9, 10]}","{""R2"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R4"": [2, 4, 5, 6, 8, 9, 10], ""R8"": [1, 3, 4, 5, 6, 7, 9], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R11"": [1, 2, 3, 4, 5, 6, 7, 9, 10]}","[1, 4, 5, 6, 7, 8, 9, 10]",[],[],ok,4-6
+1,nq_11_5,2,11,large,grid,6,"{""1"": 6, ""3"": 1, ""4"": 4, ""5"": 8, ""6"": 3, ""7"": 11}",6,3,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R9"": [1, 6], ""R10"": [1]}
+NEW_DOMAINS: {""R9"": [1, 2, 6], ""R10"": [1]}
+CLEARED_DOMAIN: [9]","{""old"": {""R2"": [9, 10], ""R8"": [2, 7, 9], ""R9"": [2, 5, 10], ""R10"": [2, 5, 9], ""R11"": [5, 10]}, ""new"": {""R2"": [3, 9, 10], ""R8"": [2, 3, 7, 9], ""R9"": [2, 3, 5, 10], ""R10"": [2, 5, 7, 9], ""R11"": [3, 5, 10]}, ""cleared"": [3, 5]}",7.0,2913,403,"For each empty row, I excluded columns occupied or diagonally attacked by any placed queen. Before removal, I included the row 6 queen among the attackers; afterward, I omitted it. Row 6’s cleared domain is computed using the remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R8"": [], ""R9"": [], ""R10"": []}
+NEW_DOMAINS: {""R2"": [], ""R8"": [], ""R9"": [], ""R10"": []}
+CLEARED_DOMAIN: [1, 5, 8, 10]",13.33,13.33,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R8"": [], ""R9"": [], ""R10"": []}","{""R2"": [], ""R8"": [], ""R9"": [], ""R10"": []}","[1, 5, 8, 10]","[""R11""]",[],ok,4-6
+1,nq_11_6,1,11,large,grid,7,"{""2"": 7, ""3"": 11, ""5"": 8, ""7"": 3, ""9"": 6, ""10"": 2, ""11"": 5}",10,2,bottom,4,"[""R6"", ""R8""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R10"": []}
+NEW_DOMAINS: {""R1"": [4], ""R10"": []}
+CLEARED_DOMAIN: [4, 6]","{""old"": {""R1"": [1, 10], ""R4"": [4], ""R6"": [1], ""R8"": [9, 10]}, ""new"": {""R1"": [1, 2, 10], ""R4"": [2, 4], ""R6"": [1], ""R8"": [9, 10]}, ""cleared"": [1, 2, 9, 10]}",7.73,2909,481,"I checked each empty row’s columns against the queens still on the board, excluding row 10’s queen for the after-removal domains. A square is excluded if it shares a column or diagonal with any placed queen. The empty rows other than row 10 are rows 1, 4, 6, and 8. For row 10’s cleared domain, I checked attacks from all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R4"": [], ""R6"": [], ""R8"": []}
+NEW_DOMAINS: {""R1"": [], ""R4"": [], ""R6"": [], ""R8"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R4"": [], ""R6"": [], ""R8"": []}","{""R1"": [], ""R4"": [], ""R6"": [], ""R8"": []}",[],[],[],ok,4-6
+1,nq_11_6,2,11,large,grid,8,"{""4"": 4, ""5"": 8, ""6"": 1, ""7"": 3, ""8"": 9, ""9"": 6, ""10"": 2, ""11"": 5}",10,2,bottom,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R9"": [3, 6]}
+NEW_DOMAINS: {""R1"": [3], ""R9"": [3, 6]}
+CLEARED_DOMAIN: [5, 6, 10]","{""old"": {""R1"": [10], ""R2"": [7], ""R3"": [11]}, ""new"": {""R1"": [10, 11], ""R2"": [7, 10], ""R3"": [2, 11]}, ""cleared"": [2]}",7.99,2919,408,"For each empty row, I checked columns against all queens still on the board, excluding row 10’s queen for the “after” domains. The affected rows are 1, 2, 3, 5, 8, and 9. For row 10, I checked against every queen that remains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R2"": [], ""R3"": [], ""R5"": [], ""R8"": [], ""R9"": []}
+NEW_DOMAINS: {""R1"": [], ""R2"": [], ""R3"": [], ""R5"": [], ""R8"": [], ""R9"": []}
+CLEARED_DOMAIN: []",10.0,10.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R2"": [], ""R3"": [], ""R5"": [], ""R8"": [], ""R9"": []}","{""R1"": [], ""R2"": [], ""R3"": [], ""R5"": [], ""R8"": [], ""R9"": []}",[],[],"[""R5"", ""R8"", ""R9""]",ok,1-3
+1,nq_11_7,1,11,large,grid,4,"{""2"": 3, ""4"": 10, ""5"": 2, ""9"": 11}",2,3,top,7,"[""R11""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [1, 6], ""R10"": [2]}
+NEW_DOMAINS: {""R3"": [1, 6, 7], ""R10"": [2]}
+CLEARED_DOMAIN: [11]","{""old"": {""R1"": [1, 5, 8, 9], ""R3"": [1, 6, 7, 8], ""R6"": [4, 5, 6, 9], ""R7"": [1, 5, 6], ""R8"": [1, 4, 7, 8], ""R10"": [1, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}, ""new"": {""R1"": [1, 4, 5, 8, 9], ""R3"": [1, 3, 6, 7, 8], ""R6"": [4, 5, 6, 7, 9], ""R7"": [1, 3, 5, 6, 8], ""R8"": [1, 3, 4, 7, 8, 9], ""R10"": [1, 3, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}, ""cleared"": [1, 3, 6, 7, 9]}",33.1,2914,638,"I checked each empty row other than row 2 against the columns and diagonals attacked by the queens still on the board, then compared those lists before and after removing the row 2 queen. For row 2’s cleared domain, I used only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5, 8, 9], ""R3"": [1, 6, 7, 8], ""R6"": [4, 5, 6, 9], ""R7"": [1, 5, 6], ""R8"": [1, 4, 7, 8], ""R10"": [1, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}
+NEW_DOMAINS: {""R1"": [1, 4, 5, 8, 9], ""R3"": [1, 3, 6, 7, 8], ""R6"": [4, 5, 6, 7, 9], ""R7"": [1, 3, 5, 6, 8], ""R8"": [1, 3, 4, 7, 8, 9], ""R10"": [1, 3, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}
+CLEARED_DOMAIN: [1, 3, 6, 7, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 5, 8, 9], ""R3"": [1, 6, 7, 8], ""R6"": [4, 5, 6, 9], ""R7"": [1, 5, 6], ""R8"": [1, 4, 7, 8], ""R10"": [1, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}","{""R1"": [1, 4, 5, 8, 9], ""R3"": [1, 3, 6, 7, 8], ""R6"": [4, 5, 6, 7, 9], ""R7"": [1, 3, 5, 6, 8], ""R8"": [1, 3, 4, 7, 8, 9], ""R10"": [1, 3, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}","[1, 3, 6, 7, 9]",[],[],ok,7-10
+1,nq_11_7,2,11,large,grid,6,"{""2"": 3, ""3"": 6, ""4"": 10, ""5"": 2, ""6"": 4, ""9"": 11}",3,6,top,5,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R7"": [6]}
+NEW_DOMAINS: {""R1"": [6], ""R7"": [6]}
+CLEARED_DOMAIN: [2, 4]","{""old"": {""R1"": [1, 5], ""R7"": [1], ""R8"": [7, 8], ""R10"": [1, 5, 9], ""R11"": [1, 5, 7]}, ""new"": {""R1"": [1, 5, 8], ""R7"": [1, 6], ""R8"": [1, 7, 8], ""R10"": [1, 5, 6, 9], ""R11"": [1, 5, 6, 7]}, ""cleared"": [6, 8]}",8.17,2904,437,"I identified the queen-free rows other than row 3: rows 1, 7, 8, 10, and 11. For each, I excluded columns attacked by any queen before removal, then repeated the check without the queen at R3C6. For row 3, I checked attacks from all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R7"": [], ""R8"": [], ""R10"": [], ""R11"": []}
+NEW_DOMAINS: {""R1"": [], ""R7"": [], ""R8"": [], ""R10"": [], ""R11"": []}
+CLEARED_DOMAIN: [1, 2, 4, 6, 8, 10, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R7"": [], ""R8"": [], ""R10"": [], ""R11"": []}","{""R1"": [], ""R7"": [], ""R8"": [], ""R10"": [], ""R11"": []}","[1, 2, 4, 6, 8, 10, 11]",[],[],ok,4-6
+1,nq_11_8,1,11,large,grid,8,"{""1"": 6, ""2"": 1, ""5"": 8, ""6"": 4, ""7"": 2, ""9"": 3, ""10"": 10, ""11"": 7}",7,2,middle,3,"[""R3"", ""R8""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [], ""R10"": [4, 7]}
+NEW_DOMAINS: {""R4"": [1], ""R10"": [4, 7]}
+CLEARED_DOMAIN: [5]","{""old"": {""R3"": [5, 11], ""R4"": [11], ""R8"": [9]}, ""new"": {""R3"": [5, 11], ""R4"": [5, 11], ""R8"": [9]}, ""cleared"": [2, 9]}",7.82,2909,392,"I checked each empty row’s columns against all queens remaining on the board, using column and diagonal attacks. For the old domains, I also included the queen at R7C2; for the new domains, I excluded it. The empty rows other than R7 are R3, R4, and R8.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R4"": [1], ""R8"": []}
+NEW_DOMAINS: {""R3"": [], ""R4"": [1], ""R8"": [2]}
+CLEARED_DOMAIN: [2, 4, 5, 7, 10]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [], ""R4"": [1], ""R8"": []}","{""R3"": [], ""R4"": [1], ""R8"": [2]}","[2, 4, 5, 7, 10]",[],[],ok,1-3
+1,nq_11_8,2,11,large,grid,8,"{""1"": 6, ""2"": 1, ""3"": 5, ""4"": 11, ""5"": 8, ""6"": 4, ""7"": 2, ""11"": 7}",7,2,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R5"": [], ""R7"": [7, 8]}
+NEW_DOMAINS: {""R5"": [1], ""R7"": [7, 8]}
+CLEARED_DOMAIN: [1]","{""old"": {""R8"": [9], ""R9"": [3, 10], ""R10"": [10]}, ""new"": {""R8"": [3, 9], ""R9"": [2, 3, 10], ""R10"": [2, 10]}, ""cleared"": [2]}",8.05,2907,457,"For each empty row, I excluded columns attacked by any queen in another row, using column and diagonal checks. I computed the domains with the row 7 queen present, then removed its attacks to get the new domains; row 7’s domain was computed after removal. The other empty rows are 8, 9, 10, and 11.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R8"": [], ""R9"": [], ""R10"": [], ""R11"": []}
+NEW_DOMAINS: {""R8"": [10], ""R9"": [11], ""R10"": [10], ""R11"": []}
+CLEARED_DOMAIN: [2, 5, 8]",12.86,12.86,0.0,0.0,0.0,0.0,10.0,False,True,"{""R8"": [], ""R9"": [], ""R10"": [], ""R11"": []}","{""R8"": [10], ""R9"": [11], ""R10"": [10], ""R11"": []}","[2, 5, 8]",[],"[""R11""]",ok,1-3
+1,nq_12_1,1,12,large,grid,7,"{""2"": 11, ""3"": 4, ""7"": 12, ""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",2,11,top,5,"[""R5"", ""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [1, 2], ""R6"": []}
+NEW_DOMAINS: {""R2"": [1, 2, 11], ""R6"": []}
+CLEARED_DOMAIN: [4, 8, 11]","{""old"": {""R1"": [1, 5, 7, 9], ""R4"": [1, 7], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2]}, ""new"": {""R1"": [1, 5, 7, 9, 11], ""R4"": [1, 7, 11], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2, 5]}, ""cleared"": [2, 9, 11]}",7.32,2972,400,"I checked each empty row other than row 2 against all queens on the board, then repeated the check without the removed queen at R2C11. For row 2, I checked all columns against the remaining queens.  
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R4"": [], ""R5"": [], ""R6"": [], ""R8"": [], ""R10"": [], ""R"": []}
+NEW_DOMAINS: {""R1"": [], ""R4"": [], ""R5"": [], ""R6"": [], ""R8"": [], ""R10"": [], ""R"": []}
+CLEARED_DOMAIN: []",13.64,13.64,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R4"": [], ""R5"": [], ""R6"": [], ""R8"": [], ""R10"": []}","{""R1"": [], ""R4"": [], ""R5"": [], ""R6"": [], ""R8"": [], ""R10"": []}",[],[],"[""R10""]",ok,4-6
+1,nq_12_1,2,12,large,grid,6,"{""1"": 5, ""6"": 9, ""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",1,5,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R8"": [], ""R10"": [3]}
+NEW_DOMAINS: {""R8"": [8], ""R10"": [3]}
+CLEARED_DOMAIN: [4, 8, 12]","{""old"": {""R2"": [2, 7, 11], ""R3"": [4], ""R4"": [1, 4], ""R5"": [2, 7], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2]}, ""new"": {""R2"": [2, 4, 7, 11], ""R3"": [4, 5, 7], ""R4"": [1, 4, 5], ""R5"": [2, 5, 7], ""R7"": [1, 2, 4, 11, 12], ""R8"": [1, 2, 5, 12]}, ""cleared"": [1, 2, 5, 7, 11, 12]}",7.22,2964,389,"I checked each queenless row other than row 1 against all queens still on the board for column and diagonal attacks. For row 1, I used the same check after removing its queen. The affected rows are 2–5, 7–8.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": []}
+NEW_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": []}","{""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": []}",[],[],[],ok,4-6
+1,nq_12_2,1,12,large,grid,8,"{""1"": 4, ""2"": 9, ""3"": 3, ""4"": 5, ""6"": 2, ""9"": 8, ""11"": 1, ""12"": 7}",6,2,middle,4,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [2, 5], ""R6"": [3]}
+NEW_DOMAINS: {""R1"": [2, 5, 11], ""R6"": [3]}
+CLEARED_DOMAIN: [5, 6, 9]","{""old"": {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}, ""new"": {""R5"": [2, 10, 11], ""R7"": [11], ""R8"": [2, 6, 10, 12], ""R10"": [6, 12]}, ""cleared"": [2, 10, 12]}",24.72,2972,441,"I checked each empty row against the columns and diagonals attacked by every queen still on the board. For the old domains, I also included the queen at R6C2; for the new domains, I omitted it. I then listed the unattacked columns in ascending order.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}
+NEW_DOMAINS: {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}
+CLEARED_DOMAIN: [2, 10, 12]",61.25,15.0,25.0,6.25,15.0,0.0,10.0,False,True,"{""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}","{""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}","[2, 10, 12]",[],[],ok,4-6
+1,nq_12_2,2,12,large,grid,7,"{""1"": 4, ""2"": 9, ""3"": 3, ""4"": 5, ""6"": 2, ""9"": 8, ""12"": 7}",6,2,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R8"": [4, 10], ""R11"": []}
+NEW_DOMAINS: {""R8"": [4, 9, 10], ""R11"": []}
+CLEARED_DOMAIN: [8]","{""old"": {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12], ""R11"": [1]}, ""new"": {""R5"": [2, 10, 11], ""R7"": [1, 11], ""R8"": [2, 6, 10, 12], ""R10"": [2, 6, 12], ""R11"": [1, 2]}, ""cleared"": [2, 10, 12]}",10.97,2967,611,"For each empty row, I listed columns not attacked by any queen, checking shared columns and both diagonal directions. I calculated the old domains with the row 6 queen included, then recalculated after removing it. Row 6’s cleared domain uses only the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R5"": [1, 3, 8, 10, 12], ""R7"": [3, 5, 7, 9, 11], ""R8"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}
+NEW_DOMAINS: {""R5"": [1, 3, 8, 10, 12], ""R7"": [3, 5, 7, 9, 11], ""R8"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}
+CLEARED_DOMAIN: [1, 5, 7, 9, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R5"": [1, 3, 8, 10, 12], ""R7"": [3, 5, 7, 9, 11], ""R8"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}","{""R5"": [1, 3, 8, 10, 12], ""R7"": [3, 5, 7, 9, 11], ""R8"": [1, 3, 5, 7, 9, 11], ""R10"": [1, 3, 5, 7, 9, 11], ""R11"": [1, 3, 5, 7, 9, 11]}","[1, 5, 7, 9, 11]",[],[],ok,4-6
+1,nq_12_3,1,12,large,grid,5,"{""1"": 8, ""6"": 1, ""10"": 6, ""11"": 4, ""12"": 9}",10,6,bottom,7,"[""R3""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R9"": [], ""R10"": [8, 11]}
+NEW_DOMAINS: {""R9"": [5], ""R10"": [8, 11]}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7], ""R7"": [5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 10, 11]}, ""new"": {""R2"": [2, 3, 6, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 6, 7, 10, 12], ""R5"": [3, 5, 6, 7, 11], ""R7"": [3, 5, 6, 7, 10, 11, 12], ""R8"": [2, 6, 10, 11, 12], ""R9"": [3, 5, 7, 10, 11]}, ""cleared"": [2, 6, 10, 12]}",7.84,2970,483,"I checked each unoccupied row other than row 10 against the five queens that remain placed. For the old domains, I also included the removed queen’s attacks; for the new domains, I excluded them. Row 10’s domain was calculated using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": [], ""R9"": [], ""R12"": []}
+NEW_DOMAINS: {""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": [], ""R9"": [], ""R12"": []}
+CLEARED_DOMAIN: []",14.0,14.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": [], ""R9"": [], ""R12"": []}","{""R2"": [], ""R3"": [], ""R4"": [], ""R5"": [], ""R7"": [], ""R8"": [], ""R9"": [], ""R12"": []}",[],[],"[""R12""]",ok,7-10
+1,nq_12_3,2,12,large,grid,9,"{""1"": 8, ""2"": 11, ""4"": 7, ""6"": 1, ""8"": 10, ""9"": 3, ""10"": 6, ""11"": 4, ""12"": 9}",9,3,bottom,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R4"": [], ""R12"": [3, 7]}
+NEW_DOMAINS: {""R4"": [9], ""R12"": [3, 7]}
+CLEARED_DOMAIN: [9, 11]","{""old"": {""R3"": [2], ""R5"": [5], ""R7"": [12]}, ""new"": {""R3"": [2, 3], ""R5"": [3, 5], ""R7"": [5, 12]}, ""cleared"": [3]}",8.54,2967,456,"I checked each queen-free row against the columns and diagonals occupied by the queens still on the board. The other queen-free rows are R3, R5, and R7. For their old domains, I included attacks from the row 9 queen; for their new domains, I excluded it. I computed row 9’s cleared domain using all the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R5"": [], ""R7"": []}
+NEW_DOMAINS: {""R3"": [], ""R5"": [], ""R7"": []}
+CLEARED_DOMAIN: [3, 5, 7, 9, 11]",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [], ""R5"": [], ""R7"": []}","{""R3"": [], ""R5"": [], ""R7"": []}","[3, 5, 7, 9, 11]",[],[],ok,1-3
+1,nq_12_4,1,12,large,grid,7,"{""1"": 7, ""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2, ""9"": 10, ""10"": 8}",1,7,top,5,"[""R6"", ""R8"", ""R11"", ""R12""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [4, 10], ""R8"": [2, 6]}
+NEW_DOMAINS: {""R3"": [2, 4, 10], ""R8"": [2, 6]}
+CLEARED_DOMAIN: [2, 9, 11]","{""old"": {""R6"": [5], ""R7"": [6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}, ""new"": {""R6"": [5], ""R7"": [1, 6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}, ""cleared"": [4, 7, 9]}",8.04,2980,348,"I checked each queenless row against all queens still on the board, excluding the removed queen for the new domains. For row 1, I checked against every queen that remains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [], ""R7"": [], ""R8"": [], ""R11"": []}
+NEW_DOMAINS: {""R6"": [7], ""R7"": [7], ""R8"": [], ""R11"": [7]}
+CLEARED_DOMAIN: [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]",13.33,13.33,0.0,0.0,0.0,0.0,10.0,False,True,"{""R6"": [], ""R7"": [], ""R8"": [], ""R11"": []}","{""R6"": [7], ""R7"": [7], ""R8"": [], ""R11"": [7]}","[1, 2, 4, 5, 6, 7, 8, 9, 10, 11]","[""R12""]",[],ok,4-6
+1,nq_12_4,2,12,large,grid,5,"{""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2, ""7"": 9}",7,9,middle,7,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [], ""R10"": [3, 11]}
+NEW_DOMAINS: {""R2"": [11], ""R10"": [3, 11]}
+CLEARED_DOMAIN: [9, 11, 12]","{""old"": {""R1"": [4, 7, 10], ""R6"": [4, 5, 7], ""R8"": [1, 4], ""R9"": [1, 4, 8, 10], ""R10"": [1, 8], ""R11"": [1, 6, 7, 10], ""R12"": [1, 5, 6, 7, 8, 10]}, ""new"": {""R1"": [4, 7, 9, 10], ""R6"": [4, 5, 7, 10], ""R8"": [1, 4, 9, 10], ""R9"": [1, 4, 7, 8, 10], ""R10"": [1, 6, 8, 9], ""R11"": [1, 5, 6, 7, 9, 10], ""R12"": [1, 4, 5, 6, 7, 8, 10]}, ""cleared"": [1, 5, 6, 9, 10]}",8.09,2974,471,"I used the queens still on the board to check each empty row’s columns for column or diagonal attacks. For the old domains, I also included attacks from the queen at R7C9; for the new domains, I excluded it. The empty rows other than row 7 are R1, R6, and R8–R12.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R6"": [], ""R8"": [], ""R9"": [], ""R10"": [], ""R11"": [], ""R12"": []}
+NEW_DOMAINS: {""R1"": [], ""R6"": [], ""R8"": [], ""R9"": [], ""R10"": [], ""R11"": [], ""R12"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R6"": [], ""R8"": [], ""R9"": [], ""R10"": [], ""R11"": [], ""R12"": []}","{""R1"": [], ""R6"": [], ""R8"": [], ""R9"": [], ""R10"": [], ""R11"": [], ""R12"": []}",[],[],[],ok,7-10
+1,nq_12_5,1,12,large,grid,8,"{""1"": 6, ""3"": 10, ""4"": 4, ""5"": 11, ""7"": 5, ""8"": 12, ""9"": 8, ""10"": 1}",8,12,middle,4,"[""R6"", ""R12""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R9"": [6], ""R10"": [9]}
+NEW_DOMAINS: {""R9"": [6, 9], ""R10"": [9]}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [3], ""R6"": [3, 9], ""R11"": [3, 7], ""R12"": [2, 7, 9]}, ""new"": {""R2"": [3, 12], ""R6"": [3, 9], ""R11"": [3, 7, 12], ""R12"": [2, 7, 9]}, ""cleared"": [2, 12]}",6.91,2962,408,"I treated rows 2, 6, 8, 11, and 12 as the rows without queens. For each, I excluded columns attacked by the queens still on the board; before removal, I also excluded squares attacked by the queen at R8C12. The row-8 domain is calculated with that queen removed.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [], ""R6"": [], ""R11"": [], ""R12"": []}
+NEW_DOMAINS: {""R2"": [], ""R6"": [], ""R11"": [], ""R12"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R2"": [], ""R6"": [], ""R11"": [], ""R12"": []}","{""R2"": [], ""R6"": [], ""R11"": [], ""R12"": []}",[],[],[],ok,4-6
+1,nq_12_5,2,12,large,grid,9,"{""2"": 3, ""3"": 10, ""4"": 4, ""5"": 11, ""6"": 9, ""7"": 5, ""8"": 12, ""10"": 1, ""11"": 7}",6,9,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [11, 12], ""R4"": []}
+NEW_DOMAINS: {""R1"": [5, 11, 12], ""R4"": []}
+CLEARED_DOMAIN: [5, 9]","{""old"": {""R1"": [6], ""R9"": [8], ""R12"": [2]}, ""new"": {""R1"": [6, 9], ""R9"": [6, 8], ""R12"": [2, 9]}, ""cleared"": [8, 9]}",26.72,2970,379,"I checked each empty row against every queen’s column and diagonals. For the before-removal domains, I included the queen in row 6; for the after-removal domains, I excluded it. Row 6’s domain is calculated using the remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [6], ""R9"": [8], ""R12"": [2]}
+NEW_DOMAINS: {""R1"": [6, 9], ""R9"": [6, 8], ""R12"": [2]}
+CLEARED_DOMAIN: [8, 9]",87.67,15.0,25.0,16.67,15.0,16.0,10.0,False,True,"{""R1"": [6], ""R9"": [8], ""R12"": [2]}","{""R1"": [6, 9], ""R9"": [6, 8], ""R12"": [2]}","[8, 9]",[],[],ok,1-3
+1,nq_12_6,1,12,large,grid,9,"{""1"": 7, ""2"": 11, ""4"": 1, ""5"": 5, ""6"": 9, ""7"": 2, ""8"": 12, ""11"": 3, ""12"": 10}",12,10,bottom,3,"[""R3""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R12"": []}
+NEW_DOMAINS: {""R2"": [5], ""R12"": []}
+CLEARED_DOMAIN: [5, 8, 11]","{""old"": {""R3"": [4, 8], ""R9"": [8], ""R10"": [6]}, ""new"": {""R3"": [4, 8], ""R9"": [8, 10], ""R10"": [6, 8]}, ""cleared"": [6, 10]}",8.84,2968,485,"I identified the rows without queens other than row 12: rows 3, 9, and 10. For each such row, I excluded columns and diagonals attacked by all queens still on the board, including the removed queen for the before-removal domains. After removal, I recalculated using only the queens that remain. I applied the same attack check to every column in row 12.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R9"": [], ""R10"": []}
+NEW_DOMAINS: {""R3"": [10], ""R9"": [10], ""R10"": [10]}
+CLEARED_DOMAIN: [10]",23.0,15.0,0.0,0.0,0.0,8.0,10.0,False,True,"{""R3"": [], ""R9"": [], ""R10"": []}","{""R3"": [10], ""R9"": [10], ""R10"": [10]}",[10],[],[],ok,1-3
+1,nq_12_6,2,12,large,grid,4,"{""1"": 7, ""6"": 9, ""9"": 8, ""11"": 3}",9,8,bottom,8,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R1"": [4], ""R6"": [6, 12]}
+NEW_DOMAINS: {""R1"": [3, 4], ""R6"": [6, 12]}
+CLEARED_DOMAIN: [2, 11]","{""old"": {""R2"": [2, 4, 10, 11], ""R3"": [1, 4, 10], ""R4"": [1, 2, 5, 6, 12], ""R5"": [1, 2, 5, 6], ""R7"": [2, 4, 5, 11, 12], ""R8"": [1, 2, 4, 5, 10, 12], ""R10"": [1, 6, 10, 11, 12], ""R12"": [1, 6, 10, 12]}, ""new"": {""R2"": [1, 2, 4, 10, 11], ""R3"": [1, 2, 4, 8, 10], ""R4"": [1, 2, 5, 6, 8, 12], ""R5"": [1, 2, 4, 5, 6, 12], ""R7"": [2, 4, 5, 6, 11, 12], ""R8"": [1, 2, 4, 5, 8, 10, 12], ""R10"": [1, 6, 8, 10, 11, 12], ""R12"": [1, 5, 6, 8, 10, 11, 12]}, ""cleared"": [2, 4, 8, 10, 11]}",9.27,2971,547,"For each empty row other than row 9, I checked which columns were unattacked by the three queens still on the board and by the queen at R9C8 before removal. After removal, I repeated the check without R9C8. For row 9, I checked the columns against the three queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [6], ""R3"": [6], ""R4"": [6], ""R5"": [6], ""R7"": [6], ""R8"": [6], ""R10"": [6], ""R12"": [6]}
+NEW_DOMAINS: {""R2"": [6, 8], ""R3"": [6, 8], ""R4"": [6, 8], ""R5"": [6, 8], ""R7"": [6, 8], ""R8"": [6, 8], ""R10"": [6, 8], ""R12"": [6, 8]}
+CLEARED_DOMAIN: [6, 8]",25.0,15.0,0.0,0.0,0.0,10.0,10.0,False,True,"{""R2"": [6], ""R3"": [6], ""R4"": [6], ""R5"": [6], ""R7"": [6], ""R8"": [6], ""R10"": [6], ""R12"": [6]}","{""R2"": [6, 8], ""R3"": [6, 8], ""R4"": [6, 8], ""R5"": [6, 8], ""R7"": [6, 8], ""R8"": [6, 8], ""R10"": [6, 8], ""R12"": [6, 8]}","[6, 8]",[],[],ok,7-10
+1,nq_12_7,1,12,large,grid,8,"{""1"": 8, ""2"": 11, ""4"": 1, ""6"": 4, ""7"": 10, ""8"": 12, ""9"": 3, ""10"": 9}",4,1,top,4,"[""R3"", ""R11"", ""R12""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R7"": [1, 10], ""R8"": []}
+NEW_DOMAINS: {""R7"": [1, 2, 10], ""R8"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [5], ""R5"": [6], ""R11"": [7], ""R12"": [2]}, ""new"": {""R3"": [5], ""R5"": [1, 2, 6], ""R11"": [7], ""R12"": [2]}, ""cleared"": [1]}",8.08,2965,442,"I checked each empty row’s columns against all queens present before the removal. For the after-removal domains, I excluded the removed queen’s attacks at column 1 and on its diagonals. Row 4’s domain is checked against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R4"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12], ""R5"": [], ""R11"": []}
+NEW_DOMAINS: {""R3"": [], ""R5"": [], ""R11"": []}
+CLEARED_DOMAIN: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",12.86,12.86,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [], ""R4"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12], ""R5"": [], ""R11"": []}","{""R3"": [], ""R5"": [], ""R11"": []}","[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]","[""R12""]",[],ok,4-6
+1,nq_12_7,2,12,large,grid,8,"{""1"": 8, ""2"": 11, ""6"": 4, ""7"": 10, ""8"": 12, ""9"": 3, ""10"": 9, ""12"": 2}",6,4,middle,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [5, 10], ""R5"": [6, 11]}
+NEW_DOMAINS: {""R3"": [3, 5, 10], ""R5"": [6, 11]}
+CLEARED_DOMAIN: [1, 5, 12]","{""old"": {""R3"": [5], ""R4"": [1], ""R5"": [1, 6], ""R11"": [7]}, ""new"": {""R3"": [1, 4, 5], ""R4"": [1, 4, 6], ""R5"": [1, 5, 6], ""R11"": [4, 7]}, ""cleared"": [1, 4]}",8.09,2982,480,"I checked each queen-free row against all queens still on the board, excluding the removed queen for the after-removal domains. For the before-removal domains, I included the queen at R6C4. I listed only rows other than row 6 whose domains could change, and computed row 6’s domain after removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R11"": [], ""R6"": []}
+NEW_DOMAINS: {""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R11"": [], ""R6"": []}
+CLEARED_DOMAIN: []",13.33,13.33,0.0,0.0,0.0,0.0,10.0,False,True,"{""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R11"": [], ""R6"": []}","{""R3"": [], ""R4"": [], ""R5"": [], ""R8"": [], ""R11"": [], ""R6"": []}",[],[],"[""R8""]",ok,4-6
+1,nq_12_8,1,12,large,grid,9,"{""2"": 7, ""3"": 11, ""4"": 2, ""5"": 6, ""8"": 5, ""9"": 1, ""10"": 9, ""11"": 4, ""12"": 8}",5,6,middle,3,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [1, 9], ""R7"": []}
+NEW_DOMAINS: {""R3"": [1, 9, 12], ""R7"": []}
+CLEARED_DOMAIN: [5]","{""old"": {""R1"": [3], ""R6"": [10, 12], ""R7"": [10]}, ""new"": {""R1"": [3, 10], ""R6"": [6, 10, 12], ""R7"": [10]}, ""cleared"": [6, 12]}",7.17,2964,410,"I checked the empty rows other than row 5: rows 1, 6, and 7. For each, I excluded columns and diagonals attacked by the queens that remain placed; before removal, I also excluded squares attacked by the queen at R5C6. For row 5 after removal, I excluded attacks from all the other queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [], ""R6"": [], ""R7"": []}
+NEW_DOMAINS: {""R1"": [], ""R6"": [], ""R7"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R1"": [], ""R6"": [], ""R7"": []}","{""R1"": [], ""R6"": [], ""R7"": []}",[],[],[],ok,1-3
+1,nq_12_8,2,12,large,grid,9,"{""1"": 3, ""2"": 7, ""3"": 11, ""5"": 6, ""6"": 12, ""7"": 10, ""8"": 5, ""10"": 9, ""12"": 8}",8,5,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R9"": [6], ""R12"": []}
+NEW_DOMAINS: {""R9"": [6, 11], ""R12"": []}
+CLEARED_DOMAIN: [1, 2, 4]","{""old"": {""R4"": [2, 4], ""R9"": [1], ""R11"": [1, 4]}, ""new"": {""R4"": [1, 2, 4], ""R9"": [1, 4], ""R11"": [1, 2, 4, 5]}, ""cleared"": [2, 5]}",9.0,2966,393,"I listed the rows without queens other than row 8, then tested each column for attacks from all queens still placed. For the old domains, I included the queen in row 8; for the new domains, I excluded it. I tested row 8’s cleared domain against the other placed queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [], ""R9"": [], ""R11"": []}
+NEW_DOMAINS: {""R4"": [], ""R9"": [], ""R11"": []}
+CLEARED_DOMAIN: []",15.0,15.0,0.0,0.0,0.0,0.0,10.0,False,True,"{""R4"": [], ""R9"": [], ""R11"": []}","{""R4"": [], ""R9"": [], ""R11"": []}",[],[],[],ok,1-3

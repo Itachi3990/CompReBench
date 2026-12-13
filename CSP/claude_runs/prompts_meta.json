@@ -1,0 +1,27 @@
+{
+  "max_prompts_count": null,
+  "total_prompts": 6532,
+  "prompts_per_task": {
+    "sudoku_domain_reduction": 300,
+    "sudoku_constraint_violation": 600,
+    "sudoku_heuristics": 300,
+    "sudoku_dead_end": 600,
+    "sudoku_structure": 600,
+    "sudoku_domain_restoration": 300,
+    "gc_violation": 480,
+    "gc_domain_reduction": 240,
+    "gc_heuristics": 240,
+    "gc_dead_end": 472,
+    "gc_structure": 720,
+    "gc_domain_restoration": 240,
+    "nq_domain_reduction": 144,
+    "nq_constraint_violation": 288,
+    "nq_attack_counting": 432,
+    "nq_dead_end": 288,
+    "nq_heuristics": 144,
+    "nq_domain_restoration": 144
+  },
+  "total_prompt_chars": 18533141,
+  "approx_prompt_tokens": 5295183,
+  "generated_at": "2026-12-11 15:39:42"
+}

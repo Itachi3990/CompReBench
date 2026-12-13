@@ -1,0 +1,1425 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Question,Placement,Move,Queens,Fill Level,Category,Expected Dead End,Expected Empty Rows,Wiped Rows,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),Verdict Score (50),Identification Score (50),"Format Check (0-10, not scored)",LLM Dead End,Verdict Correct,LLM Empty Rows,Missed Rows,Hallucinated Rows,Parsed,Judge Note
+1,nq_04_1,1,4,small,grid,board,"{""2"": 2, ""4"": 1}",null,2,medium,wipeout,True,[1],1,6.38,2120,258,"Row 2’s queen attacks columns 2 in every row, plus diagonally adjacent squares. Row 1 retains columns 1 and 4, and row 3 retains columns 1 and 4. Row 4 is occupied, so neither empty row has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_04_1,2,4,small,grid,board,"{""1"": 2, ""3"": 1}",null,2,medium,open_completable,False,[],0,6.92,2120,268,"In row 2, columns 2 and 3 are attacked by the queen in row 1; columns 1 and 3 are attacked by the queen in row 3, so every column is attacked. Row 4 still has an unattacked square, so only row 2 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_04_1,3,4,small,grid,move,"{""2"": 3}","[1, 1]",2,medium,wipeout,True,[3],1,6.7,2249,348,"Row 2’s queen attacks column 1 and columns 1 and 3 diagonally in row 1; the new queen at (1,1) is legal. In row 3, columns 2 and 4 are attacked, leaving columns 1 and 3 available. In row 4, columns 3 and 4 are attacked, leaving columns 1 and 2 available, so neither empty row has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_04_1,4,4,small,grid,move,"{""2"": 1}","[1, 4]",2,medium,open_unsolvable,False,[],0,7.61,2249,476,"Row 2’s queen in column 1 attacks column 4 of row 1, so the new queen’s square is not legal under the stated rules. However, considering the board after the placement, row 3 has no unattacked square: columns 1 and 4 are occupied in those columns, and columns 2 and 3 are diagonally attacked. Row 4 also has no unattacked square: columns 1 and 4 are occupied in those columns, and columns 2 and 3 are diagonally attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3, 4]",0.0,0.0,0.0,10.0,True,False,"[3, 4]",[],"[3, 4]",True,ok
+1,nq_04_2,1,4,small,grid,board,"{""3"": 3, ""4"": 1}",null,2,medium,wipeout,True,[2],1,6.18,2120,240,"Row 3’s queen attacks columns 1, 3, and 4 in row 1, leaving column 2 available. It attacks columns 2, 3, and 4 in row 2, leaving column 1 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_04_2,2,4,small,grid,board,"{""1"": 2, ""4"": 1}",null,2,medium,open_unsolvable,False,[],0,6.09,2120,261,"Row 2 is attacked in columns 1, 2, and 3 by the queens in rows 1 and 4, leaving column 4 available. Row 3 is attacked in columns 1, 2, and 4, leaving column 3 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_2,3,4,small,grid,move,"{""4"": 4}","[1, 2]",2,medium,wipeout,True,[2],1,6.8,2249,312,"Row 1 is occupied by a queen in column 2, and row 4 has a queen in column 4. In row 2, columns 2, 3, and 4 are attacked, leaving column 1 available; in row 3, columns 2, 3, and 4 are attacked, leaving column 1 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_04_2,4,4,small,grid,move,"{""4"": 3}","[1, 2]",2,medium,open_completable,False,[],0,6.19,2249,268,"Row 1 now has a queen in column 2, and row 4 has a queen in column 3. Checking attacked squares, row 2 has available columns 1 and 4, while row 3 has available columns 1 and 4. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_3,1,4,small,grid,board,"{""1"": 1, ""3"": 4}",null,2,medium,wipeout,True,[2],1,9.55,2120,225,"The queens in rows 1 and 3 attack columns 1 and 4, respectively. Their diagonals also attack every square in row 2, while row 4 still has an unattacked square in column 2.  
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",100.0,50.0,50.0,10.0,True,True,[2],[],[],True,ok
+1,nq_04_3,2,4,small,grid,board,"{""2"": 1, ""3"": 4}",null,2,medium,open_completable,False,[],0,6.21,2120,292,"In row 1, columns 1 and 4 are attacked diagonally by the queens in rows 2 and 3, while columns 2 and 3 remain available. In row 4, columns 1 and 3 are attacked, while columns 2 and 4 remain available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_3,3,4,small,grid,move,"{""3"": 2}","[4, 4]",2,medium,wipeout,True,[2],1,7.03,2249,249,"The queens at (3,2) and (4,4) attack columns 2 and 4, along with their diagonals. Row 1 still has column 1 available, and row 2 still has column 3 available; neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_04_3,4,4,small,grid,move,"{""1"": 4}","[2, 1]",2,medium,open_unsolvable,False,[],0,6.28,2249,233,"Row 3 is attacked in columns 1, 3, and 4, leaving column 2 available. Row 4 is attacked in columns 1, 2, and 4, leaving column 3 available, so neither empty row has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_4,1,4,small,grid,board,"{""1"": 3, ""4"": 1}",null,2,medium,wipeout,True,[2],1,9.45,2120,197,"Row 2’s columns are all attacked: columns 1 and 3 by queens in those columns, and columns 2 and 4 diagonally. Row 3 still has column 4 available.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",100.0,50.0,50.0,10.0,True,True,[2],[],[],True,ok
+1,nq_04_4,2,4,small,grid,board,"{""1"": 1, ""4"": 2}",null,2,medium,open_unsolvable,False,[],0,8.63,2120,155,"Row 2 has column 4 available, and row 3 has column 4 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_4,3,4,small,grid,move,"{""4"": 1}","[3, 3]",2,medium,wipeout,True,[2],1,6.52,2249,238,"Row 1 is attacked in columns 1 and 3 by the queen in row 4, and in columns 2 and 4 by the queen in row 3. Row 2 still has column 4 available. So an empty row has an empty domain: row 1.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",50.0,50.0,0.0,10.0,True,True,[1],[2],[1],True,ok
+1,nq_04_4,4,4,small,grid,move,"{""4"": 3}","[3, 1]",2,medium,open_completable,False,[],0,6.76,2249,210,"The queens are at (row 3, column 1) and (row 4, column 3). Row 1 has available columns 2 and 4, while every square in row 2 is attacked by one of the queens.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_04_5,1,4,small,grid,board,"{""2"": 1, ""3"": 3}",null,2,medium,wipeout,True,[4],1,8.63,2120,153,"Row 1 has column 4 available. In row 4, every column is attacked by a queen, so its domain is empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_04_5,2,4,small,grid,board,"{""1"": 2, ""2"": 4}",null,2,medium,open_completable,False,[],0,6.56,2120,264,"Row 3 is attacked in columns 2 and 4 by the queens in rows 1 and 2, leaving columns 1 and 3 available. Row 4 is attacked in columns 2, 3, and 4, leaving column 1 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_5,3,4,small,grid,move,"{""1"": 4}","[3, 1]",2,medium,wipeout,True,[2],1,6.19,2249,231,"The queens are at (row 1, column 4) and (row 3, column 1). Row 2 has available columns 2 and 3, and row 4 has available columns 2 and 3, so neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_04_5,4,4,small,grid,move,"{""4"": 1}","[1, 2]",2,medium,open_unsolvable,False,[],0,5.97,2249,231,"I checked the empty rows against the queens at (1, 2) and (4, 1), excluding attacked columns and diagonals. Row 2 has no available columns, while rows 3 and 4 are not empty rows.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_04_6,1,4,small,grid,board,"{""3"": 3, ""4"": 1}",null,2,medium,wipeout,True,[2],1,10.89,2120,216,"Row 2’s squares are all attacked by the queens at (3,3) and (4,1), so its domain is empty. Row 1 still has available columns, so the only empty-domain row is row 2.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",100.0,50.0,50.0,10.0,True,True,[2],[],[],True,ok
+1,nq_04_6,2,4,small,grid,board,"{""1"": 1, ""4"": 2}",null,2,medium,open_unsolvable,False,[],0,9.67,2120,238,"I checked the empty squares in rows 2 and 3 against the queens at (1,1) and (4,2). Row 2 has an unattacked square in column 4, and row 3 has one in column 4, so neither domain is empty.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_6,3,4,small,grid,move,"{""1"": 4}","[3, 1]",2,medium,wipeout,True,[2],1,6.61,2249,261,"After placing queens at row 1, column 4 and row 3, column 1, check the empty rows 2 and 4. Row 2 still has available columns 2 and 3, while row 4 has available column 2. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_04_6,4,4,small,grid,move,"{""1"": 2}","[2, 4]",2,medium,open_completable,False,[],0,5.88,2249,215,"The queens are in columns 2 and 4 of rows 1 and 2. Row 3 has available columns 1 and 3, and row 4 has available column 1, so neither empty row has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_7,1,4,small,grid,board,"{""2"": 2, ""4"": 3}",null,2,medium,wipeout,True,[3],1,9.55,2120,240,"Row 3’s squares are all attacked: columns 1 and 3 are on a diagonal from the queen in row 2, and columns 2 and 4 are on a diagonal from the queen in row 4. Thus row 3 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",100.0,50.0,50.0,10.0,True,True,[3],[],[],True,ok
+1,nq_04_7,2,4,small,grid,board,"{""2"": 1, ""3"": 4}",null,2,medium,open_completable,False,[],0,7.87,2120,142,"Row 1 can use column 3, and row 4 can use column 2; neither empty row has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_7,3,4,small,grid,move,"{""3"": 4}","[1, 1]",2,medium,wipeout,True,[2],1,5.93,2249,209,"After adding the queen at row 1, column 1, row 2 has no unattacked columns. Row 4 also has no unattacked columns; row 3 is occupied and is not considered.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2, 4]",83.33,50.0,33.33,10.0,True,True,"[2, 4]",[],[4],True,ok
+1,nq_04_7,4,4,small,grid,move,"{""4"": 4}","[3, 1]",2,medium,open_unsolvable,False,[],0,10.49,2249,155,"Row 1 has column 2 available, and row 2 has column 3 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_8,1,4,small,grid,board,"{""2"": 3, ""3"": 1}",null,2,medium,wipeout,True,[1],1,8.1,2120,155,"Row 1 has column 1 available, and row 4 has column 4 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_04_8,2,4,small,grid,board,"{""1"": 1, ""4"": 2}",null,2,medium,open_unsolvable,False,[],0,8.25,2120,158,"Row 2 has available columns 3 and 4; row 3 has available column 4. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_04_8,3,4,small,grid,move,"{""3"": 3}","[2, 1]",2,medium,wipeout,True,[4],1,5.91,2249,214,"The queens are at (2,1) and (3,3). Row 1 has available columns 2 and 4, while every square in row 4 is attacked by one of the queens. So the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_04_8,4,4,small,grid,move,"{""3"": 1}","[2, 4]",2,medium,open_completable,False,[],0,5.97,2249,187,"The queens are at (3, 1) and (2, 4). Row 1 has available columns 2 and 3, while every square in row 4 is attacked by one of the queens.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",0.0,0.0,0.0,10.0,True,False,[4],[],[4],True,ok
+1,nq_05_1,1,5,small,grid,board,"{""1"": 4, ""2"": 1, ""5"": 5}",null,3,dense,wipeout,True,[3],1,6.83,2145,251,"For each empty row, I checked whether every column is attacked by one of the queens at (1,4), (2,1), and (5,5). Rows 3 and 4 each have at least one unattacked square, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_05_1,2,5,small,grid,board,"{""3"": 1, ""5"": 2}",null,2,medium,open_completable,False,[],0,6.68,2145,238,"The queens are at (row 3, column 1) and (row 5, column 2). Row 1 has available columns 3–5, row 2 has columns 3–5, and row 4 has columns 4–5. None of the empty rows has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_1,3,5,small,grid,move,"{""2"": 5, ""4"": 4}","[3, 1]",3,dense,wipeout,True,[5],1,9.84,2274,289,"Row 1 has only column 2 available; columns 1, 4, and 5 are occupied, and column 3 is attacked. In row 5, column 2 is attacked by the queen at row 2, and column 3 is attacked by the queens at rows 3 and 4. Thus row 5 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",100.0,50.0,50.0,10.0,True,True,[5],[],[],True,ok
+1,nq_05_1,4,5,small,grid,move,"{""4"": 5, ""5"": 2}","[2, 4]",3,dense,open_unsolvable,False,[],0,6.4,2274,252,"I checked each empty row’s squares against queens at (2,4), (4,5), and (5,2), excluding attacked columns and diagonals. Rows 1 and 3 each have at least one available column; rows 4 and 5 are occupied.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_2,1,5,small,grid,board,"{""1"": 1, ""4"": 3}",null,2,medium,wipeout,True,[5],1,8.44,2145,220,"The queens attack columns 1 and 3, plus the diagonals from their squares. Rows 2, 3, and 5 each still have at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_05_2,2,5,small,grid,board,"{""2"": 4, ""5"": 2}",null,2,medium,open_unsolvable,False,[],0,6.19,2145,239,"Row 2’s queen is in column 4, and row 5’s queen is in column 2. Checking the empty rows against both queens’ columns and diagonals leaves at least one available square in each empty row.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_2,3,5,small,grid,move,"{""1"": 3, ""2"": 5}","[4, 2]",3,dense,wipeout,True,[3],1,9.39,2274,191,"Row 3 is attacked in all five columns by the queens already placed. Row 5 still has column 4 available, so only row 3 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",100.0,50.0,50.0,10.0,True,True,[3],[],[],True,ok
+1,nq_05_2,4,5,small,grid,move,"{""4"": 3, ""5"": 5}","[2, 4]",3,dense,open_completable,False,[],0,6.39,2274,239,"I checked each empty row’s squares against the queens in rows 2, 4, and 5, ruling out occupied columns and diagonals. Row 1 has no available squares; rows 3 and 4 each have at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_05_3,1,5,small,grid,board,"{""2"": 1, ""3"": 5, ""5"": 2}",null,3,dense,wipeout,True,[4],1,9.67,2145,197,"I checked each empty row against the occupied queens’ columns and diagonals. Row 1 has available columns, but every square in row 4 is attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_05_3,2,5,small,grid,board,"{""3"": 5, ""4"": 3, ""5"": 1}",null,3,dense,open_completable,False,[],0,6.8,2145,234,"For row 1, columns 1, 3, and 5 are attacked; columns 2 and 4 remain available. Row 2 has column 1 available, and row 5 has column 3 available. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_3,3,5,small,grid,move,"{""2"": 1, ""5"": 2}","[1, 3]",3,dense,wipeout,True,[3],1,5.99,2274,266,"After adding the queen at row 1, column 3, the empty rows are 3, 4, and 5. Checking each against the queens in rows 1, 2, and 5, row 3 has no available column; rows 4 and 5 each have at least one available column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",100.0,50.0,50.0,10.0,True,True,[3],[],[],True,ok
+1,nq_05_3,4,5,small,grid,move,"{""1"": 2, ""4"": 4}","[2, 5]",3,dense,open_unsolvable,False,[],0,5.68,2274,235,"I checked the attacked columns and diagonals in each empty row against queens at (1, 2), (2, 5), and (4, 4). Rows 3 and 5 each have at least one unattacked square; row 4 is occupied.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_4,1,5,small,grid,board,"{""3"": 1, ""5"": 4}",null,2,medium,wipeout,True,[4],1,9.66,2145,217,"Row 4 is attacked in columns 1 and 2 by the queen in row 3, and in columns 3, 4, and 5 by the queen in row 5. Rows 1 and 2 each have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_05_4,2,5,small,grid,board,"{""2"": 2, ""5"": 4}",null,2,medium,open_unsolvable,False,[],0,6.47,2145,272,"Row 2’s queen attacks columns 2 and the diagonals in rows 1, 3, 4, and 5. Row 5’s queen attacks column 4 and its diagonals in rows 1–4. Each empty row retains at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_4,3,5,small,grid,move,"{""3"": 5, ""4"": 1}","[2, 2]",3,dense,wipeout,True,[1],1,7.01,2274,324,"After placing the queen at row 2, column 2, the empty rows are 1 and 5. In row 1, columns 1, 2, and 3 are attacked, but columns 4 and 5 remain available. In row 5, columns 1, 2, 3, and 5 are attacked, but column 4 remains available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_05_4,4,5,small,grid,move,"{""1"": 2, ""5"": 4}","[4, 1]",3,dense,open_completable,False,[],0,6.12,2274,261,"The queens are in columns 2, 4, and 1 in rows 1, 5, and 4, respectively. Checking the remaining rows, row 2 has column 5 available, while every square in row 3 is attacked. Therefore, the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",0.0,0.0,0.0,10.0,True,False,[3],[],[3],True,ok
+1,nq_05_5,1,5,small,grid,board,"{""1"": 1, ""2"": 5, ""5"": 4}",null,3,dense,wipeout,True,[3],1,10.58,2145,182,"Row 3’s only unoccupied columns, 2 and 3, are each attacked diagonally. Row 4 has column 2 available, so its domain is not empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",100.0,50.0,50.0,10.0,True,True,[3],[],[],True,ok
+1,nq_05_5,2,5,small,grid,board,"{""1"": 4, ""4"": 3}",null,2,medium,open_completable,False,[],0,10.57,2145,213,"Row 2 is attacked in every column: the queens attack columns 3–5 and 1, 3, 5. Rows 3 and 5 each still have available columns, so only row 2 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_05_5,3,5,small,grid,move,"{""2"": 1, ""4"": 5}","[1, 3]",3,dense,wipeout,True,[3],1,6.39,2274,254,"I checked the empty rows against the columns and diagonals attacked by the queens at (1,3), (2,1), and (4,5). Row 3 has no unattacked column; rows 5 has an available column, so the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",100.0,50.0,50.0,10.0,True,True,[3],[],[],True,ok
+1,nq_05_5,4,5,small,grid,move,"{""2"": 1, ""3"": 5}","[1, 4]",3,dense,open_unsolvable,False,[],0,10.72,2274,232,"I checked the two empty rows against the columns and diagonals of all three queens. Row 4 can use column 2, and row 5 can also use column 2. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_6,1,5,small,grid,board,"{""1"": 1, ""4"": 5, ""5"": 2}",null,3,dense,wipeout,True,[3],1,7.3,2145,261,"I checked each empty row’s columns against the queens at (1,1), (4,5), and (5,2), excluding attacked squares. Rows 2 and 3 each have an available square, while row 4 is already occupied and is not considered.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_05_6,2,5,small,grid,board,"{""1"": 4, ""2"": 1, ""3"": 5}",null,3,dense,open_unsolvable,False,[],0,6.55,2145,257,"For row 4, columns 1–5 are all attacked: columns 1, 2, and 4 by columns or diagonals from existing queens, and columns 3 and 5 by diagonals. Row 5 has available squares, so only row 4 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",0.0,0.0,0.0,10.0,True,False,[4],[],[4],True,ok
+1,nq_05_6,3,5,small,grid,move,"{""3"": 2, ""4"": 5}","[5, 1]",3,dense,wipeout,True,[2],1,6.15,2274,230,"I checked the empty squares in each empty row against the queens in rows 3, 4, and 5. Rows 1 and 2 each have at least one unattacked square, so no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_05_6,4,5,small,grid,move,"{""1"": 5, ""3"": 1}","[4, 4]",3,dense,open_completable,False,[],0,8.96,2274,155,"Row 2 has column 3 available, and row 5 has column 2 available. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_7,1,5,small,grid,board,"{""2"": 2, ""3"": 4, ""5"": 1}",null,3,dense,wipeout,True,"[1, 4]",2+,6.25,2145,227,"For row 1, columns 2, 4, and 5 are attacked, leaving columns 1 and 3. For row 4, columns 1, 2, 3, and 4 are attacked, leaving column 5. Both empty rows have nonempty domains.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[1, 4]",[],True,ok
+1,nq_05_7,2,5,small,grid,board,"{""3"": 4, ""4"": 2}",null,2,medium,open_completable,False,[],0,5.97,2145,221,"Rows 1, 2, and 5 are empty; I checked each square against the queens at (3,4) and (4,2). Each empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_7,3,5,small,grid,move,"{""3"": 1, ""4"": 4}","[2, 5]",3,dense,wipeout,True,[5],1,6.69,2274,251,"After the move, the queens are at (2,5), (3,1), and (4,4). Checking attacked squares leaves row 1 with column 3 available and row 5 with column 2 available, so neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_05_7,4,5,small,grid,move,"{""2"": 4, ""5"": 2}","[4, 5]",3,dense,open_unsolvable,False,[],0,6.7,2274,280,"Row 1 is attacked in columns 2, 4, and 5, so it still has columns 1 and 3 available. Row 3 is attacked in columns 2, 3, 4, and 5, leaving column 1 available. Both empty rows have nonempty domains, so the board is not a dead end.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_8,1,5,small,grid,board,"{""2"": 4, ""3"": 1, ""4"": 5}",null,3,dense,wipeout,True,[1],1,9.04,2145,179,"In row 1, column 1 is unattacked, so its domain is nonempty. In row 5, column 2 is unattacked, so its domain is also nonempty.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_05_8,2,5,small,grid,board,"{""2"": 2, ""5"": 4}",null,2,medium,open_unsolvable,False,[],0,6.31,2145,287,"The occupied columns are 2 and 4, so those columns are unavailable in every empty row. Checking the remaining columns 1, 3, and 5 against the queens’ diagonals leaves at least one available square in each empty row (rows 1, 3, and 4).
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_05_8,3,5,small,grid,move,"{""1"": 1, ""2"": 3}","[5, 2]",3,dense,wipeout,True,[4],1,9.65,2274,148,"Row 3 has column 5 available. In row 4, the queens attack every column, so its domain is empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_05_8,4,5,small,grid,move,"{""2"": 4, ""4"": 3}","[5, 5]",3,dense,open_completable,False,[],0,6.37,2274,295,"I checked the empty squares in each empty row against the queens in rows 2, 4, and 5. Row 1 still has an unattacked square, and row 3 still has an unattacked square, so neither empty row has an empty domain. Thus, the board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_1,1,6,small,grid,board,"{""1"": 3, ""3"": 2, ""4"": 5, ""6"": 1}",null,4,dense,wipeout,True,[5],1,10.68,2174,234,"Row 2 has column 6 available, so its domain is not empty. In row 5, columns 1–5 are attacked by queens in the same column, and column 6 is attacked diagonally by the queen in row 4.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",100.0,50.0,50.0,10.0,True,True,[5],[],[],True,ok
+1,nq_06_1,2,6,small,grid,board,"{""2"": 6, ""5"": 1, ""6"": 4}",null,3,medium,open_completable,False,[],0,10.59,2174,276,"I checked each empty row against the columns and diagonals attacked by the queens already placed. Row 1 has available columns 2, 3, and 4; row 3 has column 2; and row 4 has columns 3 and 5. No empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_1,3,6,small,grid,move,"{""3"": 5, ""4"": 1, ""5"": 4}","[6, 6]",4,dense,wipeout,True,[2],1,6.4,2303,248,"The empty rows are 1 and 2. Checking each column against the queens in rows 3–6 shows row 1 has no unattacked columns, while row 2 still has column 1 available. Therefore, the board is a dead end.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",50.0,50.0,0.0,10.0,True,True,[1],[2],[1],True,ok
+1,nq_06_1,4,6,small,grid,move,"{""1"": 2, ""5"": 4}","[6, 1]",3,medium,open_unsolvable,False,[],0,7.24,2303,251,"I checked each empty row against the columns and diagonals attacked by queens in rows 1, 5, and 6. Row 3 has no unattacked square; rows 2 and 4 each have at least one, and row 5 is already occupied.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",0.0,0.0,0.0,10.0,True,False,[3],[],[3],True,ok
+1,nq_06_2,1,6,small,grid,board,"{""1"": 4, ""2"": 1, ""3"": 3, ""5"": 2}",null,4,dense,wipeout,True,[6],1,6.08,2174,279,"For each empty row, I checked all six columns against the queens already placed in rows 1, 2, 3, and 5. Rows 4 and 6 each have at least one square not attacked by those queens. Therefore, neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[6],[],True,ok
+1,nq_06_2,2,6,small,grid,board,"{""3"": 3, ""5"": 2, ""6"": 5}",null,3,medium,open_unsolvable,False,[],0,6.08,2174,265,"I checked each empty row’s squares against the queens at (3,3), (5,2), and (6,5), excluding attacked columns and diagonals. Rows 1, 2, and 4 each retain at least one available column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_2,3,6,small,grid,move,"{""2"": 1, ""3"": 3}","[1, 6]",3,medium,wipeout,True,[5],1,6.39,2303,298,"I checked the empty squares in each empty row against the queens at (1,6), (2,1), and (3,3), excluding squares sharing a column or diagonal with any queen. Rows 4 and 5 each have at least one unattacked square; every square in row 6 is attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6]",50.0,50.0,0.0,10.0,True,True,[6],[5],[6],True,ok
+1,nq_06_2,4,6,small,grid,move,"{""1"": 5, ""2"": 3}","[4, 6]",3,medium,open_completable,False,[],0,6.69,2303,232,"After placing queens in rows 1, 2, and 4, I checked the attacked columns and diagonals in each empty row. Row 3 has no available column, while rows 5 and 6 each have at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",0.0,0.0,0.0,10.0,True,False,[3],[],[3],True,ok
+1,nq_06_3,1,6,small,grid,board,"{""2"": 6, ""3"": 3, ""5"": 4, ""6"": 1}",null,4,dense,wipeout,True,[4],1,5.92,2174,276,"I checked each empty row against the occupied columns and the diagonals from the four existing queens. Rows 1 and 4 each have at least one unattacked square, so neither has an empty domain. No empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_06_3,2,6,small,grid,board,"{""1"": 2, ""3"": 6}",null,2,sparse,open_completable,False,[],0,6.21,2174,233,"I checked the empty squares in each empty row against the queens at (1, 2) and (3, 6), excluding attacked columns and diagonals. Every empty row has at least one unattacked square.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_3,3,6,small,grid,move,"{""4"": 4, ""6"": 1}","[5, 6]",3,medium,wipeout,True,[2],1,7.55,2303,277,"After placing queens in rows 4, 5, and 6, the empty rows are 1, 2, and 3. Row 1 has available columns 2 and 5, row 2 has column 5, and row 3 has column 2. Each empty row has a nonempty domain, so the board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_06_3,4,6,small,grid,move,"{""4"": 3, ""5"": 1, ""6"": 4}","[3, 6]",4,dense,open_unsolvable,False,[],0,6.18,2303,286,"I checked the attacked columns and diagonals in each empty row against all four queens. Row 1 still has a legal column, while every square in rows 2 and 4 is attacked. Rows 3, 5, and 6 are occupied, so only rows 1, 2, and 4 count.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2, 4]",0.0,0.0,0.0,10.0,True,False,"[2, 4]",[],"[2, 4]",True,ok
+1,nq_06_4,1,6,small,grid,board,"{""2"": 5, ""3"": 2, ""6"": 6}",null,3,medium,wipeout,True,[4],1,5.91,2174,244,"I checked each empty row against the occupied columns 2, 5, and 6, excluding columns attacked diagonally by the queens in rows 2, 3, and 6. Every empty row has at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_06_4,2,6,small,grid,board,"{""1"": 1, ""5"": 6}",null,2,sparse,open_unsolvable,False,[],0,8.92,2174,206,"I checked each empty row against the columns and diagonals attacked by the queens at (1,1) and (5,6). Every empty row has at least one unattacked square.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_4,3,6,small,grid,move,"{""3"": 6, ""4"": 3, ""6"": 2}","[5, 5]",4,dense,wipeout,True,[1],1,7.23,2303,248,"After placing queens at (3,6), (4,3), (5,5), and (6,2), the empty rows are 1 and 2. In row 1, every column is attacked; in row 2, column 4 remains unattacked. Thus only row 1 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",100.0,50.0,50.0,10.0,True,True,[1],[],[],True,ok
+1,nq_06_4,4,6,small,grid,move,"{""2"": 3, ""3"": 1, ""5"": 4}","[4, 6]",4,dense,open_completable,False,[],0,5.94,2303,230,"The queens occupy columns 3, 1, 4, and 6 in rows 2–5. Checking the empty rows 1 and 6, each still has at least one unattacked square. Thus neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_5,1,6,small,grid,board,"{""3"": 6, ""4"": 3, ""5"": 5, ""6"": 2}",null,4,dense,wipeout,True,[1],1,6.49,2174,239,"The occupied columns are 6, 3, 5, and 2. Checking attacks from those queens, row 1 has available columns 1 and 4, and row 2 has available column 1. Neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_06_5,2,6,small,grid,board,"{""4"": 5, ""6"": 4}",null,2,sparse,open_completable,False,[],0,5.8,2174,236,"I checked each empty row against the queens at (4, 5) and (6, 4), excluding attacked columns and diagonals. Rows 1, 2, and 3 each retain at least one available column; row 5 has none.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",0.0,0.0,0.0,10.0,True,False,[5],[],[5],True,ok
+1,nq_06_5,3,6,small,grid,move,"{""2"": 6, ""6"": 5}","[5, 1]",3,medium,wipeout,True,[4],1,10.8,2303,208,"The empty rows are 1, 3, and 4. Rows 1 and 3 each have at least one unattacked square, but in row 4 every column is either occupied or attacked diagonally.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_06_5,4,6,small,grid,move,"{""4"": 6, ""6"": 3}","[2, 2]",3,medium,open_unsolvable,False,[],0,11.21,2303,259,"For each empty row, I checked which columns are attacked by the queens in rows 2, 4, and 6. Row 1 has columns 4 and 5 available, row 3 has column 4, and row 5 has column 1. No empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_6,1,6,small,grid,board,"{""1"": 6, ""2"": 1, ""3"": 3, ""6"": 4}",null,4,dense,wipeout,True,[5],1,10.7,2174,267,"For each empty row, columns 1, 3, 4, and 6 are unavailable because they already contain queens. In row 4, column 5 is unattacked, so its domain is not empty. In row 5, both remaining columns, 2 and 5, are attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",100.0,50.0,50.0,10.0,True,True,[5],[],[],True,ok
+1,nq_06_6,2,6,small,grid,board,"{""4"": 5, ""5"": 2, ""6"": 4}",null,3,medium,open_unsolvable,False,[],0,7.23,2174,237,"I checked the empty squares in each empty row against the queens at (4,5), (5,2), and (6,4), excluding attacked columns and diagonals. Each empty row has at least one unattacked square.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_6,3,6,small,grid,move,"{""1"": 6, ""2"": 4, ""3"": 2}","[5, 3]",4,dense,wipeout,True,[6],1,6.41,2303,271,"I checked each empty row against the occupied columns and diagonals of queens in rows 1, 2, 3, and 5. Row 4 has at least one unattacked square, but every square in row 6 is attacked. Therefore, the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6]",100.0,50.0,50.0,10.0,True,True,[6],[],[],True,ok
+1,nq_06_6,4,6,small,grid,move,"{""2"": 4, ""3"": 6, ""5"": 3}","[6, 5]",4,dense,open_completable,False,[],0,6.8,2303,259,"I check each empty row’s columns against the queens’ columns and diagonals. After adding the queen at row 6, column 5, row 1 has no unattacked square; rows 4 and the other empty rows each have at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_06_7,1,6,small,grid,board,"{""1"": 6, ""2"": 2, ""4"": 1, ""6"": 4}",null,4,dense,wipeout,True,[5],1,6.57,2174,264,"I checked each empty square in rows 3 and 5 against the four placed queens, excluding squares in their columns or diagonals. Each of those rows has at least one unattacked square, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_06_7,2,6,small,grid,board,"{""1"": 2, ""2"": 4, ""4"": 1}",null,3,medium,open_completable,False,[],0,6.58,2174,252,"The empty rows are 3, 5, and 6. Excluding columns attacked by queens in rows 1, 2, and 4, their available columns are respectively {1, 3, 5, 6}, {3, 5, 6}, and {3, 5}. None of these domains is empty.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_7,3,6,small,grid,move,"{""3"": 6, ""5"": 3}","[6, 1]",3,medium,wipeout,True,[4],1,6.7,2303,276,"I checked the empty squares in each empty row against the queens at (3, 6), (5, 3), and (6, 1). Rows 1, 2, and 4 each have at least one unattacked square, so none has an empty domain. Therefore, the board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_06_7,4,6,small,grid,move,"{""3"": 1, ""5"": 2, ""6"": 5}","[1, 4]",4,dense,open_unsolvable,False,[],0,6.8,2303,364,"I checked each empty row’s six columns against the queens at (1,4), (3,1), (5,2), and (6,5). Rows 2 and 4 each have at least one unattacked square, but every square in row 3 is already occupied, so only empty rows 2 and 4 need consideration. Row 2 has an available column 6, and row 4 has an available column 6.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_8,1,6,small,grid,board,"{""3"": 2, ""5"": 5}",null,2,sparse,wipeout,True,[4],1,11.82,2174,252,"I checked each empty row against the queens at (3, 2) and (5, 5), excluding their columns and diagonals. In row 4, every column is attacked; rows 1, 2, and 6 each have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_06_8,2,6,small,grid,board,"{""3"": 6, ""5"": 2}",null,2,sparse,open_unsolvable,False,[],0,6.44,2174,281,"Row 3’s queen is in column 6, and row 5’s queen is in column 2. For each empty row, I checked which columns are attacked by either queen. Rows 1, 2, 4, and 6 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_06_8,3,6,small,grid,move,"{""1"": 5, ""2"": 3, ""3"": 1}","[4, 4]",4,dense,wipeout,True,[6],1,6.03,2303,282,"I checked each empty row’s columns against all four queens, excluding any square sharing a column or diagonal with one of them. Rows 5 and 6 have no unattacked squares; rows 2 and 3 are already occupied and are not considered.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5, 6]",83.33,50.0,33.33,10.0,True,True,"[5, 6]",[],[5],True,ok
+1,nq_06_8,4,6,small,grid,move,"{""1"": 2, ""6"": 5}","[5, 3]",3,medium,open_completable,False,[],0,11.52,2303,205,"I checked the unoccupied columns in rows 2, 3, and 4 against all three queens. Each row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_1,1,7,medium,grid,board,"{""1"": 6, ""2"": 1, ""3"": 3, ""6"": 2, ""7"": 5}",null,5,dense,wipeout,True,[5],1,11.31,2207,277,"I checked the unattacked columns in each empty row. Row 4 has column 7 available, but both remaining candidates in row 5 are attacked: column 4 diagonally by the queen in row 2, and column 7 diagonally by the queen in row 7.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",100.0,50.0,50.0,10.0,True,True,[5],[],[],True,ok
+1,nq_07_1,2,7,medium,grid,board,"{""1"": 5, ""4"": 7, ""5"": 3}",null,3,medium,open_completable,False,[],0,7.42,2207,244,"Rows 2, 3, 6, and 7 are empty. Checking each square against the queens in rows 1, 4, and 5, each of these rows has at least one unattacked column. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_1,3,7,medium,grid,move,"{""2"": 3, ""5"": 7, ""7"": 4}","[3, 1]",4,medium,wipeout,True,[4],1,6.24,2336,228,"For each empty row, I checked which columns are attacked by the queens in rows 2, 3, 5, and 7. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_07_1,4,7,medium,grid,move,"{""2"": 1, ""5"": 3}","[7, 4]",3,medium,open_unsolvable,False,[],0,6.39,2336,280,"After the move, the queens are at (2,1), (5,3), and (7,4). Checking each empty row against their columns and diagonals, rows 1, 3, 4, and 6 each retain at least one available column. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_2,1,7,medium,grid,board,"{""2"": 5, ""3"": 3, ""4"": 1, ""5"": 4, ""6"": 7}",null,5,dense,wipeout,True,"[1, 7]",2+,11.3,2207,195,"For each empty row, I checked all columns against the placed queens’ columns and diagonals. In both rows 1 and 7, every column is attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1, 7]",100.0,50.0,50.0,10.0,True,True,"[1, 7]",[],[],True,ok
+1,nq_07_2,2,7,medium,grid,board,"{""1"": 6, ""3"": 5, ""4"": 2, ""6"": 7}",null,4,medium,open_unsolvable,False,[],0,7.47,2207,288,"The empty rows are 2, 5, and 7. Checking each square against the queens already placed, row 2 has available columns 1 and 3, row 5 has available columns 3 and 7, and row 7 has available column 4. None of these rows has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_2,3,7,medium,grid,move,"{""1"": 5, ""2"": 3, ""3"": 6, ""5"": 7}","[7, 4]",5,dense,wipeout,True,[4],1,7.25,2336,258,"I checked each empty row against all queens now on the board, excluding attacked columns and diagonals. Row 4 has no available column; rows 5 and 6 each have at least one. Therefore the board is a dead end.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_07_2,4,7,medium,grid,move,"{""1"": 3, ""5"": 5, ""7"": 4}","[3, 6]",4,medium,open_completable,False,[],0,12.88,2336,303,"For each empty row (2, 4, and 6), I excluded columns occupied or diagonally attacked by any placed queen. Row 2 has column 1 available, row 4 has column 2 available, and row 6 has columns 1, 2, and 7 available. Thus, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_3,1,7,medium,grid,board,"{""2"": 3, ""3"": 5, ""4"": 7, ""5"": 1, ""7"": 6}",null,5,dense,wipeout,True,[1],1,6.09,2207,236,"I checked each empty row against the columns and diagonals attacked by the five placed queens. Rows 1 and 6 each retain at least one unattacked square, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_07_3,2,7,medium,grid,board,"{""3"": 7, ""4"": 4}",null,2,sparse,open_completable,False,[],0,11.11,2207,243,"For each empty row, I excluded columns attacked by either existing queen in the same column or on a diagonal. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_3,3,7,medium,grid,move,"{""2"": 7, ""4"": 3, ""5"": 5, ""7"": 4}","[6, 2]",5,dense,wipeout,True,[1],1,6.28,2336,282,"I checked the empty rows 1, 3, and 6 against the columns and diagonals attacked by the placed queens, including the new queen at row 6, column 2. Each of these rows has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_07_3,4,7,medium,grid,move,"{""4"": 7, ""7"": 2}","[2, 6]",3,medium,open_unsolvable,False,[],0,6.5,2336,286,"The empty rows are 1, 3, 5, and 6. After the move, queens occupy columns 2, 6, and 7, with attacks on their diagonals; checking each empty row leaves at least one unattacked square in every row. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_4,1,7,medium,grid,board,"{""3"": 4, ""4"": 1, ""5"": 3, ""7"": 7}",null,4,medium,wipeout,True,[2],1,6.09,2207,228,"I checked each empty row against the columns and diagonals occupied by the four queens. Rows 1, 2, and 6 each have at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_07_4,2,7,medium,grid,board,"{""1"": 2, ""3"": 3, ""6"": 5}",null,3,medium,open_unsolvable,False,[],0,6.41,2207,202,"I checked each empty row against the occupied queen columns and their diagonal attacks. Rows 2, 4, 5, and 7 each have at least one unattacked square.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_4,3,7,medium,grid,move,"{""2"": 3, ""5"": 1, ""7"": 4}","[4, 6]",4,medium,wipeout,True,"[3, 6]",2+,7.14,2336,271,"I checked each empty square in rows 1, 3, 6, and 7 against the queens in rows 2, 4, 5, and 7, excluding the queen’s own row when testing. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[3, 6]",[],True,ok
+1,nq_07_4,4,7,medium,grid,move,"{""2"": 2, ""3"": 5}","[1, 6]",3,medium,open_completable,False,[],0,6.58,2336,279,"Rows 3 and 2 already contain queens, so the empty rows are 1, 4, 5, 6, and 7. The queens in rows 1, 2, and 3 occupy or attack columns 1 through 7 in row 7, leaving row 7 with no available square. Thus, the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [7]",0.0,0.0,0.0,10.0,True,False,[7],[],[7],True,ok
+1,nq_07_5,1,7,medium,grid,board,"{""1"": 1, ""2"": 6, ""3"": 4, ""5"": 7, ""7"": 2}",null,5,dense,wipeout,True,[4],1,10.87,2207,244,"Row 4’s only unoccupied columns, 3 and 5, are both attacked diagonally by the queen in row 3. Row 6 has column 5 available, so its domain is not empty. Therefore, the board is not a dead end.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: [4]",50.0,0.0,50.0,10.0,False,False,[4],[],[],True,ok
+1,nq_07_5,2,7,medium,grid,board,"{""1"": 3, ""2"": 7, ""3"": 2, ""6"": 1}",null,4,medium,open_completable,False,[],0,11.97,2207,269,"I checked each empty row against the columns and diagonals attacked by the four placed queens. Row 4 has column 4 available, row 5 has columns 5 and 6, and row 7 has columns 4 and 5. No empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_5,3,7,medium,grid,move,"{""3"": 1, ""5"": 2, ""6"": 5, ""7"": 7}","[2, 3]",5,dense,wipeout,True,[1],1,7.92,2336,350,"After placing the queen at (2, 3), the occupied rows are 2, 3, 5, 6, and 7; rows 1 and 4 are empty. In row 1, columns 2, 3, and 4 are attacked, but other columns remain available. In row 4, columns 2 through 7 are attacked, but column 1 remains available. So neither empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_07_5,4,7,medium,grid,move,"{""4"": 5, ""7"": 6}","[2, 4]",3,medium,open_unsolvable,False,[],0,6.15,2336,268,"The queens are now in rows 2, 4, and 7. For each other row, check whether every column is attacked by one of those queens. Rows 1, 3, 5, and 6 each retain at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_6,1,7,medium,grid,board,"{""2"": 5, ""4"": 2, ""5"": 4, ""6"": 7, ""7"": 3}",null,5,dense,wipeout,True,[3],1,5.93,2207,223,"I checked the empty rows (1 and 3) against the columns and diagonals occupied by the four queens. Each has at least one unattacked square, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_07_6,2,7,medium,grid,board,"{""1"": 7, ""4"": 5, ""5"": 1, ""7"": 4}",null,4,medium,open_unsolvable,False,[],0,7.92,2207,217,"I checked each empty row for a column not attacked by any of the four placed queens. Each empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_6,3,7,medium,grid,move,"{""1"": 7, ""4"": 1, ""6"": 6}","[3, 4]",4,medium,wipeout,True,"[2, 5]",2+,9.0,2336,234,"I checked the attacked columns in each empty row against the queens in rows 1, 3, 4, and 6. Rows 2, 5, and 7 each retain at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[2, 5]",[],True,ok
+1,nq_07_6,4,7,medium,grid,move,"{""4"": 2, ""7"": 3}","[1, 4]",3,medium,open_completable,False,[],0,6.7,2336,256,"I checked each empty row’s columns against the queens at (1,4), (4,2), and (7,3), excluding attacked columns and diagonals. Each empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_7,1,7,medium,grid,board,"{""1"": 5, ""3"": 1, ""4"": 3, ""6"": 6}",null,4,medium,wipeout,True,[5],1,8.0,2207,223,"In each empty row, I checked which columns are attacked by the four placed queens. Rows 2, 5, and 7 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_07_7,2,7,medium,grid,board,"{""1"": 4, ""2"": 7, ""4"": 2, ""5"": 6, ""7"": 3}",null,5,dense,open_completable,False,[],0,7.58,2207,272,"I checked each empty row against the occupied columns and the diagonals of the five placed queens. Rows 3 and 6 each have at least one unattacked column, so neither has an empty domain. No empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_7,3,7,medium,grid,move,"{""4"": 7, ""6"": 3, ""7"": 6}","[1, 5]",4,medium,wipeout,True,[5],1,7.09,2336,286,"I checked each empty row against the occupied columns and diagonals of the queens at (1,5), (4,7), (6,3), and (7,6). Rows 2, 3, and 5 each have at least one unattacked column. Row 4, 6, and 7 are occupied, so they are not considered.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_07_7,4,7,medium,grid,move,"{""2"": 6, ""6"": 4}","[5, 2]",3,medium,open_unsolvable,False,[],0,6.14,2336,224,"I checked the empty rows against the columns and diagonals attacked by queens in rows 2, 5, and 6. Row 1 has no available columns; rows 3, 4, and 7 each have at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_07_8,1,7,medium,grid,board,"{""1"": 7, ""2"": 2, ""4"": 6, ""6"": 1, ""7"": 5}",null,5,dense,wipeout,True,[3],1,6.95,2207,232,"I checked each empty row against the occupied columns and both diagonals of the four placed queens. Each empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_07_8,2,7,medium,grid,board,"{""1"": 2, ""5"": 4, ""7"": 1}",null,3,medium,open_unsolvable,False,[],0,11.71,2207,245,"For each empty row, I marked columns attacked by any of the three placed queens, including diagonals. Rows 2, 3, 4, and 6 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_07_8,3,7,medium,grid,move,"{""2"": 2, ""4"": 5, ""7"": 6}","[5, 7]",4,medium,wipeout,True,[3],1,6.79,2336,245,"After placing queens in rows 2, 4, 5, and 7, check each empty row against their columns and diagonals. Rows 1, 3, and 6 each retain at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_07_8,4,7,medium,grid,move,"{""1"": 5, ""2"": 1, ""4"": 7}","[7, 2]",4,medium,open_completable,False,[],0,8.53,2336,291,"I checked the attacked columns and diagonals in each empty row after adding the queen at (7, 2). Rows 3, 5, and 6 each still have at least one unattacked square; row 4 has at least one as well. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_1,1,8,medium,grid,board,"{""1"": 1, ""2"": 7, ""3"": 4, ""4"": 6, ""5"": 8, ""6"": 5}",null,6,dense,wipeout,True,"[7, 8]",2+,6.29,2244,230,"I checked each empty row against the occupied columns and the diagonals of all six queens. Rows 7 and 8 each have at least one unattacked square, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[7, 8]",[],True,ok
+1,nq_08_1,2,8,medium,grid,board,"{""1"": 5, ""3"": 2, ""5"": 3, ""6"": 1, ""7"": 4}",null,5,dense,open_completable,False,[],0,6.0,2244,254,"I checked each empty row’s columns against the queens’ columns and diagonals. Rows 2 and 4 each have an unattacked square, and rows 8 also has an unattacked square, so no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_1,3,8,medium,grid,move,"{""1"": 4, ""2"": 8, ""6"": 6, ""8"": 5}","[3, 1]",5,dense,wipeout,True,[5],1,7.21,2373,336,"I checked each empty row against the occupied columns and both diagonals of all queens, including the new queen at row 3, column 1. Rows 1, 2, 3, 6, and 8 are occupied, so I checked rows 4, 5, and 7. Each of those rows has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_08_1,4,8,medium,grid,move,"{""1"": 5, ""2"": 8, ""6"": 7}","[7, 1]",4,medium,open_unsolvable,False,[],0,6.59,2373,288,"The empty rows are 3, 4, 5, and 8. I checked each square in those rows against the queens in rows 1, 2, 6, and 7, excluding attacked columns and diagonals. Each empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_2,1,8,medium,grid,board,"{""1"": 1, ""4"": 7, ""5"": 4, ""7"": 8, ""8"": 5}",null,5,dense,wipeout,True,[3],1,13.56,2244,241,"I checked each empty row against the columns and diagonals attacked by the five placed queens. Row 3 has every column attacked, while rows 2 and 6 each have at least one unattacked square.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",100.0,50.0,50.0,10.0,True,True,[3],[],[],True,ok
+1,nq_08_2,2,8,medium,grid,board,"{""1"": 7, ""2"": 5, ""3"": 1, ""8"": 4}",null,4,medium,open_unsolvable,False,[],0,7.01,2244,367,"For each empty row, I checked which columns are attacked by the queens already placed in rows 1, 2, 3, and 8. Rows 4, 5, and 6 are each attacked in all eight columns. Row 7 still has an unattacked square, so its domain is not empty. Since at least one empty row has an empty domain, this board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4, 5, 6]",0.0,0.0,0.0,10.0,True,False,"[4, 5, 6]",[],"[4, 5, 6]",True,ok
+1,nq_08_2,3,8,medium,grid,move,"{""2"": 3, ""4"": 2, ""5"": 4, ""6"": 6, ""8"": 5}","[3, 7]",6,dense,wipeout,True,[1],1,6.4,2373,273,"I checked each empty row against all queens after placing the new queen at (3, 7). Rows 1 and 7 still have at least one unattacked column; rows 2, 4, 5, 6, and 8 are occupied. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[1],[],True,ok
+1,nq_08_2,4,8,medium,grid,move,"{""5"": 4, ""7"": 3}","[1, 2]",3,medium,open_completable,False,[],0,6.8,2373,312,"The queens are in rows 1, 5, and 7, so I checked domains only for the other rows. Row 3 is attacked in every column: columns 2, 3, and 4 by row 1; columns 1, 3, 5, and 7 by row 5; and column 3 by row 7. Each other empty row has at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",0.0,0.0,0.0,10.0,True,False,[3],[],[3],True,ok
+1,nq_08_3,1,8,medium,grid,board,"{""1"": 7, ""2"": 3, ""3"": 6, ""7"": 5, ""8"": 8}",null,5,dense,wipeout,True,[4],1,12.35,2244,279,"I checked each empty row against the occupied columns and the diagonals of all five placed queens. In row 4, columns 1, 2, and 4 are each attacked, so its domain is empty. Rows 5 and 6 each have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_08_3,2,8,medium,grid,board,"{""3"": 4, ""8"": 7}",null,2,sparse,open_completable,False,[],0,6.39,2244,286,"For each empty row, I checked which columns are attacked by the queens at (3,4) and (8,7). Every empty row has at least one column that is neither occupied in those queens’ columns nor on their diagonals, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_3,3,8,medium,grid,move,"{""2"": 4, ""3"": 8, ""7"": 5, ""8"": 1}","[1, 7]",5,dense,wipeout,True,[6],1,6.1,2373,242,"I checked each empty row against the occupied columns and diagonals after placing the queen at (1, 7). Every empty row still has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[6],[],True,ok
+1,nq_08_3,4,8,medium,grid,move,"{""1"": 4, ""5"": 5, ""6"": 3, ""8"": 7}","[3, 8]",5,dense,open_unsolvable,False,[],0,6.38,2373,267,"The empty rows after the move are 2, 4, and 7. Checking each column against all queens’ columns and diagonals, row 2 has no unattacked square; rows 4 and 7 each have at least one. Therefore, the board is a dead end.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_08_4,1,8,medium,grid,board,"{""2"": 3, ""3"": 8, ""6"": 4}",null,3,medium,wipeout,True,[4],1,5.79,2244,263,"I checked each empty row’s columns against the queens at (2,3), (3,8), and (6,4), excluding squares in their columns or diagonals. Each empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_08_4,2,8,medium,grid,board,"{""2"": 4, ""4"": 5, ""5"": 2}",null,3,medium,open_unsolvable,False,[],0,7.0,2244,265,"For each empty row, I checked all columns against the queens at (2,4), (4,5), and (5,2), excluding attacked columns and diagonals. Rows 1 and 3 have no available columns; each other empty row has at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1, 3]",0.0,0.0,0.0,10.0,True,False,"[1, 3]",[],"[1, 3]",True,ok
+1,nq_08_4,3,8,medium,grid,move,"{""1"": 3, ""3"": 4, ""4"": 2, ""5"": 8, ""8"": 1}","[6, 6]",6,dense,wipeout,True,"[2, 7]",2+,6.14,2373,245,"I checked every square in each empty row against all queens, including the new queen at row 6, column 6. Row 2 has no unattacked square; rows 7 and the other empty rows each have at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",83.33,50.0,33.33,10.0,True,True,[2],[7],[],True,ok
+1,nq_08_4,4,8,medium,grid,move,"{""1"": 3, ""2"": 5, ""6"": 7}","[7, 2]",4,medium,open_completable,False,[],0,7.11,2373,324,"The queens are in rows 1, 2, 6, and 7, so rows 3, 4, 5, and 8 are empty. Checking each column in those rows against the queens’ columns and diagonals, row 8 has no unattacked square. The other empty rows each have at least one available column, so the board is a dead end.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [8]",0.0,0.0,0.0,10.0,True,False,[8],[],[8],True,ok
+1,nq_08_5,1,8,medium,grid,board,"{""1"": 1, ""3"": 4, ""5"": 7, ""6"": 5, ""7"": 2, ""8"": 6}",null,6,dense,wipeout,True,[4],1,11.84,2244,253,"I checked each empty row against the columns and diagonals attacked by the placed queens. Row 2 has an available square at column 8, but both available squares in row 4 (columns 3 and 8) are attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_08_5,2,8,medium,grid,board,"{""1"": 5, ""3"": 2, ""6"": 1, ""7"": 4, ""8"": 8}",null,5,dense,open_completable,False,[],0,6.11,2244,237,"I checked each empty row against the occupied columns and the diagonals from all four queens. Every empty row has at least one square that is not attacked, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_5,3,8,medium,grid,move,"{""1"": 1, ""2"": 3, ""4"": 8, ""6"": 5}","[3, 6]",5,dense,wipeout,True,[7],1,6.06,2373,237,"After adding the queen at row 3, column 6, check the remaining empty rows against all four queens. Each empty row still has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[7],[],True,ok
+1,nq_08_5,4,8,medium,grid,move,"{""2"": 2, ""7"": 4, ""8"": 1}","[3, 7]",4,medium,open_unsolvable,False,[],0,13.55,2373,220,"I checked each empty row against the occupied queens’ columns and diagonals. Rows 1, 4, 5, and 6 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_6,1,8,medium,grid,board,"{""1"": 5, ""3"": 8, ""5"": 3, ""6"": 1, ""7"": 7, ""8"": 2}",null,6,dense,wipeout,True,"[2, 4]",2+,7.53,2244,293,"For each empty row, I checked all columns against the placed queens’ columns and diagonals. Rows 2 and 4 each have at least one unattacked square, and rows 3, 5, 6, 7, and 8 are already occupied. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[2, 4]",[],True,ok
+1,nq_08_6,2,8,medium,grid,board,"{""1"": 6, ""3"": 2, ""4"": 5, ""5"": 8, ""8"": 3}",null,5,dense,open_unsolvable,False,[],0,5.48,2244,228,"I checked each empty row against the columns and diagonals attacked by the four placed queens. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_6,3,8,medium,grid,move,"{""2"": 5, ""6"": 6}","[3, 2]",3,medium,wipeout,True,[4],1,6.48,2373,274,"I checked the empty rows against the columns and diagonals attacked by queens in rows 2, 3, and 6. Rows 1 and 4–8 each retain at least one unattacked square, so none has an empty domain. Thus, the board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_08_6,4,8,medium,grid,move,"{""2"": 7, ""3"": 5, ""4"": 3, ""7"": 8, ""8"": 2}","[6, 6]",6,dense,open_completable,False,[],0,6.99,2373,297,"The empty rows after the move are 1 and 5. Row 1’s squares are all attacked by queens in columns 2, 3, 4, 5, 6, 7, or 8, so its domain is empty. Row 5 still has column 1 available, so its domain is not empty. Therefore, the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_08_7,1,8,medium,grid,board,"{""1"": 8, ""2"": 6, ""3"": 2, ""5"": 7, ""6"": 1, ""7"": 3}",null,6,dense,wipeout,True,[4],1,5.67,2244,237,"I checked each empty row’s squares against the columns and diagonals occupied by the six placed queens. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_08_7,2,8,medium,grid,board,"{""5"": 1, ""6"": 3}",null,2,sparse,open_completable,False,[],0,6.09,2244,253,"For each empty row, I checked whether every column is occupied or diagonally attacked by either queen at (5,1) or (6,3). Each empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_7,3,8,medium,grid,move,"{""1"": 7, ""3"": 1, ""4"": 5, ""5"": 2, ""7"": 3}","[8, 8]",6,dense,wipeout,True,[6],1,6.21,2373,246,"I checked the attacked columns and diagonals in each empty row after placing the queen at row 8, column 8. Every empty row still has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[6],[],True,ok
+1,nq_08_7,4,8,medium,grid,move,"{""2"": 3, ""3"": 5, ""4"": 7, ""5"": 2}","[1, 1]",5,dense,open_unsolvable,False,[],0,6.2,2373,235,"I checked only the empty rows after adding the queen at (1, 1), removing columns and diagonals attacked by any placed queen. Row 6 is attacked in every column, so its domain is empty.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6]",0.0,0.0,0.0,10.0,True,False,[6],[],[6],True,ok
+1,nq_08_8,1,8,medium,grid,board,"{""1"": 4, ""2"": 2, ""3"": 8, ""6"": 1, ""7"": 3, ""8"": 5}",null,6,dense,wipeout,True,[4],1,6.37,2244,227,"I checked each empty row against the columns and diagonals occupied by the six placed queens. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_08_8,2,8,medium,grid,board,"{""1"": 6, ""3"": 3, ""6"": 2, ""8"": 7}",null,4,medium,open_unsolvable,False,[],0,5.82,2244,236,"I checked each empty row against the occupied columns and the diagonals from the four existing queens. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_08_8,3,8,medium,grid,move,"{""3"": 1, ""4"": 3, ""5"": 7}","[8, 2]",4,medium,wipeout,True,[6],1,7.61,2373,401,"I checked each empty row (1, 2, 6, and 7) against the queens in rows 3, 4, 5, and 8. Row 6 has every column attacked: columns 1, 2, 3, 5, 6, 7, and 8 are covered by columns or diagonals, and column 4 is attacked diagonally. The other empty rows each have at least one unattacked square, so the board is a dead end because row 6 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6]",100.0,50.0,50.0,10.0,True,True,[6],[],[],True,ok
+1,nq_08_8,4,8,medium,grid,move,"{""5"": 6, ""6"": 4, ""7"": 1}","[3, 2]",4,medium,open_completable,False,[],0,7.17,2373,343,"After placing the queen at row 3, column 2, the occupied columns are 1, 2, 4, and 6. Checking attacked squares in each empty row, row 1 has no unattacked column. Rows 2, 4, and 8 each have at least one unattacked column. Therefore, the board is a dead end because row 1 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_09_1,1,9,medium,grid,board,"{""2"": 1, ""3"": 7, ""5"": 3, ""6"": 8, ""8"": 4, ""9"": 2}",null,6,dense,wipeout,True,[7],1,7.31,2285,232,"I checked the empty rows 1, 4, and 7 against the columns and diagonals attacked by the queens already placed. Each has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[7],[],True,ok
+1,nq_09_1,2,9,medium,grid,board,"{""1"": 2, ""2"": 6, ""4"": 3, ""5"": 7, ""6"": 9, ""7"": 4, ""9"": 5}",null,7,dense,open_completable,False,[],0,6.27,2285,242,"The empty rows are 3 and 8. For each, I checked every column against the placed queens’ columns and diagonals. Both rows have at least one unattacked square, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_1,3,9,medium,grid,move,"{""1"": 4, ""3"": 8, ""4"": 5, ""6"": 1, ""7"": 9, ""9"": 6}","[2, 2]",7,dense,wipeout,True,[8],1,7.86,2414,291,"I checked each empty row against all queens, excluding occupied columns and squares on the same diagonal. Row 5 has every column attacked; rows 8 has available squares, so there is one empty-domain row. Therefore, the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",50.0,50.0,0.0,10.0,True,True,[5],[8],[5],True,ok
+1,nq_09_1,4,9,medium,grid,move,"{""6"": 2, ""7"": 5, ""9"": 4}","[1, 8]",4,medium,open_unsolvable,False,[],0,7.07,2414,329,"For each empty row, I checked which columns are attacked by the four queens at (1,8), (6,2), (7,5), and (9,4). Row 4 has every column attacked; each other empty row has at least one unattacked column. Therefore, the board is a dead end, and row 4 is the only empty-domain row.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",0.0,0.0,0.0,10.0,True,False,[4],[],[4],True,ok
+1,nq_09_2,1,9,medium,grid,board,"{""1"": 5, ""2"": 7, ""3"": 2, ""5"": 6, ""6"": 8, ""7"": 1, ""9"": 4}",null,7,dense,wipeout,True,"[4, 8]",2+,6.16,2285,235,"I checked the empty rows against the occupied columns and both diagonals of every placed queen. Rows 4 and 8 each have at least one unattacked column, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[4, 8]",[],True,ok
+1,nq_09_2,2,9,medium,grid,board,"{""1"": 6, ""2"": 3, ""9"": 1}",null,3,sparse,open_unsolvable,False,[],0,6.97,2285,289,"For each empty row, I checked whether all nine columns are attacked by one of the queens already placed in rows 1, 2, and 9. Rows 3, 4, and 5 each have at least one unattacked column. In rows 6, 7, and 8, every column is attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6, 7, 8]",0.0,0.0,0.0,10.0,True,False,"[6, 7, 8]",[],"[6, 7, 8]",True,ok
+1,nq_09_2,3,9,medium,grid,move,"{""1"": 3, ""4"": 9, ""5"": 2, ""7"": 8, ""9"": 5}","[2, 1]",6,dense,wipeout,True,[8],1,13.57,2414,252,"I checked the attacked columns in each empty row, considering every placed queen. Row 3 has column 6 available, row 6 has column 4, and row 8 has column 8. None of the empty rows has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[8],[],True,ok
+1,nq_09_2,4,9,medium,grid,move,"{""1"": 8, ""4"": 7, ""7"": 6, ""8"": 2}","[6, 1]",5,medium,open_completable,False,[],0,6.4,2414,269,"I checked each empty row’s columns against the queens’ columns and diagonals, including the new queen at row 6, column 1. Row 2 has no unattacked column; rows 3, 5, 9, and the other empty rows each have at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_09_3,1,9,medium,grid,board,"{""1"": 8, ""2"": 5, ""3"": 1, ""6"": 7, ""7"": 4, ""8"": 2, ""9"": 9}",null,7,dense,wipeout,True,"[4, 5]",2+,11.59,2285,288,"I marked each column attacked by the existing queens, including their diagonals, in each empty row. Rows 4 and 5 have no unattacked columns; every other empty row has at least one available square. Therefore the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4, 5]",100.0,50.0,50.0,10.0,True,True,"[4, 5]",[],[],True,ok
+1,nq_09_3,2,9,medium,grid,board,"{""2"": 1, ""4"": 2, ""6"": 8}",null,3,sparse,open_completable,False,[],0,13.19,2285,247,"For each empty row, I checked which columns are attacked by the three placed queens, including their diagonals. Every empty row has at least one column not attacked, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_3,3,9,medium,grid,move,"{""2"": 3, ""6"": 4, ""7"": 1, ""8"": 8, ""9"": 2}","[3, 9]",6,dense,wipeout,True,"[4, 5]",2+,6.6,2414,331,"For each empty row, I checked all columns against the queens’ columns and diagonals. Rows 1, 4, and 5 each still have at least one unattacked square. Rows 8 and 9 each have at least one unattacked square as well. No empty row has an empty domain, so the board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[4, 5]",[],True,ok
+1,nq_09_3,4,9,medium,grid,move,"{""3"": 2, ""4"": 4, ""5"": 7}","[8, 1]",4,medium,open_unsolvable,False,[],0,15.06,2414,217,"For each empty row, I checked which columns are attacked by the four placed queens. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_4,1,9,medium,grid,board,"{""1"": 7, ""3"": 4, ""4"": 8, ""6"": 5, ""7"": 2, ""9"": 9}",null,6,dense,wipeout,True,[2],1,6.18,2285,217,"I checked each empty row’s columns against the queens’ columns and diagonals. Rows 2, 5, and 8 each have at least one unattacked column, so none has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_09_4,2,9,medium,grid,board,"{""2"": 7, ""3"": 4, ""4"": 1, ""7"": 5, ""8"": 2, ""9"": 8}",null,6,dense,open_unsolvable,False,[],0,5.87,2285,232,"I checked each empty row against the occupied columns and the diagonals of all five placed queens. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_4,3,9,medium,grid,move,"{""4"": 6, ""5"": 9, ""7"": 5, ""8"": 7}","[3, 3]",5,medium,wipeout,True,[2],1,6.19,2414,247,"I checked each empty row against the columns and diagonals attacked by the queens in rows 3, 4, 5, 7, and 8. Each empty row still has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_09_4,4,9,medium,grid,move,"{""3"": 7, ""4"": 9}","[5, 4]",3,sparse,open_completable,False,[],0,13.79,2414,239,"I checked each empty row against the columns and diagonals attacked by queens at (3,6), (4,9), and (5,4). Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_5,1,9,medium,grid,board,"{""1"": 4, ""3"": 3, ""4"": 6, ""5"": 9, ""6"": 5, ""8"": 1, ""9"": 7}",null,7,dense,wipeout,True,[2],1,12.13,2285,188,"Row 2 is attacked in all nine columns by the existing queens. Row 7 still has column 8 available, so it does not have an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: [2]",50.0,0.0,50.0,10.0,False,False,[2],[],[],True,ok
+1,nq_09_5,2,9,medium,grid,board,"{""2"": 6, ""6"": 4}",null,2,sparse,open_completable,False,[],0,5.94,2285,292,"The queens already placed are at row 2, column 6 and row 6, column 4. For each empty row, I excluded columns attacked in those queens’ columns or diagonals. Each empty row retains at least one available column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_5,3,9,medium,grid,move,"{""2"": 6, ""3"": 8, ""5"": 1, ""6"": 7}","[1, 9]",5,medium,wipeout,True,[8],1,16.74,2414,268,"I checked each empty row against the occupied columns and diagonals of all five queens. Row 8 has every column attacked; rows 4, 7, and 9 each have at least one unattacked column. Therefore, the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [8]",100.0,50.0,50.0,10.0,True,True,[8],[],[],True,ok
+1,nq_09_5,4,9,medium,grid,move,"{""2"": 6, ""3"": 1, ""6"": 3}","[7, 7]",4,medium,open_unsolvable,False,[],0,16.67,2414,301,"I checked each empty row against the four queens, ruling out their columns and diagonals. Rows 4 and 5 each still have a possible column (9 and 8, respectively), and rows 1, 8, and 9 also have available columns. So no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_6,1,9,medium,grid,board,"{""5"": 2, ""6"": 9, ""8"": 6, ""9"": 3}",null,4,medium,wipeout,True,[7],1,14.5,2285,294,"For each empty row, I excluded columns occupied by a queen and columns on a diagonal with one. Row 7 is attacked in every column: the forbidden columns together cover 1 through 9. The other empty rows each have at least one available column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [7]",100.0,50.0,50.0,10.0,True,True,[7],[],[],True,ok
+1,nq_09_6,2,9,medium,grid,board,"{""1"": 5, ""3"": 1, ""4"": 3, ""5"": 6, ""8"": 2}",null,5,medium,open_unsolvable,False,[],0,14.46,2285,226,"For each empty row, I checked the columns attacked by existing queens in that row. Rows 2, 6, 7, and 9 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_6,3,9,medium,grid,move,"{""4"": 4, ""8"": 6, ""9"": 2}","[5, 7]",4,medium,wipeout,True,[3],1,6.25,2414,252,"I checked the empty rows against the columns and diagonals attacked by the queens in rows 4, 5, 8, and 9. Rows 1, 2, 3, 6, and 7 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_09_6,4,9,medium,grid,move,"{""1"": 6, ""3"": 7, ""5"": 4, ""8"": 5}","[4, 2]",5,medium,open_completable,False,[],0,8.55,2414,330,"After adding the queen at row 4, column 2, the occupied columns are 2, 4, 5, 6, and 7. Checking the remaining columns in each empty row against the queens’ diagonals, rows 2 and 7 still have at least one unattacked square. Rows 6 and 9 have none, so the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6, 9]",0.0,0.0,0.0,10.0,True,False,"[6, 9]",[],"[6, 9]",True,ok
+1,nq_09_7,1,9,medium,grid,board,"{""1"": 1, ""2"": 6, ""3"": 4, ""5"": 7, ""8"": 2}",null,5,medium,wipeout,True,[7],1,17.15,2285,233,"I checked each empty row against the occupied columns and every queen’s diagonals. Row 7 has all nine columns attacked; each of rows 4, 6, and 9 has at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [7]",100.0,50.0,50.0,10.0,True,True,[7],[],[],True,ok
+1,nq_09_7,2,9,medium,grid,board,"{""4"": 2, ""5"": 9}",null,2,sparse,open_completable,False,[],0,12.74,2285,234,"For each empty row, I excluded the columns occupied by the queens in rows 4 and 5, along with their diagonal attack squares. Every empty row has at least one column left unattacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_7,3,9,medium,grid,move,"{""3"": 3, ""4"": 5, ""7"": 6, ""8"": 2, ""9"": 7}","[6, 9]",6,dense,wipeout,True,"[1, 2, 5]",2+,6.92,2414,423,"I checked each empty row against the placed queens’ columns and diagonals, including the new queen at row 6, column 9. Rows 1, 2, 5, and 7 have at least one unattacked square; rows 8 and 9 are occupied. Row 6 is also occupied, so among the empty rows, only row 4 needs checking: its remaining unattacked columns are 1, 2, 7, and 8. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[1, 2, 5]",[],True,ok
+1,nq_09_7,4,9,medium,grid,move,"{""1"": 3, ""3"": 2, ""5"": 9, ""8"": 5, ""9"": 7}","[2, 8]",6,dense,open_unsolvable,False,[],0,6.8,2414,292,"After placing the queen at row 2, column 8, I checked each remaining empty row against all queens for column and diagonal attacks. Rows 4, 6, and 7 each still have at least one unattacked column. Therefore, no empty row has an empty domain.
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_8,1,9,medium,grid,board,"{""1"": 1, ""2"": 3, ""4"": 6, ""5"": 2, ""6"": 9, ""7"": 5, ""9"": 8}",null,7,dense,wipeout,True,"[3, 8]",2+,6.69,2285,245,"I checked each empty row for columns attacked by a placed queen in the same column or on either diagonal. Rows 3 and 8 each have at least one unattacked column, so neither has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[3, 8]",[],True,ok
+1,nq_09_8,2,9,medium,grid,board,"{""3"": 2, ""4"": 5, ""6"": 8}",null,3,sparse,open_unsolvable,False,[],0,12.24,2285,214,"For each empty row, I excluded columns occupied or diagonally attacked by queens in rows 3, 4, and 6. Every empty row has at least one column left in its domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_09_8,3,9,medium,grid,move,"{""1"": 4, ""2"": 6, ""5"": 2, ""8"": 8}","[7, 3]",5,medium,wipeout,True,[9],1,6.57,2414,261,"I checked the columns and diagonals attacked by the queens, including the new queen at row 7, column 3. The empty rows are 3, 4, 6, and 9. Each has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[9],[],True,ok
+1,nq_09_8,4,9,medium,grid,move,"{""1"": 7, ""7"": 5}","[6, 3]",3,sparse,open_completable,False,[],0,7.56,2414,304,"The occupied columns are 7, 5, and 3 in rows 1, 7, and 6. For each empty row, exclude those columns and the diagonals attacked by these queens. Rows 2, 3, 4, 5, 8, and 9 each retain at least one available column. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_1,1,10,large,grid,board,"{""1"": 7, ""5"": 2, ""7"": 9, ""8"": 1, ""9"": 3, ""10"": 5}",null,6,dense,wipeout,True,"[2, 4]",2+,17.13,2337,236,"I checked each empty row against the columns and diagonals of all six placed queens. Rows 2 and 4 have every column attacked; rows 3 and 6 each have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2, 4]",100.0,50.0,50.0,10.0,True,True,"[2, 4]",[],[],True,ok
+1,nq_10_1,2,10,large,grid,board,"{""6"": 7, ""8"": 10}",null,2,sparse,open_completable,False,[],0,7.12,2337,257,"For each empty row, exclude columns 6 and 10, and the columns diagonally attacked by the queens at (6, 6) and (8, 10). Each empty row still has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_1,3,10,large,grid,move,"{""1"": 7, ""3"": 10, ""5"": 2, ""6"": 5, ""7"": 9, ""8"": 1}","[4, 8]",7,dense,wipeout,True,[9],1,15.15,2466,279,"I checked the unoccupied columns 3, 4, and 6 for each empty row, excluding squares attacked by any queen. Row 9 has all three columns attacked; rows 2 and 10 each have at least one available square. So the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [9]",100.0,50.0,50.0,10.0,True,True,[9],[],[],True,ok
+1,nq_10_1,4,10,large,grid,move,"{""2"": 10, ""3"": 8, ""4"": 2, ""5"": 9}","[9, 4]",5,medium,open_unsolvable,False,[],0,7.31,2466,312,"I checked each empty row’s squares against all placed queens, marking columns and both diagonals as attacked. After adding the queen at row 9, column 4, row 1 has no unattacked square; the other empty rows each have at least one. Thus the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_10_2,1,10,large,grid,board,"{""1"": 6, ""4"": 1, ""5"": 7, ""6"": 10, ""8"": 2, ""10"": 3}",null,6,dense,wipeout,True,[3],1,5.62,2337,239,"I checked each empty row against all occupied queen columns and both diagonal directions. Rows 2, 3, 7, and 9 each still have at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_10_2,2,10,large,grid,board,"{""2"": 4, ""4"": 1, ""6"": 9, ""9"": 3}",null,4,medium,open_unsolvable,False,[],0,5.92,2337,242,"I compared each empty row’s columns with the occupied columns and the diagonals of the four placed queens. Every empty row has at least one square not attacked, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_2,3,10,large,grid,move,"{""1"": 5, ""2"": 1, ""4"": 4, ""6"": 7, ""7"": 9, ""10"": 2}","[5, 10]",7,dense,wipeout,True,[9],1,5.85,2467,265,"I checked each empty row’s columns against all queens, including the newly placed queen at (5, 10), ruling out shared columns and diagonals. Rows 3 and 8 each have at least one unattacked square; rows 9 has none.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [9]",100.0,50.0,50.0,10.0,True,True,[9],[],[],True,ok
+1,nq_10_2,4,10,large,grid,move,"{""5"": 5, ""7"": 1}","[6, 3]",3,sparse,open_completable,False,[],0,13.28,2466,259,"For each empty row, I excluded columns occupied or attacked along a diagonal by the queens at (5,5), (7,1), and (6,3). Every empty row has at least one unblocked column. So no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_3,1,10,large,grid,board,"{""1"": 7, ""2"": 10, ""3"": 4, ""5"": 1, ""6"": 5, ""7"": 9, ""9"": 6, ""10"": 8}",null,8,dense,wipeout,True,[4],1,13.67,2337,229,"For each empty row, I checked which columns are attacked by the placed queens. In row 4, every column is attacked. In row 8, column 2 is unattacked, so its domain is not empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4]",100.0,50.0,50.0,10.0,True,True,[4],[],[],True,ok
+1,nq_10_3,2,10,large,grid,board,"{""3"": 3, ""4"": 7, ""10"": 9}",null,3,sparse,open_completable,False,[],0,14.87,2337,222,"For each empty row, I excluded columns occupied by a fixed queen and columns on its diagonals. Every empty row has at least one column left, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_3,3,10,large,grid,move,"{""3"": 6, ""4"": 3, ""5"": 5, ""6"": 8, ""7"": 4}","[2, 10]",6,dense,wipeout,True,[10],1,18.56,2467,220,"I checked each empty row against the occupied columns and the diagonals of all six queens. Rows 1, 8, and 9 each have at least one unattacked column; row 10 has none.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [10]",100.0,50.0,50.0,10.0,True,True,[10],[],[],True,ok
+1,nq_10_3,4,10,large,grid,move,"{""1"": 5, ""2"": 3, ""5"": 2, ""7"": 10}","[3, 1]",5,medium,open_unsolvable,False,[],0,5.67,2466,260,"After placing the queen at (3, 1), I checked each empty row against all queens already on the board. Rows 4 and 6 are the only empty rows whose squares are all attacked. Therefore the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4, 6]",0.0,0.0,0.0,10.0,True,False,"[4, 6]",[],"[4, 6]",True,ok
+1,nq_10_4,1,10,large,grid,board,"{""1"": 9, ""5"": 4, ""6"": 6, ""7"": 10, ""8"": 3, ""9"": 5, ""10"": 8}",null,7,dense,wipeout,True,"[2, 3]",2+,6.81,2337,306,"I compared each empty row’s columns against the placed queens’ columns and diagonals. Rows 1, 5, 6, 7, 8, 9, and 10 are occupied, so only rows 2, 3, and 4 need checking. Each of those rows has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[2, 3]",[],True,ok
+1,nq_10_4,2,10,large,grid,board,"{""3"": 7, ""7"": 1, ""8"": 9, ""9"": 4, ""10"": 8}",null,5,medium,open_unsolvable,False,[],0,15.0,2337,242,"I checked each empty row against the columns and diagonals attacked by the five queens already on the board. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_4,3,10,large,grid,move,"{""2"": 7, ""3"": 4, ""6"": 9, ""7"": 6, ""8"": 3, ""10"": 2}","[1, 5]",7,dense,wipeout,True,"[5, 9]",2+,5.89,2466,234,"I checked each empty row against all queens after placing the new queen at row 1, column 5. Every empty row has at least one column that is neither occupied nor diagonally attacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[5, 9]",[],True,ok
+1,nq_10_4,4,10,large,grid,move,"{""1"": 2, ""5"": 3}","[2, 8]",3,sparse,open_completable,False,[],0,15.82,2466,236,"I checked each empty row against the columns and diagonals attacked by the queens in rows 1, 2, and 5. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_5,1,10,large,grid,board,"{""1"": 10, ""3"": 7, ""5"": 3, ""6"": 6, ""7"": 9, ""8"": 1, ""9"": 8, ""10"": 4}",null,8,dense,wipeout,True,[4],1,6.18,2337,340,"I checked each empty row for columns not occupied or diagonally attacked by any of the six placed queens. Rows 2 and 4 each have at least one unattacked column; rows 9 and 10 are already occupied, so the other empty rows also have nonempty domains. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_10_5,2,10,large,grid,board,"{""5"": 3, ""7"": 4, ""10"": 10}",null,3,sparse,open_completable,False,[],0,17.36,2337,220,"For each empty row, I excluded columns occupied by a queen and columns on a diagonal with any placed queen. Every empty row has at least one column left in its domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_5,3,10,large,grid,move,"{""1"": 8, ""2"": 4, ""4"": 9, ""5"": 3, ""6"": 6, ""7"": 10, ""10"": 1}","[8, 7]",8,dense,wipeout,True,[3],1,10.36,2466,289,"I checked the attacked columns in each empty row using all queens, including the newly placed queen at row 8, column 7. Rows 3 and 9 each have at least one unattacked column; rows 8 and 10 are occupied. No empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[3],[],True,ok
+1,nq_10_5,4,10,large,grid,move,"{""1"": 10, ""2"": 7, ""5"": 8, ""7"": 9, ""10"": 2}","[4, 4]",6,dense,open_unsolvable,False,[],0,6.4,2466,316,"The placed queens are at columns 10, 7, 4, 8, 9, and 2 in rows 1, 2, 4, 5, 7, and 10. For each empty row, I checked all columns against those queens’ columns and diagonals. Rows 3, 6, 8, and 9 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_6,1,10,large,grid,board,"{""1"": 5, ""2"": 8, ""3"": 10, ""5"": 2, ""7"": 1, ""8"": 4, ""9"": 7}",null,7,dense,wipeout,True,[4],1,6.3,2337,228,"I checked each empty row against the columns and diagonals attacked by the five placed queens. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_10_6,2,10,large,grid,board,"{""4"": 6, ""5"": 8, ""6"": 2, ""8"": 3, ""9"": 10}",null,5,medium,open_unsolvable,False,[],0,5.86,2337,240,"The empty rows are 1, 2, 3, 7, and 10. I checked each column in those rows against the placed queens’ columns and diagonals. In every one of these rows, at least one column is unattacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_6,3,10,large,grid,move,"{""1"": 5, ""5"": 10, ""9"": 3, ""10"": 7}","[6, 4]",5,medium,wipeout,True,[4],1,7.49,2466,411,"The occupied rows are 1, 5, 6, 9, and 10, so only rows 2, 3, 4, 7, and 8 need checking. For each, exclude columns occupied or diagonally attacked by any queen. Row 2 still has column 1 available, row 3 has column 1 available, row 4 has column 1 available, row 7 has column 1 available, and row 8 has column 1 available. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_10_6,4,10,large,grid,move,"{""2"": 9, ""6"": 1, ""8"": 8}","[5, 4]",4,medium,open_completable,False,[],0,6.94,2466,311,"After placing the queen at row 5, column 4, the empty rows are 1, 3, 4, 7, 9, and 10. Checking each row against all queens shows that row 1 has no unattacked column. Each of the other empty rows has at least one unattacked column, so the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [1]",0.0,0.0,0.0,10.0,True,False,[1],[],[1],True,ok
+1,nq_10_7,1,10,large,grid,board,"{""1"": 3, ""2"": 1, ""3"": 8, ""4"": 5, ""7"": 10, ""8"": 6, ""9"": 9, ""10"": 2}",null,8,dense,wipeout,True,"[5, 6]",2+,5.78,2337,255,"I checked each empty row against the occupied columns and the diagonals of all placed queens. Rows 5 and 6 still have unattacked columns, as do the other empty rows, so no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[5, 6]",[],True,ok
+1,nq_10_7,2,10,large,grid,board,"{""2"": 8, ""4"": 3, ""5"": 1, ""7"": 7}",null,4,medium,open_completable,False,[],0,5.57,2337,214,"I checked the empty rows against the occupied columns and each queen’s diagonals. Each empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_7,3,10,large,grid,move,"{""1"": 3, ""2"": 10, ""5"": 5, ""8"": 7, ""9"": 2, ""10"": 8}","[3, 4]",7,dense,wipeout,True,[6],1,20.09,2466,331,"I checked the available columns in each empty row after the new queen is placed. The existing queens occupy columns 2, 3, 4, 5, 6, 7, and 10, leaving columns 1, 8, and 9 to test. Each empty row has at least one of those columns that is not attacked, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[6],[],True,ok
+1,nq_10_7,4,10,large,grid,move,"{""1"": 2, ""7"": 9, ""10"": 5}","[9, 1]",4,medium,open_unsolvable,False,[],0,6.18,2466,243,"I checked the empty rows against the columns and diagonals occupied by queens in rows 1, 7, 9, and 10. Row 2 has no unattacked column; each other empty row has at least one available column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",0.0,0.0,0.0,10.0,True,False,[2],[],[2],True,ok
+1,nq_10_8,1,10,large,grid,board,"{""3"": 5, ""4"": 8, ""5"": 2, ""6"": 7, ""7"": 10, ""8"": 6, ""9"": 1, ""10"": 9}",null,8,dense,wipeout,True,"[1, 2]",2+,5.82,2337,227,"I checked each empty row against the columns and diagonals attacked by all six placed queens. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[1, 2]",[],True,ok
+1,nq_10_8,2,10,large,grid,board,"{""1"": 3, ""2"": 7, ""4"": 2, ""5"": 9, ""6"": 6, ""7"": 10, ""9"": 1}",null,7,dense,open_unsolvable,False,[],0,15.62,2337,275,"I checked each empty row against the columns and diagonals occupied by the placed queens. Row 3 has column 4 available, and rows 8 and 10 each have column 5 available. Therefore, none of the empty rows has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_10_8,3,10,large,grid,move,"{""1"": 10, ""2"": 5, ""4"": 8, ""5"": 1, ""6"": 7, ""7"": 9}","[8, 6]",7,dense,wipeout,True,"[9, 10]",2+,18.92,2466,362,"Row 6 already has a queen in column 6, so the proposed placement in row 8, column 6 is attacked and is not legal under the stated rules. If I nevertheless include that queen when checking the empty-row domains, rows 3, 9, and 10 each have at least one unattacked column. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[9, 10]",[],True,ok
+1,nq_10_8,4,10,large,grid,move,"{""2"": 2, ""5"": 3}","[4, 5]",3,sparse,open_completable,False,[],0,14.17,2466,236,"I checked each empty row against the columns and diagonals attacked by the queens in rows 2, 4, and 5. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_1,1,11,large,grid,board,"{""1"": 11, ""2"": 5, ""4"": 6, ""5"": 3, ""7"": 7, ""8"": 9, ""9"": 2}",null,7,dense,wipeout,True,[10],1,16.57,2387,235,"For each empty row, I marked columns attacked by any placed queen, including diagonals. Row 10 has every column attacked. Rows 3, 6, and 11 each have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [10]",100.0,50.0,50.0,10.0,True,True,[10],[],[],True,ok
+1,nq_11_1,2,11,large,grid,board,"{""6"": 5, ""11"": 2}",null,2,sparse,open_completable,False,[],0,6.25,2387,291,"Only rows 6 and 11 contain queens, in columns 5 and 2. For each empty row, I checked whether every column is occupied or lies on a diagonal from either queen. Each empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_1,3,11,large,grid,move,"{""1"": 6, ""3"": 11, ""5"": 4, ""6"": 7, ""9"": 9, ""11"": 5}","[7, 3]",7,dense,wipeout,True,"[2, 8]",2+,5.87,2516,252,"I checked each empty row against the columns and diagonals attacked by the queens, including the new queen at row 7, column 3. Row 2 has no unattacked columns; every other empty row has at least one.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",83.33,50.0,33.33,10.0,True,True,[2],[8],[],True,ok
+1,nq_11_1,4,11,large,grid,move,"{""1"": 9, ""3"": 5, ""4"": 10, ""5"": 2, ""6"": 6, ""7"": 8, ""8"": 11, ""9"": 4}","[10, 1]",9,dense,open_unsolvable,False,[],0,6.03,2518,234,"I checked the empty rows against all queens, including the new queen at row 10, column 1. Each of rows 2, 10, and 11 has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_2,1,11,large,grid,board,"{""1"": 5, ""2"": 3, ""3"": 9, ""5"": 4, ""6"": 11, ""8"": 8, ""9"": 1}",null,7,dense,wipeout,True,"[7, 10]",2+,21.45,2387,243,"I checked each empty row against the occupied columns and diagonals of the placed queens. Rows 4 and 7 have every column attacked. Rows 10 and 11 each have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4, 7]",75.0,50.0,25.0,10.0,True,True,"[4, 7]",[10],[4],True,ok
+1,nq_11_2,2,11,large,grid,board,"{""1"": 11, ""4"": 7, ""7"": 3, ""8"": 6, ""10"": 9}",null,5,medium,open_unsolvable,False,[],0,5.98,2387,264,"For each empty row, I checked all 11 columns against the placed queens’ columns and diagonals. Every empty row has at least one unattacked square, so none has an empty domain. Thus, this board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_2,3,11,large,grid,move,"{""1"": 2, ""3"": 1, ""4"": 11, ""5"": 4, ""10"": 3, ""11"": 5}","[6, 6]",7,dense,wipeout,True,[9],1,17.13,2516,295,"I checked each empty row against all placed queens, excluding attacked columns and diagonals. Row 9 has every column either occupied or diagonally attacked; rows 2, 7, and 8 each have at least one available column. So the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [9]",100.0,50.0,50.0,10.0,True,True,[9],[],[],True,ok
+1,nq_11_2,4,11,large,grid,move,"{""3"": 8, ""8"": 9, ""11"": 5}","[5, 4]",4,medium,open_completable,False,[],0,6.09,2516,244,"I checked each empty row against the queens in rows 3, 5, 8, and 11, excluding attacked columns and diagonals. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_3,1,11,large,grid,board,"{""1"": 10, ""3"": 11, ""4"": 1, ""6"": 9, ""7"": 3, ""8"": 8, ""9"": 4, ""10"": 2}",null,8,dense,wipeout,True,"[5, 11]",2+,18.49,2387,348,"I checked the attacked columns in each empty row, counting both occupied columns and diagonals. Row 2 still has columns 5 and 6 available. In row 5, every column is attacked or occupied. Row 11 still has columns 5 and 9 available. Thus, the board is a dead end because row 5 has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",83.33,50.0,33.33,10.0,True,True,[5],[11],[],True,ok
+1,nq_11_3,2,11,large,grid,board,"{""1"": 1, ""6"": 4, ""7"": 10, ""8"": 3, ""9"": 6}",null,5,medium,open_completable,False,[],0,5.88,2387,207,"I checked each empty row against the fixed queens’ columns and diagonals. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_3,3,11,large,grid,move,"{""1"": 8, ""3"": 2, ""5"": 9, ""7"": 4, ""9"": 7, ""10"": 11}","[4, 6]",7,dense,wipeout,True,[8],1,18.59,2516,380,"I checked each empty row against all seven queens, including the queen just placed at row 4, column 6. Row 8 has no unattacked column: every column is either occupied by a queen’s column or lies on a diagonal from a queen. Rows 2, 6, and 11 each have at least one unattacked column, so the board is a dead end because of row 8.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [8]",100.0,50.0,50.0,10.0,True,True,[8],[],[],True,ok
+1,nq_11_3,4,11,large,grid,move,"{""2"": 11, ""4"": 10, ""8"": 7}","[1, 5]",4,medium,open_unsolvable,False,[],0,6.38,2516,300,"I marked the occupied columns and both diagonals for the queens at (1,5), (2,11), (4,10), and (8,6). Checking each still-empty row against these attacks, every row retains at least one available column. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_4,1,11,large,grid,board,"{""2"": 7, ""3"": 9, ""6"": 2, ""7"": 6, ""9"": 1, ""10"": 4}",null,6,medium,wipeout,True,[5],1,6.97,2387,411,"For each empty row, I checked whether every column is attacked by an existing queen in that column or on a diagonal. Rows 2, 3, 6, 7, 9, and 10 are occupied, so I evaluated the other rows. Row 4 has column 5 available, and row 5 has column 11 available. Row 8 has column 3 available, and row 11 has column 8 available. Thus, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_11_4,2,11,large,grid,board,"{""1"": 6, ""3"": 5, ""4"": 11, ""5"": 9, ""6"": 4, ""8"": 3, ""11"": 2}",null,7,dense,open_unsolvable,False,[],0,16.42,2387,310,"I checked each empty row against the occupied columns and the diagonals of all placed queens. Each empty row has at least one unattacked column: row 2 has columns 1 and 10, row 7 has column 7, row 9 has columns 9 and 10, and row 10 has columns 7, 9, and 10.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_4,3,11,large,grid,move,"{""3"": 1, ""5"": 10, ""6"": 7, ""7"": 11, ""9"": 8}","[10, 4]",6,medium,wipeout,True,[11],1,6.02,2518,261,"I checked the empty rows against the columns and diagonals attacked by all queens, including the new queen at row 10, column 4. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[11],[],True,ok
+1,nq_11_4,4,11,large,grid,move,"{""3"": 2, ""4"": 4}","[6, 7]",3,sparse,open_completable,False,[],0,6.09,2516,286,"I considered the queens in rows 3, 4, and 6, then checked the attacked columns and diagonals in every other row. Each empty row has at least one square not attacked by any of those queens. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_5,1,11,large,grid,board,"{""1"": 4, ""2"": 11, ""3"": 8, ""4"": 2, ""5"": 9, ""6"": 3, ""11"": 7}",null,7,dense,wipeout,True,[8],1,5.88,2387,262,"I checked every empty row against the occupied columns and the diagonals of all six placed queens. Each empty row has at least one square not attacked by any queen. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[8],[],True,ok
+1,nq_11_5,2,11,large,grid,board,"{""3"": 10, ""5"": 4, ""6"": 11, ""8"": 6, ""9"": 3, ""10"": 5, ""11"": 7}",null,7,dense,open_completable,False,[],0,16.66,2387,312,"I checked each empty row against the occupied columns and the diagonals of all placed queens. The only columns not already occupied are 1, 2, 8, and 9. Each empty row has at least one of those columns that is not attacked. So no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_5,3,11,large,grid,move,"{""1"": 7, ""2"": 4, ""3"": 2, ""4"": 9, ""7"": 8, ""9"": 3, ""10"": 6}","[8, 11]",8,dense,wipeout,True,[11],1,5.89,2517,230,"I checked the empty rows against the columns and diagonals attacked by all queens, including the new queen at row 8, column 11. None of the empty rows has every column attacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[11],[],True,ok
+1,nq_11_5,4,11,large,grid,move,"{""5"": 3, ""7"": 4, ""8"": 7}","[11, 1]",4,medium,open_unsolvable,False,[],0,6.81,2518,254,"I checked each empty row against the queens in rows 5, 7, 8, and 11, removing columns they attack by column or diagonal. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_6,1,11,large,grid,board,"{""2"": 7, ""3"": 2, ""4"": 6, ""6"": 9, ""7"": 11, ""8"": 3, ""9"": 5, ""10"": 10}",null,8,dense,wipeout,True,"[1, 5]",2+,15.58,2387,332,"I checked each empty row against the columns and diagonals attacked by the placed queens. Row 1 has column 1 available. Row 5 has no available columns: its remaining columns 1, 4, and 8 are each attacked. Row 11 has columns 1 and 8 available, so no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[1, 5]",[],True,ok
+1,nq_11_6,2,11,large,grid,board,"{""1"": 11, ""3"": 6, ""7"": 4, ""8"": 10}",null,4,medium,open_unsolvable,False,[],0,17.75,2387,233,"For each empty row, I excluded columns occupied by a queen and columns on a diagonal with one. Every empty row has at least one column left unattacked, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_6,3,11,large,grid,move,"{""2"": 8, ""3"": 3, ""4"": 1, ""5"": 9, ""7"": 6, ""9"": 10, ""10"": 5}","[8, 4]",8,dense,wipeout,True,"[1, 11]",2+,6.59,2516,272,"I checked the empty rows against the occupied columns and both diagonals of every placed queen, including the new queen at row 8, column 4. Each empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[1, 11]",[],True,ok
+1,nq_11_6,4,11,large,grid,move,"{""1"": 7, ""4"": 2, ""5"": 5, ""6"": 8, ""7"": 11, ""9"": 3, ""10"": 6}","[2, 9]",8,dense,open_completable,False,[],0,8.46,2516,342,"I checked the attacked columns and diagonals from all six placed queens, including the new queen at row 2, column 9.
+For each empty row, I tested whether at least one column remains unattacked.
+Rows 3, 8, and 11 each have no available columns; the other empty rows have at least one.
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3, 8, 11]",0.0,0.0,0.0,10.0,True,False,"[3, 8, 11]",[],"[3, 8, 11]",True,ok
+1,nq_11_7,1,11,large,grid,board,"{""1"": 4, ""2"": 6, ""3"": 11, ""6"": 3, ""8"": 9, ""11"": 1}",null,6,medium,wipeout,True,[7],1,6.71,2387,339,"For each empty row, I checked whether every column is occupied or diagonally attacked by a placed queen.
+Row 2 is occupied, so I considered only rows 4, 5, 7, 9, and 10.
+Each of those rows has at least one column not attacked by any placed queen.
+Thus, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[7],[],True,ok
+1,nq_11_7,2,11,large,grid,board,"{""2"": 9, ""4"": 4}",null,2,sparse,open_completable,False,[],0,6.08,2387,275,"For each empty row, I excluded columns attacked by the queens at (row 2, column 9) and (row 4, column 4). Their columns and diagonals do not cover every square in any empty row. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_7,3,11,large,grid,move,"{""1"": 4, ""4"": 8, ""5"": 2, ""7"": 9, ""9"": 1, ""11"": 11}","[6, 7]",7,dense,wipeout,True,"[2, 3]",2+,8.75,2516,459,"I checked each empty row against the occupied columns and the diagonals of all queens, including the new queen at row 6, column 7. Row 2 has no unattacked column: columns 1–4 are attacked by the queen in row 1, columns 5–9 by the queen in row 4, and columns 10–11 by the queen in row 5. Every other empty row has at least one unattacked column. Thus the board is a dead end because row 2’s domain is empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [2]",83.33,50.0,33.33,10.0,True,True,[2],[3],[],True,ok
+1,nq_11_7,4,11,large,grid,move,"{""3"": 11, ""7"": 4, ""9"": 7, ""10"": 2, ""11"": 6}","[4, 5]",6,medium,open_unsolvable,False,[],0,6.51,2516,248,"The occupied rows after the move are 3, 4, 7, 9, 10, and 11.
+Checking the remaining rows against all occupied queens, each has at least one unattacked column.
+So no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_8,1,11,large,grid,board,"{""1"": 8, ""2"": 3, ""4"": 2, ""5"": 11, ""7"": 4, ""8"": 7, ""9"": 5, ""10"": 10, ""11"": 6}",null,9,dense,wipeout,True,"[3, 6]",2+,19.41,2387,347,"I checked the domains of the two empty rows, 3 and 6, against the columns and diagonals occupied by queens. Row 3 has column 7 available. In row 6, columns 1, 7, and 10 are all attacked. (The given queens in rows 8 and 11 also share column 6, despite the note that no queens attack each other.)
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6]",83.33,50.0,33.33,10.0,True,True,[6],[3],[],True,ok
+1,nq_11_8,2,11,large,grid,board,"{""2"": 1, ""4"": 4, ""5"": 7, ""6"": 3, ""11"": 6}",null,5,medium,open_unsolvable,False,[],0,7.0,2387,347,"The given queens occupy columns 1, 4, 6, and 3 in rows 2, 4, 5, and 6, and column 6 in row 11. For each empty row, I excluded columns attacked vertically or diagonally by those queens. Rows 1, 3, 7, 8, 9, and 10 each retain at least one unattacked column. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_11_8,3,11,large,grid,move,"{""1"": 7, ""6"": 1, ""7"": 6, ""9"": 10, ""10"": 4}","[5, 5]",6,medium,wipeout,True,[8],1,7.21,2516,206,"I checked each empty row’s columns against all six queens, excluding any column or diagonal occupied or attacked. No empty row has every square attacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[8],[],True,ok
+1,nq_11_8,4,11,large,grid,move,"{""7"": 6, ""9"": 1, ""11"": 5}","[4, 8]",4,medium,open_completable,False,[],0,6.28,2516,257,"I checked each empty row’s columns against the queens in rows 4, 7, 9, and 11, excluding columns and diagonals they attack. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_1,1,12,large,grid,board,"{""1"": 1, ""2"": 5, ""6"": 10, ""7"": 2, ""8"": 7, ""9"": 3, ""10"": 8, ""11"": 12, ""12"": 9}",null,9,dense,wipeout,True,[5],1,15.5,2441,285,"I checked the unoccupied columns, 4, 9, and 11, against the columns and diagonals of the placed queens. In row 3, all three are attacked; in row 5, all three are attacked. Row 4 has unattacked squares, so its domain is not empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3, 5]",83.33,50.0,33.33,10.0,True,True,"[3, 5]",[],[3],True,ok
+1,nq_12_1,2,12,large,grid,board,"{""2"": 7, ""7"": 11, ""9"": 6, ""10"": 9, ""12"": 10}",null,5,medium,open_completable,False,[],0,16.02,2441,247,"For each empty row, I checked which columns are attacked by any placed queen in that row’s column or diagonals. Every empty row has at least one column not attacked, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_1,3,12,large,grid,move,"{""1"": 8, ""2"": 4, ""7"": 6, ""8"": 9, ""10"": 2, ""12"": 7}","[5, 11]",7,medium,wipeout,True,"[6, 11]",2+,20.17,2571,239,"For each empty row, I checked all columns against the placed queens’ columns and diagonals. Rows 3, 4, 6, 9, and 11 each have at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[6, 11]",[],True,ok
+1,nq_12_1,4,12,large,grid,move,"{""2"": 8, ""3"": 5, ""4"": 3, ""6"": 9, ""7"": 4, ""9"": 7, ""10"": 10, ""11"": 6}","[1, 2]",9,dense,open_unsolvable,False,[],0,5.57,2570,241,"I checked each empty row against the columns and diagonals occupied by all queens, including the new queen at row 1, column 2. Every empty row has at least one square that is not attacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_2,1,12,large,grid,board,"{""2"": 7, ""4"": 1, ""6"": 10, ""7"": 3, ""8"": 6, ""9"": 12, ""10"": 5, ""12"": 11}",null,8,dense,wipeout,True,[5],1,6.3,2441,243,"I checked each empty row’s columns against the occupied columns and the diagonals from all six placed queens. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_12_2,2,12,large,grid,board,"{""1"": 11, ""3"": 1, ""4"": 6, ""7"": 2, ""8"": 7, ""9"": 5, ""10"": 10, ""11"": 8}",null,8,dense,open_unsolvable,False,[],0,6.34,2441,284,"The empty rows are 2, 5, 6, and 12. For each, I checked all columns against the queens already placed, excluding squares in their columns or diagonals. Each empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_2,3,12,large,grid,move,"{""1"": 12, ""2"": 4, ""6"": 10, ""7"": 3, ""8"": 9, ""11"": 11}","[9, 6]",7,medium,wipeout,True,[5],1,6.82,2570,319,"I checked each empty row’s columns against all queens for same-column and diagonal attacks. After placing the queen at row 9, column 6, row 3 has every column attacked; each other empty row still has at least one unattacked square. Therefore the board is a dead end.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",50.0,50.0,0.0,10.0,True,True,[3],[5],[3],True,ok
+1,nq_12_2,4,12,large,grid,move,"{""4"": 4, ""10"": 7}","[6, 8]",3,sparse,open_completable,False,[],0,6.29,2570,255,"I checked each empty row’s columns against the queens in rows 4, 6, and 10, excluding columns and diagonals they attack. Every empty row has at least one unattacked column, so no empty domain is formed.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_3,1,12,large,grid,board,"{""1"": 10, ""2"": 8, ""3"": 1, ""5"": 12, ""6"": 2, ""7"": 7, ""9"": 11, ""10"": 3, ""11"": 5, ""12"": 9}",null,10,dense,wipeout,True,"[4, 8]",2+,13.83,2441,297,"For each empty row, I excluded columns occupied by queens and columns attacked diagonally by any placed queen. Row 4’s only columns not already occupied, 4 and 9, are both attacked. Row 8’s only such columns, 4 and 9, are also both attacked.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [4, 8]",100.0,50.0,50.0,10.0,True,True,"[4, 8]",[],[],True,ok
+1,nq_12_3,2,12,large,grid,board,"{""2"": 11, ""10"": 1}",null,2,sparse,open_completable,False,[],0,12.74,2441,214,"I checked each empty row against the queens at (2, 11) and (10, 1), excluding attacked columns and diagonals. Every empty row has at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_3,3,12,large,grid,move,"{""3"": 1, ""5"": 12, ""6"": 7, ""7"": 2, ""8"": 4, ""11"": 8}","[1, 6]",7,medium,wipeout,True,[2],1,7.73,2570,361,"The queens now occupy columns 6, 12, 6, 2, 4, and 7 in rows 1, 3, 5, 6, 7, 8, and 11 (with row 6 at column 6). Checking each empty row against all these queens, rows 2 and 4 still have available squares. Rows 9, 10, and 12 also each have at least one unattacked square. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[2],[],True,ok
+1,nq_12_3,4,12,large,grid,move,"{""1"": 5, ""4"": 7, ""5"": 11, ""8"": 6, ""9"": 8, ""11"": 2}","[6, 1]",7,medium,open_unsolvable,False,[],0,6.69,2570,292,"I checked each empty row against the occupied columns and the diagonals of all queens, including the new queen at row 6, column 1. Each empty row has at least one unattacked column, so none has an empty domain. The board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_4,1,12,large,grid,board,"{""1"": 3, ""3"": 6, ""4"": 10, ""5"": 5, ""10"": 7, ""11"": 2}",null,6,medium,wipeout,True,[9],1,6.18,2441,227,"I checked each empty row against the columns and diagonals attacked by the six placed queens. Every empty row has at least one unattacked square, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[9],[],True,ok
+1,nq_12_4,2,12,large,grid,board,"{""1"": 11, ""2"": 7, ""3"": 3, ""4"": 1, ""5"": 12, ""7"": 9, ""8"": 6, ""11"": 2}",null,8,dense,open_unsolvable,False,[],0,6.19,2441,277,"I checked each empty row against the columns and diagonals occupied by the placed queens. Rows 6, 9, 10, and 12 each retain at least one unattacked square, so none has an empty domain. Therefore, the board is not a dead end.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_4,3,12,large,grid,move,"{""1"": 2, ""4"": 4, ""5"": 12, ""9"": 6, ""11"": 5, ""12"": 8}","[2, 11]",7,medium,wipeout,True,[7],1,6.07,2571,265,"I checked each empty row against the columns and diagonals attacked by all six queens after the move. At least one empty row has no unattacked square, so the board is a dead end. The only such empty row is row 3.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [3]",50.0,50.0,0.0,10.0,True,True,[3],[7],[3],True,ok
+1,nq_12_4,4,12,large,grid,move,"{""4"": 2, ""6"": 1}","[1, 10]",3,sparse,open_completable,False,[],0,16.22,2571,280,"I checked each empty row against the three queens at (1,10), (4,2), and (6,1). In every empty row, at least one column is neither occupied nor on a diagonal attacked by those queens. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_5,1,12,large,grid,board,"{""1"": 4, ""2"": 7, ""4"": 10, ""8"": 8, ""9"": 2, ""10"": 5, ""11"": 12}",null,7,medium,wipeout,True,[6],1,16.65,2441,275,"I checked each empty row against the occupied columns and the diagonals from all placed queens. In row 6, every remaining column is attacked, so its domain is empty. Each other empty row has at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [6]",100.0,50.0,50.0,10.0,True,True,[6],[],[],True,ok
+1,nq_12_5,2,12,large,grid,board,"{""1"": 12, ""2"": 7}",null,2,sparse,open_completable,False,[],0,6.83,2441,251,"Row 1’s queen is in column 12 and row 2’s is in column 7. For each empty row, I checked whether all 12 columns are attacked by those queens. The empty rows with no unattacked columns are 7 and 8.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [7, 8]",0.0,0.0,0.0,10.0,True,False,"[7, 8]",[],"[7, 8]",True,ok
+1,nq_12_5,3,12,large,grid,move,"{""1"": 10, ""3"": 7, ""4"": 4, ""7"": 2, ""9"": 5, ""10"": 8, ""12"": 3}","[6, 11]",8,dense,wipeout,True,"[5, 8]",2+,6.48,2571,260,"I checked the empty squares in each empty row against all queens, including the newly placed queen at row 6, column 11. At least one square remains unattacked in every empty row, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[5, 8]",[],True,ok
+1,nq_12_5,4,12,large,grid,move,"{""5"": 11, ""6"": 2, ""7"": 7, ""8"": 5, ""10"": 1, ""11"": 6}","[12, 10]",7,medium,open_unsolvable,False,[],0,5.94,2573,249,"After adding the queen at row 12, column 10, I checked each empty row against all placed queens. The empty rows are 1–4 and 9. Each has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_6,1,12,large,grid,board,"{""1"": 7, ""2"": 12, ""3"": 8, ""4"": 2, ""5"": 4, ""6"": 6, ""7"": 3, ""9"": 10, ""10"": 5, ""12"": 1}",null,10,dense,wipeout,True,"[8, 11]",2+,6.4,2441,292,"For each empty row, I checked whether every column is attacked by an existing queen in that column or on a diagonal. Row 8 is attacked in all 12 columns. Row 11 also is attacked in all 12 columns, so both empty rows have empty domains.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [8, 11]",100.0,50.0,50.0,10.0,True,True,"[8, 11]",[],[],True,ok
+1,nq_12_6,2,12,large,grid,board,"{""4"": 2, ""6"": 9, ""9"": 11, ""11"": 1}",null,4,sparse,open_unsolvable,False,[],0,7.01,2441,278,"For each empty row, I checked which columns are attacked by the queens already placed in rows 4, 6, 9, and 11. Every empty row has at least one column not attacked by those queens. Therefore, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_6,3,12,large,grid,move,"{""2"": 10, ""3"": 3, ""5"": 2, ""6"": 8, ""7"": 12, ""8"": 7, ""9"": 1, ""10"": 6}","[12, 5]",9,dense,wipeout,True,[4],1,5.77,2572,215,"I checked the empty rows (1, 4, 11) against all queens, including the new queen at (12, 5). Each has at least one unattacked column, so none has an empty domain.  
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[4],[],True,ok
+1,nq_12_6,4,12,large,grid,move,"{""6"": 3, ""10"": 6, ""11"": 9}","[12, 1]",4,sparse,open_completable,False,[],0,17.36,2572,253,"I checked each empty row against the columns and diagonals attacked by the queens at (6,3), (10,6), (11,8), and (12,1). Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_7,1,12,large,grid,board,"{""2"": 5, ""4"": 11, ""6"": 7, ""7"": 9, ""8"": 3, ""9"": 1, ""10"": 4, ""11"": 10, ""12"": 12}",null,9,dense,wipeout,True,"[1, 3, 5]",2+,6.6,2441,275,"The only empty rows to check are 1, 3, and 5. For each, I excluded columns attacked vertically or diagonally by the queens already placed. Each of these rows has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[1, 3, 5]",[],True,ok
+1,nq_12_7,2,12,large,grid,board,"{""2"": 8, ""5"": 12, ""8"": 7, ""10"": 3, ""11"": 9}",null,5,medium,open_completable,False,[],0,16.14,2441,190,"For each empty row, I checked which columns are attacked by the five placed queens. Every empty row has at least one column not attacked.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_7,3,12,large,grid,move,"{""1"": 10, ""8"": 8, ""10"": 7, ""11"": 9}","[2, 4]",5,medium,wipeout,True,[5],1,7.65,2570,361,"I checked each empty row against all four placed queens: rows 1, 2, 8, 10, and 11. A row has an empty domain only if every column is occupied or lies on a diagonal with one of those queens. After the new queen is placed at (2, 4), rows 3, 4, 5, 6, 7, 9, and 12 each still have at least one unattacked column.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],[5],[],True,ok
+1,nq_12_7,4,12,large,grid,move,"{""1"": 4, ""6"": 1, ""8"": 5, ""9"": 8}","[5, 9]",5,medium,open_unsolvable,False,[],0,8.13,2570,311,"I checked each empty row against the columns and diagonals attacked by the queens in rows 1, 5, 6, 8, and 9. Rows 2, 3, and 4 still have available columns. Rows 7 and 10–12 also each have at least one available column. Thus, no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_8,1,12,large,grid,board,"{""1"": 10, ""2"": 1, ""3"": 5, ""6"": 11, ""7"": 7, ""8"": 12, ""11"": 8}",null,7,medium,wipeout,True,[5],1,23.27,2441,278,"I checked each empty row against the fixed queens’ columns and diagonals. In row 5, every column from 1 to 12 is attacked. Each other empty row has at least one unattacked column, so this board is a dead end because of row 5.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [5]",100.0,50.0,50.0,10.0,True,True,[5],[],[],True,ok
+1,nq_12_8,2,12,large,grid,board,"{""1"": 7, ""4"": 2, ""7"": 4, ""8"": 1, ""9"": 10, ""11"": 3}",null,6,medium,open_unsolvable,False,[],0,20.47,2441,227,"I checked each empty row against the columns and diagonals attacked by the six placed queens. Every empty row has at least one unattacked column, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,nq_12_8,3,12,large,grid,move,"{""1"": 1, ""3"": 10, ""5"": 6, ""7"": 12, ""9"": 8, ""11"": 5}","[4, 2]",7,medium,wipeout,True,"[2, 10]",2+,6.28,2570,253,"I checked the empty rows against all six queens, excluding columns and diagonals they attack. Rows 2, 6, 8, 10, and 12 each retain at least one available square. Thus no empty row has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_ROWS: []",0.0,0.0,0.0,10.0,False,False,[],"[2, 10]",[],True,ok
+1,nq_12_8,4,12,large,grid,move,"{""1"": 9, ""9"": 3, ""11"": 8, ""12"": 5}","[6, 12]",5,medium,open_completable,False,[],0,7.04,2571,408,"I checked each empty row’s columns against all four placed queens: rows 1, 9, 11, and 12, plus the new queen in row 6. Row 8 has every column attacked: columns 3, 4, 6, 7, 9, 10, 11, and 12 are covered by columns or diagonals from existing queens. Every other empty row has at least one unattacked column, so the board is a dead end only because of row 8.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_ROWS: [8]",0.0,0.0,0.0,10.0,True,False,[8],[],[8],True,ok

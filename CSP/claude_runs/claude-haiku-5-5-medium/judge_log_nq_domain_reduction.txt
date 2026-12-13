@@ -1,0 +1,2786 @@
+================================================================================
+N-QUEENS DOMAIN REDUCTION JUDGE — DETAILED LOG
+================================================================================
+
+================================================================================
+[1] INSTANCE: nq_04_1 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+MOVE: queen in row 2, column 1   (rows the move changes: ['R1', 'R2'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[2] INSTANCE: nq_04_1 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+MOVE: queen in row 1, column 3   (rows the move changes: ['R1', 'R2'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[3] INSTANCE: nq_04_2 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 3, column 4   (rows the move changes: ['R1', 'R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[4] INSTANCE: nq_04_2 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 1, column 3   (rows the move changes: ['R1', 'R3'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[5] INSTANCE: nq_04_3 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 3, column 1   (rows the move changes: ['R1', 'R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[6] INSTANCE: nq_04_3 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 4, column 3   (rows the move changes: ['R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[7] INSTANCE: nq_04_4 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . Q .
+MOVE: queen in row 1, column 2   (rows the move changes: ['R1', 'R2'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[8] INSTANCE: nq_04_4 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . Q .
+MOVE: queen in row 2, column 4   (rows the move changes: ['R1', 'R2'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[9] INSTANCE: nq_04_5 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 3, column 1   (rows the move changes: ['R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[10] INSTANCE: nq_04_5 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 4, column 3   (rows the move changes: ['R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[11] INSTANCE: nq_04_6 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 3, column 4   (rows the move changes: ['R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[12] INSTANCE: nq_04_6 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+MOVE: queen in row 4, column 2   (rows the move changes: ['R3', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[13] INSTANCE: nq_04_7 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . Q
+ROW 4: . . . .
+MOVE: queen in row 1, column 3   (rows the move changes: ['R1', 'R2'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[14] INSTANCE: nq_04_7 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . Q
+ROW 4: . . . .
+MOVE: queen in row 4, column 2   (rows the move changes: ['R2', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[15] INSTANCE: nq_04_8 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+MOVE: queen in row 2, column 4   (rows the move changes: ['R1', 'R2', 'R4'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[16] INSTANCE: nq_04_8 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+MOVE: queen in row 1, column 2   (rows the move changes: ['R1', 'R2'])
+  Row accuracy (40): 40.00  [4/4]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[17] INSTANCE: nq_05_1 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+MOVE: queen in row 3, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[18] INSTANCE: nq_05_1 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R1', 'R2', 'R3', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[19] INSTANCE: nq_05_2 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . Q . . .
+MOVE: queen in row 3, column 1   (rows the move changes: ['R1', 'R2', 'R3'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[20] INSTANCE: nq_05_2 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . Q . . .
+MOVE: queen in row 1, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R4'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[21] INSTANCE: nq_05_3 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+MOVE: queen in row 1, column 3   (rows the move changes: ['R1', 'R2', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[22] INSTANCE: nq_05_3 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R1', 'R2', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[23] INSTANCE: nq_05_4 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . Q . .
+MOVE: queen in row 2, column 2   (rows the move changes: ['R2', 'R3'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[24] INSTANCE: nq_05_4 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . Q . .
+MOVE: queen in row 3, column 4   (rows the move changes: ['R3'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [1/1]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[25] INSTANCE: nq_05_5 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R2', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[26] INSTANCE: nq_05_5 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+MOVE: queen in row 2, column 5   (rows the move changes: ['R2', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[27] INSTANCE: nq_05_6 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . Q .
+ROW 4: . . . . .
+ROW 5: . . . . .
+MOVE: queen in row 4, column 2   (rows the move changes: ['R1', 'R2', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[28] INSTANCE: nq_05_6 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . Q .
+ROW 4: . . . . .
+ROW 5: . . . . .
+MOVE: queen in row 2, column 1   (rows the move changes: ['R1', 'R2', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[29] INSTANCE: nq_05_7 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . Q .
+MOVE: queen in row 3, column 3   (rows the move changes: ['R1', 'R2', 'R3', 'R4'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[30] INSTANCE: nq_05_7 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . Q .
+MOVE: queen in row 1, column 2   (rows the move changes: ['R1', 'R2', 'R4'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[31] INSTANCE: nq_05_8 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: Q . . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+MOVE: queen in row 5, column 5   (rows the move changes: ['R1', 'R2', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[32] INSTANCE: nq_05_8 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: Q . . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+MOVE: queen in row 2, column 4   (rows the move changes: ['R1', 'R2', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [5/5]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[33] INSTANCE: nq_06_1 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . Q
+ROW 5: . . . . . .
+ROW 6: . Q . . . .
+MOVE: queen in row 2, column 3   (rows the move changes: ['R1', 'R2', 'R3'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[34] INSTANCE: nq_06_1 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . Q
+ROW 5: . . . . . .
+ROW 6: . Q . . . .
+MOVE: queen in row 3, column 1   (rows the move changes: ['R1', 'R2', 'R3'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[35] INSTANCE: nq_06_2 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . Q . . .
+MOVE: queen in row 5, column 6   (rows the move changes: ['R2', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[36] INSTANCE: nq_06_2 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . Q . . .
+MOVE: queen in row 3, column 5   (rows the move changes: ['R2', 'R3', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[37] INSTANCE: nq_06_3 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 6, column 5   (rows the move changes: ['R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[38] INSTANCE: nq_06_3 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 5, column 3   (rows the move changes: ['R3', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[39] INSTANCE: nq_06_4 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 1, column 3   (rows the move changes: ['R1', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[40] INSTANCE: nq_06_4 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R1', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[41] INSTANCE: nq_06_5 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . . . . . .
+ROW 4: . . . . Q .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 6, column 4   (rows the move changes: ['R1', 'R3', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[42] INSTANCE: nq_06_5 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . . . . . .
+ROW 4: . . . . Q .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R1', 'R3', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[43] INSTANCE: nq_06_6 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . Q . . . .
+MOVE: queen in row 5, column 4   (rows the move changes: ['R2', 'R3', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[44] INSTANCE: nq_06_6 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . Q . . . .
+MOVE: queen in row 2, column 3   (rows the move changes: ['R2', 'R3', 'R4', 'R5'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[45] INSTANCE: nq_06_7 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 6, column 4   (rows the move changes: ['R2', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[46] INSTANCE: nq_06_7 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+MOVE: queen in row 2, column 6   (rows the move changes: ['R1', 'R2', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[47] INSTANCE: nq_06_8 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . Q . . .
+ROW 6: . . . . . .
+MOVE: queen in row 4, column 1   (rows the move changes: ['R1', 'R3', 'R4', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[48] INSTANCE: nq_06_8 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . Q . . .
+ROW 6: . . . . . .
+MOVE: queen in row 3, column 6   (rows the move changes: ['R1', 'R3', 'R4', 'R6'])
+  Row accuracy (40): 40.00  [6/6]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[49] INSTANCE: nq_07_1 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . . . . . . .
+ROW 3: . Q . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . Q . . . .
+MOVE: queen in row 4, column 4   (rows the move changes: ['R4', 'R6'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[50] INSTANCE: nq_07_1 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . . . . . . .
+ROW 3: . Q . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . Q . . . .
+MOVE: queen in row 5, column 6   (rows the move changes: ['R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[51] INSTANCE: nq_07_2 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . Q
+ROW 4: Q . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 7, column 2   (rows the move changes: ['R2', 'R5', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[52] INSTANCE: nq_07_2 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . Q
+ROW 4: Q . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 6, column 5   (rows the move changes: ['R5', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[53] INSTANCE: nq_07_3 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: . . Q . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 2, column 5   (rows the move changes: ['R1', 'R2', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[54] INSTANCE: nq_07_3 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: . . Q . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 1, column 2   (rows the move changes: ['R1', 'R2', 'R3', 'R5'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[55] INSTANCE: nq_07_4 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . Q . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 1, column 1   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[56] INSTANCE: nq_07_4 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . Q . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 3, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[57] INSTANCE: nq_07_5 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . Q
+ROW 5: . . . Q . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . Q . .
+MOVE: queen in row 1, column 2   (rows the move changes: ['R1', 'R2', 'R6'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[58] INSTANCE: nq_07_5 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . Q
+ROW 5: . . . Q . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . Q . .
+MOVE: queen in row 2, column 6   (rows the move changes: ['R1', 'R2', 'R6'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[59] INSTANCE: nq_07_6 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . Q . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . Q . . .
+MOVE: queen in row 2, column 7   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[60] INSTANCE: nq_07_6 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . Q . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . Q . . .
+MOVE: queen in row 4, column 6   (rows the move changes: ['R1', 'R3', 'R4', 'R6'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[61] INSTANCE: nq_07_7 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 1, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R5', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[62] INSTANCE: nq_07_7 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 7, column 3   (rows the move changes: ['R1', 'R2', 'R3', 'R5', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[63] INSTANCE: nq_07_8 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . Q .
+ROW 6: Q . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 1, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R7'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[64] INSTANCE: nq_07_8 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . Q .
+ROW 6: Q . . . . . .
+ROW 7: . . . . . . .
+MOVE: queen in row 3, column 2   (rows the move changes: ['R1', 'R2', 'R3', 'R4'])
+  Row accuracy (40): 40.00  [7/7]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[65] INSTANCE: nq_08_1 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . Q . . .
+MOVE: queen in row 2, column 4   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[66] INSTANCE: nq_08_1 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . Q . . .
+MOVE: queen in row 7, column 7   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[67] INSTANCE: nq_08_2 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . Q
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R1', 'R3', 'R5', 'R6', 'R7'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[68] INSTANCE: nq_08_2 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . Q
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 3, column 5   (rows the move changes: ['R1', 'R3', 'R5', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[69] INSTANCE: nq_08_3 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . Q . . . . .
+ROW 4: . . . . . Q . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 7, column 1   (rows the move changes: ['R1', 'R2', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[70] INSTANCE: nq_08_3 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . Q . . . . .
+ROW 4: . . . . . Q . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 6, column 5   (rows the move changes: ['R2', 'R5', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[71] INSTANCE: nq_08_4 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . Q . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 3, column 1   (rows the move changes: ['R3', 'R5', 'R6', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[72] INSTANCE: nq_08_4 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . Q . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 8, column 2   (rows the move changes: ['R3', 'R4', 'R6', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[73] INSTANCE: nq_08_5 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . Q . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 8, column 6   (rows the move changes: ['R3', 'R5', 'R6', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[74] INSTANCE: nq_08_5 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . Q . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 6, column 7   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R6', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[75] INSTANCE: nq_08_6 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . Q . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . Q
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 2, column 2   (rows the move changes: ['R1', 'R2', 'R4', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[76] INSTANCE: nq_08_6 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . Q . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . Q
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 7, column 1   (rows the move changes: ['R1', 'R2', 'R4', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[77] INSTANCE: nq_08_7 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: Q . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . Q . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 4, column 6   (rows the move changes: ['R3', 'R4', 'R6', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[78] INSTANCE: nq_08_7 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: Q . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . Q . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+MOVE: queen in row 3, column 8   (rows the move changes: ['R3', 'R4', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[79] INSTANCE: nq_08_8 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . Q . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . Q . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . Q . .
+MOVE: queen in row 2, column 7   (rows the move changes: ['R1', 'R2', 'R4', 'R6'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[80] INSTANCE: nq_08_8 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . Q . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . Q . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . Q . .
+MOVE: queen in row 1, column 3   (rows the move changes: ['R1', 'R2', 'R6'])
+  Row accuracy (40): 40.00  [8/8]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[81] INSTANCE: nq_09_1 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . Q . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: Q . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 7, column 2   (rows the move changes: ['R3', 'R4', 'R7', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[82] INSTANCE: nq_09_1 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . Q . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: Q . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 8, column 5   (rows the move changes: ['R4', 'R8'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [2/2]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[83] INSTANCE: nq_09_2 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 9, column 6   (rows the move changes: ['R3', 'R4', 'R6', 'R7', 'R8', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[84] INSTANCE: nq_09_2 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 7, column 1   (rows the move changes: ['R2', 'R4', 'R6', 'R7', 'R8', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[85] INSTANCE: nq_09_3 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . Q . . . . .
+ROW 8: . . . . . . Q . .
+ROW 9: . . . . . . . . Q
+MOVE: queen in row 6, column 2   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[86] INSTANCE: nq_09_3 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . Q . . . . .
+ROW 8: . . . . . . Q . .
+ROW 9: . . . . . . . . Q
+MOVE: queen in row 5, column 8   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[87] INSTANCE: nq_09_4 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . Q . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . Q .
+MOVE: queen in row 8, column 4   (rows the move changes: ['R2', 'R3', 'R5', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[88] INSTANCE: nq_09_4 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . Q . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . Q .
+MOVE: queen in row 6, column 3   (rows the move changes: ['R1', 'R2', 'R3', 'R5', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[89] INSTANCE: nq_09_5 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . Q .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . Q . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 1, column 4   (rows the move changes: ['R1', 'R4', 'R6', 'R7', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[90] INSTANCE: nq_09_5 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . Q .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . Q . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 8, column 3   (rows the move changes: ['R4', 'R6', 'R7', 'R8', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[91] INSTANCE: nq_09_6 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . Q . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . Q . . . . . . .
+MOVE: queen in row 5, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[92] INSTANCE: nq_09_6 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . Q . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . Q . . . . . . .
+MOVE: queen in row 4, column 8   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[93] INSTANCE: nq_09_7 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . Q . . . . . . .
+ROW 3: . . . . . Q . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 5, column 7   (rows the move changes: ['R1', 'R4', 'R5', 'R7', 'R8', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[94] INSTANCE: nq_09_7 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . Q . . . . . . .
+ROW 3: . . . . . Q . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 4, column 9   (rows the move changes: ['R4', 'R5', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[95] INSTANCE: nq_09_8 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . Q
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . Q . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 5, column 1   (rows the move changes: ['R1', 'R2', 'R3', 'R5', 'R6', 'R7', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[96] INSTANCE: nq_09_8 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . Q
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . Q . . . . . .
+ROW 9: . . . . . . . . .
+MOVE: queen in row 2, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R5', 'R7', 'R9'])
+  Row accuracy (40): 40.00  [9/9]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[97] INSTANCE: nq_10_1 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . Q .
+ROW 8: . . . . . . . . . .
+ROW 9: Q . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 1, column 10   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R8', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [8/8]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[98] INSTANCE: nq_10_1 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . Q .
+ROW 8: . . . . . . . . . .
+ROW 9: Q . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 10, column 7   (rows the move changes: ['R1', 'R2', 'R4', 'R5', 'R6', 'R8', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[99] INSTANCE: nq_10_2 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . Q
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . Q .
+ROW 10: . . Q . . . . . . .
+MOVE: queen in row 5, column 7   (rows the move changes: ['R2', 'R3', 'R5', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[100] INSTANCE: nq_10_2 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . Q
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . Q .
+ROW 10: . . Q . . . . . . .
+MOVE: queen in row 8, column 2   (rows the move changes: ['R3', 'R5', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[101] INSTANCE: nq_10_3 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q
+ROW 2: . . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . Q . . . . .
+ROW 10: . . Q . . . . . . .
+MOVE: queen in row 6, column 9   (rows the move changes: ['R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[102] INSTANCE: nq_10_3 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q
+ROW 2: . . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . Q . . . . .
+ROW 10: . . Q . . . . . . .
+MOVE: queen in row 7, column 2   (rows the move changes: ['R2', 'R4', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[103] INSTANCE: nq_10_4 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . Q . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . Q . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 6, column 2   (rows the move changes: ['R1', 'R3', 'R4', 'R5', 'R6', 'R7', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[104] INSTANCE: nq_10_4 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . Q . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . Q . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 5, column 9   (rows the move changes: ['R1', 'R5', 'R6', 'R7', 'R8', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[105] INSTANCE: nq_10_5 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . Q
+ROW 6: . . . . Q . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . Q . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 3, column 4   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R9'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[106] INSTANCE: nq_10_5 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 90.39 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . Q
+ROW 6: . . . . Q . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . Q . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 4, column 8   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R9', 'R10'])
+  Row accuracy (40): 36.00  [9/10]
+  Move impact  (30): 25.00  [5/6]
+  Column F1    (30): 29.39  [P=0.960 R=1.000  wrongly removed=0 wrongly kept=1]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: 
+      R9: LLM=[1, 4, 7, 9]  expected=[1, 4, 9]
+
+================================================================================
+[107] INSTANCE: nq_10_6 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . Q .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . Q . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 2, column 6   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[108] INSTANCE: nq_10_6 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . Q .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . Q . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 7, column 2   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R7', 'R9', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[109] INSTANCE: nq_10_7 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . Q . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . Q . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 2, column 6   (rows the move changes: ['R2', 'R5', 'R7'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[110] INSTANCE: nq_10_7 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . Q . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . Q . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 8, column 9   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R8', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[111] INSTANCE: nq_10_8 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: Q . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . Q . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 10, column 4   (rows the move changes: ['R1', 'R3', 'R4', 'R6', 'R7', 'R9', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[112] INSTANCE: nq_10_8 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: Q . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . Q . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+MOVE: queen in row 6, column 9   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7', 'R9', 'R10'])
+  Row accuracy (40): 40.00  [10/10]
+  Move impact  (30): 30.00  [8/8]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[113] INSTANCE: nq_11_1 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+MOVE: queen in row 6, column 4   (rows the move changes: ['R2', 'R4', 'R6', 'R8', 'R9'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[114] INSTANCE: nq_11_1 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+MOVE: queen in row 9, column 6   (rows the move changes: ['R5', 'R6', 'R8', 'R9', 'R10'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[115] INSTANCE: nq_11_2 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . Q . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 4, column 3   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R8', 'R9', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [8/8]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[116] INSTANCE: nq_11_2 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . Q . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 10, column 8   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R8', 'R9', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [9/9]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[117] INSTANCE: nq_11_3 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . Q .
+MOVE: queen in row 8, column 9   (rows the move changes: ['R2', 'R3', 'R8'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [3/3]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[118] INSTANCE: nq_11_3 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . Q .
+MOVE: queen in row 3, column 5   (rows the move changes: ['R2', 'R3', 'R4', 'R5', 'R9', 'R10'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[119] INSTANCE: nq_11_4 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . Q . . . .
+ROW 9: . . Q . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . Q . . . . .
+MOVE: queen in row 5, column 5   (rows the move changes: ['R1', 'R2', 'R4', 'R5', 'R6', 'R10'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[120] INSTANCE: nq_11_4 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . Q . . . .
+ROW 9: . . Q . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . Q . . . . .
+MOVE: queen in row 6, column 2   (rows the move changes: ['R1', 'R2', 'R4', 'R5', 'R6'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[121] INSTANCE: nq_11_5 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: Q . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 4, column 4   (rows the move changes: ['R2', 'R4', 'R6', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[122] INSTANCE: nq_11_5 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: Q . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 11, column 5   (rows the move changes: ['R4', 'R6', 'R8', 'R9', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[123] INSTANCE: nq_11_6 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . Q . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . Q . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 6, column 1   (rows the move changes: ['R1', 'R2', 'R3', 'R6', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[124] INSTANCE: nq_11_6 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . Q . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . Q . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 8, column 9   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [9/9]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[125] INSTANCE: nq_11_7 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . Q . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . Q
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 8, column 8   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [9/9]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[126] INSTANCE: nq_11_7 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . Q . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . Q
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 11, column 7   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [9/9]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[127] INSTANCE: nq_11_8 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: Q . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . Q . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 4, column 11   (rows the move changes: ['R3', 'R4', 'R7', 'R9', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[128] INSTANCE: nq_11_8 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: Q . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . Q . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+MOVE: queen in row 9, column 3   (rows the move changes: ['R3', 'R8', 'R9', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [11/11]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[129] INSTANCE: nq_12_1 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . Q . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . Q . .
+MOVE: queen in row 2, column 11   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[130] INSTANCE: nq_12_1 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . Q . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . Q . .
+MOVE: queen in row 1, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R7', 'R8'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[131] INSTANCE: nq_12_2 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . . . .
+ROW 2: . . . . . . . . Q . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . Q . . . . .
+MOVE: queen in row 7, column 11   (rows the move changes: ['R3', 'R5', 'R6', 'R7', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[132] INSTANCE: nq_12_2 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . . . .
+ROW 2: . . . . . . . . Q . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . Q . . . . .
+MOVE: queen in row 10, column 12   (rows the move changes: ['R3', 'R4', 'R6', 'R8', 'R10', 'R11'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[133] INSTANCE: nq_12_3 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 80.12 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: Q . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . Q . . . . . . . .
+ROW 12: . . . . . . . . Q . . .
+MOVE: queen in row 10, column 6   (rows the move changes: ['R2', 'R4', 'R5', 'R7', 'R8', 'R9', 'R10'])
+  Row accuracy (40): 30.00  [9/12]
+  Move impact  (30): 21.43  [5/7]
+  Column F1    (30): 28.70  [P=0.917 R=1.000  wrongly removed=0 wrongly kept=3]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: 
+      R3: LLM=[2, 3, 5, 7, 11, 12]  expected=[2, 3, 5, 7, 11]
+      R4: LLM=[2, 7, 10, 12]  expected=[2, 7, 10]
+      R5: LLM=[3, 5, 7, 10]  expected=[3, 5, 7]
+
+================================================================================
+[134] INSTANCE: nq_12_3 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: Q . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . Q . . . . . . . .
+ROW 12: . . . . . . . . Q . . .
+MOVE: queen in row 3, column 2   (rows the move changes: ['R2', 'R3', 'R4', 'R7', 'R8', 'R10'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [6/6]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[135] INSTANCE: nq_12_4 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . Q
+ROW 3: . . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . Q .
+ROW 5: . Q . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 6, column 5   (rows the move changes: ['R1', 'R6', 'R7', 'R9', 'R10', 'R11', 'R12'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[136] INSTANCE: nq_12_4 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . Q
+ROW 3: . . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . Q .
+ROW 5: . Q . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 7, column 9   (rows the move changes: ['R1', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [8/8]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[137] INSTANCE: nq_12_5 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 55.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . Q . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . Q .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . Q . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: Q . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 11, column 7   (rows the move changes: ['R2', 'R6', 'R8', 'R9', 'R11', 'R12'])
+  Row accuracy (40): 20.00  [6/12]
+  Move impact  (30): 10.00  [2/6]
+  Column F1    (30): 25.00  [P=0.833 R=0.833  wrongly removed=5 wrongly kept=5]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: 
+      R1: LLM=[2, 3, 4, 6, 8, 12]  expected=[2, 3, 4, 6, 9]
+      R3: LLM=[9]  expected=[10]
+      R6: LLM=[3, 8]  expected=[3, 8, 9]
+      R8: LLM=[2, 12]  expected=[2, 9, 12]
+      R9: LLM=[4, 6, 8, 10, 12]  expected=[6, 8, 12]
+      R12: LLM=[2, 12]  expected=[2, 9, 12]
+
+================================================================================
+[138] INSTANCE: nq_12_5 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . Q . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . Q .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . Q . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: Q . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 8, column 12   (rows the move changes: ['R2', 'R8', 'R9', 'R11', 'R12'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[139] INSTANCE: nq_12_6 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . Q . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 5, column 5   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R5', 'R7', 'R8', 'R10', 'R12'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [9/9]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[140] INSTANCE: nq_12_6 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 93.07 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . Q . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 12, column 10   (rows the move changes: ['R1', 'R2', 'R3', 'R4', 'R7', 'R8', 'R9', 'R10', 'R12'])
+  Row accuracy (40): 36.67  [11/12]
+  Move impact  (30): 26.67  [8/9]
+  Column F1    (30): 29.73  [P=1.000 R=0.983  wrongly removed=1 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: 
+      R2: LLM=[1, 2, 6, 7, 8, 11]  expected=[1, 2, 4, 6, 7, 8, 11]
+
+================================================================================
+[141] INSTANCE: nq_12_7 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . Q .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . Q . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 11, column 7   (rows the move changes: ['R3', 'R5', 'R6', 'R11'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [4/4]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[142] INSTANCE: nq_12_7 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . Q .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . Q . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+MOVE: queen in row 5, column 6   (rows the move changes: ['R3', 'R4', 'R5', 'R8', 'R11'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [5/5]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[143] INSTANCE: nq_12_8 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . Q . . . . .
+ROW 3: . . . . . . . . . . Q .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . Q . . . .
+MOVE: queen in row 4, column 2   (rows the move changes: ['R1', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R11'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [8/8]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+[144] INSTANCE: nq_12_8 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . Q . . . . .
+ROW 3: . . . . . . . . . . Q .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . Q . . . .
+MOVE: queen in row 8, column 5   (rows the move changes: ['R1', 'R4', 'R5', 'R7', 'R8', 'R9', 'R11'])
+  Row accuracy (40): 40.00  [12/12]
+  Move impact  (30): 30.00  [7/7]
+  Column F1    (30): 30.00  [P=1.000 R=1.000  wrongly removed=0 wrongly kept=0]
+  Format check (0-10, not scored): 10.00  [parse method: json]
+  Wrong rows: none
+
+================================================================================
+FINAL STATISTICS
+================================================================================
+Total rows        : 144
+Judged            : 144
+Unjudged (errors) : 0
+Unparseable       : 0
+Average score     : 99.43 / 100
+Perfect (100/100) : 140  (97.2%)
+Parse methods     : json=144
+Repaired (lenient): 0
+===============================================================================================
+BREAKDOWN BY BOARD SIZE
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Move Impact OK Avg Row        Avg Impact    
+-----------------------------------------------------------------------------------------------
+4x4                16       100.00      16/16       16/16 (100%)   40.00          30.00         
+5x5                16       100.00      16/16       16/16 (100%)   40.00          30.00         
+6x6                16       100.00      16/16       16/16 (100%)   40.00          30.00         
+7x7                16       100.00      16/16       16/16 (100%)   40.00          30.00         
+8x8                16       100.00      16/16       16/16 (100%)   40.00          30.00         
+9x9                16       100.00      16/16       16/16 (100%)   40.00          30.00         
+10x10              16       99.40       15/16       15/16 (94%)    39.75          29.69         
+11x11              16       100.00      16/16       16/16 (100%)   40.00          30.00         
+12x12              16       95.51       13/16       13/16 (81%)    37.92          28.01         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY SIZE TIER (small 4-6, medium 7-9, large 10-12)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Move Impact OK Avg Row        Avg Impact    
+-----------------------------------------------------------------------------------------------
+small              48       100.00      48/48       48/48 (100%)   40.00          30.00         
+medium             48       100.00      48/48       48/48 (100%)   40.00          30.00         
+large              48       98.30       44/48       44/48 (92%)    39.22          29.23         
+===============================================================================================

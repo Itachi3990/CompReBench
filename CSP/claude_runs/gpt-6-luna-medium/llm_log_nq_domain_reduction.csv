@@ -1,0 +1,572 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Initial Queens,Initial Placement,Move Row,Move Column,Move Impact Rows,Expected Domains,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),Row Score (40),Move Impact Score (30),Column F1 Score (30),"Format Check (0-10, not scored)",Parsed,Parse Method,Rows Correct,Move Impact Correct,Move Impact Perfect,Move Row Correct,Columns Wrongly Removed,Columns Wrongly Kept,Missing Rows,Extra Rows,Judge Note
+1,nq_04_1,1,4,small,grid,1,"{""4"": 2}",2,1,"[""R1"", ""R2""]","{""R1"": [3, 4], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",6.44,2360,214,"The queens are at R2C1 and R4C2. I removed their columns and diagonals from the unoccupied rows; occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3, 4], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,2/2,True,True,0,0,[],[],ok
+1,nq_04_1,2,4,small,grid,1,"{""4"": 2}",1,3,"[""R1"", ""R2""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",6.86,2360,210,"The queens are fixed at R1C3 and R4C2. For each unoccupied row, I removed the columns they occupy and the columns on their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,2/2,True,True,0,0,[],[],ok
+1,nq_04_2,1,4,small,grid,1,"{""2"": 1}",3,4,"[""R1"", ""R3"", ""R4""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",6.75,2360,242,"The queens are at R2C1 and R3C4, so those rows have singleton domains. For each other row, I removed columns attacked in the same column or diagonal by either queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",72.5,30.0,20.0,22.5,10.0,True,json,3/4,2/3,False,True,1,1,[],[],ok
+1,nq_04_2,2,4,small,grid,1,"{""2"": 1}",1,3,"[""R1"", ""R3""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2, 4]}",6.4,2360,239,"The queens are at R1C3 and R2C1, so those rows have fixed domains. For each unoccupied row, I removed columns attacked vertically or diagonally by either queen.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2, 4]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,2/2,True,True,0,0,[],[],ok
+1,nq_04_3,1,4,small,grid,1,"{""2"": 4}",3,1,"[""R1"", ""R3"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",6.38,2360,254,"I kept the domains of rows with queens fixed to their occupied columns. For each other row, I removed columns attacked by the queens at R2C4 and R3C1, including their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,3/3,True,True,0,0,[],[],ok
+1,nq_04_3,2,4,small,grid,1,"{""2"": 4}",4,3,"[""R3"", ""R4""]","{""R1"": [1, 2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",6.79,2360,222,"Row 2 is fixed at column 4 and row 4 at column 3. For the unoccupied rows, I removed columns attacked by either queen, including their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",86.67,30.0,30.0,26.67,10.0,True,json,3/4,2/2,True,True,1,0,[],[],ok
+1,nq_04_4,1,4,small,grid,1,"{""4"": 3}",1,2,"[""R1"", ""R2""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",6.9,2360,213,"I fixed R1 to column 2 and R4 to column 3. For the unfilled rows, I removed columns attacked by either queen, including diagonal attacks.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1], ""R3"": [4], ""R4"": [3]}",50.0,20.0,15.0,15.0,10.0,True,json,2/4,1/2,False,True,2,2,[],[],ok
+1,nq_04_4,2,4,small,grid,1,"{""4"": 3}",2,4,"[""R1"", ""R2""]","{""R1"": [1, 2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",7.01,2360,238,"I fixed the domains of the rows with queens to their occupied columns. For the other rows, I removed columns attacked by either queen, including diagonal attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [], ""R4"": [3]}",57.5,20.0,15.0,22.5,10.0,True,json,2/4,1/2,False,True,2,0,[],[],ok
+1,nq_04_5,1,4,small,grid,1,"{""1"": 2}",3,1,"[""R3"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 4]}",7.25,2360,232,"The queens at R1C2 and R3C1 fix those rows’ domains. For each other row, I removed the occupied columns and squares attacked diagonally by either queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 4]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,2/2,True,True,0,0,[],[],ok
+1,nq_04_5,2,4,small,grid,1,"{""1"": 2}",4,3,"[""R3"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",6.92,2360,237,"The queens are fixed at R1C2 and R4C3. I removed their columns and diagonal-attacked squares from the unoccupied rows, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 4], ""R3"": [1], ""R4"": [3]}",86.67,30.0,30.0,26.67,10.0,True,json,3/4,2/2,True,True,0,1,[],[],ok
+1,nq_04_6,1,4,small,grid,1,"{""1"": 3}",3,4,"[""R3"", ""R4""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [1, 2]}",7.07,2360,241,"I fixed the domains of rows with queens to their occupied columns. For each empty row, I removed columns 3 and 4 and any columns attacked diagonally by either queen.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [1]}",71.67,30.0,15.0,26.67,10.0,True,json,3/4,1/2,False,True,1,0,[],[],ok
+1,nq_04_6,2,4,small,grid,1,"{""1"": 3}",4,2,"[""R3"", ""R4""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",7.15,2360,235,"I kept each placed queen’s row fixed to its column. For the unoccupied rows, I removed columns attacked vertically or diagonally by either placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 4], ""R3"": [1, 4], ""R4"": [2]}",59.0,20.0,15.0,24.0,10.0,True,json,2/4,1/2,False,True,0,2,[],[],ok
+1,nq_04_7,1,4,small,grid,1,"{""3"": 4}",1,3,"[""R1"", ""R2""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [1, 2]}",6.5,2360,205,"The queens are at R1C3 and R3C4. For each unoccupied row, I removed columns attacked vertically or diagonally by either queen.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [1, 2]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,2/2,True,True,0,0,[],[],ok
+1,nq_04_7,2,4,small,grid,1,"{""3"": 4}",4,2,"[""R2"", ""R4""]","{""R1"": [1, 3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",6.22,2360,243,"Row 3’s queen occupies column 4; row 4’s queen occupies column 2. For each unoccupied row, I removed those columns and any columns attacked diagonally by either queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [], ""R3"": [4], ""R4"": [2]}",57.5,20.0,15.0,22.5,10.0,True,json,2/4,1/2,False,True,2,0,[],[],ok
+1,nq_04_8,1,4,small,grid,1,"{""3"": 1}",2,4,"[""R1"", ""R2"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",6.67,2360,228,"I fixed the domains of rows 2 and 3 to their queen columns. For rows 1 and 4, I removed columns attacked by either placed queen, including diagonals.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [2, 3]}",76.67,30.0,20.0,26.67,10.0,True,json,3/4,2/3,False,True,0,1,[],[],ok
+1,nq_04_8,2,4,small,grid,1,"{""3"": 1}",1,2,"[""R1"", ""R2""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 4]}",6.75,2360,213,"I treated the queens at R1C2 and R3C1 as placed. For each unoccupied row, I removed their columns and any columns on their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 4]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,2/2,True,True,0,0,[],[],ok
+1,nq_05_1,1,5,small,grid,1,"{""4"": 3}",3,5,"[""R1"", ""R2"", ""R3"", ""R5""]","{""R1"": [1, 2, 4], ""R2"": [2], ""R3"": [5], ""R4"": [3], ""R5"": [1]}",7.05,2390,262,"I fixed the domains of the placed queens to their occupied columns. For each other row, I removed columns attacked vertically or diagonally by either queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3], ""R2"": [1, 2, 4], ""R3"": [5], ""R4"": [3], ""R5"": [1, 2, 4]}",43.5,16.0,7.5,20.0,10.0,True,json,2/5,1/4,False,True,1,5,[],[],ok
+1,nq_05_1,2,5,small,grid,1,"{""4"": 3}",5,1,"[""R1"", ""R2"", ""R3"", ""R5""]","{""R1"": [2, 4], ""R2"": [2], ""R3"": [5], ""R4"": [3], ""R5"": [1]}",7.17,2390,285,"I fixed the domains of rows with queens to their occupied columns. For each empty row, I removed columns occupied by a queen and columns on a diagonal with either placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 5], ""R2"": [3, 4, 5], ""R3"": [2, 4, 5], ""R4"": [3], ""R5"": [1]}",40.17,16.0,7.5,16.67,10.0,True,json,2/5,1/4,False,True,1,7,[],[],ok
+1,nq_05_2,1,5,small,grid,1,"{""5"": 2}",3,1,"[""R1"", ""R2"", ""R3""]","{""R1"": [4, 5], ""R2"": [3, 4], ""R3"": [1], ""R4"": [4, 5], ""R5"": [2]}",6.94,2390,261,"I treated the queens in R3C1 and R5C2 as placed. For each unoccupied row, I removed their columns and diagonal attacks; the occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3, 4, 5], ""R2"": [4, 5], ""R3"": [1], ""R4"": [4, 5], ""R5"": [2]}",58.71,24.0,10.0,24.71,10.0,True,json,3/5,1/3,False,True,1,2,[],[],ok
+1,nq_05_2,2,5,small,grid,1,"{""5"": 2}",1,5,"[""R1"", ""R2"", ""R3"", ""R4""]","{""R1"": [5], ""R2"": [1, 3], ""R3"": [1], ""R4"": [4], ""R5"": [2]}",7.22,2390,262,"I fixed the domains for rows with queens at their placed columns. For each other row, I removed the columns and diagonals attacked by the queens at R1C5 and R5C2.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 3], ""R3"": [1, 2, 4], ""R4"": [3, 4], ""R5"": [2]}",63.0,24.0,15.0,24.0,10.0,True,json,3/5,2/4,False,True,0,3,[],[],ok
+1,nq_05_3,1,5,small,grid,1,"{""3"": 2}",1,3,"[""R1"", ""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4, 5], ""R5"": [1, 5]}",6.96,2390,263,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed the columns and diagonals attacked by the queens at R1C3 and R3C2.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 5], ""R3"": [2], ""R4"": [4, 5], ""R5"": [1, 4, 5]}",60.25,24.0,10.0,26.25,10.0,True,json,3/5,1/3,False,True,0,2,[],[],ok
+1,nq_05_3,2,5,small,grid,1,"{""3"": 2}",5,1,"[""R1"", ""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4, 5], ""R5"": [1]}",7.01,2390,265,"I fixed the domains for the queens already placed in rows 3 and 5. For each other row, I removed the columns attacked vertically or diagonally by either queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 5], ""R2"": [3, 4, 5], ""R3"": [2], ""R4"": [3, 4, 5], ""R5"": [1]}",47.18,16.0,10.0,21.18,10.0,True,json,2/5,1/3,False,True,0,5,[],[],ok
+1,nq_05_4,1,5,small,grid,2,"{""1"": 5, ""5"": 3}",2,2,"[""R2"", ""R3""]","{""R1"": [5], ""R2"": [2], ""R3"": [4], ""R4"": [1], ""R5"": [3]}",7.02,2390,264,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns attacked vertically or diagonally by queens at R1C5, R2C2, and R5C3.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [2], ""R3"": [1, 4], ""R4"": [1], ""R5"": [3]}",74.27,32.0,15.0,27.27,10.0,True,json,4/5,1/2,False,True,0,1,[],[],ok
+1,nq_05_4,2,5,small,grid,2,"{""1"": 5, ""5"": 3}",3,4,"[""R3""]","{""R1"": [5], ""R2"": [1, 2], ""R3"": [4], ""R4"": [1], ""R5"": [3]}",6.81,2390,257,"I fixed the domains of rows with queens to their occupied columns. For each empty row, I removed the columns and diagonals attacked by queens at (1,5), (3,4), and (5,3).
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [2], ""R3"": [4], ""R4"": [1], ""R5"": [3]}",89.27,32.0,30.0,27.27,10.0,True,json,4/5,1/1,True,True,1,0,[],[],ok
+1,nq_05_5,1,5,small,grid,2,"{""1"": 3, ""4"": 4}",5,1,"[""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4], ""R5"": [1]}",6.89,2390,235,"I treated each placed queen’s column and diagonals as attacked, without making any further deductions. The occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 5], ""R3"": [2], ""R4"": [4], ""R5"": [1]}",74.27,32.0,15.0,27.27,10.0,True,json,4/5,1/2,False,True,0,1,[],[],ok
+1,nq_05_5,2,5,small,grid,2,"{""1"": 3, ""4"": 4}",2,5,"[""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4], ""R5"": [1]}",7.4,2390,281,"I fixed the domains of the placed queens to their occupied columns. For each unoccupied row, I removed columns attacked by any queen in columns 3, 5, and 4 of rows 1, 2, and 4, respectively.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [5], ""R3"": [1], ""R4"": [4], ""R5"": [1, 2]}",60.82,24.0,15.0,21.82,10.0,True,json,3/5,1/2,False,True,1,2,[],[],ok
+1,nq_05_6,1,5,small,grid,1,"{""3"": 4}",4,2,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [1, 3], ""R2"": [1], ""R3"": [4], ""R4"": [2], ""R5"": [5]}",7.74,2390,261,"I treated the queens in R3C4 and R4C2 as placed. For each other row, I removed their columns and diagonally attacked squares, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 5], ""R2"": [1, 5], ""R3"": [4], ""R4"": [2], ""R5"": [1, 5]}",44.93,16.0,7.5,21.43,10.0,True,json,2/5,1/4,False,True,1,3,[],[],ok
+1,nq_05_6,2,5,small,grid,1,"{""3"": 4}",2,1,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [3, 5], ""R2"": [1], ""R3"": [4], ""R4"": [2], ""R5"": [3, 5]}",7.28,2390,295,"I fixed the domains of the placed queens to their occupied columns. For each empty row, I removed columns attacked by either queen in column 1 of row 2 or column 4 of row 3, including diagonal attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 5], ""R2"": [1], ""R3"": [4], ""R4"": [2], ""R5"": [2, 5]}",60.43,24.0,15.0,21.43,10.0,True,json,3/5,2/4,False,True,2,2,[],[],ok
+1,nq_05_7,1,5,small,grid,1,"{""5"": 4}",3,3,"[""R1"", ""R2"", ""R3"", ""R4""]","{""R1"": [2], ""R2"": [5], ""R3"": [3], ""R4"": [1], ""R5"": [4]}",6.99,2390,261,"I fixed the domains of rows 3 and 5 to their queen columns. For each other row, I removed the columns attacked by either queen, including diagonal attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5], ""R2"": [1, 2, 4], ""R3"": [3], ""R4"": [1, 2], ""R5"": [4]}",38.5,16.0,7.5,15.0,10.0,True,json,2/5,1/4,False,True,1,7,[],[],ok
+1,nq_05_7,2,5,small,grid,1,"{""5"": 4}",1,2,"[""R1"", ""R2"", ""R4""]","{""R1"": [2], ""R2"": [5], ""R3"": [1, 3, 5], ""R4"": [1], ""R5"": [4]}",6.84,2390,272,"I fixed the domains for the queens already placed in rows 1 and 5. For each other row, I removed the columns occupied by those queens and the columns on their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 4, 5], ""R3"": [1, 3, 5], ""R4"": [1, 3], ""R5"": [4]}",58.71,24.0,10.0,24.71,10.0,True,json,3/5,1/3,False,True,0,3,[],[],ok
+1,nq_05_8,1,5,small,grid,1,"{""3"": 1}",5,5,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [2, 4], ""R2"": [3, 4], ""R3"": [1], ""R4"": [3], ""R5"": [5]}",6.52,2390,247,"I fixed rows 3 and 5 to their placed queens’ columns. For each other row, I removed columns attacked by either queen, including their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2], ""R2"": [1, 2, 4], ""R3"": [1], ""R4"": [2, 3, 4], ""R5"": [5]}",41.15,16.0,7.5,17.65,10.0,True,json,2/5,1/4,False,True,2,5,[],[],ok
+1,nq_05_8,2,5,small,grid,1,"{""3"": 1}",2,4,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 5], ""R5"": [2, 5]}",9.16,2390,259,"I kept the domains of the placed queens fixed to their columns. For each unoccupied row, I removed columns attacked by either queen, including diagonal attacks.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2], ""R2"": [4], ""R3"": [1], ""R4"": [2, 5], ""R5"": [1, 2, 5]}",46.0,16.0,7.5,22.5,10.0,True,json,2/5,1/4,False,True,1,3,[],[],ok
+1,nq_06_1,1,6,small,grid,2,"{""4"": 6, ""6"": 2}",2,3,"[""R1"", ""R2"", ""R3""]","{""R1"": [1, 5], ""R2"": [3], ""R3"": [1], ""R4"": [6], ""R5"": [4], ""R6"": [2]}",7.51,2419,246,"I treated queens in R2, R4, and R6 as placed. For each other row, I removed their columns and all columns attacked diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 4], ""R2"": [3], ""R3"": [1], ""R4"": [6], ""R5"": [1, 4], ""R6"": [2]}",70.67,26.67,20.0,24.0,10.0,True,json,4/6,2/3,False,True,1,2,[],[],ok
+1,nq_06_1,2,6,small,grid,2,"{""4"": 6, ""6"": 2}",3,1,"[""R1"", ""R2"", ""R3""]","{""R1"": [4, 5], ""R2"": [3, 5], ""R3"": [1], ""R4"": [6], ""R5"": [4], ""R6"": [2]}",7.02,2419,286,"I fixed the domains of the placed queens to their occupied columns. For each other row, I removed columns attacked vertically or diagonally by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 5, 6], ""R2"": [2, 3, 4, 5], ""R3"": [1], ""R4"": [6], ""R5"": [1, 3, 4], ""R6"": [2]}",50.87,20.0,10.0,20.87,10.0,True,json,3/6,1/3,False,True,0,7,[],[],ok
+1,nq_06_2,1,6,small,grid,2,"{""1"": 4, ""6"": 3}",5,6,"[""R2"", ""R4"", ""R5""]","{""R1"": [4], ""R2"": [1, 2], ""R3"": [1, 5], ""R4"": [2], ""R5"": [6], ""R6"": [3]}",6.18,2419,272,"For rows with queens, I used only their fixed columns. For each other row, I removed columns occupied by queens and columns attacked diagonally by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [1, 2], ""R3"": [1, 5], ""R4"": [1, 5], ""R5"": [6], ""R6"": [3]}",78.04,33.33,20.0,24.71,10.0,True,json,5/6,2/3,False,True,1,2,[],[],ok
+1,nq_06_2,2,6,small,grid,2,"{""1"": 4, ""6"": 3}",3,5,"[""R2"", ""R3"", ""R4"", ""R5""]","{""R1"": [4], ""R2"": [1, 2], ""R3"": [5], ""R4"": [2], ""R5"": [1, 6], ""R6"": [3]}",7.83,2419,281,"I treated the queens in rows 1, 3, and 6 as fixed. For each other row, I removed columns occupied by a queen and columns attacked diagonally by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [1, 2, 6], ""R3"": [5], ""R4"": [1, 2, 4, 6], ""R5"": [1, 4, 6], ""R6"": [3]}",50.36,20.0,7.5,22.86,10.0,True,json,3/6,1/4,False,True,0,5,[],[],ok
+1,nq_06_3,1,6,small,grid,2,"{""1"": 2, ""2"": 4}",6,5,"[""R4"", ""R5"", ""R6""]","{""R1"": [2], ""R2"": [4], ""R3"": [1, 6], ""R4"": [1], ""R5"": [3], ""R6"": [5]}",7.93,2419,288,"I kept each placed queen’s row fixed to its column. For every unoccupied row, I removed columns occupied by a queen and columns attacked along a diagonal by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1, 3, 6], ""R4"": [1, 3, 6], ""R5"": [1, 3], ""R6"": [5]}",53.33,20.0,10.0,23.33,10.0,True,json,3/6,1/3,False,True,0,4,[],[],ok
+1,nq_06_3,2,6,small,grid,2,"{""1"": 2, ""2"": 4}",5,3,"[""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [2], ""R2"": [4], ""R3"": [6], ""R4"": [1], ""R5"": [3], ""R6"": [1, 5, 6]}",7.32,2419,290,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1, 3, 5, 6], ""R4"": [1, 6], ""R5"": [3], ""R6"": [1, 5, 6]}",65.67,26.67,15.0,24.0,10.0,True,json,4/6,2/4,False,True,0,4,[],[],ok
+1,nq_06_4,1,6,small,grid,2,"{""2"": 6, ""3"": 2}",1,3,"[""R1"", ""R6""]","{""R1"": [3], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}",7.93,2419,287,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [6], ""R3"": [2], ""R4"": [1, 4], ""R5"": [1, 4, 5], ""R6"": [1, 4, 5]}",57.11,20.0,15.0,22.11,10.0,True,json,3/6,1/2,False,True,1,4,[],[],ok
+1,nq_06_4,2,6,small,grid,2,"{""2"": 6, ""3"": 2}",5,1,"[""R1"", ""R5"", ""R6""]","{""R1"": [3], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1], ""R6"": [3, 4]}",7.01,2419,306,"I fixed the domains of the queens already placed: R2 is in column 6, R3 in column 2, and R5 in column 1. For each unoccupied row, I removed columns occupied by those queens and columns on their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [6], ""R3"": [2], ""R4"": [4], ""R5"": [1], ""R6"": [3, 4]}",68.1,26.67,20.0,21.43,10.0,True,json,4/6,2/3,False,True,2,2,[],[],ok
+1,nq_06_5,1,6,small,grid,2,"{""2"": 6, ""4"": 5}",6,4,"[""R1"", ""R3"", ""R6""]","{""R1"": [1, 3], ""R2"": [6], ""R3"": [2, 3], ""R4"": [5], ""R5"": [1, 2], ""R6"": [4]}",7.11,2419,307,"I fixed the domains of the placed queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns attacked diagonally by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6], ""R2"": [6], ""R3"": [1, 2, 3, 4], ""R4"": [5], ""R5"": [1, 2, 3], ""R6"": [4]}",51.6,20.0,10.0,21.6,10.0,True,json,3/6,1/3,False,True,0,7,[],[],ok
+1,nq_06_5,2,6,small,grid,2,"{""2"": 6, ""4"": 5}",5,1,"[""R1"", ""R3"", ""R5"", ""R6""]","{""R1"": [3, 4], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1], ""R6"": [4]}",6.7,2419,280,"I treated the queens in R2C6, R4C5, and R5C1 as placed. For each empty row, I removed columns occupied by those queens and columns attacked diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 4], ""R2"": [6], ""R3"": [2, 4], ""R4"": [5], ""R5"": [1], ""R6"": [2, 3, 4]}",50.83,20.0,7.5,23.33,10.0,True,json,3/6,1/4,False,True,0,4,[],[],ok
+1,nq_06_6,1,6,small,grid,2,"{""1"": 5, ""6"": 2}",5,4,"[""R2"", ""R3"", ""R4"", ""R5""]","{""R1"": [5], ""R2"": [3], ""R3"": [1], ""R4"": [1, 6], ""R5"": [4], ""R6"": [2]}",6.88,2419,283,"I treated the queens in rows 1, 5, and 6 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals; I made no additional deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 3], ""R3"": [1, 3], ""R4"": [], ""R5"": [4], ""R6"": [2]}",48.93,20.0,7.5,21.43,10.0,True,json,3/6,1/4,False,True,2,2,[],[],ok
+1,nq_06_6,2,6,small,grid,2,"{""1"": 5, ""6"": 2}",2,3,"[""R2"", ""R3"", ""R4"", ""R5""]","{""R1"": [5], ""R2"": [3], ""R3"": [1, 6], ""R4"": [6], ""R5"": [4], ""R6"": [2]}",7.42,2419,267,"I kept each placed queen’s row fixed to its column. For every other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [3], ""R3"": [1, 6], ""R4"": [4, 6], ""R5"": [3, 5], ""R6"": [2]}",64.17,26.67,15.0,22.5,10.0,True,json,4/6,2/4,False,True,1,3,[],[],ok
+1,nq_06_7,1,6,small,grid,1,"{""3"": 2}",6,4,"[""R2"", ""R4"", ""R5"", ""R6""]","{""R1"": [1, 3, 5, 6], ""R2"": [5, 6], ""R3"": [2], ""R4"": [5], ""R5"": [1, 6], ""R6"": [4]}",9.79,2419,299,"I kept each placed queen’s row fixed to its column. For every other row, I removed columns attacked by either placed queen: row 3, column 2, and row 6, column 4.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 5, 6], ""R2"": [1, 3, 4, 5, 6], ""R3"": [2], ""R4"": [1, 4, 5, 6], ""R5"": [1, 3, 5, 6], ""R6"": [4]}",49.5,20.0,7.5,22.0,10.0,True,json,3/6,1/4,False,True,0,8,[],[],ok
+1,nq_06_7,2,6,small,grid,1,"{""3"": 2}",2,6,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6""]","{""R1"": [1, 3], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}",7.32,2419,281,"I kept the placed queens fixed at R2C6 and R3C2. For each other row, I removed their columns and the columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 4], ""R2"": [6], ""R3"": [2], ""R4"": [4], ""R5"": [1, 3], ""R6"": [1, 3, 4, 5]}",39.33,13.33,6.0,20.0,10.0,True,json,2/6,1/5,False,True,3,4,[],[],ok
+1,nq_06_8,1,6,small,grid,2,"{""2"": 4, ""5"": 3}",4,1,"[""R1"", ""R3"", ""R4"", ""R6""]","{""R1"": [2, 6], ""R2"": [4], ""R3"": [6], ""R4"": [1], ""R5"": [3], ""R6"": [5, 6]}",7.73,2419,287,"I fixed the domains of the occupied rows to their queens’ columns. For each empty row, I removed columns attacked by any placed queen in the same column or on a diagonal.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 5, 6], ""R2"": [4], ""R3"": [2, 5, 6], ""R4"": [1], ""R5"": [3], ""R6"": [2, 5, 6]}",51.5,20.0,7.5,24.0,10.0,True,json,3/6,1/4,False,True,0,4,[],[],ok
+1,nq_06_8,2,6,small,grid,2,"{""2"": 4, ""5"": 3}",3,6,"[""R1"", ""R3"", ""R4"", ""R6""]","{""R1"": [1, 2], ""R2"": [4], ""R3"": [6], ""R4"": [1], ""R5"": [3], ""R6"": [1, 5]}",6.9,2419,296,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6], ""R2"": [4], ""R3"": [6], ""R4"": [1, 2], ""R5"": [3], ""R6"": [1, 2, 5]}",49.32,20.0,7.5,21.82,10.0,True,json,3/6,1/4,False,True,0,6,[],[],ok
+1,nq_07_1,1,7,medium,grid,3,"{""1"": 5, ""3"": 2, ""7"": 3}",4,4,"[""R4"", ""R6""]","{""R1"": [5], ""R2"": [7], ""R3"": [2], ""R4"": [4], ""R5"": [6, 7], ""R6"": [1, 7], ""R7"": [3]}",7.21,2452,304,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 3, 6, 7], ""R3"": [2], ""R4"": [4], ""R5"": [1, 6, 7], ""R6"": [1, 5, 7], ""R7"": [3]}",61.34,22.86,15.0,23.48,10.0,True,json,4/7,1/2,False,True,0,5,[],[],ok
+1,nq_07_1,2,7,medium,grid,3,"{""1"": 5, ""3"": 2, ""7"": 3}",5,6,"[""R4"", ""R5"", ""R6""]","{""R1"": [5], ""R2"": [7], ""R3"": [2], ""R4"": [4], ""R5"": [6], ""R6"": [1], ""R7"": [3]}",7.11,2452,273,"I treated the queens in rows 1, 3, 5, and 7 as placed. For each other row, I removed columns attacked vertically or diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 3, 6, 7], ""R3"": [2], ""R4"": [1, 4, 7], ""R5"": [6], ""R6"": [1, 4, 7], ""R7"": [3]}",52.86,22.86,10.0,20.0,10.0,True,json,4/7,1/3,False,True,0,7,[],[],ok
+1,nq_07_2,1,7,medium,grid,3,"{""1"": 6, ""3"": 7, ""4"": 1}",7,2,"[""R2"", ""R5"", ""R6"", ""R7""]","{""R1"": [6], ""R2"": [4], ""R3"": [7], ""R4"": [1], ""R5"": [3], ""R6"": [5], ""R7"": [2]}",7.93,2452,302,"I treated the queens in rows 1, 3, 4, and 7 as placed, and removed from each unoccupied row every column they occupy or attack diagonally. Placed rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1, 3, 5], ""R3"": [7], ""R4"": [1], ""R5"": [3, 4, 5], ""R6"": [4, 5, 6], ""R7"": [2]}",48.36,22.86,7.5,18.0,10.0,True,json,4/7,1/4,False,True,1,7,[],[],ok
+1,nq_07_2,2,7,medium,grid,3,"{""1"": 6, ""3"": 7, ""4"": 1}",6,5,"[""R5"", ""R6"", ""R7""]","{""R1"": [6], ""R2"": [2, 4], ""R3"": [7], ""R4"": [1], ""R5"": [3], ""R6"": [5], ""R7"": [2]}",7.1,2452,320,"I treated queens in rows 1, 3, 4, and 6 as placed, and removed their columns and attacked diagonals from every unoccupied row. Placed rows have only their queen’s column in their domain.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1, 2, 3, 4, 5, 7], ""R3"": [7], ""R4"": [1], ""R5"": [2, 3], ""R6"": [5], ""R7"": [2, 3, 4]}",53.73,22.86,10.0,20.87,10.0,True,json,4/7,1/3,False,True,0,7,[],[],ok
+1,nq_07_3,1,7,medium,grid,2,"{""4"": 4, ""6"": 3}",2,5,"[""R1"", ""R2"", ""R7""]","{""R1"": [2], ""R2"": [5], ""R3"": [1, 2, 7], ""R4"": [4], ""R5"": [1, 6, 7], ""R6"": [3], ""R7"": [6]}",7.32,2452,310,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 6, 7], ""R2"": [5], ""R3"": [1, 6, 7], ""R4"": [4], ""R5"": [1, 7], ""R6"": [3], ""R7"": [1, 2, 6, 7]}",47.14,17.14,10.0,20.0,10.0,True,json,3/7,1/3,False,True,2,7,[],[],ok
+1,nq_07_3,2,7,medium,grid,2,"{""4"": 4, ""6"": 3}",1,2,"[""R1"", ""R2"", ""R3"", ""R5""]","{""R1"": [2], ""R2"": [5], ""R3"": [1, 7], ""R4"": [4], ""R5"": [1, 7], ""R6"": [3], ""R7"": [5, 6]}",7.64,2452,322,"I fixed the domains of rows with placed queens to their occupied columns. For each other row, I removed the columns and diagonals attacked by queens at (1,2), (4,4), and (6,3).
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4, 5, 6, 7], ""R3"": [1, 5, 6, 7], ""R4"": [4], ""R5"": [1, 2, 6, 7], ""R6"": [3], ""R7"": [1, 5, 6, 7]}",45.33,17.14,7.5,20.69,10.0,True,json,3/7,1/4,False,True,0,9,[],[],ok
+1,nq_07_4,1,7,medium,grid,1,"{""5"": 2}",1,1,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7""]","{""R1"": [1], ""R2"": [3, 4, 6, 7], ""R3"": [5, 6, 7], ""R4"": [5, 6, 7], ""R5"": [2], ""R6"": [4, 5, 7], ""R7"": [3, 5, 6]}",7.82,2452,362,"I fixed the domains of the placed queens to their occupied columns. For each other row, I removed columns attacked vertically or diagonally by either queen. I made no additional deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [3, 4, 5, 6, 7], ""R3"": [2, 4, 5, 6, 7], ""R4"": [2, 3, 5, 6, 7], ""R5"": [2], ""R6"": [3, 4, 5, 6, 7], ""R7"": [2, 3, 4, 5, 6, 7]}",39.91,11.43,5.0,23.48,10.0,True,json,2/7,1/6,False,True,0,10,[],[],ok
+1,nq_07_4,2,7,medium,grid,1,"{""5"": 2}",3,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7""]","{""R1"": [1, 4], ""R2"": [1, 3, 7], ""R3"": [5], ""R4"": [7], ""R5"": [2], ""R6"": [4, 6, 7], ""R7"": [3, 6, 7]}",9.86,2452,297,"The queens are at R3C5 and R5C2. For each other row, I removed their columns and all squares on their diagonals; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 4, 6, 7], ""R2"": [1, 3, 4, 6], ""R3"": [5], ""R4"": [4, 6, 7], ""R5"": [2], ""R6"": [1, 4, 6], ""R7"": [1, 3, 4, 6, 7]}",36.43,11.43,5.0,20.0,10.0,True,json,2/7,1/6,False,True,2,10,[],[],ok
+1,nq_07_5,1,7,medium,grid,3,"{""4"": 7, ""5"": 4, ""7"": 5}",1,2,"[""R1"", ""R2"", ""R6""]","{""R1"": [2], ""R2"": [6], ""R3"": [3], ""R4"": [7], ""R5"": [4], ""R6"": [1], ""R7"": [5]}",7.11,2452,286,"I treated the queens in rows 1, 4, 5, and 7 as placed. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 4, 6], ""R3"": [1, 5], ""R4"": [7], ""R5"": [4], ""R6"": [1, 3, 6], ""R7"": [5]}",51.8,22.86,10.0,18.95,10.0,True,json,4/7,1/3,False,True,1,6,[],[],ok
+1,nq_07_5,2,7,medium,grid,3,"{""4"": 7, ""5"": 4, ""7"": 5}",2,6,"[""R1"", ""R2"", ""R6""]","{""R1"": [1, 2, 3], ""R2"": [6], ""R3"": [3], ""R4"": [7], ""R5"": [4], ""R6"": [1], ""R7"": [5]}",8.54,2452,307,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 7], ""R2"": [6], ""R3"": [1, 3, 5], ""R4"": [7], ""R5"": [4], ""R6"": [1, 3], ""R7"": [5]}",55.36,22.86,10.0,22.5,10.0,True,json,4/7,1/3,False,True,0,6,[],[],ok
+1,nq_07_6,1,7,medium,grid,2,"{""5"": 3, ""7"": 4}",2,7,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6""]","{""R1"": [1, 2, 5], ""R2"": [7], ""R3"": [2], ""R4"": [6], ""R5"": [3], ""R6"": [1, 6], ""R7"": [4]}",7.82,2452,308,"I fixed rows 2, 5, and 7 to their placed queens’ columns. For each other row, I removed columns attacked vertically or diagonally by any of those queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6], ""R2"": [7], ""R3"": [1, 2, 4, 5, 6], ""R4"": [1, 2, 4, 6], ""R5"": [3], ""R6"": [1, 2, 5, 6], ""R7"": [4]}",41.89,17.14,6.0,18.75,10.0,True,json,3/7,1/5,False,True,0,12,[],[],ok
+1,nq_07_6,2,7,medium,grid,2,"{""5"": 3, ""7"": 4}",4,6,"[""R1"", ""R3"", ""R4"", ""R6""]","{""R1"": [1, 2, 5], ""R2"": [1, 2, 5, 7], ""R3"": [2], ""R4"": [6], ""R5"": [3], ""R6"": [1, 7], ""R7"": [4]}",7.83,2452,315,"I fixed rows 4, 5, and 7 to their placed queen columns. For each other row, I removed columns attacked by any placed queen in the same column or diagonal.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 7], ""R2"": [1, 2, 3, 5, 7], ""R3"": [1, 2, 4, 5, 7], ""R4"": [6], ""R5"": [3], ""R6"": [1, 2, 4, 5, 7], ""R7"": [4]}",45.72,17.14,7.5,21.08,10.0,True,json,3/7,1/4,False,True,0,11,[],[],ok
+1,nq_07_7,1,7,medium,grid,1,"{""4"": 4}",1,5,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7""]","{""R1"": [5], ""R2"": [1, 3, 7], ""R3"": [1, 2, 6], ""R4"": [4], ""R5"": [2, 6, 7], ""R6"": [1, 3, 7], ""R7"": [2, 3, 6]}",7.84,2452,315,"The placed queens are at R1C5 and R4C4. For each unoccupied row, I removed their columns and any columns on their diagonals; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 7], ""R3"": [1, 2, 6, 7], ""R4"": [4], ""R5"": [1, 2, 6, 7], ""R6"": [1, 2, 3, 6, 7], ""R7"": [1, 2, 3, 5, 6, 7]}",39.84,11.43,5.0,23.41,10.0,True,json,2/7,1/6,False,True,1,8,[],[],ok
+1,nq_07_7,2,7,medium,grid,1,"{""4"": 4}",7,3,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7""]","{""R1"": [2, 5, 6], ""R2"": [1, 5, 7], ""R3"": [1, 2, 6], ""R4"": [4], ""R5"": [2, 6, 7], ""R6"": [1, 5, 7], ""R7"": [3]}",7.82,2452,346,"The placed queens are at (4, 4) and (7, 3). For each unoccupied row, I removed their columns and all columns on either queen’s diagonals; the occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 6, 7], ""R2"": [1, 2, 5, 6, 7], ""R3"": [1, 2, 5, 6, 7], ""R4"": [4], ""R5"": [1, 2, 5, 6, 7], ""R6"": [1, 2, 5, 6, 7], ""R7"": [3]}",38.75,11.43,5.0,22.33,10.0,True,json,2/7,1/6,False,True,1,10,[],[],ok
+1,nq_07_8,1,7,medium,grid,2,"{""5"": 6, ""6"": 1}",1,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R7""]","{""R1"": [5], ""R2"": [2, 7], ""R3"": [2], ""R4"": [4], ""R5"": [6], ""R6"": [1], ""R7"": [3, 7]}",7.83,2452,316,"I treated the queens in R1C5, R5C6, and R6C1 as placed. For each unoccupied row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 7], ""R3"": [1, 2, 3, 7], ""R4"": [1, 2, 3, 4, 7], ""R5"": [6], ""R6"": [1], ""R7"": [2, 3, 4, 5, 7]}",41.76,17.14,6.0,18.62,10.0,True,json,3/7,1/5,False,True,0,11,[],[],ok
+1,nq_07_8,2,7,medium,grid,2,"{""5"": 6, ""6"": 1}",3,2,"[""R1"", ""R2"", ""R3"", ""R4""]","{""R1"": [3, 5, 7], ""R2"": [4, 7], ""R3"": [2], ""R4"": [4], ""R5"": [6], ""R6"": [1], ""R7"": [3, 5, 7]}",7.46,2452,326,"I treated the queens at R3C2, R5C6, and R6C1 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4, 5, 7], ""R2"": [4, 5, 7], ""R3"": [2], ""R4"": [3, 4, 7], ""R5"": [6], ""R6"": [1], ""R7"": [3, 4, 5, 7]}",48.21,17.14,7.5,23.57,10.0,True,json,3/7,1/4,False,True,1,5,[],[],ok
+1,nq_08_1,1,8,medium,grid,2,"{""1"": 8, ""8"": 5}",2,4,"[""R2"", ""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [8], ""R2"": [4], ""R3"": [1, 2, 7], ""R4"": [3, 7], ""R5"": [3, 6], ""R6"": [1, 2, 6], ""R7"": [1, 3, 7], ""R8"": [5]}",8.64,2489,339,"The placed queens are at R1C8, R2C4, and R8C5. For each unoccupied row, I removed their columns and all columns on their diagonals; the occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [4], ""R3"": [1, 2, 6], ""R4"": [1, 2, 7], ""R5"": [1, 2, 3, 6], ""R6"": [1, 2, 3, 7], ""R7"": [1, 2, 3, 4, 6, 7], ""R8"": [5]}",41.0,15.0,6.0,20.0,10.0,True,json,3/8,1/5,False,True,3,10,[],[],ok
+1,nq_08_1,2,8,medium,grid,2,"{""1"": 8, ""8"": 5}",7,7,"[""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7""]","{""R1"": [8], ""R2"": [1, 3, 4, 6], ""R3"": [1, 2, 4], ""R4"": [2, 3, 6], ""R5"": [1, 3, 6], ""R6"": [1, 2, 4], ""R7"": [7], ""R8"": [5]}",7.88,2489,350,"I kept the domains of rows with queens fixed to their placed columns. For each other row, I removed columns attacked vertically or diagonally by a placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [1, 2, 3, 4, 5, 6], ""R3"": [1, 2, 3, 4, 5, 6], ""R4"": [1, 2, 3, 4, 5, 6], ""R5"": [1, 2, 3, 6], ""R6"": [1, 2, 3, 4, 5, 6], ""R7"": [7], ""R8"": [5]}",42.8,15.0,5.0,22.8,10.0,True,json,3/8,1/6,False,True,0,12,[],[],ok
+1,nq_08_2,1,8,medium,grid,2,"{""2"": 7, ""4"": 8}",5,1,"[""R1"", ""R3"", ""R5"", ""R6"", ""R7""]","{""R1"": [2, 3, 4], ""R2"": [7], ""R3"": [2, 4, 5], ""R4"": [8], ""R5"": [1], ""R6"": [4, 5], ""R7"": [4, 6], ""R8"": [2, 3, 5, 6]}",8.05,2489,345,"I treated the queens in rows 2, 4, and 5 as placed. For each other row, I removed their columns and all columns on their diagonals; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6], ""R2"": [7], ""R3"": [2, 3, 4, 5, 6], ""R4"": [8], ""R5"": [1], ""R6"": [3, 4, 5, 6], ""R7"": [2, 3, 4, 5, 6], ""R8"": [2, 3, 4, 5, 6, 7]}",43.17,15.0,6.0,22.17,10.0,True,json,3/8,1/5,False,True,0,12,[],[],ok
+1,nq_08_2,2,8,medium,grid,2,"{""2"": 7, ""4"": 8}",3,5,"[""R1"", ""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 4], ""R2"": [7], ""R3"": [5], ""R4"": [8], ""R5"": [1, 2, 6], ""R6"": [1, 4], ""R7"": [3, 4, 6], ""R8"": [2, 3, 6]}",8.24,2489,391,"I treated the queens in rows 2, 3, and 4 as fixed, then removed from each other row the columns they occupy and the columns attacked diagonally. I made no deductions beyond attacks by those placed queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 8], ""R2"": [7], ""R3"": [5], ""R4"": [8], ""R5"": [1, 2, 3, 4], ""R6"": [1, 2, 3, 4, 6], ""R7"": [1, 2, 3, 4, 5, 6], ""R8"": [1, 2, 3, 4, 5, 6, 7]}",40.43,15.0,5.0,20.43,10.0,True,json,3/8,1/6,False,True,1,14,[],[],ok
+1,nq_08_3,1,8,medium,grid,2,"{""3"": 3, ""4"": 6}",7,1,"[""R1"", ""R2"", ""R6"", ""R7"", ""R8""]","{""R1"": [2, 4, 8], ""R2"": [5, 7], ""R3"": [3], ""R4"": [6], ""R5"": [2, 4, 8], ""R6"": [5, 7], ""R7"": [1], ""R8"": [4, 5, 7]}",8.01,2489,326,"I treated the queens in R3C3, R4C6, and R7C1 as placed. For each unoccupied row, I removed their columns and all columns attacked diagonally; I made no other deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 4, 5, 7, 8], ""R2"": [2, 5, 7, 8], ""R3"": [3], ""R4"": [6], ""R5"": [2, 8], ""R6"": [4, 8], ""R7"": [1], ""R8"": [2, 4, 5, 7]}",42.67,15.0,6.0,21.67,10.0,True,json,3/8,1/5,False,True,3,7,[],[],ok
+1,nq_08_3,2,8,medium,grid,2,"{""3"": 3, ""4"": 6}",6,5,"[""R2"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [2, 4, 7, 8], ""R2"": [7], ""R3"": [3], ""R4"": [6], ""R5"": [2, 8], ""R6"": [5], ""R7"": [1, 2, 8], ""R8"": [1, 4]}",9.37,2489,382,"I kept each placed queen’s row fixed to its column. For every other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 6, 7, 8], ""R2"": [1, 2, 4, 5, 7, 8], ""R3"": [3], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8], ""R5"": [1, 2, 4, 5, 7, 8], ""R6"": [5], ""R7"": [1, 2, 4, 6, 7, 8], ""R8"": [1, 2, 3, 4, 6, 7, 8]}",31.79,10.0,6.0,15.79,10.0,True,json,2/8,1/5,False,True,0,27,[],[],ok
+1,nq_08_4,1,8,medium,grid,3,"{""1"": 5, ""2"": 7, ""7"": 4}",3,1,"[""R3"", ""R5"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [7], ""R3"": [1], ""R4"": [3, 6], ""R5"": [8], ""R6"": [2, 6, 8], ""R7"": [4], ""R8"": [2, 8]}",7.84,2489,339,"I treated the queens in rows 1, 2, 3, and 7 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [7], ""R3"": [1], ""R4"": [3, 5, 8], ""R5"": [2, 4, 6, 8], ""R6"": [2, 5, 8], ""R7"": [4], ""R8"": [2, 5, 6, 8]}",47.5,20.0,7.5,20.0,10.0,True,json,4/8,1/4,False,True,2,8,[],[],ok
+1,nq_08_4,2,8,medium,grid,3,"{""1"": 5, ""2"": 7, ""7"": 4}",8,2,"[""R3"", ""R4"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [7], ""R3"": [1], ""R4"": [3], ""R5"": [3, 8], ""R6"": [1, 6, 8], ""R7"": [4], ""R8"": [2]}",8.34,2489,325,"I treated the queens in rows 1, 2, 7, and 8 as placed, then removed from each unoccupied row every column they occupy or attack diagonally. Rows with queens have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [7], ""R3"": [1, 3, 6, 8], ""R4"": [1, 3, 8], ""R5"": [1, 6], ""R6"": [1, 5, 8], ""R7"": [4], ""R8"": [2]}",45.28,20.0,7.5,17.78,10.0,True,json,4/8,1/4,False,True,3,8,[],[],ok
+1,nq_08_5,1,8,medium,grid,2,"{""1"": 5, ""7"": 3}",8,6,"[""R3"", ""R5"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [1, 2, 7], ""R3"": [2, 4, 8], ""R4"": [1, 4, 7], ""R5"": [2, 4, 7, 8], ""R6"": [1, 7], ""R7"": [3], ""R8"": [6]}",8.03,2489,363,"I fixed the domains of the rows with queens to their occupied columns. For each other row, I removed the columns occupied by queens in rows 1, 7, and 8, along with columns on their diagonals.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 3, 7, 8], ""R3"": [1, 2, 4, 7, 8], ""R4"": [1, 4, 7, 8], ""R5"": [1, 4, 6, 8], ""R6"": [1, 4, 5, 8], ""R7"": [3], ""R8"": [6]}",43.43,15.0,7.5,20.93,10.0,True,json,3/8,1/4,False,True,3,10,[],[],ok
+1,nq_08_5,2,8,medium,grid,2,"{""1"": 5, ""7"": 3}",6,7,"[""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [1, 2], ""R3"": [1, 2, 6, 8], ""R4"": [1, 4], ""R5"": [2, 4], ""R6"": [7], ""R7"": [3], ""R8"": [1, 6, 8]}",8.44,2489,372,"I kept the domains of rows with queens fixed to their occupied columns. For every other row, I removed columns 3, 5, and 7 and all columns attacked diagonally by the queens at (1,5), (6,7), and (7,3).
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 4, 6, 8], ""R3"": [1, 2, 4, 8], ""R4"": [1, 2, 6, 8], ""R5"": [1, 4, 6, 8], ""R6"": [7], ""R7"": [3], ""R8"": [1, 2, 4, 6, 8]}",39.02,15.0,5.0,19.02,10.0,True,json,3/8,1/6,False,True,3,12,[],[],ok
+1,nq_08_6,1,8,medium,grid,2,"{""3"": 4, ""5"": 8}",2,2,"[""R1"", ""R2"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [5, 7], ""R2"": [2], ""R3"": [4], ""R4"": [1, 6], ""R5"": [8], ""R6"": [3, 5], ""R7"": [1, 3, 5], ""R8"": [1, 3, 6, 7]}",7.63,2489,304,"I used the queens at R2C2, R3C4, and R5C8 to remove their columns and diagonals from each unoccupied row. The occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 6, 7, 8], ""R2"": [2], ""R3"": [4], ""R4"": [1, 6], ""R5"": [8], ""R6"": [1, 3, 5], ""R7"": [1, 3, 5, 7], ""R8"": [1, 3, 5, 7]}",53.33,20.0,10.0,23.33,10.0,True,json,4/8,2/6,False,True,2,6,[],[],ok
+1,nq_08_6,2,8,medium,grid,2,"{""3"": 4, ""5"": 8}",7,1,"[""R1"", ""R2"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [3, 5], ""R2"": [2, 7], ""R3"": [4], ""R4"": [2, 6], ""R5"": [8], ""R6"": [3, 5, 6], ""R7"": [1], ""R8"": [3, 6, 7]}",7.62,2489,309,"The queens are fixed at R3C4, R5C8, and R7C1. For each unoccupied row, I removed columns occupied by those queens and columns on their diagonals; I made no other deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 6], ""R2"": [2, 6], ""R3"": [4], ""R4"": [2, 6], ""R5"": [8], ""R6"": [3, 5], ""R7"": [1], ""R8"": [2, 6]}",49.29,20.0,10.0,19.29,10.0,True,json,4/8,2/6,False,True,6,4,[],[],ok
+1,nq_08_7,1,8,medium,grid,3,"{""1"": 5, ""2"": 1, ""5"": 3}",4,6,"[""R3"", ""R4"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [1], ""R3"": [4, 8], ""R4"": [6], ""R5"": [3], ""R6"": [7], ""R7"": [2, 4, 7, 8], ""R8"": [4, 8]}",7.93,2489,306,"I treated the queens in rows 1, 2, 4, and 5 as placed. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1], ""R3"": [3, 7], ""R4"": [6], ""R5"": [3], ""R6"": [2, 4, 8], ""R7"": [2, 4, 8], ""R8"": [2, 4, 7, 8]}",46.12,20.0,7.5,18.62,10.0,True,json,4/8,1/4,False,True,4,7,[],[],ok
+1,nq_08_7,2,8,medium,grid,3,"{""1"": 5, ""2"": 1, ""5"": 3}",3,8,"[""R3"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [5], ""R2"": [1], ""R3"": [8], ""R4"": [6], ""R5"": [3], ""R6"": [6, 7], ""R7"": [2, 7], ""R8"": [2, 4]}",7.82,2489,340,"I fixed the domains of rows with queens to their occupied columns. For each empty row, I removed columns attacked vertically or diagonally by queens at (1,5), (2,1), (3,8), and (5,3).
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1], ""R3"": [8], ""R4"": [2, 4, 6, 7], ""R5"": [3], ""R6"": [2, 4, 6, 7], ""R7"": [2, 4, 6, 7], ""R8"": [2, 4, 6, 7]}",47.29,20.0,6.0,21.29,10.0,True,json,4/8,1/5,False,True,0,9,[],[],ok
+1,nq_08_8,1,8,medium,grid,3,"{""3"": 2, ""5"": 5, ""8"": 6}",2,7,"[""R1"", ""R2"", ""R4"", ""R6""]","{""R1"": [3], ""R2"": [7], ""R3"": [2], ""R4"": [8], ""R5"": [5], ""R6"": [1], ""R7"": [1, 4, 8], ""R8"": [6]}",7.84,2489,327,"I treated the queens in rows 2, 3, 5, and 8 as placed. Each unoccupied row’s domain excludes their columns and all diagonally attacked columns; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5], ""R2"": [7], ""R3"": [2], ""R4"": [1, 3, 5, 8], ""R5"": [5], ""R6"": [1, 3, 8], ""R7"": [1, 3, 4, 8], ""R8"": [6]}",46.12,20.0,7.5,18.62,10.0,True,json,4/8,1/4,False,True,1,10,[],[],ok
+1,nq_08_8,2,8,medium,grid,3,"{""3"": 2, ""5"": 5, ""8"": 6}",1,3,"[""R1"", ""R2"", ""R6""]","{""R1"": [3], ""R2"": [7], ""R3"": [2], ""R4"": [7, 8], ""R5"": [5], ""R6"": [1, 7], ""R7"": [1, 4, 8], ""R8"": [6]}",8.05,2489,330,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 5, 7, 8], ""R3"": [2], ""R4"": [1, 7, 8], ""R5"": [5], ""R6"": [1, 2, 7, 8], ""R7"": [1, 2, 4, 7, 8], ""R8"": [6]}",52.5,20.0,10.0,22.5,10.0,True,json,4/8,1/3,False,True,0,8,[],[],ok
+1,nq_09_1,1,9,medium,grid,4,"{""1"": 3, ""2"": 6, ""5"": 1, ""6"": 4}",7,2,"[""R3"", ""R4"", ""R7"", ""R9""]","{""R1"": [3], ""R2"": [6], ""R3"": [8, 9], ""R4"": [7, 9], ""R5"": [1], ""R6"": [4], ""R7"": [2], ""R8"": [5, 7, 8, 9], ""R9"": [8, 9]}",8.83,2530,354,"I treated the queens in rows 1, 2, 5, 6, and 7 as placed. For each other row, I removed columns occupied by a queen and columns attacked diagonally by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [6], ""R3"": [1, 3, 5, 7, 8, 9], ""R4"": [2, 5, 7, 8, 9], ""R5"": [1], ""R6"": [4], ""R7"": [2], ""R8"": [5, 7, 8, 9], ""R9"": [1, 3, 5, 6, 7, 8, 9]}",55.6,26.67,7.5,21.43,10.0,True,json,6/9,1/4,False,True,0,12,[],[],ok
+1,nq_09_1,2,9,medium,grid,4,"{""1"": 3, ""2"": 6, ""5"": 1, ""6"": 4}",8,5,"[""R4"", ""R8""]","{""R1"": [3], ""R2"": [6], ""R3"": [2, 8, 9], ""R4"": [7], ""R5"": [1], ""R6"": [4], ""R7"": [2, 7, 8], ""R8"": [5], ""R9"": [2, 8, 9]}",9.08,2530,351,"I treated the queens in rows 1, 2, 5, 6, and 8 as placed. For each other row, I removed columns occupied by those queens and columns attacked diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [6], ""R3"": [1, 2, 4, 5, 7, 8, 9], ""R4"": [2, 5, 7, 8, 9], ""R5"": [1], ""R6"": [4], ""R7"": [2, 7, 8, 9], ""R8"": [5], ""R9"": [2, 3, 7, 8, 9]}",59.17,22.22,15.0,21.95,10.0,True,json,5/9,1/2,False,True,0,11,[],[],ok
+1,nq_09_2,1,9,medium,grid,2,"{""1"": 3, ""5"": 9}",9,6,"[""R3"", ""R4"", ""R6"", ""R7"", ""R8"", ""R9""]","{""R1"": [3], ""R2"": [1, 5, 7, 8], ""R3"": [2, 4, 8], ""R4"": [2, 4, 5, 7], ""R5"": [9], ""R6"": [1, 2, 4, 5, 7], ""R7"": [1, 2, 5], ""R8"": [1, 2, 4, 8], ""R9"": [6]}",9.25,2530,429,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed the columns of those queens and every column attacked diagonally by a placed queen. I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 2, 4, 5, 7], ""R3"": [1, 2, 4, 5, 7, 9], ""R4"": [1, 2, 4, 5, 6, 7], ""R5"": [9], ""R6"": [1, 2, 3, 4, 5, 7, 8], ""R7"": [1, 2, 3, 4, 8], ""R8"": [1, 2, 3, 4, 5, 8], ""R9"": [6]}",39.9,13.33,5.0,21.56,10.0,True,json,3/9,1/6,False,True,3,15,[],[],ok
+1,nq_09_2,2,9,medium,grid,2,"{""1"": 3, ""5"": 9}",7,1,"[""R2"", ""R4"", ""R6"", ""R7"", ""R8"", ""R9""]","{""R1"": [3], ""R2"": [5, 7, 8], ""R3"": [2, 4, 6, 8], ""R4"": [2, 5, 7], ""R5"": [9], ""R6"": [4, 5, 6, 7], ""R7"": [1], ""R8"": [4, 5, 7, 8], ""R9"": [2, 4, 6, 7, 8]}",8.01,2530,357,"I treated the queens in R1C3, R5C9, and R7C1 as placed. For each other row, I removed their columns and all columns on their diagonals; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [2, 4, 6, 8], ""R3"": [2, 4, 5, 7, 8], ""R4"": [2, 4, 6, 7, 8], ""R5"": [9], ""R6"": [2, 4, 6, 8], ""R7"": [1], ""R8"": [2, 4, 6, 8], ""R9"": [2, 4, 6, 8]}",36.88,13.33,5.0,18.55,10.0,True,json,3/9,1/6,False,True,9,12,[],[],ok
+1,nq_09_3,1,9,medium,grid,3,"{""7"": 4, ""8"": 7, ""9"": 9}",6,2,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [3, 5, 6, 8], ""R2"": [3, 5, 8], ""R3"": [1, 6], ""R4"": [5, 6, 8], ""R5"": [8], ""R6"": [2], ""R7"": [4], ""R8"": [7], ""R9"": [9]}",8.85,2530,364,"I fixed the domains for rows with queens to their occupied columns. For each other row, I removed columns attacked by the queens at R6C2, R7C4, R8C7, and R9C9, including diagonal attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 5, 6, 8], ""R2"": [1, 3, 5, 6, 8], ""R3"": [1, 5, 6, 8], ""R4"": [1, 5, 8], ""R5"": [1, 5, 8], ""R6"": [2], ""R7"": [4], ""R8"": [7], ""R9"": [9]}",46.19,17.78,5.0,23.41,10.0,True,json,4/9,1/6,False,True,1,8,[],[],ok
+1,nq_09_3,2,9,medium,grid,3,"{""7"": 4, ""8"": 7, ""9"": 9}",5,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [2, 3, 5, 6], ""R2"": [3, 6], ""R3"": [1, 5], ""R4"": [2, 5, 6], ""R5"": [8], ""R6"": [1, 2], ""R7"": [4], ""R8"": [7], ""R9"": [9]}",10.07,2530,427,"I treated the queens in rows 5, 7, 8, and 9 as placed. For each other row, I removed every column occupied by a queen and every column attacked diagonally by one. I made no deductions beyond these attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8], ""R2"": [1, 2, 3, 4, 5, 6, 9], ""R3"": [1, 2, 3, 4, 5, 9], ""R4"": [1, 2, 3, 4, 5, 6, 9], ""R5"": [8], ""R6"": [1, 2, 3, 4, 5, 6, 9], ""R7"": [4], ""R8"": [7], ""R9"": [9]}",40.99,17.78,5.0,18.21,10.0,True,json,4/9,1/6,False,True,0,22,[],[],ok
+1,nq_09_4,1,9,medium,grid,2,"{""4"": 7, ""9"": 8}",8,4,"[""R2"", ""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 3, 5, 6, 9], ""R2"": [2, 3, 6], ""R3"": [1, 3, 5], ""R4"": [7], ""R5"": [2, 3, 5, 9], ""R6"": [1, 3], ""R7"": [1, 2, 9], ""R8"": [4], ""R9"": [8]}",16.54,2530,362,"For each unoccupied row, I removed the columns occupied by a queen and the columns on a diagonal with any placed queen. The rows with queens retain only their occupied columns.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 5, 6, 8, 9], ""R2"": [1, 2, 3, 6, 8], ""R3"": [2, 3, 5], ""R4"": [7], ""R5"": [2, 5, 9], ""R6"": [1, 3, 8], ""R7"": [1, 2, 6, 8], ""R8"": [4], ""R9"": [7]}",36.24,8.89,5.0,22.35,10.0,True,json,2/9,1/6,False,True,5,8,[],[],ok
+1,nq_09_4,2,9,medium,grid,2,"{""4"": 7, ""9"": 8}",6,3,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 5, 6, 9], ""R2"": [2, 4, 6], ""R3"": [1, 4, 5, 9], ""R4"": [7], ""R5"": [1, 5, 9], ""R6"": [3], ""R7"": [1, 5, 9], ""R8"": [2, 4, 6], ""R9"": [8]}",8.05,2530,344,"I treated the queens at R4C7, R6C3, and R9C7 as placed. For each other row, I removed their columns and every column attacked diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 6, 8, 9], ""R2"": [1, 5, 8, 9], ""R3"": [1, 5, 9], ""R4"": [7], ""R5"": [1, 5, 9], ""R6"": [3], ""R7"": [1, 5, 8, 9], ""R8"": [1, 2, 5, 8, 9], ""R9"": [7]}",41.15,13.33,8.57,19.25,10.0,True,json,3/9,2/7,False,True,7,12,[],[],ok
+1,nq_09_5,1,9,medium,grid,3,"{""2"": 8, ""3"": 1, ""5"": 7}",1,4,"[""R1"", ""R4"", ""R6"", ""R7"", ""R9""]","{""R1"": [4], ""R2"": [8], ""R3"": [1], ""R4"": [3, 5, 9], ""R5"": [7], ""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}",15.39,2530,338,"I fixed each row that already has a queen to that queen’s column. For every other row, I removed columns occupied by queens and columns diagonally attacked by any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [8], ""R3"": [1], ""R4"": [3, 5, 9], ""R5"": [7], ""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}",100.0,40.0,30.0,30.0,10.0,True,json,9/9,5/5,True,True,0,0,[],[],ok
+1,nq_09_5,2,9,medium,grid,3,"{""2"": 8, ""3"": 1, ""5"": 7}",8,3,"[""R4"", ""R6"", ""R7"", ""R8"", ""R9""]","{""R1"": [2, 4, 5, 6], ""R2"": [8], ""R3"": [1], ""R4"": [4, 5, 9], ""R5"": [7], ""R6"": [2, 9], ""R7"": [6], ""R8"": [3], ""R9"": [5, 6, 9]}",8.23,2530,350,"I treated the queens in rows 2, 3, 5, and 8 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 4, 6, 8], ""R2"": [8], ""R3"": [1], ""R4"": [4, 6], ""R5"": [7], ""R6"": [1, 5], ""R7"": [2, 5, 9], ""R8"": [3], ""R9"": [2, 4, 6, 9]}",40.44,17.78,6.0,16.67,10.0,True,json,4/9,1/5,False,True,7,9,[],[],ok
+1,nq_09_6,1,9,medium,grid,2,"{""6"": 3, ""9"": 2}",5,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [4, 6, 7], ""R2"": [1, 4, 6], ""R3"": [1, 4, 9], ""R4"": [8, 9], ""R5"": [5], ""R6"": [3], ""R7"": [1, 6, 8, 9], ""R8"": [4, 6, 7, 9], ""R9"": [2]}",9.49,2530,393,"I treated the queens in rows 5, 6, and 9 as placed and removed their columns and diagonal attacks from every other row. The domains for rows with queens are their occupied columns. I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4, 6, 7, 8, 9], ""R2"": [4, 6, 8], ""R3"": [1, 4, 6, 8], ""R4"": [1, 4, 6, 8], ""R5"": [5], ""R6"": [3], ""R7"": [1, 4, 6, 8], ""R8"": [4, 6, 8], ""R9"": [2]}",37.62,13.33,4.29,20.0,10.0,True,json,3/9,1/7,False,True,6,10,[],[],ok
+1,nq_09_6,2,9,medium,grid,2,"{""6"": 3, ""9"": 2}",4,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [1, 4, 6, 7, 9], ""R2"": [1, 4, 5], ""R3"": [1, 4, 5], ""R4"": [8], ""R5"": [1, 5], ""R6"": [3], ""R7"": [1, 6, 7, 9], ""R8"": [6, 7, 9], ""R9"": [2]}",15.92,2530,402,"I started with columns 1–9 in each unoccupied row. I removed the columns occupied by the queens in rows 4, 6, and 9, along with every column on a diagonal from one of those queens. The three occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 4, 6, 7, 9], ""R2"": [1, 4, 5], ""R3"": [1, 4, 5], ""R4"": [8], ""R5"": [1, 5], ""R6"": [3], ""R7"": [1, 6, 7, 9], ""R8"": [6, 7, 9], ""R9"": [2]}",100.0,40.0,30.0,30.0,10.0,True,json,9/9,7/7,True,True,0,0,[],[],ok
+1,nq_09_7,1,9,medium,grid,3,"{""2"": 2, ""3"": 6, ""6"": 4}",5,7,"[""R1"", ""R4"", ""R5"", ""R7"", ""R8"", ""R9""]","{""R1"": [5], ""R2"": [2], ""R3"": [6], ""R4"": [1, 3, 9], ""R5"": [7], ""R6"": [4], ""R7"": [1, 8], ""R8"": [3, 5, 9], ""R9"": [5, 8]}",8.92,2530,349,"I treated the queens in rows 2, 3, 5, and 6 as placed. For each other row, I removed the columns occupied by those queens and the columns attacked diagonally by any of them.
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 4, 8, 9], ""R2"": [2], ""R3"": [6], ""R4"": [1, 3], ""R5"": [7], ""R6"": [4], ""R7"": [1, 3, 5, 9], ""R8"": [1, 5, 8, 9], ""R9"": [1, 2, 5, 8, 9]}",39.7,17.78,5.0,16.92,10.0,True,json,4/9,1/6,False,True,4,13,[],[],ok
+1,nq_09_7,2,9,medium,grid,3,"{""2"": 2, ""3"": 6, ""6"": 4}",4,9,"[""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [5, 7], ""R2"": [2], ""R3"": [6], ""R4"": [9], ""R5"": [1, 7], ""R6"": [4], ""R7"": [1, 8], ""R8"": [3, 7], ""R9"": [3, 5, 8]}",8.64,2530,360,"I treated the queens in rows 2, 3, 4, and 6 as placed. For each other row, I removed columns occupied by those queens and columns attacked diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 5, 7, 8], ""R2"": [2], ""R3"": [6], ""R4"": [9], ""R5"": [1, 3, 5, 7], ""R6"": [4], ""R7"": [1, 3, 5, 7, 9], ""R8"": [1, 3, 5, 7, 9], ""R9"": [1, 2, 3, 5, 6, 7, 8]}",43.94,17.78,7.5,18.67,10.0,True,json,4/9,1/4,False,True,1,16,[],[],ok
+1,nq_09_8,1,9,medium,grid,2,"{""4"": 9, ""8"": 3}",5,1,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7"", ""R9""]","{""R1"": [2, 4, 7, 8], ""R2"": [2, 5, 6, 8], ""R3"": [2, 4, 5, 6, 7], ""R4"": [9], ""R5"": [1], ""R6"": [4, 6, 8], ""R7"": [5, 7, 8], ""R8"": [3], ""R9"": [6, 7, 8]}",15.71,2530,363,"I treated the queens in R4C9, R5C1, and R8C3 as placed. For each other row, I removed their columns and every column on a diagonal with one of them, without making further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 4, 7, 8], ""R2"": [2, 5, 6, 8], ""R3"": [2, 4, 5, 6, 7], ""R4"": [9], ""R5"": [1], ""R6"": [4, 6, 8], ""R7"": [5, 7, 8], ""R8"": [3], ""R9"": [6, 7, 8]}",100.0,40.0,30.0,30.0,10.0,True,json,9/9,7/7,True,True,0,0,[],[],ok
+1,nq_09_8,2,9,medium,grid,2,"{""4"": 9, ""8"": 3}",2,5,"[""R1"", ""R2"", ""R3"", ""R5"", ""R7"", ""R9""]","{""R1"": [1, 2, 7, 8], ""R2"": [5], ""R3"": [1, 2, 7], ""R4"": [9], ""R5"": [1, 4, 7], ""R6"": [2, 4, 6, 8], ""R7"": [1, 7, 8], ""R8"": [3], ""R9"": [1, 6, 7, 8]}",8.35,2530,377,"The queens are fixed at R2C5, R4C9, and R8C3. For each unoccupied row, I removed columns occupied by those queens and columns on their diagonals; I made no other deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 6, 8], ""R2"": [5], ""R3"": [1, 2, 4, 6, 8], ""R4"": [9], ""R5"": [1, 2, 4, 6], ""R6"": [1, 2, 4, 6, 8], ""R7"": [1, 2, 4, 6, 8], ""R8"": [3], ""R9"": [1, 2, 4, 6, 7, 8]}",39.39,13.33,5.0,21.05,10.0,True,json,3/9,1/6,False,True,4,13,[],[],ok
+1,nq_10_1,1,10,large,grid,2,"{""7"": 9, ""9"": 1}",1,10,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R8"", ""R10""]","{""R1"": [10], ""R2"": [2, 3, 5, 6, 7], ""R3"": [2, 3, 4, 6], ""R4"": [2, 3, 4, 5, 8], ""R5"": [2, 3, 4, 8], ""R6"": [2, 3, 6, 7], ""R7"": [9], ""R8"": [4, 5, 6, 7], ""R9"": [1], ""R10"": [3, 4, 5, 7, 8]}",9.88,2586,514,"I fixed the domains of the three occupied rows to their queen columns. For each other row, I removed columns occupied or diagonally attacked by the queens at R1C10, R7C9, and R9C1, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [10], ""R2"": [1, 2, 3, 4, 5, 6, 7, 8], ""R3"": [1, 2, 3, 4, 5, 6, 7, 8], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8], ""R5"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R6"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R7"": [9], ""R8"": [3, 4, 5, 6, 7, 8, 10], ""R9"": [1], ""R10"": [2, 3, 4, 5, 6, 7, 8]}",37.69,12.0,3.75,21.94,10.0,True,json,3/10,1/8,False,True,0,25,[],[],ok
+1,nq_10_1,2,10,large,grid,2,"{""7"": 9, ""9"": 1}",10,7,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6"", ""R8"", ""R10""]","{""R1"": [2, 4, 5, 6, 8, 10], ""R2"": [2, 3, 5, 6, 10], ""R3"": [2, 3, 4, 6, 8, 10], ""R4"": [2, 3, 4, 5, 8, 10], ""R5"": [3, 4, 6, 8, 10], ""R6"": [2, 5, 6], ""R7"": [9], ""R8"": [3, 4, 6], ""R9"": [1], ""R10"": [7]}",9.25,2588,448,"The placed queens are at R7C9, R9C1, and R10C7. For each unoccupied row, I removed columns attacked vertically or diagonally by any of these queens, without making other deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3, 4, 5, 6, 8], ""R2"": [2, 3, 4, 5, 6, 8, 10], ""R3"": [2, 3, 4, 5, 6, 8, 10], ""R4"": [2, 3, 4, 5, 6, 8, 10], ""R5"": [2, 3, 4, 5, 6, 8, 10], ""R6"": [2, 3, 4, 5, 6, 8, 10], ""R7"": [9], ""R8"": [2, 3, 4, 5, 6, 10], ""R9"": [1], ""R10"": [7]}",40.7,12.0,4.29,24.42,10.0,True,json,3/10,1/7,False,True,2,14,[],[],ok
+1,nq_10_2,1,10,large,grid,4,"{""1"": 4, ""4"": 10, ""9"": 9, ""10"": 3}",5,7,"[""R2"", ""R3"", ""R5"", ""R7"", ""R8""]","{""R1"": [4], ""R2"": [1, 6], ""R3"": [1, 8], ""R4"": [10], ""R5"": [7], ""R6"": [1, 2, 5], ""R7"": [1, 2, 8], ""R8"": [2], ""R9"": [9], ""R10"": [3]}",8.85,2585,381,"I treated the queens in rows 1, 4, 5, 9, and 10 as placed. For each unoccupied row, I removed columns attacked vertically or diagonally by any of those queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [1, 2, 6, 8, 9], ""R3"": [1, 2, 3, 5, 6, 8], ""R4"": [10], ""R5"": [7], ""R6"": [1, 3, 4, 5, 9], ""R7"": [1, 3, 4, 5, 6, 8, 10], ""R8"": [1, 2, 4, 5, 6, 9, 10], ""R9"": [8], ""R10"": [3]}",37.29,16.0,6.0,15.29,10.0,True,json,4/10,1/5,False,True,3,22,[],[],ok
+1,nq_10_2,2,10,large,grid,4,"{""1"": 4, ""4"": 10, ""9"": 9, ""10"": 3}",8,2,"[""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [4], ""R2"": [1, 6, 7], ""R3"": [1, 5, 8], ""R4"": [10], ""R5"": [1, 6, 7], ""R6"": [1, 5], ""R7"": [5, 8], ""R8"": [2], ""R9"": [9], ""R10"": [3]}",8.76,2585,414,"I fixed the domains of occupied rows to their queen’s columns. For each other row, I removed every column occupied by a queen and every column attacked diagonally by one of the placed queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [1, 5, 6, 7, 8, 9], ""R3"": [1, 2, 6, 8, 9], ""R4"": [10], ""R5"": [1, 2, 3, 5, 6, 7, 8], ""R6"": [1, 3, 4, 6, 7, 9], ""R7"": [1, 3, 4, 5, 6, 8, 9], ""R8"": [2], ""R9"": [8], ""R10"": [3]}",38.67,16.0,6.0,16.67,10.0,True,json,4/10,1/5,False,True,3,21,[],[],ok
+1,nq_10_3,1,10,large,grid,4,"{""1"": 10, ""3"": 4, ""9"": 5, ""10"": 3}",6,9,"[""R6"", ""R7"", ""R8""]","{""R1"": [10], ""R2"": [1, 2, 6, 7, 8], ""R3"": [4], ""R4"": [1, 2, 6, 8], ""R5"": [7], ""R6"": [9], ""R7"": [1, 2], ""R8"": [2, 8], ""R9"": [5], ""R10"": [3]}",9.05,2585,415,"I treated the queens in rows 1, 3, 6, 9, and 10 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [10], ""R2"": [1, 2, 3, 4, 5, 6, 7], ""R3"": [4], ""R4"": [1, 2, 5, 6, 7, 8], ""R5"": [1, 2, 4, 6, 7, 8], ""R6"": [9], ""R7"": [1, 2, 4, 5, 6, 8], ""R8"": [1, 2, 3, 6, 7, 8], ""R9"": [5], ""R10"": [3]}",49.64,20.0,10.0,19.64,10.0,True,json,5/10,1/3,False,True,1,18,[],[],ok
+1,nq_10_3,2,10,large,grid,4,"{""1"": 10, ""3"": 4, ""9"": 5, ""10"": 3}",7,2,"[""R2"", ""R4"", ""R7"", ""R8""]","{""R1"": [10], ""R2"": [1, 6, 8], ""R3"": [4], ""R4"": [1, 6, 8], ""R5"": [7], ""R6"": [6, 9], ""R7"": [2], ""R8"": [7, 8], ""R9"": [5], ""R10"": [3]}",9.06,2585,427,"I fixed the domains of rows with queens to their occupied columns. For every other row, I removed columns attacked vertically or diagonally by any placed queen, without making further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [10], ""R2"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R3"": [4], ""R4"": [1, 3, 5, 6, 7, 8, 9], ""R5"": [1, 4, 6, 7, 8, 9], ""R6"": [1, 4, 5, 7, 8, 9], ""R7"": [2], ""R8"": [1, 4, 5, 7, 8, 9], ""R9"": [5], ""R10"": [3]}",43.86,20.0,7.5,16.36,10.0,True,json,5/10,1/4,False,True,1,24,[],[],ok
+1,nq_10_4,1,10,large,grid,2,"{""2"": 8, ""9"": 4}",6,2,"[""R1"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7"", ""R10""]","{""R1"": [1, 3, 5, 6, 10], ""R2"": [8], ""R3"": [1, 3, 6], ""R4"": [1, 3, 5, 7], ""R5"": [6, 7, 9, 10], ""R6"": [2], ""R7"": [5, 7, 9, 10], ""R8"": [1, 6, 7, 9, 10], ""R9"": [4], ""R10"": [1, 7, 9, 10]}",8.97,2585,438,"I treated the queens in rows 2, 6, and 9 as placed. For each other row, I removed their columns and all columns on their diagonals, without making any additional deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 4, 5, 6, 8, 9, 10], ""R2"": [7], ""R3"": [1, 3, 5, 6, 8, 9, 10], ""R4"": [1, 3, 5, 6, 8, 10], ""R5"": [1, 3, 5, 8, 10], ""R6"": [2], ""R7"": [1, 3, 5, 6, 8, 10], ""R8"": [1, 5, 6, 8, 9, 10], ""R9"": [4], ""R10"": [1, 3, 5, 6, 8, 9, 10]}",29.54,8.0,4.29,17.25,10.0,True,json,2/10,1/7,False,True,9,25,[],[],ok
+1,nq_10_4,2,10,large,grid,2,"{""2"": 8, ""9"": 4}",5,9,"[""R1"", ""R5"", ""R6"", ""R7"", ""R8"", ""R10""]","{""R1"": [1, 2, 3, 6, 10], ""R2"": [8], ""R3"": [1, 2, 3, 5, 6], ""R4"": [1, 2, 3, 5, 7], ""R5"": [9], ""R6"": [2, 3, 5, 6], ""R7"": [1, 5, 10], ""R8"": [1, 7, 10], ""R9"": [4], ""R10"": [1, 2, 6, 7, 10]}",9.66,2585,440,"I used only the queens in R2C8, R5C9, and R9C4. For each unoccupied row, I removed their columns and the columns attacked diagonally by those queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 6, 7, 9, 10], ""R2"": [8], ""R3"": [1, 3, 5, 6, 7, 9, 10], ""R4"": [1, 2, 3, 5, 6, 7, 8, 10], ""R5"": [9], ""R6"": [1, 2, 4, 6, 7, 8, 10], ""R7"": [1, 2, 3, 6, 7, 8, 9, 10], ""R8"": [1, 2, 3, 5, 6, 7, 8, 9, 10], ""R9"": [4], ""R10"": [1, 2, 3, 5, 6, 7, 9]}",35.0,12.0,5.0,18.0,10.0,True,json,3/10,1/6,False,True,6,30,[],[],ok
+1,nq_10_5,1,10,large,grid,3,"{""5"": 10, ""6"": 5, ""8"": 6}",3,4,"[""R1"", ""R2"", ""R3"", ""R4"", ""R9""]","{""R1"": [1, 3, 7, 8, 9], ""R2"": [2, 8], ""R3"": [4], ""R4"": [1, 8], ""R5"": [10], ""R6"": [5], ""R7"": [1, 2, 3, 9], ""R8"": [6], ""R9"": [1, 3, 9], ""R10"": [2, 3, 7]}",10.64,2585,503,"I fixed the domains of rows with queens to their occupied columns. For each other row, I removed the columns occupied by queens and the columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7, 8, 9, 10], ""R2"": [1, 2, 3, 5, 6, 7, 8, 9, 10], ""R3"": [4], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R5"": [10], ""R6"": [5], ""R7"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R8"": [6], ""R9"": [1, 2, 3, 4, 5, 7, 8, 9, 10], ""R10"": [1, 2, 3, 4, 5, 7, 8, 9, 10]}",38.63,16.0,6.0,16.63,10.0,True,json,4/10,1/5,False,True,0,37,[],[],ok
+1,nq_10_5,2,10,large,grid,3,"{""5"": 10, ""6"": 5, ""8"": 6}",4,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R9"", ""R10""]","{""R1"": [1, 2, 3, 4, 7, 9], ""R2"": [2, 3, 4], ""R3"": [3, 4], ""R4"": [8], ""R5"": [10], ""R6"": [5], ""R7"": [1, 2, 3, 9], ""R8"": [6], ""R9"": [1, 4, 9], ""R10"": [3, 7]}",9.36,2585,436,"I fixed the domains of rows with queens to their occupied columns. For every other row, I removed columns attacked vertically or diagonally by any placed queen: (5,10), (6,5), (8,6), and (4,8).
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 9], ""R2"": [1, 2, 3, 4, 6, 7, 10], ""R3"": [1, 2, 3, 5, 6, 7, 9], ""R4"": [8], ""R5"": [10], ""R6"": [5], ""R7"": [1, 3, 4, 7, 9], ""R8"": [6], ""R9"": [1, 2, 4, 8, 10], ""R10"": [1, 2, 3, 4, 7, 9]}",40.09,16.0,5.0,19.09,10.0,True,json,4/10,1/6,False,True,3,21,[],[],ok
+1,nq_10_6,1,10,large,grid,3,"{""1"": 1, ""6"": 9, ""8"": 5}",2,6,"[""R2"", ""R3"", ""R4"", ""R5"", ""R10""]","{""R1"": [1], ""R2"": [6], ""R3"": [2, 4, 8], ""R4"": [2, 3, 10], ""R5"": [4, 7], ""R6"": [9], ""R7"": [2, 3], ""R8"": [5], ""R9"": [2, 3, 7, 8, 10], ""R10"": [2, 4, 8]}",10.09,2585,372,"The placed queens are at R1C1, R2C6, R6C9, and R8C5. For each unoccupied row, I removed their columns and all columns attacked diagonally by any of them.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [6], ""R3"": [2, 3, 4, 8, 10], ""R4"": [2, 3, 7, 8, 10], ""R5"": [2, 3, 7, 10], ""R6"": [9], ""R7"": [2, 3, 7, 10], ""R8"": [5], ""R9"": [2, 3, 4, 7, 10], ""R10"": [2, 3, 4, 7, 8, 10]}",43.82,16.0,6.0,21.82,10.0,True,json,4/10,1/5,False,True,2,13,[],[],ok
+1,nq_10_6,2,10,large,grid,3,"{""1"": 1, ""6"": 9, ""8"": 5}",7,2,"[""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R9"", ""R10""]","{""R1"": [1], ""R2"": [3, 4, 6, 8, 10], ""R3"": [4, 7, 8], ""R4"": [3, 6, 8, 10], ""R5"": [3, 6, 7], ""R6"": [9], ""R7"": [2], ""R8"": [5], ""R9"": [3, 7, 8, 10], ""R10"": [4, 6, 8]}",8.94,2585,367,"I treated the queens in rows 1, 6, 7, and 8 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals; I made no additional deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [4, 6, 10], ""R3"": [3, 7, 10], ""R4"": [3, 6, 10], ""R5"": [3, 5, 10], ""R6"": [9], ""R7"": [2], ""R8"": [5], ""R9"": [1, 3, 7], ""R10"": [3, 6, 10]}",39.04,16.0,4.29,18.75,10.0,True,json,4/10,1/7,False,True,11,7,[],[],ok
+1,nq_10_7,1,10,large,grid,3,"{""1"": 4, ""6"": 8, ""9"": 7}",2,6,"[""R2"", ""R5"", ""R7""]","{""R1"": [4], ""R2"": [6], ""R3"": [3, 9, 10], ""R4"": [3, 5, 9], ""R5"": [1, 2, 5, 10], ""R6"": [8], ""R7"": [2, 3], ""R8"": [1, 2, 3, 5, 9], ""R9"": [7], ""R10"": [1, 2, 3, 5, 9, 10]}",19.04,2585,366,"I kept each placed queen’s row domain to its occupied column. For every other row, I removed columns occupied by queens and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [6], ""R3"": [3, 9, 10], ""R4"": [3, 5, 9], ""R5"": [1, 2, 5, 10], ""R6"": [8], ""R7"": [2, 3], ""R8"": [1, 2, 3, 5, 9], ""R9"": [7], ""R10"": [1, 2, 3, 5, 9, 10]}",100.0,40.0,30.0,30.0,10.0,True,json,10/10,3/3,True,True,0,0,[],[],ok
+1,nq_10_7,2,10,large,grid,3,"{""1"": 4, ""6"": 8, ""9"": 7}",8,9,"[""R2"", ""R3"", ""R4"", ""R5"", ""R8"", ""R10""]","{""R1"": [4], ""R2"": [1, 2, 6, 10], ""R3"": [3, 10], ""R4"": [3], ""R5"": [1, 2, 5, 10], ""R6"": [8], ""R7"": [1, 2, 3, 6], ""R8"": [9], ""R9"": [7], ""R10"": [1, 2, 3, 5, 10]}",9.35,2585,425,"I treated the queens in rows 1, 6, 8, and 9 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [1, 2, 6, 8, 9, 10], ""R3"": [1, 2, 5, 6, 8, 10], ""R4"": [1, 2, 5, 6, 9, 10], ""R5"": [1, 2, 5, 6, 9, 10], ""R6"": [8], ""R7"": [1, 2, 4, 6, 10], ""R8"": [9], ""R9"": [7], ""R10"": [1, 2, 4, 5, 6, 10]}",40.05,16.0,5.0,19.05,10.0,True,json,4/10,1/6,False,True,4,19,[],[],ok
+1,nq_10_8,1,10,large,grid,2,"{""5"": 1, ""8"": 8}",10,4,"[""R1"", ""R3"", ""R4"", ""R6"", ""R7"", ""R9"", ""R10""]","{""R1"": [2, 3, 6, 7, 9, 10], ""R2"": [3, 5, 6, 7, 9, 10], ""R3"": [2, 5, 6, 7, 9, 10], ""R4"": [3, 5, 6, 7, 9], ""R5"": [1], ""R6"": [3, 5, 7, 9], ""R7"": [2, 5, 6, 10], ""R8"": [8], ""R9"": [2, 6, 10], ""R10"": [4]}",10.64,2588,509,"I fixed the domains for rows that already contain queens. For each other row, I removed columns 1, 7, and 4, plus columns on diagonals attacked by queens at (5,1), (8,7), and (10,4). The remaining columns are listed in ascending order.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 5, 6, 8, 9, 10], ""R2"": [2, 3, 5, 6, 8, 9, 10], ""R3"": [2, 3, 5, 6, 8, 9, 10], ""R4"": [2, 3, 5, 6, 8, 9, 10], ""R5"": [1], ""R6"": [3, 5, 6, 8, 9, 10], ""R7"": [2, 3, 5, 6, 8, 9, 10], ""R8"": [7], ""R9"": [2, 3, 5, 6, 8, 9, 10], ""R10"": [4]}",33.42,8.0,4.29,21.14,10.0,True,json,2/10,1/7,False,True,6,20,[],[],ok
+1,nq_10_8,2,10,large,grid,2,"{""5"": 1, ""8"": 8}",6,9,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R9"", ""R10""]","{""R1"": [2, 3, 6, 7, 10], ""R2"": [3, 6, 7, 10], ""R3"": [2, 4, 5, 7, 10], ""R4"": [3, 5, 6, 10], ""R5"": [1], ""R6"": [9], ""R7"": [2, 4, 5, 6], ""R8"": [8], ""R9"": [2, 3, 4, 10], ""R10"": [2, 3, 4, 7]}",9.47,2585,417,"I treated the queens in R5C1, R6C9, and R8C8 as placed. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 5, 6, 7, 10], ""R2"": [2, 3, 4, 6, 7, 10], ""R3"": [2, 3, 5, 6, 7, 10], ""R4"": [2, 3, 5, 6, 7, 10], ""R5"": [1], ""R6"": [9], ""R7"": [2, 3, 5, 6, 10], ""R8"": [8], ""R9"": [2, 3, 4, 5, 6, 10], ""R10"": [2, 3, 4, 5, 6, 7]}",39.6,12.0,3.75,23.85,10.0,True,json,3/10,1/8,False,True,2,14,[],[],ok
+1,nq_11_1,1,11,large,grid,4,"{""1"": 3, ""3"": 2, ""7"": 11, ""11"": 5}",6,4,"[""R2"", ""R4"", ""R6"", ""R8"", ""R9""]","{""R1"": [3], ""R2"": [7, 9, 10], ""R3"": [2], ""R4"": [7, 9, 10], ""R5"": [1, 6, 8, 10], ""R6"": [4], ""R7"": [11], ""R8"": [1, 9], ""R9"": [6, 10], ""R10"": [1, 7, 10], ""R11"": [5]}",9.7,2635,444,"I used only the queens in rows 1, 3, 6, 7, and 11 to remove attacked columns and diagonals. Each occupied row’s domain is its queen’s column; for every other row, I kept all unattacked columns.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 5, 6, 8, 9, 10, 11], ""R3"": [2], ""R4"": [1, 5, 6, 8, 9, 10], ""R5"": [1, 7, 8, 9, 10], ""R6"": [4], ""R7"": [11], ""R8"": [1, 2, 6, 8, 9], ""R9"": [1, 2, 5, 6, 7, 8], ""R10"": [1, 2, 3, 6, 7, 8, 9], ""R11"": [5]}",40.37,18.18,6.0,16.19,10.0,True,json,5/11,1/5,False,True,5,24,[],[],ok
+1,nq_11_1,2,11,large,grid,4,"{""1"": 3, ""3"": 2, ""7"": 11, ""11"": 5}",9,6,"[""R5"", ""R6"", ""R8"", ""R9"", ""R10""]","{""R1"": [3], ""R2"": [7, 8, 9, 10], ""R3"": [2], ""R4"": [4, 7, 9, 10], ""R5"": [1, 8], ""R6"": [1, 4, 7], ""R7"": [11], ""R8"": [1, 4, 9], ""R9"": [6], ""R10"": [1, 10], ""R11"": [5]}",10.08,2635,375,"I kept each placed queen’s row fixed to its column. For every other row, I removed columns occupied by queens and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 5, 7, 9, 11], ""R3"": [2], ""R4"": [1, 4, 6, 8, 10], ""R5"": [1, 4, 7, 9], ""R6"": [1, 3, 7, 9], ""R7"": [11], ""R8"": [1, 3, 8], ""R9"": [6], ""R10"": [1, 3, 7, 9], ""R11"": [5]}.",40.03,18.18,6.0,15.85,10.0,True,json,5/11,1/5,False,True,9,16,[],[],ok
+1,nq_11_2,1,11,large,grid,2,"{""6"": 7, ""7"": 9}",4,3,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R8"", ""R9"", ""R11""]","{""R1"": [1, 4, 5, 8, 10, 11], ""R2"": [2, 6, 8, 10], ""R3"": [1, 6, 8, 11], ""R4"": [3], ""R5"": [1, 5, 10], ""R6"": [7], ""R7"": [9], ""R8"": [1, 2, 4, 6, 11], ""R9"": [1, 2, 5, 6], ""R10"": [1, 2, 4, 5, 8, 10], ""R11"": [1, 4, 6, 8, 11]}",10.93,2635,494,"I treated the queens in R4C3, R6C6, and R7C8 as placed. For each unoccupied row, I removed their columns and every column attacked diagonally; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 7, 9, 10, 11], ""R2"": [1, 2, 5, 7, 9, 10, 11], ""R3"": [1, 2, 5, 7, 9, 10, 11], ""R4"": [3], ""R5"": [1, 4, 9, 10, 11], ""R6"": [6], ""R7"": [8], ""R8"": [1, 2, 4, 9, 10, 11], ""R9"": [1, 2, 3, 4, 5, 10, 11], ""R10"": [1, 2, 3, 4, 5, 7, 9, 10, 11], ""R11"": [1, 2, 3, 4, 5, 7, 9, 10, 11]}",23.43,3.64,3.75,16.04,10.0,True,json,1/11,1/8,False,True,13,34,[],[],ok
+1,nq_11_2,2,11,large,grid,2,"{""6"": 7, ""7"": 9}",10,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R8"", ""R9"", ""R10"", ""R11""]","{""R1"": [1, 4, 5, 6, 10, 11], ""R2"": [1, 2, 5, 6, 10], ""R3"": [2, 3, 6, 11], ""R4"": [1, 3, 4, 10, 11], ""R5"": [1, 2, 4, 5, 10], ""R6"": [7], ""R7"": [9], ""R8"": [1, 2, 3, 4, 11], ""R9"": [1, 2, 3, 5, 6], ""R10"": [8], ""R11"": [1, 3, 4, 6, 10, 11]}",20.1,2638,416,"I removed each placed queen’s column and its diagonals from every unoccupied row. Rows 6, 7, and 10 have singleton domains at their queen’s columns.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3, 4, 5, 7, 9, 10, 11], ""R2"": [1, 4, 5, 7, 9, 11], ""R3"": [2, 5, 7, 10, 11], ""R4"": [1, 3, 7, 9, 10], ""R5"": [1, 2, 4, 9, 11], ""R6"": [6], ""R7"": [8], ""R8"": [1, 2, 3, 5, 11], ""R9"": [1, 2, 4, 5, 11], ""R10"": [8], ""R11"": [2, 3, 5, 10]}",23.15,3.64,3.33,16.18,10.0,True,json,1/11,1/9,False,True,20,21,[],[],ok
+1,nq_11_3,1,11,large,grid,4,"{""1"": 6, ""6"": 3, ""7"": 11, ""11"": 10}",8,9,"[""R2"", ""R3"", ""R8""]","{""R1"": [6], ""R2"": [2, 4, 8], ""R3"": [1, 5], ""R4"": [2, 4, 7], ""R5"": [1, 5, 7, 8], ""R6"": [3], ""R7"": [11], ""R8"": [9], ""R9"": [1, 2, 4, 5, 7], ""R10"": [1, 2, 4, 5], ""R11"": [10]}",9.66,2635,473,"I fixed the domains of the four occupied rows to their queen columns. For each other row, I removed columns attacked vertically or diagonally by any placed queen, without making further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11], ""R3"": [1, 2, 4, 5, 8, 10, 11], ""R4"": [1, 2, 4, 5, 7, 8, 10], ""R5"": [1, 2, 4, 5, 7, 8, 10], ""R6"": [3], ""R7"": [11], ""R8"": [9], ""R9"": [1, 2, 5, 7, 10], ""R10"": [1, 2, 4, 5, 7, 8, 10], ""R11"": [8]}",44.0,14.55,10.0,19.46,10.0,True,json,4/11,1/3,False,True,2,24,[],[],ok
+1,nq_11_3,2,11,large,grid,4,"{""1"": 6, ""6"": 3, ""7"": 11, ""11"": 10}",3,5,"[""R2"", ""R3"", ""R4"", ""R5"", ""R9"", ""R10""]","{""R1"": [6], ""R2"": [2, 8, 9], ""R3"": [5], ""R4"": [2, 7], ""R5"": [1, 8], ""R6"": [3], ""R7"": [11], ""R8"": [2, 4, 8, 9], ""R9"": [1, 2, 4, 7], ""R10"": [1, 2, 4], ""R11"": [10]}",9.67,2635,460,"I treated the queens in rows 1, 3, 6, 7, and 11 as placed. For each other row, I removed every column occupied by a queen and every column attacked diagonally by one. I made no deductions beyond those attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1, 2, 4, 8, 9, 10], ""R3"": [5], ""R4"": [1, 2, 7, 9, 10], ""R5"": [1, 2, 4, 7, 9, 10], ""R6"": [3], ""R7"": [11], ""R8"": [1, 2, 4, 6, 9], ""R9"": [1, 2, 4, 5, 6, 7, 10], ""R10"": [1, 2, 4, 5, 6, 7, 9], ""R11"": [8]}",38.3,14.55,5.0,18.75,10.0,True,json,4/11,1/6,False,True,3,21,[],[],ok
+1,nq_11_4,1,11,large,grid,4,"{""7"": 9, ""8"": 7, ""9"": 3, ""11"": 6}",5,5,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6"", ""R10""]","{""R1"": [2, 4, 8, 10], ""R2"": [11], ""R3"": [1, 4, 8, 10, 11], ""R4"": [1, 2, 10], ""R5"": [5], ""R6"": [2], ""R7"": [9], ""R8"": [7], ""R9"": [3], ""R10"": [1, 8, 11], ""R11"": [6]}",20.12,2635,360,"For each unoccupied row, I removed columns occupied by queens and columns on a diagonal with any placed queen. Rows with queens retain only their queen’s column.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 4, 7, 10], ""R2"": [1, 4, 7, 9, 11], ""R3"": [2, 10], ""R4"": [1, 3, 7, 9], ""R5"": [5], ""R6"": [2, 10], ""R7"": [8], ""R8"": [6], ""R9"": [3], ""R10"": [1, 9], ""R11"": [6]}",30.26,10.91,5.0,14.35,10.0,True,json,3/11,1/6,False,True,11,13,[],[],ok
+1,nq_11_4,2,11,large,grid,4,"{""7"": 9, ""8"": 7, ""9"": 3, ""11"": 6}",6,2,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6""]","{""R1"": [1, 4, 5, 8, 10], ""R2"": [5, 8, 11], ""R3"": [1, 4, 8, 10, 11], ""R4"": [1, 5, 10], ""R5"": [5, 8], ""R6"": [2], ""R7"": [9], ""R8"": [7], ""R9"": [3], ""R10"": [1, 8, 10, 11], ""R11"": [6]}",8.43,2635,426,"I treated queens in rows 6, 7, 8, 9, and 11 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 4, 5, 8, 10, 11], ""R2"": [1, 4, 5, 9, 10], ""R3"": [1, 4, 5, 7, 10], ""R4"": [1, 4, 5, 9, 10], ""R5"": [1, 4, 8, 9, 10], ""R6"": [2], ""R7"": [8], ""R8"": [6], ""R9"": [3], ""R10"": [1, 4, 8, 9, 10], ""R11"": [6]}",35.0,10.91,6.0,18.1,10.0,True,json,3/11,1/5,False,True,8,17,[],[],ok
+1,nq_11_5,1,11,large,grid,4,"{""1"": 6, ""3"": 1, ""5"": 8, ""7"": 11}",4,4,"[""R2"", ""R4"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [3, 9, 10], ""R3"": [1], ""R4"": [4], ""R5"": [8], ""R6"": [3, 5], ""R7"": [11], ""R8"": [2, 3, 7, 9], ""R9"": [2, 3, 5, 10], ""R10"": [2, 5, 7, 9], ""R11"": [3, 5, 10]}",24.01,2635,389,"I treated the five placed queens as fixed and removed from each unoccupied row every column occupied or diagonally attacked by any of them. I made no deductions beyond those attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [3, 8, 9], ""R3"": [1], ""R4"": [4], ""R5"": [7], ""R6"": [3, 5, 9], ""R7"": [11], ""R8"": [2, 3, 5, 9], ""R9"": [2, 5, 8, 10], ""R10"": [3, 5, 9], ""R11"": [2, 3, 5, 8, 10]}",41.47,14.55,5.0,21.92,10.0,True,json,4/11,1/6,False,True,6,8,[],[],ok
+1,nq_11_5,2,11,large,grid,4,"{""1"": 6, ""3"": 1, ""5"": 8, ""7"": 11}",11,5,"[""R4"", ""R6"", ""R8"", ""R9"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [3, 4, 9, 10], ""R3"": [1], ""R4"": [4, 10], ""R5"": [8], ""R6"": [2, 3], ""R7"": [11], ""R8"": [3, 4, 7, 9], ""R9"": [2, 10], ""R10"": [2, 7, 9, 10], ""R11"": [5]}",9.04,2638,443,"I treated the queens in rows 1, 3, 5, 7, and 11 as placed, and removed from each other row every column attacked vertically or diagonally by any of them. The placed rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [2, 3, 8, 9, 10], ""R3"": [1], ""R4"": [2, 4, 6, 8, 9, 10], ""R5"": [7], ""R6"": [2, 4, 6, 8, 10], ""R7"": [11], ""R8"": [2, 4, 6, 8, 10], ""R9"": [2, 3, 4, 6, 8, 9, 10], ""R10"": [2, 3, 4, 6, 8, 9, 10], ""R11"": [5]}",34.78,14.55,5.0,15.24,10.0,True,json,4/11,1/6,False,True,7,24,[],[],ok
+1,nq_11_6,1,11,large,grid,2,"{""7"": 3, ""9"": 6}",6,1,"[""R1"", ""R2"", ""R3"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [2, 4, 5, 7, 8, 10, 11], ""R2"": [2, 4, 7, 9, 10, 11], ""R3"": [2, 5, 8, 9, 10, 11], ""R4"": [2, 4, 5, 7, 8, 9, 10], ""R5"": [4, 7, 8, 9, 11], ""R6"": [1], ""R7"": [3], ""R8"": [8, 9, 10, 11], ""R9"": [6], ""R10"": [2, 4, 8, 9, 10, 11], ""R11"": [2, 5, 9, 10, 11]}",10.42,2635,554,"I fixed the domains of the three rows with queens to their occupied columns. For every other row, I removed the columns attacked vertically or diagonally by a placed queen. I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3, 4, 5, 6, 7, 8, 9, 10, 11], ""R2"": [2, 4, 5, 6, 7, 8, 9, 10, 11], ""R3"": [2, 4, 5, 6, 7, 8, 9, 10, 11], ""R4"": [2, 4, 5, 6, 7, 8, 9, 10, 11], ""R5"": [2, 4, 5, 6, 7, 8, 9, 10, 11], ""R6"": [1], ""R7"": [3], ""R8"": [2, 4, 5, 7, 8, 9, 10, 11], ""R9"": [6], ""R10"": [2, 4, 5, 7, 8, 10, 11], ""R11"": [2, 4, 5, 7, 8, 9, 10, 11]}",38.69,10.91,4.29,23.5,10.0,True,json,3/11,1/7,False,True,2,24,[],[],ok
+1,nq_11_6,2,11,large,grid,2,"{""7"": 3, ""9"": 6}",8,9,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [1, 4, 5, 7, 8, 10, 11], ""R2"": [1, 2, 4, 5, 7, 10, 11], ""R3"": [1, 2, 5, 8, 10, 11], ""R4"": [2, 4, 7, 8, 10], ""R5"": [4, 7, 8, 11], ""R6"": [1, 5, 8, 10], ""R7"": [3], ""R8"": [9], ""R9"": [6], ""R10"": [1, 2, 4, 8, 10], ""R11"": [1, 2, 5, 10, 11]}",10.29,2635,509,"I used the three placed queens at R7C3, R8C9, and R9C6 to remove their columns and diagonals from each unoccupied row. The rows containing queens have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 7, 8, 10, 11], ""R2"": [1, 2, 4, 5, 6, 8, 10, 11], ""R3"": [1, 2, 4, 5, 7, 8, 10, 11], ""R4"": [1, 2, 4, 5, 6, 8, 10, 11], ""R5"": [1, 2, 4, 5, 7, 8, 10, 11], ""R6"": [1, 2, 4, 5, 7, 8, 10, 11], ""R7"": [3], ""R8"": [9], ""R9"": [6], ""R10"": [1, 2, 4, 5, 7, 8, 10, 11], ""R11"": [1, 2, 4, 5, 7, 8, 10, 11]}",37.61,10.91,3.33,23.36,10.0,True,json,3/11,1/9,False,True,2,23,[],[],ok
+1,nq_11_7,1,11,large,grid,2,"{""5"": 2, ""9"": 11}",8,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R8"", ""R10"", ""R11""]","{""R1"": [4, 5, 7, 9, 10], ""R2"": [1, 3, 6, 7, 9, 10], ""R3"": [1, 6, 7, 9, 10], ""R4"": [5, 7, 9, 10], ""R5"": [2], ""R6"": [4, 5, 7, 9], ""R7"": [1, 3, 5, 6, 10], ""R8"": [8], ""R9"": [11], ""R10"": [1, 3, 4, 5, 9], ""R11"": [1, 3, 4, 6, 7, 10]}",19.87,2635,451,"I started with columns 1–11 in each row and removed columns attacked by the queens at (5,2), (8,8), and (9,11). The rows containing queens have only their occupied columns in their domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4, 5, 7, 8, 9, 10], ""R2"": [1, 3, 6, 7, 9, 10], ""R3"": [1, 6, 7, 9, 10], ""R4"": [5, 7, 9, 10], ""R5"": [2], ""R6"": [4, 5, 7, 9], ""R7"": [1, 3, 5, 6, 10], ""R8"": [8], ""R9"": [11], ""R10"": [1, 3, 4, 5, 9], ""R11"": [1, 3, 4, 6, 7, 10]}",92.69,36.36,26.67,29.66,10.0,True,json,10/11,8/9,False,True,0,1,[],[],ok
+1,nq_11_7,2,11,large,grid,2,"{""5"": 2, ""9"": 11}",11,7,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R8"", ""R10"", ""R11""]","{""R1"": [1, 4, 5, 8, 9, 10], ""R2"": [1, 3, 6, 8, 9, 10], ""R3"": [1, 3, 6, 8, 9, 10], ""R4"": [4, 5, 8, 9, 10], ""R5"": [2], ""R6"": [4, 5, 6, 9, 10], ""R7"": [1, 5, 6, 8, 10], ""R8"": [1, 3, 6, 8, 9], ""R9"": [11], ""R10"": [1, 3, 4, 5, 9], ""R11"": [7]}",20.42,2638,457,"I started with the columns occupied by the three queens, then removed those columns and every column attacked diagonally in each unoccupied row. The rows with queens have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 4, 5, 8, 9, 10], ""R2"": [1, 3, 6, 8, 9, 10], ""R3"": [1, 3, 6, 8, 9, 10], ""R4"": [4, 5, 8, 9, 10], ""R5"": [2], ""R6"": [4, 5, 6, 9, 10], ""R7"": [1, 5, 6, 8, 10], ""R8"": [1, 3, 6, 8, 9], ""R9"": [11], ""R10"": [1, 3, 4, 5, 9], ""R11"": [7]}",100.0,40.0,30.0,30.0,10.0,True,json,11/11,9/9,True,True,0,0,[],[],ok
+1,nq_11_8,1,11,large,grid,4,"{""1"": 6, ""2"": 1, ""5"": 8, ""6"": 4}",4,11,"[""R3"", ""R4"", ""R7"", ""R9"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [1], ""R3"": [3, 5, 9], ""R4"": [11], ""R5"": [8], ""R6"": [4], ""R7"": [2, 7, 9], ""R8"": [3, 9, 10], ""R9"": [2, 3, 5, 9, 10], ""R10"": [2, 7, 10], ""R11"": [3, 5, 7]}",19.6,2636,376,"I kept each placed queen’s row to its occupied column. For every other row, I removed columns occupied by a queen or lying on a diagonal with one of the placed queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1], ""R3"": [3, 5, 7, 9, 10], ""R4"": [11], ""R5"": [8], ""R6"": [4], ""R7"": [2, 7, 9], ""R8"": [3, 9, 10], ""R9"": [2, 3, 5, 9, 10], ""R10"": [2, 7, 10], ""R11"": [3, 5, 7]}",90.21,36.36,25.0,28.85,10.0,True,json,10/11,5/6,False,True,0,2,[],[],ok
+1,nq_11_8,2,11,large,grid,4,"{""1"": 6, ""2"": 1, ""5"": 8, ""6"": 4}",9,3,"[""R3"", ""R8"", ""R9"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [1], ""R3"": [5, 11], ""R4"": [5, 10, 11], ""R5"": [8], ""R6"": [4], ""R7"": [2, 7, 9, 11], ""R8"": [9, 10], ""R9"": [3], ""R10"": [5, 7, 10, 11], ""R11"": [7, 11]}",20.02,2635,349,"I removed each placed queen’s column and both diagonals from every unoccupied row. For rows already containing a queen, I used only that queen’s column.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1], ""R3"": [5, 11], ""R4"": [5, 10, 11], ""R5"": [8], ""R6"": [4], ""R7"": [2, 7, 9, 11], ""R8"": [9, 10], ""R9"": [3], ""R10"": [5, 7, 10, 11], ""R11"": [7, 11]}",100.0,40.0,30.0,30.0,10.0,True,json,11/11,5/5,True,True,0,0,[],[],ok
+1,nq_12_1,1,12,large,grid,4,"{""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",2,11,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 4, 5, 7, 9], ""R2"": [11], ""R3"": [4, 5, 7, 9], ""R4"": [1, 4, 5, 7], ""R5"": [2, 5, 7], ""R6"": [1, 9, 12], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2, 12], ""R9"": [8], ""R10"": [6], ""R11"": [3], ""R12"": [10]}",22.78,2690,438,"For each unoccupied row, I removed columns occupied by a placed queen and columns diagonally attacked by any placed queen. Placed rows have only their queen’s column in their domain.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 7, 8], ""R2"": [11], ""R3"": [1, 2, 4, 5, 7, 8], ""R4"": [2, 4, 5, 7, 8], ""R5"": [4, 5, 7, 12], ""R6"": [1, 4, 5, 12], ""R7"": [1, 2, 5, 10, 12], ""R8"": [1, 2, 10, 12], ""R9"": [6], ""R10"": [6], ""R11"": [3], ""R12"": [9]}",34.57,10.0,4.29,20.28,10.0,True,json,3/12,1/7,False,True,8,15,[],[],ok
+1,nq_12_1,2,12,large,grid,4,"{""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",1,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [5], ""R2"": [2, 7, 9, 11], ""R3"": [4, 9, 12], ""R4"": [1, 4, 7, 9, 11], ""R5"": [2, 7], ""R6"": [1, 7, 9, 12], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2, 11], ""R9"": [8], ""R10"": [6], ""R11"": [3], ""R12"": [10]}",12.75,2689,558,"I treated the queens in rows 1, 9, 10, 11, and 12 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals; I made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 3, 7, 8, 9, 10, 11, 12], ""R3"": [1, 2, 3, 4, 6, 7, 8, 10, 11, 12], ""R4"": [1, 2, 3, 4, 6, 7, 8, 9, 11, 12], ""R5"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 12], ""R6"": [1, 2, 3, 4, 7, 8, 9, 10, 11, 12], ""R7"": [1, 2, 3, 4, 5, 8, 9, 10, 11, 12], ""R8"": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12], ""R9"": [6], ""R10"": [6], ""R11"": [3], ""R12"": [9]}",29.86,10.0,4.29,15.58,10.0,True,json,3/12,1/7,False,True,3,47,[],[],ok
+1,nq_12_2,1,12,large,grid,4,"{""1"": 4, ""2"": 9, ""9"": 8, ""12"": 7}",7,11,"[""R3"", ""R5"", ""R6"", ""R7"", ""R8"", ""R10"", ""R11""]","{""R1"": [4], ""R2"": [9], ""R3"": [1, 3, 5, 12], ""R4"": [2, 5, 6, 10, 12], ""R5"": [1, 2, 3, 5, 10], ""R6"": [2, 3, 6], ""R7"": [11], ""R8"": [1, 2, 5, 6], ""R9"": [8], ""R10"": [2, 3, 6, 10, 12], ""R11"": [1, 2, 3, 5, 12], ""R12"": [7]}",21.86,2690,403,"I marked the columns occupied by queens and the diagonals each queen attacks. For each unoccupied row, I removed only those columns; rows with queens have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [9], ""R3"": [5, 12], ""R4"": [3, 5, 6, 10], ""R5"": [1, 2, 5, 10], ""R6"": [2, 3, 6, 8], ""R7"": [11], ""R8"": [1, 2, 5], ""R9"": [7], ""R10"": [2, 3, 10, 12], ""R11"": [1, 2, 10, 12], ""R12"": [7]}",41.26,13.33,4.29,23.64,10.0,True,json,4/12,1/7,False,True,10,4,[],[],ok
+1,nq_12_2,2,12,large,grid,4,"{""1"": 4, ""2"": 9, ""9"": 8, ""12"": 7}",10,12,"[""R3"", ""R4"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [4], ""R2"": [9], ""R3"": [1, 3, 11], ""R4"": [2, 5, 10], ""R5"": [1, 2, 3, 5, 10, 11], ""R6"": [2, 3, 6, 10], ""R7"": [1, 3, 5, 11], ""R8"": [1, 2, 5, 6], ""R9"": [8], ""R10"": [12], ""R11"": [1, 2, 3, 5], ""R12"": [7]}",11.1,2693,575,"I fixed the domains of the four rows that have queens to their occupied columns. For every other row, I removed columns attacked vertically or diagonally by any of those queens, including the queen just placed at R10C12.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [9], ""R3"": [1, 2, 3, 5, 6, 7, 8, 10, 11], ""R4"": [1, 2, 3, 5, 6, 7, 8, 10, 11, 12], ""R5"": [1, 2, 3, 5, 6, 8, 10, 11, 12], ""R6"": [1, 2, 3, 5, 6, 9, 10, 11], ""R7"": [1, 2, 3, 5, 6, 9, 10, 11, 12], ""R8"": [1, 2, 3, 5, 6, 9, 10, 11, 12], ""R9"": [7], ""R10"": [12], ""R11"": [1, 2, 3, 5, 6, 8, 9, 10, 11], ""R12"": [7]}",37.34,13.33,5.0,19.01,10.0,True,json,4/12,1/6,False,True,1,36,[],[],ok
+1,nq_12_3,1,12,large,grid,4,"{""1"": 8, ""6"": 1, ""11"": 4, ""12"": 9}",10,6,"[""R2"", ""R4"", ""R5"", ""R7"", ""R8"", ""R9"", ""R10""]","{""R1"": [8], ""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7], ""R6"": [1], ""R7"": [5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 10, 11], ""R10"": [6], ""R11"": [4], ""R12"": [9]}",9.28,2692,453,"I treated the queens in rows 1, 6, 10, 11, and 12 as placed. For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [2, 3, 4, 5, 6, 9, 10, 11, 12], ""R3"": [2, 3, 5, 9, 11, 12], ""R4"": [2, 5, 9, 12], ""R5"": [2, 5, 9, 12], ""R6"": [1], ""R7"": [2, 5, 9, 12], ""R8"": [2, 3, 5, 9, 11, 12], ""R9"": [2, 3, 4, 5, 6, 9, 10, 11, 12], ""R10"": [6], ""R11"": [4], ""R12"": [8]}",34.87,13.33,4.29,17.25,10.0,True,json,4/12,1/7,False,True,10,24,[],[],ok
+1,nq_12_3,2,12,large,grid,4,"{""1"": 8, ""6"": 1, ""11"": 4, ""12"": 9}",3,2,"[""R2"", ""R3"", ""R4"", ""R7"", ""R8"", ""R10""]","{""R1"": [8], ""R2"": [6, 10, 11, 12], ""R3"": [2], ""R4"": [6, 7, 10, 12], ""R5"": [3, 5, 6, 7, 11], ""R6"": [1], ""R7"": [3, 5, 7, 10, 11, 12], ""R8"": [6, 10, 11, 12], ""R9"": [3, 5, 7, 10, 11], ""R10"": [6, 10, 12], ""R11"": [4], ""R12"": [9]}",10.79,2689,535,"I treated the queens in rows 1, 3, 6, 11, and 12 as placed.
+For each other row, I removed columns occupied by a queen and columns on a diagonal with any placed queen.
+I made no deductions beyond these attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [2, 5, 6, 10, 11, 12], ""R3"": [2], ""R4"": [1, 4, 5, 6, 8, 9, 10, 12], ""R5"": [3, 4, 5, 7, 9, 10, 11], ""R6"": [1], ""R7"": [3, 4, 5, 6, 8, 9, 10, 11, 12], ""R8"": [2, 3, 5, 6, 9, 10, 11, 12], ""R9"": [2, 4, 5, 6, 8, 9, 11, 12], ""R10"": [1, 2, 5, 6, 8, 9, 10, 12], ""R11"": [4], ""R12"": [7]}",36.65,13.33,5.0,18.32,10.0,True,json,4/12,1/6,False,True,7,30,[],[],ok
+1,nq_12_4,1,12,large,grid,4,"{""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2}",6,5,"[""R1"", ""R6"", ""R7"", ""R9"", ""R10"", ""R11"", ""R12""]","{""R1"": [4, 7, 9], ""R2"": [12], ""R3"": [3], ""R4"": [11], ""R5"": [2], ""R6"": [5], ""R7"": [1, 9, 10], ""R8"": [1, 4, 9, 10], ""R9"": [1, 4, 7, 10], ""R10"": [6, 8], ""R11"": [1, 6, 7, 9], ""R12"": [1, 4, 6, 7, 8, 10]}",22.75,2689,379,"I removed each placed queen’s column and the columns on its diagonals from every unoccupied row. Rows with queens retain only their occupied column.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4, 7, 9], ""R2"": [12], ""R3"": [3], ""R4"": [11], ""R5"": [2], ""R6"": [5], ""R7"": [1, 9, 10], ""R8"": [1, 4, 9, 10], ""R9"": [1, 4, 7, 10], ""R10"": [6, 8], ""R11"": [1, 6, 7, 9], ""R12"": [1, 4, 6, 7, 8, 10]}",100.0,40.0,30.0,30.0,10.0,True,json,12/12,7/7,True,True,0,0,[],[],ok
+1,nq_12_4,2,12,large,grid,4,"{""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2}",7,9,"[""R1"", ""R6"", ""R7"", ""R8"", ""R9"", ""R10"", ""R11"", ""R12""]","{""R1"": [4, 7, 10], ""R2"": [12], ""R3"": [3], ""R4"": [11], ""R5"": [2], ""R6"": [4, 5, 7], ""R7"": [9], ""R8"": [1, 4], ""R9"": [1, 4, 8, 10], ""R10"": [1, 8], ""R11"": [1, 6, 7, 10], ""R12"": [1, 5, 6, 7, 8, 10]}",9.47,2689,492,"I fixed the domains of the four rows with queens to their occupied columns. For each other row, I removed every column occupied or diagonally attacked by any placed queen, without making further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 3, 4, 5, 6, 7, 8, 10, 11], ""R2"": [12], ""R3"": [3], ""R4"": [11], ""R5"": [2], ""R6"": [1, 4, 6, 8, 10], ""R7"": [9], ""R8"": [1, 4, 6, 8, 10], ""R9"": [1, 4, 6, 8, 10], ""R10"": [1, 4, 6, 8, 10, 12], ""R11"": [1, 4, 6, 8, 10, 12], ""R12"": [1, 4, 6, 8, 10, 12]}",39.36,16.67,3.75,18.95,10.0,True,json,5/12,1/8,False,True,5,23,[],[],ok
+1,nq_12_5,1,12,large,grid,4,"{""3"": 10, ""5"": 11, ""7"": 5, ""10"": 1}",11,7,"[""R2"", ""R6"", ""R8"", ""R9"", ""R11"", ""R12""]","{""R1"": [2, 3, 4, 6, 9], ""R2"": [2, 3, 4, 6, 12], ""R3"": [10], ""R4"": [3, 4, 6], ""R5"": [11], ""R6"": [3, 8, 9], ""R7"": [5], ""R8"": [2, 9, 12], ""R9"": [6, 8, 12], ""R10"": [1], ""R11"": [7], ""R12"": [2, 9, 12]}",23.24,2692,396,"I started with all columns in each row and removed every column occupied or diagonally attacked by a placed queen. For rows with queens, I kept only the queen’s column.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 6, 9], ""R2"": [2, 3, 4, 6, 12], ""R3"": [10], ""R4"": [3, 4, 6], ""R5"": [11], ""R6"": [3, 8, 9], ""R7"": [5], ""R8"": [2, 9, 12], ""R9"": [6, 8, 12], ""R10"": [1], ""R11"": [7], ""R12"": [2, 9, 12]}",100.0,40.0,30.0,30.0,10.0,True,json,12/12,6/6,True,True,0,0,[],[],ok
+1,nq_12_5,2,12,large,grid,4,"{""3"": 10, ""5"": 11, ""7"": 5, ""10"": 1}",8,12,"[""R2"", ""R8"", ""R9"", ""R11"", ""R12""]","{""R1"": [2, 3, 4, 6, 9], ""R2"": [2, 3, 4, 7], ""R3"": [10], ""R4"": [3, 4, 6], ""R5"": [11], ""R6"": [2, 3, 8, 9], ""R7"": [5], ""R8"": [12], ""R9"": [6, 8, 9], ""R10"": [1], ""R11"": [3, 4, 6, 7, 8], ""R12"": [2, 6, 7, 9]}",20.7,2690,405,"I excluded every queen’s column and both diagonal squares it attacks in each unoccupied row. Rows already containing queens have only their queen’s column in their domain.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 6, 9], ""R2"": [2, 3, 4, 7], ""R3"": [10], ""R4"": [3, 4, 6], ""R5"": [11], ""R6"": [2, 3, 8, 9], ""R7"": [5], ""R8"": [12], ""R9"": [6, 8, 9], ""R10"": [1], ""R11"": [3, 4, 6, 7, 8], ""R12"": [2, 6, 7, 9]}",100.0,40.0,30.0,30.0,10.0,True,json,12/12,5/5,True,True,0,0,[],[],ok
+1,nq_12_6,1,12,large,grid,2,"{""6"": 9, ""11"": 3}",5,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8"", ""R10"", ""R12""]","{""R1"": [2, 6, 7, 8, 10, 11, 12], ""R2"": [1, 4, 6, 7, 10, 11], ""R3"": [1, 2, 4, 8, 10], ""R4"": [1, 2, 8, 12], ""R5"": [5], ""R6"": [9], ""R7"": [1, 2, 4, 6, 11, 12], ""R8"": [1, 4, 10, 12], ""R9"": [2, 4, 7, 8, 10, 11], ""R10"": [1, 6, 7, 8, 11, 12], ""R11"": [3], ""R12"": [1, 6, 7, 8, 10, 11]}",9.82,2689,549,"I treated the queens in rows 5, 6, and 11 as placed, then removed from each other row the columns they occupy and the columns attacked diagonally. I made no deductions beyond those attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 6, 7, 9, 10, 12], ""R2"": [1, 2, 4, 6, 7, 10, 12], ""R3"": [1, 2, 4, 6, 9, 10, 12], ""R4"": [1, 2, 4, 7, 9, 10, 12], ""R5"": [5], ""R6"": [8], ""R7"": [1, 2, 4, 6, 10, 12], ""R8"": [1, 2, 4, 6, 7, 9, 10, 12], ""R9"": [1, 2, 4, 6, 7, 9, 10, 12], ""R10"": [1, 2, 4, 6, 7, 9, 10, 12], ""R11"": [3], ""R12"": [1, 2, 4, 6, 7, 9, 10, 12]}",29.51,6.67,3.33,19.51,10.0,True,json,2/12,1/9,False,True,13,30,[],[],ok
+1,nq_12_6,2,12,large,grid,2,"{""6"": 9, ""11"": 3}",12,10,"[""R1"", ""R2"", ""R3"", ""R4"", ""R7"", ""R8"", ""R9"", ""R10"", ""R12""]","{""R1"": [1, 2, 5, 6, 7, 8, 11, 12], ""R2"": [1, 2, 4, 6, 7, 8, 11], ""R3"": [2, 4, 5, 7, 8], ""R4"": [1, 4, 5, 6, 8, 12], ""R5"": [1, 2, 4, 5, 6, 7, 11, 12], ""R6"": [9], ""R7"": [1, 2, 4, 6, 11, 12], ""R8"": [1, 2, 4, 5, 8, 12], ""R9"": [2, 4, 8, 11], ""R10"": [1, 6, 7, 11], ""R11"": [3], ""R12"": [10]}",10.7,2693,538,"I used the queens at R6C9, R11C3, and R12C10 to remove their columns and diagonals from each unoccupied row. The occupied rows have singleton domains.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 6, 7, 8, 12], ""R2"": [1, 2, 4, 5, 6, 7, 8, 11, 12], ""R3"": [1, 2, 4, 5, 6, 7, 8, 11, 12], ""R4"": [1, 2, 4, 5, 6, 7, 8, 11, 12], ""R5"": [1, 2, 4, 5, 6, 7, 8, 11, 12], ""R6"": [9], ""R7"": [1, 2, 4, 5, 6, 7, 12], ""R8"": [1, 2, 4, 5, 6, 7, 8, 12], ""R9"": [1, 2, 4, 5, 6, 7, 8, 11, 12], ""R10"": [1, 2, 4, 5, 6, 7, 8, 11, 12], ""R11"": [3], ""R12"": [10]}",37.42,10.0,3.33,24.09,10.0,True,json,3/12,1/9,False,True,2,25,[],[],ok
+1,nq_12_7,1,12,large,grid,5,"{""1"": 8, ""2"": 11, ""7"": 10, ""9"": 3, ""10"": 9}",11,7,"[""R3"", ""R5"", ""R6"", ""R11""]","{""R1"": [8], ""R2"": [11], ""R3"": [1, 4, 5], ""R4"": [1, 2, 4, 6, 12], ""R5"": [2, 5, 6], ""R6"": [1, 4], ""R7"": [10], ""R8"": [6, 12], ""R9"": [3], ""R10"": [9], ""R11"": [7], ""R12"": [2, 4, 12]}",21.73,2692,395,"For each unoccupied row, I removed every column occupied or diagonally attacked by any placed queen. I left the placed queens’ rows with singleton domains and made no further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [11], ""R3"": [2, 4, 5], ""R4"": [1, 4, 6, 12], ""R5"": [2, 5, 6, 9], ""R6"": [1, 5], ""R7"": [10], ""R8"": [12], ""R9"": [3], ""R10"": [8], ""R11"": [7], ""R12"": [2, 4, 9, 12]}",47.92,16.67,7.5,23.75,10.0,True,json,5/12,1/4,False,True,5,5,[],[],ok
+1,nq_12_7,2,12,large,grid,5,"{""1"": 8, ""2"": 11, ""7"": 10, ""9"": 3, ""10"": 9}",5,6,"[""R3"", ""R4"", ""R5"", ""R8"", ""R11""]","{""R1"": [8], ""R2"": [11], ""R3"": [1, 5, 7], ""R4"": [1, 2, 4, 12], ""R5"": [6], ""R6"": [1, 2, 4, 12], ""R7"": [10], ""R8"": [12], ""R9"": [3], ""R10"": [9], ""R11"": [4, 7], ""R12"": [2, 4, 12]}",10.44,2689,547,"I treated the queens in rows 1, 2, 7, 9, 10, and 5 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals. I made no deductions beyond these attacks.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [11], ""R3"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], ""R4"": [1, 2, 4, 5, 7, 8, 9, 10, 12], ""R5"": [6], ""R6"": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12], ""R7"": [10], ""R8"": [1, 2, 4, 5, 7, 9, 10, 11, 12], ""R9"": [3], ""R10"": [8], ""R11"": [1, 2, 4, 5, 6, 7, 9, 10, 11, 12], ""R12"": [1, 2, 4, 5, 6, 7, 9, 10, 11, 12]}",37.5,16.67,6.0,14.83,10.0,True,json,5/12,1/5,False,True,1,44,[],[],ok
+1,nq_12_8,1,12,large,grid,4,"{""2"": 7, ""3"": 11, ""10"": 9, ""12"": 8}",4,2,"[""R1"", ""R4"", ""R5"", ""R6"", ""R7"", ""R8"", ""R9"", ""R11""]","{""R1"": [1, 3, 4, 10, 12], ""R2"": [7], ""R3"": [11], ""R4"": [2], ""R5"": [5, 6, 12], ""R6"": [1, 6, 10, 12], ""R7"": [1, 4, 10], ""R8"": [3, 5, 10], ""R9"": [1, 3, 4, 6, 12], ""R10"": [9], ""R11"": [1, 4, 5, 6, 12], ""R12"": [8]}",8.67,2689,477,"I treated the queens in rows 2, 3, 4, 10, and 12 as placed. For each other row, I removed columns occupied by those queens and columns on their diagonals, without making any additional deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 4, 5, 8, 9, 12], ""R2"": [6], ""R3"": [11], ""R4"": [2], ""R5"": [1, 4, 5, 8, 9, 12], ""R6"": [1, 4, 5, 8, 9, 12], ""R7"": [1, 4, 5, 8, 9, 12], ""R8"": [1, 4, 5, 8, 9, 12], ""R9"": [1, 4, 5, 8, 9, 12], ""R10"": [7], ""R11"": [1, 4, 5, 8, 9, 12], ""R12"": [7]}",24.67,6.67,3.75,14.25,10.0,True,json,2/12,1/8,False,True,14,28,[],[],ok
+1,nq_12_8,2,12,large,grid,4,"{""2"": 7, ""3"": 11, ""10"": 9, ""12"": 8}",8,5,"[""R1"", ""R4"", ""R5"", ""R7"", ""R8"", ""R9"", ""R11""]","{""R1"": [1, 2, 3, 4, 10], ""R2"": [7], ""R3"": [11], ""R4"": [2, 4, 6], ""R5"": [3, 6, 12], ""R6"": [1, 4, 6, 10, 12], ""R7"": [1, 10], ""R8"": [5], ""R9"": [1, 2, 3, 12], ""R10"": [9], ""R11"": [1, 4, 6, 12], ""R12"": [8]}",9.71,2689,541,"I treated the queens in rows 2, 3, 8, 10, and 12 as placed. For each other row, I removed columns attacked vertically or diagonally by any of those queens, without making further deductions.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 8, 9, 12], ""R2"": [6], ""R3"": [11], ""R4"": [1, 2, 4, 6, 8, 9, 10, 12], ""R5"": [1, 2, 3, 5, 7, 9, 10, 12], ""R6"": [1, 2, 3, 4, 6, 8, 10, 11, 12], ""R7"": [1, 2, 3, 4, 6, 7, 9, 10, 11, 12], ""R8"": [5], ""R9"": [1, 2, 3, 4, 6, 7, 9, 10, 11, 12], ""R10"": [8], ""R11"": [1, 2, 3, 4, 6, 9, 10, 11, 12], ""R12"": [7]}",26.87,6.67,4.29,15.92,10.0,True,json,2/12,1/7,False,True,5,41,[],[],ok

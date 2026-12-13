@@ -1,0 +1,1163 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Queens,Placement,Removed Row,Removed Column,Removed Position,Scope Size,Blocked Rows,Variant,Wanted,Example Values,Expected,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),Scope Score (15),Old Domains Score (25),New Domains Score (25),Cleared Score (15),Restored Score (20),"Format Check (0-10, not scored)",Exact,Parsed,LLM Old Domains,LLM New Domains,LLM Cleared Domain,Missing Variables,Extra Variables,Judge Note,Scope Bucket
+1,nq_04_1,1,4,small,grid,2,"{""2"": 1, ""4"": 2}",2,1,top,2,"[""R3""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [2, 3], ""R3"": [2]}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R3"": [2]}
+CLEARED_DOMAIN: [3]","{""old"": {""R1"": [3, 4], ""R3"": [4]}, ""new"": {""R1"": [1, 3, 4], ""R3"": [4]}, ""cleared"": [1, 3]}",6.18,2643,504,"Only row 2 and the queen at (4,2) remain after removal, so rows 1 and 3 are the only empty rows to check. Row 1's old domain excluded columns 1 and 2 (attacked by the removed queen and by (4,2)), so removing the queen frees column 1. Row 3 is attacked by (4,2) on columns 1, 2, and 3, so its domain stays [4]. Row 2's domain after removal excludes columns 2 and 4, which (4,2) attacks.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 4], ""R3"": [4]}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R3"": [4]}
+CLEARED_DOMAIN: [1, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 4], ""R3"": [4]}","{""R1"": [1, 3, 4], ""R3"": [4]}","[1, 3]",[],[],ok,1-3
+1,nq_04_1,2,4,small,grid,2,"{""3"": 4, ""4"": 2}",3,4,middle,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R3"": []}
+NEW_DOMAINS: {""R1"": [3], ""R3"": []}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [1, 3], ""R2"": [1]}, ""new"": {""R1"": [1, 3, 4], ""R2"": [1, 3]}, ""cleared"": [4]}",7.22,2634,610,"I listed the queens left on the board: the removed queen at R3C4 and the remaining queen at R4C2. The only rows without queens other than row 3 are R1 and R2. For each square, I checked its column and both diagonals against the queens present before and after the removal. Before the removal, column 4 and column 2 were blocked, and the diagonals of (3,4) and (4,2) removed the remaining candidates. After it, only the queen at R4C2 remains, so its column and diagonals are the only attacks.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 3], ""R2"": [1]}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R2"": [1, 3]}
+CLEARED_DOMAIN: [4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 3], ""R2"": [1]}","{""R1"": [1, 3, 4], ""R2"": [1, 3]}",[4],[],[],ok,1-3
+1,nq_04_2,1,4,small,grid,2,"{""2"": 1, ""4"": 2}",4,2,bottom,2,"[""R1""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [1, 2], ""R4"": [3, 4]}
+NEW_DOMAINS: {""R3"": [1, 2, 4], ""R4"": [3, 4]}
+CLEARED_DOMAIN: [1, 2, 3]","{""old"": {""R1"": [3, 4], ""R3"": [4]}, ""new"": {""R1"": [3, 4], ""R3"": [3, 4]}, ""cleared"": [2, 4]}",6.78,2655,490,"I found the rows with no queen, other than row 4: rows 1 and 3. Before removal, the queens are at (R2,C1) and (R4,C2). Checking each square in rows 1 and 3 against those two queens gives the old domains. After removal, only the queen at (R2,C1) remains, so I rechecked the same squares against it alone. Row 4's domain is found the same way, using only the (R2,C1) queen.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 4], ""R3"": [4]}
+NEW_DOMAINS: {""R1"": [3, 4], ""R3"": [3, 4]}
+CLEARED_DOMAIN: [2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 4], ""R3"": [4]}","{""R1"": [3, 4], ""R3"": [3, 4]}","[2, 4]",[],[],ok,1-3
+1,nq_04_2,2,4,small,grid,2,"{""2"": 1, ""3"": 4}",3,4,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 3], ""R4"": []}
+NEW_DOMAINS: {""R2"": [2, 3, 4], ""R4"": []}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [3], ""R4"": [2]}, ""new"": {""R1"": [3, 4], ""R4"": [2, 4]}, ""cleared"": [3, 4]}",6.78,2641,456,"The only queen left on the board before removal is at R2C1, so the rows without queens are R1 and R4. I checked each square against the queens present, first with R3C4 included for the OLD domains and then with it removed for the NEW domains. Row 3's cleared domain comes from checking its squares against the remaining queen at R2C1 alone.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R4"": [2]}
+NEW_DOMAINS: {""R1"": [3, 4], ""R4"": [2, 4]}
+CLEARED_DOMAIN: [3, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R4"": [2]}","{""R1"": [3, 4], ""R4"": [2, 4]}","[3, 4]",[],[],ok,1-3
+1,nq_04_3,1,4,small,grid,2,"{""2"": 4, ""4"": 3}",4,3,bottom,2,"[""R1""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R4"": [2]}
+NEW_DOMAINS: {""R2"": [2], ""R4"": [2]}
+CLEARED_DOMAIN: [2]","{""old"": {""R1"": [1, 2], ""R3"": [1]}, ""new"": {""R1"": [1, 2], ""R3"": [1, 2]}, ""cleared"": [1, 3]}",6.43,2633,484,"The removed queen was at R4C3, so the rows without queens other than row 4 are R1 and R3. Before the removal, R2C4 and R4C3 attack R1 at columns 3 and 4, leaving [1,2], and attack R3 at columns 2, 3 and 4, leaving [1]. After the removal, only R2C4 remains: R1 stays [1,2], and R3 gains column 2, giving [1,2]. For row 4, R2C4 attacks columns 2 and 4, leaving [1,3].
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2], ""R3"": [1]}
+NEW_DOMAINS: {""R1"": [1, 2], ""R3"": [1, 2]}
+CLEARED_DOMAIN: [1, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 2], ""R3"": [1]}","{""R1"": [1, 2], ""R3"": [1, 2]}","[1, 3]",[],[],ok,1-3
+1,nq_04_3,2,4,small,grid,2,"{""2"": 4, ""3"": 1}",3,1,middle,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R4"": []}
+NEW_DOMAINS: {""R2"": [4], ""R4"": []}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [2], ""R4"": [3]}, ""new"": {""R1"": [1, 2], ""R4"": [1, 3]}, ""cleared"": [1, 2]}",5.59,2634,436,"Only R2 and R3 had queens, so the rows without queens other than row 3 are R1 and R4. For each row, I listed the columns hit by the column or diagonal of each queen (R2C4, plus R3C1 before removal). After removing R3C1, I recomputed the domains using only R2C4. Row 3's domain is the set of columns not attacked by R2C4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R4"": [3]}
+NEW_DOMAINS: {""R1"": [1, 2], ""R4"": [1, 3]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R4"": [3]}","{""R1"": [1, 2], ""R4"": [1, 3]}","[1, 2]",[],[],ok,1-3
+1,nq_04_4,1,4,small,grid,2,"{""1"": 2, ""4"": 3}",1,2,top,2,"[""R3""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [3, 4], ""R4"": []}
+NEW_DOMAINS: {""R2"": [1, 3, 4], ""R4"": []}
+CLEARED_DOMAIN: [3]","{""old"": {""R2"": [4], ""R3"": [1]}, ""new"": {""R2"": [2, 4], ""R3"": [1]}, ""cleared"": [1, 2, 4]}",5.86,2641,509,"The only queens left after removal are at (R4, C3), and the removed queen was at (R1, C2). Rows 2 and 3 are the only other rows without queens, so I checked their squares against the queen in column 2 and the queen in column 3. For each row, I excluded columns attacked by the column or the diagonals of the relevant queens. Row 1's domain after removal comes from the queen at (R4, C3) alone.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4], ""R3"": [1]}
+NEW_DOMAINS: {""R2"": [2, 4], ""R3"": [1]}
+CLEARED_DOMAIN: [1, 2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [4], ""R3"": [1]}","{""R2"": [2, 4], ""R3"": [1]}","[1, 2, 4]",[],[],ok,1-3
+1,nq_04_4,2,4,small,grid,2,"{""3"": 1, ""4"": 3}",3,1,middle,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [], ""R4"": []}
+NEW_DOMAINS: {""R3"": [2], ""R4"": []}
+CLEARED_DOMAIN: [2, 3, 4]","{""old"": {""R1"": [2, 4], ""R2"": [4]}, ""new"": {""R1"": [1, 2, 4], ""R2"": [2, 4]}, ""cleared"": [1]}",6.67,2637,598,"I found the rows without queens (other than row 3) as R1 and R2. For each, I checked every column against the remaining queen at (4,3) and, for the ""before"" state, also against the removed queen at (3,1). Column 1 is freed in R1 and R2 only if it is not on a diagonal of (4,3), which it is for R2 (|2-4| = |1-3| = 2). Row 3's domain is computed from the single remaining queen at (4,3): columns 2 and 4 are diagonal-attacked, and column 3 is in its column, leaving only column 1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 4], ""R2"": [4]}
+NEW_DOMAINS: {""R1"": [1, 2, 4], ""R2"": [2, 4]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2, 4], ""R2"": [4]}","{""R1"": [1, 2, 4], ""R2"": [2, 4]}",[1],[],[],ok,1-3
+1,nq_04_5,1,4,small,grid,2,"{""1"": 2, ""3"": 1}",3,1,middle,2,"[""R2""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 3], ""R4"": [2, 4]}
+NEW_DOMAINS: {""R2"": [1, 2, 3], ""R4"": [2, 4]}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R2"": [4], ""R4"": [3, 4]}, ""new"": {""R2"": [4], ""R4"": [1, 3, 4]}, ""cleared"": [1, 3]}",6.48,2652,455,"I listed the queens that remain after the removal: only R1C2 is left, since R3C1 is removed. The empty rows other than row 3 are R2 and R4. For each, I marked the columns covered by the same column or diagonal of the queens present before and after the removal. Row 3's domain after the removal is computed the same way from R1C2 alone.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4], ""R4"": [3, 4]}
+NEW_DOMAINS: {""R2"": [4], ""R4"": [1, 3, 4]}
+CLEARED_DOMAIN: [1, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [4], ""R4"": [3, 4]}","{""R2"": [4], ""R4"": [1, 3, 4]}","[1, 3]",[],[],ok,1-3
+1,nq_04_5,2,4,small,grid,2,"{""1"": 2, ""2"": 4}",2,4,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R2"": []}
+NEW_DOMAINS: {""R1"": [3], ""R2"": []}
+CLEARED_DOMAIN: [1, 3]","{""old"": {""R3"": [1], ""R4"": [1, 3]}, ""new"": {""R3"": [1, 3], ""R4"": [1, 3, 4]}, ""cleared"": [4]}",7.62,2634,511,"I listed the queens left after the removal and found the empty rows other than row 2. Before the removal, queens at R1C2 and R2C4 leave R3 with column 1 and R4 with columns 1 and 3 free. After the removal, only R1C2 remains, which frees R3C3 and R4C4 and leaves R3 with columns 1 and 3 and R4 with columns 1, 3 and 4. Row 2 is attacked at columns 1, 2 and 3 by R1C2, so only column 4 remains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1], ""R4"": [1, 3]}
+NEW_DOMAINS: {""R3"": [1, 3], ""R4"": [1, 3, 4]}
+CLEARED_DOMAIN: [4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [1], ""R4"": [1, 3]}","{""R3"": [1, 3], ""R4"": [1, 3, 4]}",[4],[],[],ok,1-3
+1,nq_04_6,1,4,small,grid,2,"{""1"": 3, ""4"": 2}",4,2,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [2, 4], ""R3"": [1]}
+NEW_DOMAINS: {""R1"": [1, 2, 4], ""R3"": [1]}
+CLEARED_DOMAIN: [2, 3, 4]","{""old"": {""R2"": [1], ""R3"": [4]}, ""new"": {""R2"": [1], ""R3"": [2, 4]}, ""cleared"": [1, 2, 4]}",5.7,2649,418,"Only queen R1C3 and queen R4C2 are on the board, so rows 2 and 3 are the rows without queens (other than row 4). For each row, I marked the columns hit by a queen's column or diagonal, before and after removing R4C2. Removing R4C2 only frees R3 column 2, and row 4's domain is computed from R1C3 alone.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1], ""R3"": [4]}
+NEW_DOMAINS: {""R2"": [1], ""R3"": [2, 4]}
+CLEARED_DOMAIN: [1, 2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [1], ""R3"": [4]}","{""R2"": [1], ""R3"": [2, 4]}","[1, 2, 4]",[],[],ok,1-3
+1,nq_04_6,2,4,small,grid,2,"{""1"": 3, ""2"": 1}",2,1,top,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [3], ""R4"": [1]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R4"": [1]}
+CLEARED_DOMAIN: [1, 2, 4]","{""old"": {""R3"": [4], ""R4"": [2, 4]}, ""new"": {""R3"": [2, 4], ""R4"": [1, 2, 4]}, ""cleared"": [1]}",7.5,2643,522,"I found the queens left on the board: (row 1, col 3) only, after removing (row 2, col 1). Rows 3 and 4 are the only other rows without a queen. For each, I marked the squares attacked by the queen at R1C3 (column 3 and its diagonals), plus the removed queen's column and diagonals in the ""before"" case. Row 2's domain after removal excludes columns 2 and 4 (diagonals of R1C3) and column 3 (its column).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [4], ""R4"": [2, 4]}
+NEW_DOMAINS: {""R3"": [2, 4], ""R4"": [1, 2, 4]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [4], ""R4"": [2, 4]}","{""R3"": [2, 4], ""R4"": [1, 2, 4]}",[1],[],[],ok,1-3
+1,nq_04_7,1,4,small,grid,2,"{""1"": 3, ""3"": 4}",1,3,top,2,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [1, 4], ""R4"": [1, 3]}
+NEW_DOMAINS: {""R1"": [1, 3, 4], ""R4"": [1, 3]}
+CLEARED_DOMAIN: [2]","{""old"": {""R2"": [1], ""R4"": [1, 2]}, ""new"": {""R2"": [1, 2], ""R4"": [1, 2]}, ""cleared"": [1, 3]}",5.95,2649,455,"I listed the rows with no queen other than row 1: R2 and R4. Before the removal, the queens are at R1C3 and R3C4, so I marked each row's squares attacked by a column or diagonal from those queens. After the removal, only R3C4 remains, so I recomputed the attacks from it alone. Row 1's domain comes from the same single remaining queen.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1], ""R4"": [1, 2]}
+NEW_DOMAINS: {""R2"": [1, 2], ""R4"": [1, 2]}
+CLEARED_DOMAIN: [1, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [1], ""R4"": [1, 2]}","{""R2"": [1, 2], ""R4"": [1, 2]}","[1, 3]",[],[],ok,1-3
+1,nq_04_7,2,4,small,grid,2,"{""2"": 1, ""3"": 4}",2,1,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [1, 3], ""R4"": [3, 4]}
+NEW_DOMAINS: {""R3"": [1, 3, 4], ""R4"": [3, 4]}
+CLEARED_DOMAIN: [3, 4]","{""old"": {""R1"": [3], ""R4"": [2]}, ""new"": {""R1"": [1, 3], ""R4"": [1, 2]}, ""cleared"": [1, 2]}",6.16,2652,427,"I listed the rows without queens (R1 and R4) and computed each domain with the queens at (2,1) and (3,4) before removal, then with only (3,4) after removal. For each square I checked its column and both diagonals against the remaining queens. Row 2's post-removal domain uses the same check against (3,4) alone.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R4"": [2]}
+NEW_DOMAINS: {""R1"": [1, 3], ""R4"": [1, 2]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R4"": [2]}","{""R1"": [1, 3], ""R4"": [1, 2]}","[1, 2]",[],[],ok,1-3
+1,nq_04_8,1,4,small,grid,2,"{""1"": 2, ""3"": 1}",1,2,top,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [1, 3], ""R4"": []}
+NEW_DOMAINS: {""R3"": [1, 2, 3], ""R4"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [4], ""R4"": [3, 4]}, ""new"": {""R2"": [3, 4], ""R4"": [3, 4]}, ""cleared"": [2, 4]}",7.17,2641,457,"I found the queenless rows other than row 1: R2 and R4. The remaining queen is at R1C2 and R3C1, so I checked each column and diagonal for those rows before and after removing R1C2. Removing R1C2 only frees column 3 in R2, since column 2 stays attacked by R3C1's diagonal. Row 1's domain after removal is the squares not attacked by R3C1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4], ""R4"": [3, 4]}
+NEW_DOMAINS: {""R2"": [3, 4], ""R4"": [3, 4]}
+CLEARED_DOMAIN: [2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [4], ""R4"": [3, 4]}","{""R2"": [3, 4], ""R4"": [3, 4]}","[2, 4]",[],[],ok,1-3
+1,nq_04_8,2,4,small,grid,2,"{""2"": 4, ""3"": 1}",2,4,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [1], ""R4"": [2, 3]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R4"": [2, 3]}
+CLEARED_DOMAIN: [2, 3, 4]","{""old"": {""R1"": [2], ""R4"": [3]}, ""new"": {""R1"": [2, 4], ""R4"": [3, 4]}, ""cleared"": [3, 4]}",5.47,2649,482,"Rows 1 and 4 are the only rows without a queen besides row 2. Before the removal, the queens at R2C4 and R3C1 attack R1 only at columns 1, 3, 4 (leaving [2]) and R4 only at columns 1, 2, 4 (leaving [3]). After the removal, only R3C1 remains, which attacks R1 at columns 1 and 3 and R4 at columns 1 and 2. Row 2 is attacked at columns 1 and 2 by R3C1, leaving [3, 4].
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R4"": [3]}
+NEW_DOMAINS: {""R1"": [2, 4], ""R4"": [3, 4]}
+CLEARED_DOMAIN: [3, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R4"": [3]}","{""R1"": [2, 4], ""R4"": [3, 4]}","[3, 4]",[],[],ok,1-3
+1,nq_05_1,1,5,small,grid,2,"{""1"": 4, ""4"": 3}",1,4,top,3,"[""R3"", ""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [5], ""R5"": [3]}
+NEW_DOMAINS: {""R2"": [1, 5], ""R5"": [3]}
+CLEARED_DOMAIN: [4, 5]","{""old"": {""R2"": [2], ""R3"": [1, 5], ""R5"": [1, 5]}, ""new"": {""R2"": [2, 4], ""R3"": [1, 5], ""R5"": [1, 5]}, ""cleared"": [1, 2, 4, 5]}",5.73,2665,613,"Only queens at (1,4) and (4,3) remain in the original setup, so the rows without queens are R2, R3, and R5. For each row I excluded columns that are the same as a queen's column or on its diagonal, using |r1-r2| = |c1-c2|. Before the removal, both queens constrain the rows. After removing (1,4), only the queen at (4,3) constrains them, which enlarges R2 to [2,4]. R3 and R5 stay at [1,5], and row 1's domain is computed the same way from the remaining queen.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2], ""R3"": [1, 5], ""R5"": [1, 5]}
+NEW_DOMAINS: {""R2"": [2, 4], ""R3"": [1, 5], ""R5"": [1, 5]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [2], ""R3"": [1, 5], ""R5"": [1, 5]}","{""R2"": [2, 4], ""R3"": [1, 5], ""R5"": [1, 5]}","[1, 2, 4, 5]",[],[],ok,1-3
+1,nq_05_1,2,5,small,grid,2,"{""2"": 2, ""4"": 3}",2,2,top,3,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [], ""R4"": [1]}
+NEW_DOMAINS: {""R3"": [3], ""R4"": [1]}
+CLEARED_DOMAIN: [3, 4, 5]","{""old"": {""R1"": [4, 5], ""R3"": [5], ""R5"": [1]}, ""new"": {""R1"": [1, 2, 4, 5], ""R3"": [1, 5], ""R5"": [1, 5]}, ""cleared"": [2, 4]}",6.71,2664,686,"The queens before removal are at (R2,C2) and (R4,C3), so the rows without a queen other than row 2 are R1, R3 and R5. Before removal, the queen at (R2,C2) also attacks column 2 and diagonal squares, so R1's free columns are 4 and 5, R3's is 5, and R5's is 1. After removal, only the queen at (R4,C3) remains, which attacks column 3 and the diagonals at columns 2 and 4 in R3 and R5. This gives R1 = [1,2,4,5], R3 = [1,5], and R5 = [1,2,5]. For row 2, the surviving queen attacks column 3 and columns 1 and 5, leaving columns 2 and 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4, 5], ""R3"": [5], ""R5"": [1]}
+NEW_DOMAINS: {""R1"": [1, 2, 4, 5], ""R3"": [1, 5], ""R5"": [1, 2, 5]}
+CLEARED_DOMAIN: [2, 4]",89.45,15.0,25.0,16.67,15.0,17.78,10.0,False,True,"{""R1"": [4, 5], ""R3"": [5], ""R5"": [1]}","{""R1"": [1, 2, 4, 5], ""R3"": [1, 5], ""R5"": [1, 2, 5]}","[2, 4]",[],[],ok,1-3
+1,nq_05_2,1,5,small,grid,3,"{""2"": 3, ""3"": 1, ""5"": 2}",3,1,middle,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [3, 5], ""R5"": [3, 4]}
+NEW_DOMAINS: {""R4"": [3, 4, 5], ""R5"": [3, 4]}
+CLEARED_DOMAIN: [1, 2, 5]","{""old"": {""R1"": [5], ""R4"": [4]}, ""new"": {""R1"": [1, 5], ""R4"": [4]}, ""cleared"": [1, 5]}",7.15,2680,560,"I listed the queens that remain after the removal: (row 2, col 3) and (row 5, col 2). For each empty row, I checked every column against column and diagonal attacks from the queens on the board before and after the removal. The removed queen at (3,1) only affected column 1 and the diagonals through it. Rows 1 and 4 are the empty rows other than row 3. Row 3's post-removal domain comes from checking its squares against the two remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5], ""R4"": [4]}
+NEW_DOMAINS: {""R1"": [1, 5], ""R4"": [4]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [5], ""R4"": [4]}","{""R1"": [1, 5], ""R4"": [4]}","[1, 5]",[],[],ok,1-3
+1,nq_05_2,2,5,small,grid,2,"{""4"": 4, ""5"": 2}",4,4,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R2"": []}
+NEW_DOMAINS: {""R1"": [5], ""R2"": []}
+CLEARED_DOMAIN: [2, 5]","{""old"": {""R1"": [3, 5], ""R2"": [1, 3], ""R3"": [1]}, ""new"": {""R1"": [1, 3, 4, 5], ""R2"": [1, 3, 4], ""R3"": [1, 3, 5]}, ""cleared"": [4, 5]}",8.68,2659,520,"The removed queen at (4,4) was attacking squares in rows 1, 2, and 3, so those are the rows to check. Before removal, the only other queen is at (5,2), and I checked each square in those rows against both queens. After removal, I rechecked the same rows against (5,2) alone. Row 4 is then attacked only through columns 1, 2, and 3, which leaves columns 4 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5], ""R2"": [1, 3], ""R3"": [1]}
+NEW_DOMAINS: {""R1"": [1, 3, 4, 5], ""R2"": [1, 3, 4], ""R3"": [1, 3, 5]}
+CLEARED_DOMAIN: [4, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 5], ""R2"": [1, 3], ""R3"": [1]}","{""R1"": [1, 3, 4, 5], ""R2"": [1, 3, 4], ""R3"": [1, 3, 5]}","[4, 5]",[],[],ok,1-3
+1,nq_05_3,1,5,small,grid,3,"{""3"": 2, ""4"": 4, ""5"": 1}",5,1,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R4"": [5], ""R5"": [1]}
+NEW_DOMAINS: {""R4"": [1, 5], ""R5"": [1]}
+CLEARED_DOMAIN: [1, 4, 5]","{""old"": {""R1"": [3], ""R2"": [5]}, ""new"": {""R1"": [3, 5], ""R2"": [5]}, ""cleared"": [1]}",8.23,2668,687,"I found the rows without queens other than row 5: R1 and R2. For each, I removed columns held by a queen and any column on a diagonal of a remaining queen at (3,2), (4,4), or (5,1). Before the removal, column 5 in R1 is attacked diagonally by the queen at (5,1), and column 1 in R1 is occupied. After removing (5,1), column 1 in R1 is attacked by (4,4), and column 5 in R1 becomes free. In R2, columns 1 and 3 are attacked by (3,2), so R2 stays at [5]. For row 5, columns 2 and 4 are occupied, column 3 is attacked by (4,4), column 5 is attacked by (4,4), and column 1 is free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R2"": [5]}
+NEW_DOMAINS: {""R1"": [3, 5], ""R2"": [5]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R2"": [5]}","{""R1"": [3, 5], ""R2"": [5]}",[1],[],[],ok,1-3
+1,nq_05_3,2,5,small,grid,2,"{""3"": 2, ""4"": 4}",4,4,middle,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R3"": [], ""R4"": []}
+NEW_DOMAINS: {""R3"": [3], ""R4"": []}
+CLEARED_DOMAIN: [5]","{""old"": {""R1"": [3, 5], ""R2"": [5], ""R5"": [1]}, ""new"": {""R1"": [1, 3, 5], ""R2"": [4, 5], ""R5"": [1, 3, 5]}, ""cleared"": [4, 5]}",7.66,2656,496,"I listed the rows with no queen other than row 4: rows 1, 2 and 5. For each row I marked the columns hit by the remaining queens' columns and diagonals (|Δrow| = |Δcol|), first with the queens at (R3,C2) and (R4,C4), then with only (R3,C2) after the removal. Row 4's domain after removal was computed the same way, with only (R3,C2) on the board.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5], ""R2"": [5], ""R5"": [1]}
+NEW_DOMAINS: {""R1"": [1, 3, 5], ""R2"": [4, 5], ""R5"": [1, 3, 5]}
+CLEARED_DOMAIN: [4, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 5], ""R2"": [5], ""R5"": [1]}","{""R1"": [1, 3, 5], ""R2"": [4, 5], ""R5"": [1, 3, 5]}","[4, 5]",[],[],ok,1-3
+1,nq_05_4,1,5,small,grid,3,"{""1"": 5, ""2"": 2, ""5"": 3}",2,2,top,2,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R4"": [2, 5]}
+NEW_DOMAINS: {""R1"": [5], ""R4"": [2, 5]}
+CLEARED_DOMAIN: [1, 5]","{""old"": {""R3"": [4], ""R4"": [1]}, ""new"": {""R3"": [2, 4], ""R4"": [1]}, ""cleared"": [1, 2]}",7.08,2667,466,"I listed the queens left on the board after the removal: (R1,C5), (R5,C3), and the removed (R2,C2). The rows without a queen, other than row 2, are R3 and R4. For each row, I marked the columns blocked by column or diagonal attacks from the queens present, first with (R2,C2) and then without it. Row 2's domain comes from the two remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [4], ""R4"": [1]}
+NEW_DOMAINS: {""R3"": [2, 4], ""R4"": [1]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [4], ""R4"": [1]}","{""R3"": [2, 4], ""R4"": [1]}","[1, 2]",[],[],ok,1-3
+1,nq_05_4,2,5,small,grid,3,"{""1"": 5, ""4"": 1, ""5"": 3}",4,1,middle,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [1, 3], ""R2"": []}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R2"": []}
+CLEARED_DOMAIN: [2, 3, 5]","{""old"": {""R2"": [2], ""R3"": [4]}, ""new"": {""R2"": [1, 2], ""R3"": [2, 4]}, ""cleared"": [1]}",6.88,2672,592,"I listed the queens before removal: (1,5), (4,1), (5,3). The rows without queens other than row 4 are R2 and R3. For each row I marked the columns hit by a queen's column or diagonal, first with (4,1) present and then with it removed. For R2, the only free column before is 2, and removing (4,1) frees column 1. For R3, column 4 is free before and column 2 is freed after removal. Row 4's domain after removal is the columns not hit by (1,5) or (5,3), which leaves only column 1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2], ""R3"": [4]}
+NEW_DOMAINS: {""R2"": [1, 2], ""R3"": [2, 4]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [2], ""R3"": [4]}","{""R2"": [1, 2], ""R3"": [2, 4]}",[1],[],[],ok,1-3
+1,nq_05_5,1,5,small,grid,3,"{""1"": 3, ""2"": 5, ""4"": 4}",2,5,top,2,"[""R3""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [2], ""R5"": [1, 2]}
+NEW_DOMAINS: {""R4"": [2, 4], ""R5"": [1, 2]}
+CLEARED_DOMAIN: [2]","{""old"": {""R3"": [2], ""R5"": [1]}, ""new"": {""R3"": [2], ""R5"": [1, 2]}, ""cleared"": [1, 5]}",8.84,2668,587,"The board has queens at (R1,C3), (R2,C5), and (R4,C4), so the rows without queens other than row 2 are R3 and R5. Before the removal, R3's free squares are only column 2 and R5's are only column 1. Removing (R2,C5) frees its diagonal on R5 at column 2, and its column-5 and diagonal attacks on R3 are covered by other queens, so R3 stays [2]. Row 2 after the removal is limited only by columns 3 and 4 and the diagonals from (R1,C3) and (R4,C4), which leave columns 1 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [2], ""R5"": [1]}
+NEW_DOMAINS: {""R3"": [2], ""R5"": [1, 2]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [2], ""R5"": [1]}","{""R3"": [2], ""R5"": [1, 2]}","[1, 5]",[],[],ok,1-3
+1,nq_05_5,2,5,small,grid,3,"{""1"": 3, ""3"": 2, ""4"": 4}",3,2,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [1], ""R2"": []}
+NEW_DOMAINS: {""R1"": [1, 5], ""R2"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [5], ""R5"": [1]}, ""new"": {""R2"": [1, 5], ""R5"": [1, 2]}, ""cleared"": [2]}",6.15,2660,608,"I found the queens still on the board (row 1 column 3 and row 4 column 4), so rows 2 and 5 are the only other empty rows. For each empty row, I listed the columns hit by the column and diagonal lines of the remaining queens, then took the complement to get the domain. Before the removal, the queen at row 3 column 2 also attacked squares in rows 2 and 5, so those domains grow once it is removed. For row 3 after the removal, I applied the same attack check using only the two remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [5], ""R5"": [1]}
+NEW_DOMAINS: {""R2"": [1, 5], ""R5"": [1, 2]}
+CLEARED_DOMAIN: [2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [5], ""R5"": [1]}","{""R2"": [1, 5], ""R5"": [1, 2]}",[2],[],[],ok,1-3
+1,nq_05_6,1,5,small,grid,2,"{""3"": 4, ""5"": 5}",5,5,bottom,3,"[""R4""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R3"": [1, 3], ""R5"": []}
+NEW_DOMAINS: {""R3"": [1, 2, 3], ""R5"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R1"": [3], ""R2"": [1], ""R4"": [1, 2]}, ""new"": {""R1"": [1, 3, 5], ""R2"": [1, 2], ""R4"": [1, 2]}, ""cleared"": [1, 3, 5]}",5.19,2666,523,"I found the rows without queens (1, 2, 4) and checked each square against the queens at (3,4) and (5,5). A square is excluded if it shares a column with a queen or lies on a diagonal at distance |row difference|. After removing (5,5), only the queen at (3,4) remains, so I recomputed the domains against that queen alone. Row 5's domain is computed the same way from (3,4).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R2"": [1], ""R4"": [1, 2]}
+NEW_DOMAINS: {""R1"": [1, 3, 5], ""R2"": [1, 2], ""R4"": [1, 2]}
+CLEARED_DOMAIN: [1, 3, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R2"": [1], ""R4"": [1, 2]}","{""R1"": [1, 3, 5], ""R2"": [1, 2], ""R4"": [1, 2]}","[1, 3, 5]",[],[],ok,1-3
+1,nq_05_6,2,5,small,grid,2,"{""2"": 1, ""3"": 4}",2,1,top,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R3"": [], ""R5"": []}
+NEW_DOMAINS: {""R3"": [4], ""R5"": []}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [3, 5], ""R4"": [2], ""R5"": [3, 5]}, ""new"": {""R1"": [1, 3, 5], ""R4"": [1, 2], ""R5"": [1, 3, 5]}, ""cleared"": [1, 2]}",7.72,2659,613,"I found the rows without queens (R1, R4, R5) and checked each column against the remaining queens. The queens are at (2,1) and (3,4), so the removed queen at (2,1) attacked column 1 and diagonals through it. For each row, I listed the columns not blocked by column or diagonal attacks, first with both queens present and then with only (3,4). Row 2's domain is computed from the queen at (3,4) alone, which blocks column 4 and columns 3 and 5 on its diagonals.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5], ""R4"": [2], ""R5"": [3, 5]}
+NEW_DOMAINS: {""R1"": [1, 3, 5], ""R4"": [1, 2], ""R5"": [1, 3, 5]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 5], ""R4"": [2], ""R5"": [3, 5]}","{""R1"": [1, 3, 5], ""R4"": [1, 2], ""R5"": [1, 3, 5]}","[1, 2]",[],[],ok,1-3
+1,nq_05_7,1,5,small,grid,2,"{""1"": 2, ""5"": 4}",1,2,top,3,"[""R3""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [1, 2], ""R4"": []}
+NEW_DOMAINS: {""R3"": [1, 2, 4], ""R4"": []}
+CLEARED_DOMAIN: [1, 5]","{""old"": {""R2"": [5], ""R3"": [1, 3, 5], ""R4"": [1]}, ""new"": {""R2"": [2, 3, 5], ""R3"": [1, 3, 5], ""R4"": [1, 2]}, ""cleared"": [1, 2, 3, 5]}",7.12,2669,590,"I looked only at the two remaining queens, at (R1,C2) and (R5,C4), since the removed queen was the one at (R1,C2). For each queenless row (R2, R3, R4), I marked columns attacked by the column or diagonal of each queen, then recomputed without the removed queen. Row 1's domain is the set of columns not attacked by the remaining queen at (R5,C4). R3's domain does not change because column 2 stays attacked diagonally from (R5,C4).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [5], ""R3"": [1, 3, 5], ""R4"": [1]}
+NEW_DOMAINS: {""R2"": [2, 3, 5], ""R3"": [1, 3, 5], ""R4"": [1, 2]}
+CLEARED_DOMAIN: [1, 2, 3, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [5], ""R3"": [1, 3, 5], ""R4"": [1]}","{""R2"": [2, 3, 5], ""R3"": [1, 3, 5], ""R4"": [1, 2]}","[1, 2, 3, 5]",[],[],ok,1-3
+1,nq_05_7,2,5,small,grid,3,"{""2"": 5, ""4"": 1, ""5"": 4}",2,5,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [4], ""R5"": [4, 5]}
+NEW_DOMAINS: {""R1"": [2, 4], ""R5"": [4, 5]}
+CLEARED_DOMAIN: [1, 3, 4]","{""old"": {""R1"": [2, 3], ""R3"": [3]}, ""new"": {""R1"": [2, 3, 5], ""R3"": [3, 5]}, ""cleared"": [2, 5]}",6.72,2674,534,"The board before removal has queens at R2C5, R4C1, and R5C4, so rows 1 and 3 are the only other queenless rows. For each row I listed the columns not in an occupied column and not on a diagonal of any remaining queen. Before removal, the occupied columns are 1, 4, and 5. After removal, only R4C1 and R5C4 remain, which frees column 5. Row 2's domain after removal is computed the same way from those two queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3], ""R3"": [3]}
+NEW_DOMAINS: {""R1"": [2, 3, 5], ""R3"": [3, 5]}
+CLEARED_DOMAIN: [2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2, 3], ""R3"": [3]}","{""R1"": [2, 3, 5], ""R3"": [3, 5]}","[2, 5]",[],[],ok,1-3
+1,nq_05_8,1,5,small,grid,3,"{""2"": 4, ""3"": 1, ""4"": 3}",4,3,middle,2,"[""R1""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [3], ""R4"": []}
+NEW_DOMAINS: {""R1"": [2, 3], ""R4"": []}
+CLEARED_DOMAIN: [1, 2, 3]","{""old"": {""R1"": [2], ""R5"": [5]}, ""new"": {""R1"": [2], ""R5"": [2, 5]}, ""cleared"": [3, 5]}",9.05,2666,665,"I listed the rows without queens (rows 1 and 5), then checked each square for column and diagonal attacks from the remaining queens at R2C4, R3C1, and R4C3, both with and without the removed queen. The removed queen's column (3) and its diagonals are the only things that changed. In row 1, column 3 stays attacked by R2C4's diagonal, so its domain is unchanged. In row 5, column 2 was attacked only by R4C3's diagonal, so it opens up. For row 4, columns 1 and 4 are blocked by queens and column 2 is attacked by two diagonals, leaving columns 3 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R5"": [5]}
+NEW_DOMAINS: {""R1"": [2], ""R5"": [2, 5]}
+CLEARED_DOMAIN: [3, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R5"": [5]}","{""R1"": [2], ""R5"": [2, 5]}","[3, 5]",[],[],ok,1-3
+1,nq_05_8,2,5,small,grid,3,"{""1"": 2, ""3"": 1, ""4"": 3}",4,3,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [1], ""R3"": [2]}
+NEW_DOMAINS: {""R1"": [1, 4], ""R3"": [2]}
+CLEARED_DOMAIN: [3, 4, 5]","{""old"": {""R2"": [4], ""R5"": [5]}, ""new"": {""R2"": [4, 5], ""R5"": [4, 5]}, ""cleared"": [3, 4]}",6.15,2668,546,"Before the removal, the queens are at (R1,C2), (R3,C1) and (R4,C3). The rows without a queen, other than row 4, are R2 and R5. For each row I marked the columns attacked by the placed queens (same column or same diagonal), and the free columns are the domain. Removing (R4,C3) frees column 3 and its diagonals, so I recomputed both domains without it. Row 4's domain is computed from the two remaining queens, (R1,C2) and (R3,C1).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4], ""R5"": [5]}
+NEW_DOMAINS: {""R2"": [4, 5], ""R5"": [4, 5]}
+CLEARED_DOMAIN: [3, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [4], ""R5"": [5]}","{""R2"": [4, 5], ""R5"": [4, 5]}","[3, 4]",[],[],ok,1-3
+1,nq_06_1,1,6,small,grid,4,"{""1"": 5, ""2"": 3, ""4"": 6, ""6"": 2}",2,3,top,2,"[""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [1, 6], ""R5"": []}
+NEW_DOMAINS: {""R2"": [1, 5, 6], ""R5"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [1], ""R5"": [4]}, ""new"": {""R3"": [1, 4], ""R5"": [4]}, ""cleared"": [1, 3]}",8.62,2695,745,"The board has queens at (1,5), (2,3), (4,6), and (6,2), and rows 3 and 5 are the only rows without a queen besides row 2. For each square in rows 3 and 5, I checked its column and both diagonals against the queens present. Before the removal, row 3 is left with column 1 only, since column 4 is on the diagonal of (2,3). Row 5 is left with column 4 only, since column 1 is attacked by (1,5) and (6,2). After removing (2,3), column 4 is no longer attacked in row 3, so row 3 becomes [1,4]. Row 5 is unchanged. Row 2 is checked against the remaining queens (1,5), (4,6), and (6,2): column 4 is on the diagonal of (1,5), leaving [1,3].
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1], ""R5"": [4]}
+NEW_DOMAINS: {""R3"": [1, 4], ""R5"": [4]}
+CLEARED_DOMAIN: [1, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [1], ""R5"": [4]}","{""R3"": [1, 4], ""R5"": [4]}","[1, 3]",[],[],ok,1-3
+1,nq_06_1,2,6,small,grid,4,"{""1"": 5, ""4"": 6, ""5"": 4, ""6"": 2}",1,5,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R5"": [1], ""R6"": []}
+NEW_DOMAINS: {""R5"": [1, 6], ""R6"": []}
+CLEARED_DOMAIN: [2, 4, 5]","{""old"": {""R2"": [3], ""R3"": [1]}, ""new"": {""R2"": [3, 5], ""R3"": [1, 3]}, ""cleared"": [1, 5]}",8.27,2695,495,"I looked for rows without a queen, other than row 1. Rows 2 and 3 are the only ones, since the queens remaining after removal sit in rows 4, 5 and 6. For each row, I listed the columns blocked by a queen's column or diagonal, first with all four queens present and then without the queen at R1C5. Row 1's domain is computed from the three remaining queens at R4C6, R5C4 and R6C2.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3], ""R3"": [1]}
+NEW_DOMAINS: {""R2"": [3, 5], ""R3"": [1, 3]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3], ""R3"": [1]}","{""R2"": [3, 5], ""R3"": [1, 3]}","[1, 5]",[],[],ok,1-3
+1,nq_06_2,1,6,small,grid,4,"{""1"": 4, ""2"": 1, ""3"": 5, ""6"": 3}",2,1,top,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [], ""R4"": []}
+NEW_DOMAINS: {""R3"": [3], ""R4"": []}
+CLEARED_DOMAIN: [2, 5, 6]","{""old"": {""R4"": [2], ""R5"": [6]}, ""new"": {""R4"": [2], ""R5"": [1, 6]}, ""cleared"": [1, 2]}",8.04,2691,557,"I checked the rows with no queen other than row 2, which are rows 4 and 5. For each, I marked the columns attacked by the remaining queens at (R1,C4), (R3,C5), and (R6,C3), and by the removed queen at (R2,C1) only for the ""before"" state. Column attacks were removed by the queen's column, and diagonal attacks by |row difference| = |column difference|. Row 2's domain after removal was found the same way, using only the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [2], ""R5"": [6]}
+NEW_DOMAINS: {""R4"": [2], ""R5"": [1, 6]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [2], ""R5"": [6]}","{""R4"": [2], ""R5"": [1, 6]}","[1, 2]",[],[],ok,1-3
+1,nq_06_2,2,6,small,grid,3,"{""1"": 4, ""3"": 5, ""6"": 3}",3,5,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R4"": [], ""R5"": []}
+NEW_DOMAINS: {""R4"": [6], ""R5"": []}
+CLEARED_DOMAIN: [2, 4, 6]","{""old"": {""R2"": [1, 2], ""R4"": [2], ""R5"": [1, 6]}, ""new"": {""R2"": [1, 2, 6], ""R4"": [2, 6], ""R5"": [1, 5, 6]}, ""cleared"": [1, 5]}",9.04,2691,663,"I kept the queens at (row 1, col 4) and (row 6, col 3) and treated row 3's queen as removed. The rows left without queens, other than row 3, are R2, R4 and R5. For each, I excluded columns occupied by a queen, then columns on a diagonal from each placed queen, once with the removed queen present (OLD) and once without it (NEW). For row 3 after removal, I excluded columns 3 and 4 (occupied) and the diagonals from the two remaining queens. The removed queen only affected R2 and R4, so R5's domain is unchanged.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 2], ""R4"": [2], ""R5"": [1, 6]}
+NEW_DOMAINS: {""R2"": [1, 2, 6], ""R4"": [2, 6], ""R5"": [1, 6]}
+CLEARED_DOMAIN: [1, 5]",87.67,15.0,25.0,16.67,15.0,16.0,10.0,False,True,"{""R2"": [1, 2], ""R4"": [2], ""R5"": [1, 6]}","{""R2"": [1, 2, 6], ""R4"": [2, 6], ""R5"": [1, 6]}","[1, 5]",[],[],ok,1-3
+1,nq_06_3,1,6,small,grid,4,"{""1"": 2, ""2"": 4, ""5"": 3, ""6"": 5}",5,3,bottom,2,"[""R4""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [3, 5], ""R5"": []}
+NEW_DOMAINS: {""R1"": [3, 4, 5], ""R5"": []}
+CLEARED_DOMAIN: [1, 3, 6]","{""old"": {""R3"": [6], ""R4"": [1]}, ""new"": {""R3"": [1, 6], ""R4"": [1]}, ""cleared"": [3]}",7.18,2701,636,"I listed the queens before removal: (1,2), (2,4), (5,3), (6,5). Rows 3 and 4 are the only rows without a queen other than row 5. For each row, I checked every column for a same-column or same-diagonal conflict with the remaining queens, first with (5,3) present and then without it. Column 1 in row 3 was attacked only by (5,3), so it opens after the removal. Row 4 is unchanged because (2,4) still attacks column 6. For row 5 after removal, columns 1 and 6 are attacked by (2,4) and (1,2) respectively, leaving only column 3.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [6], ""R4"": [1]}
+NEW_DOMAINS: {""R3"": [1, 6], ""R4"": [1]}
+CLEARED_DOMAIN: [3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [6], ""R4"": [1]}","{""R3"": [1, 6], ""R4"": [1]}",[3],[],[],ok,1-3
+1,nq_06_3,2,6,small,grid,4,"{""1"": 2, ""2"": 4, ""3"": 6, ""6"": 5}",6,5,bottom,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R4"": [3], ""R5"": [4]}
+NEW_DOMAINS: {""R4"": [3, 5], ""R5"": [4]}
+CLEARED_DOMAIN: [5]","{""old"": {""R4"": [1], ""R5"": [3]}, ""new"": {""R4"": [1, 3], ""R5"": [3, 5]}, ""cleared"": [1, 5]}",8.71,2691,556,"Queens remain at R1C2, R2C4, and R3C6, so rows 4 and 5 are the only other rows without queens. For each, I removed the columns already taken by a queen and then the squares on diagonals from the three remaining queens. The removed queen at R6C5 had attacked R4C5 (column), R4C3 (diagonal), and R5C5 (column). Row 4 gains column 3 and row 5 gains column 5 after the removal. For row 6, I applied the same rules to the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1], ""R5"": [3]}
+NEW_DOMAINS: {""R4"": [1, 3], ""R5"": [3, 5]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [1], ""R5"": [3]}","{""R4"": [1, 3], ""R5"": [3, 5]}","[1, 5]",[],[],ok,1-3
+1,nq_06_4,1,6,small,grid,3,"{""1"": 3, ""2"": 6, ""3"": 2}",1,3,top,3,"[""R4"", ""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [4, 5], ""R6"": [6]}
+NEW_DOMAINS: {""R1"": [2, 4, 5], ""R6"": [6]}
+CLEARED_DOMAIN: [1, 4]","{""old"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}, ""new"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}, ""cleared"": [1, 3]}",10.28,2700,832,"The board before removal has queens at (R1,C3), (R2,C6), and (R3,C2), so rows 4, 5, and 6 have no queen. For each of these rows I listed the columns not blocked by a queen's column or diagonal, first with all three queens present and then with (R1,C3) removed. The removal only frees squares that the removed queen alone attacked. Row 4 stays at [5], since column 3 is still attacked diagonally by the queen at (R3,C2). Row 5 stays at [1,5], since column 3 is still attacked diagonally by the queen at (R2,C6). Row 6 stays at [1,4], because the removed queen attacked nothing there. For row 1 after removal, only the queens at (R2,C6) and (R3,C2) remain, which leave columns 1 and 3 open.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}
+NEW_DOMAINS: {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}
+CLEARED_DOMAIN: [1, 3]",71.67,15.0,25.0,16.67,15.0,0.0,10.0,False,True,"{""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}","{""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}","[1, 3]",[],[],ok,1-3
+1,nq_06_4,2,6,small,grid,4,"{""2"": 6, ""3"": 2, ""4"": 5, ""5"": 1}",5,1,bottom,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R4"": [], ""R6"": [5]}
+NEW_DOMAINS: {""R4"": [5], ""R6"": [5]}
+CLEARED_DOMAIN: [3, 4, 6]","{""old"": {""R1"": [3], ""R6"": [4]}, ""new"": {""R1"": [1, 3], ""R6"": [1, 4]}, ""cleared"": [1]}",8.25,2693,585,"I listed the queens before removal: (R2,C6), (R3,C2), (R4,C5), and (R5,C1). The rows without queens other than row 5 are R1 and R6. For each, I excluded columns used by any queen and columns on a queen's diagonal, first with the removed queen present and then without it. Row 5's domain is computed the same way, using only the three remaining queens. Removing (R5,C1) frees column 1 and its diagonals, which adds column 1 to R1 and R6. Row 5's only surviving column is 1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [1, 3], ""R6"": [1, 4]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R6"": [4]}","{""R1"": [1, 3], ""R6"": [1, 4]}",[1],[],[],ok,1-3
+1,nq_06_5,1,6,small,grid,4,"{""2"": 6, ""3"": 2, ""4"": 5, ""6"": 4}",3,2,middle,2,"[""R1""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [], ""R5"": [1]}
+NEW_DOMAINS: {""R2"": [1], ""R5"": [1]}
+CLEARED_DOMAIN: [1, 2]","{""old"": {""R1"": [1, 3], ""R5"": [1]}, ""new"": {""R1"": [1, 3], ""R5"": [1, 2]}, ""cleared"": [2, 3]}",8.66,2690,633,"I found the rows without queens other than row 3: R1 and R5. Before the removal, the queens were at R2C6, R3C2, R4C5, and R6C4. For each square in R1 and R5, I checked its column and both diagonals against the queens still on the board. For R1, column 2 was already attacked by R4C5 on a diagonal, so removing R3C2 changes nothing there. For R5, column 2 was attacked only by R3C2, so it opens after the removal. For row 3 after the removal, I checked each column against the remaining queens R2C6, R4C5, and R6C4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 3], ""R5"": [1]}
+NEW_DOMAINS: {""R1"": [1, 3], ""R5"": [1, 2]}
+CLEARED_DOMAIN: [2, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 3], ""R5"": [1]}","{""R1"": [1, 3], ""R5"": [1, 2]}","[2, 3]",[],[],ok,1-3
+1,nq_06_5,2,6,small,grid,4,"{""2"": 6, ""4"": 5, ""5"": 1, ""6"": 4}",5,1,bottom,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R3"": [5, 6], ""R6"": [1]}
+NEW_DOMAINS: {""R3"": [3, 5, 6], ""R6"": [1]}
+CLEARED_DOMAIN: [2, 4]","{""old"": {""R1"": [3], ""R3"": [2]}, ""new"": {""R1"": [1, 3], ""R3"": [2, 3]}, ""cleared"": [1, 2]}",8.38,2700,526,"I listed the queens before removal: (R2,C6), (R4,C5), (R5,C1), (R6,C4). The rows without queens besides row 5 are R1 and R3. For each, I checked every column against the column and diagonal attacks of the remaining queens, first with (R5,C1) present and then without it. For row 5, I checked columns 1–6 against the queens at (R2,C6), (R4,C5), and (R6,C4), and found column 3 attacked by (R6,C4) on a diagonal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R3"": [2]}
+NEW_DOMAINS: {""R1"": [1, 3], ""R3"": [2, 3]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R3"": [2]}","{""R1"": [1, 3], ""R3"": [2, 3]}","[1, 2]",[],[],ok,1-3
+1,nq_06_6,1,6,small,grid,4,"{""1"": 5, ""3"": 1, ""5"": 4, ""6"": 2}",5,4,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R4"": [1, 3], ""R5"": []}
+NEW_DOMAINS: {""R4"": [1, 2, 3], ""R5"": []}
+CLEARED_DOMAIN: [3, 5, 6]","{""old"": {""R2"": [3], ""R4"": [6]}, ""new"": {""R2"": [3], ""R4"": [3, 6]}, ""cleared"": [4, 6]}",9.11,2701,637,"The queens before removal are at R1C5, R3C1, R5C4 and R6C2. Besides row 5, the rows without a queen are R2 and R4. For each row I checked every column against the remaining queens' columns and diagonals, first with the R5C4 queen present and then with it removed. Row 2 keeps only column 3 both before and after, since column 4 stays diagonally attacked by R1C5. Row 4 gains column 3 after the removal, while column 4 stays attacked by R6C2. Row 5 is then checked against the three remaining queens, leaving columns 4 and 6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3], ""R4"": [6]}
+NEW_DOMAINS: {""R2"": [3], ""R4"": [3, 6]}
+CLEARED_DOMAIN: [4, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3], ""R4"": [6]}","{""R2"": [3], ""R4"": [3, 6]}","[4, 6]",[],[],ok,1-3
+1,nq_06_6,2,6,small,grid,3,"{""1"": 5, ""5"": 4, ""6"": 2}",5,4,bottom,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [2], ""R6"": [4]}
+NEW_DOMAINS: {""R2"": [2, 6], ""R6"": [4]}
+CLEARED_DOMAIN: [1, 3]","{""old"": {""R2"": [3], ""R3"": [1], ""R4"": [1, 6]}, ""new"": {""R2"": [1, 3], ""R3"": [1, 4, 6], ""R4"": [1, 3, 6]}, ""cleared"": [4, 6]}",6.8,2694,548,"I checked the three queens that remain, at (1,5), (6,2), and the removed queen's column and diagonals. Rows without a queen other than row 5 are R2, R3, and R4. For each row, I marked every column attacked by (1,5) or (6,2), plus the removed queen's attacks at (5,4) for the ""before"" domain. The ""after"" domain drops the (5,4) attacks. Row 5's domain is computed from the two remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3], ""R3"": [1], ""R4"": [1, 6]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R3"": [1, 4, 6], ""R4"": [1, 3, 6]}
+CLEARED_DOMAIN: [4, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3], ""R3"": [1], ""R4"": [1, 6]}","{""R2"": [1, 3], ""R3"": [1, 4, 6], ""R4"": [1, 3, 6]}","[4, 6]",[],[],ok,1-3
+1,nq_06_7,1,6,small,grid,3,"{""1"": 3, ""2"": 6, ""3"": 2}",1,3,top,3,"[""R4"", ""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R3"": []}
+NEW_DOMAINS: {""R1"": [1], ""R3"": []}
+CLEARED_DOMAIN: [2, 6]","{""old"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}, ""new"": {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}, ""cleared"": [1, 3]}",8.88,2688,758,"The removed queen at (1,3) shares column 3 and diagonals r−c = −2 and r+c = 4 with the other rows. The rows without queens (other than row 1) are R4, R5 and R6. Before the removal, the remaining queens at (2,6) and (3,2) block columns 2 and 6 and the diagonals r−c ∈ {−4, 1} and r+c ∈ {8, 5}, which gives the old domains. After the removal, column 3 and the diagonals through (1,3) are freed, so I recomputed each domain with only (2,6) and (3,2) on the board. R4 is unchanged, R5 is unchanged, and R6 gains columns 3 and 4 is not free; R6 gains column 3 only. Row 1 is then checked against the same two queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}
+NEW_DOMAINS: {""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}
+CLEARED_DOMAIN: [1, 3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}","{""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}","[1, 3]",[],[],ok,1-3
+1,nq_06_7,2,6,small,grid,2,"{""1"": 3, ""3"": 2}",1,3,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [4, 5], ""R2"": [2]}
+NEW_DOMAINS: {""R1"": [4, 5, 6], ""R2"": [2]}
+CLEARED_DOMAIN: [4, 5, 6]","{""old"": {""R2"": [5, 6], ""R4"": [4, 5], ""R5"": [1, 5, 6], ""R6"": [1, 4, 6]}, ""new"": {""R2"": [4, 5, 6], ""R4"": [4, 5, 6], ""R5"": [1, 3, 5, 6], ""R6"": [1, 3, 4, 6]}, ""cleared"": [1, 3, 5, 6]}",8.89,2703,633,"First I listed the rows without queens other than row 1: rows 2, 4, 5, and 6. Before the removal, the queens at (1,3) and (3,2) block column 2, column 3, and their diagonals. For each empty row I removed those blocked columns and diagonal squares to get the old domain. After the removal, I dropped the (1,3) queen's column and diagonal blocks and recomputed. Row 1's new domain comes from the remaining queen at (3,2) alone.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [5, 6], ""R4"": [4, 5], ""R5"": [1, 5, 6], ""R6"": [1, 4, 6]}
+NEW_DOMAINS: {""R2"": [4, 5, 6], ""R4"": [4, 5, 6], ""R5"": [1, 3, 5, 6], ""R6"": [1, 3, 4, 6]}
+CLEARED_DOMAIN: [1, 3, 5, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [5, 6], ""R4"": [4, 5], ""R5"": [1, 5, 6], ""R6"": [1, 4, 6]}","{""R2"": [4, 5, 6], ""R4"": [4, 5, 6], ""R5"": [1, 3, 5, 6], ""R6"": [1, 3, 4, 6]}","[1, 3, 5, 6]",[],[],ok,4-6
+1,nq_06_8,1,6,small,grid,4,"{""1"": 2, ""2"": 4, ""3"": 6, ""5"": 3}",3,6,middle,2,"[""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [2], ""R6"": [4]}
+CLEARED_DOMAIN: [1, 2, 5]","{""old"": {""R4"": [1], ""R6"": [1, 5]}, ""new"": {""R4"": [1], ""R6"": [1, 5, 6]}, ""cleared"": [6]}",8.35,2693,469,"I listed the queens that remain after the removal: R1C2, R2C4, and R5C3. Rows 4 and 6 are the only rows without a queen other than row 3. For each row I checked every column against the column and diagonal attacks of the queens, first with the removed queen at R3C6 and then without it. Row 3 was checked the same way against the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [1], ""R6"": [1, 5]}
+NEW_DOMAINS: {""R4"": [1], ""R6"": [1, 5, 6]}
+CLEARED_DOMAIN: [6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [1], ""R6"": [1, 5]}","{""R4"": [1], ""R6"": [1, 5, 6]}",[6],[],[],ok,1-3
+1,nq_06_8,2,6,small,grid,3,"{""2"": 4, ""3"": 6, ""5"": 3}",3,6,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [4], ""R5"": []}
+NEW_DOMAINS: {""R1"": [1, 4], ""R5"": []}
+CLEARED_DOMAIN: [1, 3, 6]","{""old"": {""R1"": [1, 2], ""R4"": [1], ""R6"": [1, 5]}, ""new"": {""R1"": [1, 2, 6], ""R4"": [1, 5], ""R6"": [1, 5, 6]}, ""cleared"": [2, 6]}",8.78,2695,646,"I found the queen-free rows other than row 3: R1, R4, and R6. For each, I listed the columns not in the removed queen's column and not on a diagonal of the remaining queens at (R2,C4) and (R5,C3). Removing (R3,C6) frees column 6 and any square attacked only by that queen's diagonals. Column 6 stays blocked for R4 because (R2,C4) attacks it diagonally. For row 3 after removal, I excluded columns 3 and 4 (the queens' columns) and the diagonal squares 1, 3, 5 from R2 and R5, leaving 2 and 6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2], ""R4"": [1], ""R6"": [1, 5]}
+NEW_DOMAINS: {""R1"": [1, 2, 6], ""R4"": [1, 5], ""R6"": [1, 5, 6]}
+CLEARED_DOMAIN: [2, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 2], ""R4"": [1], ""R6"": [1, 5]}","{""R1"": [1, 2, 6], ""R4"": [1, 5], ""R6"": [1, 5, 6]}","[2, 6]",[],[],ok,1-3
+1,nq_07_1,1,7,medium,grid,5,"{""1"": 5, ""3"": 2, ""4"": 4, ""5"": 6, ""7"": 3}",5,6,middle,2,"[""R2""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [2], ""R3"": []}
+NEW_DOMAINS: {""R2"": [2, 5], ""R3"": []}
+CLEARED_DOMAIN: [1, 2, 4]","{""old"": {""R2"": [7], ""R6"": [1]}, ""new"": {""R2"": [7], ""R6"": [1, 7]}, ""cleared"": [6, 7]}",9.9,2728,609,"I listed the queens left after removing (5,6): (1,5), (3,2), (4,4), (7,3). The queenless rows other than row 5 are R2 and R6. Used columns are 2, 3, 4 and 5, so the only candidate columns are 1, 6 and 7. For each candidate I checked the diagonals of the remaining queens. Before removal, column 6 was also blocked by the queen at (5,6). After removal, that column block disappears and the (5,6) diagonals no longer apply. For row 5, I checked columns 1, 6 and 7 against the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [7], ""R6"": [1]}
+NEW_DOMAINS: {""R2"": [7], ""R6"": [1, 7]}
+CLEARED_DOMAIN: [6, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [7], ""R6"": [1]}","{""R2"": [7], ""R6"": [1, 7]}","[6, 7]",[],[],ok,1-3
+1,nq_07_1,2,7,medium,grid,5,"{""1"": 5, ""2"": 7, ""3"": 2, ""6"": 1, ""7"": 3}",2,7,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [3, 7], ""R7"": [2, 7]}
+NEW_DOMAINS: {""R1"": [1, 3, 7], ""R7"": [2, 7]}
+CLEARED_DOMAIN: [2, 4, 7]","{""old"": {""R4"": [4], ""R5"": [6]}, ""new"": {""R4"": [4, 7], ""R5"": [6, 7]}, ""cleared"": [7]}",8.95,2742,810,"I listed the queens that remain after removing R2C7: (1,5), (3,2), (6,1), (7,3). The only other rows without queens are R4 and R5. For each row, I marked a column as unavailable if it shares a column or diagonal with a remaining queen. Before the removal, R4 is free only at column 4, since column 6 is hit by the queen at (7,3). After the removal, column 7 also opens in R4, because the removed queen was its only attacker there. For R5, column 6 is free before the removal, and column 4 stays blocked by (3,2) after the removal. Column 7 opens in R5 once (2,7) is gone. Row 2 has free columns 4, 6, and 7 after the removal, but columns 4 and 6 are hit diagonally by (1,5), leaving only column 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [4], ""R5"": [6]}
+NEW_DOMAINS: {""R4"": [4, 7], ""R5"": [6, 7]}
+CLEARED_DOMAIN: [7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [4], ""R5"": [6]}","{""R4"": [4, 7], ""R5"": [6, 7]}",[7],[],[],ok,1-3
+1,nq_07_2,1,7,medium,grid,4,"{""1"": 6, ""3"": 7, ""4"": 1, ""5"": 3}",5,3,middle,3,"[""R2""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [], ""R5"": [5]}
+NEW_DOMAINS: {""R2"": [1], ""R5"": [5]}
+CLEARED_DOMAIN: [1, 4, 7]","{""old"": {""R2"": [2, 4], ""R6"": [5], ""R7"": [2]}, ""new"": {""R2"": [2, 4], ""R6"": [2, 5], ""R7"": [2, 5]}, ""cleared"": [3, 4]}",11.08,2726,907,"Removing the queen at (5,3) leaves queens at (1,6), (3,7), and (4,1). The rows without queens other than row 5 are rows 2, 6, and 7. For each row, I excluded columns already used by a queen and columns on a diagonal from any queen, once with the removed queen present and once without it. Row 2 keeps [2,4] both before and after, since the removed queen attacked only column 6 in that row, which was already occupied. Row 6 changes from [5] to [2,5] because the removed queen's column 3 and diagonal blocks are cleared. Row 7 changes from [2] to [2,5] because the removed queen's diagonal attack on column 5 is lifted. For row 5, after removal the used columns are 1, 6, and 7, and the diagonals from the remaining queens exclude columns 2 and 5, leaving 3 and 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 4], ""R6"": [5], ""R7"": [2]}
+NEW_DOMAINS: {""R2"": [2, 4], ""R6"": [2, 5], ""R7"": [2, 5]}
+CLEARED_DOMAIN: [3, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [2, 4], ""R6"": [5], ""R7"": [2]}","{""R2"": [2, 4], ""R6"": [2, 5], ""R7"": [2, 5]}","[3, 4]",[],[],ok,1-3
+1,nq_07_2,2,7,medium,grid,5,"{""1"": 6, ""2"": 4, ""3"": 7, ""4"": 1, ""5"": 3}",5,3,middle,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [], ""R3"": []}
+NEW_DOMAINS: {""R1"": [1], ""R3"": []}
+CLEARED_DOMAIN: [2, 5]","{""old"": {""R6"": [5], ""R7"": [2]}, ""new"": {""R6"": [2, 5], ""R7"": [2, 5]}, ""cleared"": [3]}",12.34,2721,497,"I listed the queens that remain after removing (5,3): (1,6), (2,4), (3,7), (4,1). The rows without queens, other than row 5, are rows 6 and 7. For each square I checked its column and both diagonals against the queens present in that state. The OLD domains include the queen at (5,3) and the NEW domains exclude it. Row 5's cleared domain is checked against the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [5], ""R7"": [2]}
+NEW_DOMAINS: {""R6"": [2, 5], ""R7"": [2, 5]}
+CLEARED_DOMAIN: [3]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R6"": [5], ""R7"": [2]}","{""R6"": [2, 5], ""R7"": [2, 5]}",[3],[],[],ok,1-3
+1,nq_07_3,1,7,medium,grid,5,"{""3"": 7, ""4"": 4, ""5"": 1, ""6"": 3, ""7"": 6}",7,6,bottom,2,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R5"": [2]}
+NEW_DOMAINS: {""R1"": [7], ""R5"": [2]}
+CLEARED_DOMAIN: [3, 5, 7]","{""old"": {""R1"": [2], ""R2"": [5]}, ""new"": {""R1"": [2, 6], ""R2"": [5]}, ""cleared"": [5, 6]}",7.52,2726,634,"I listed the queens that remain after the removal: (3,7), (4,4), (5,1), (6,3). Rows 1 and 2 are the only rows without a queen besides row 7. For each row, I took the columns not used by any queen and checked each one against the diagonals of every placed queen. Before the removal, the queen at (7,6) was also on the board, so I included it in the old-domain checks. After the removal, I dropped (7,6) and re-checked column 6, which is now free. Row 7's domain after the removal comes from the same four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R2"": [5]}
+NEW_DOMAINS: {""R1"": [2, 6], ""R2"": [5]}
+CLEARED_DOMAIN: [5, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R2"": [5]}","{""R1"": [2, 6], ""R2"": [5]}","[5, 6]",[],[],ok,1-3
+1,nq_07_3,2,7,medium,grid,3,"{""4"": 4, ""6"": 3, ""7"": 6}",7,6,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R4"": [3, 7], ""R5"": [2]}
+NEW_DOMAINS: {""R4"": [3, 6, 7], ""R5"": [2]}
+CLEARED_DOMAIN: [2, 3, 6]","{""old"": {""R1"": [2, 5], ""R2"": [5], ""R3"": [1, 7], ""R5"": [1, 7]}, ""new"": {""R1"": [2, 5, 6], ""R2"": [1, 5], ""R3"": [1, 2, 7], ""R5"": [1, 6, 7]}, ""cleared"": [5, 6]}",8.64,2736,602,"I listed the rows with no queen other than row 7: R1, R2, R3, and R5. The queens that stay are at (R4,C4) and (R6,C3). For each empty row, I marked the columns attacked by those two queens, plus the removed queen at (R7,C6) for the ""before"" domain. The ""after"" domain drops that removed queen's attacks. For row 7, I used only the two remaining queens. Each domain is the set of columns from 1 to 7 left unattacked.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 5], ""R2"": [5], ""R3"": [1, 7], ""R5"": [1, 7]}
+NEW_DOMAINS: {""R1"": [2, 5, 6], ""R2"": [1, 5, 6], ""R3"": [1, 2, 7], ""R5"": [1, 6, 7]}
+CLEARED_DOMAIN: [5, 6]",91.53,15.0,25.0,18.75,15.0,17.78,10.0,False,True,"{""R1"": [2, 5], ""R2"": [5], ""R3"": [1, 7], ""R5"": [1, 7]}","{""R1"": [2, 5, 6], ""R2"": [1, 5, 6], ""R3"": [1, 2, 7], ""R5"": [1, 6, 7]}","[5, 6]",[],[],ok,4-6
+1,nq_07_4,1,7,medium,grid,3,"{""2"": 3, ""4"": 7, ""5"": 2}",2,3,top,4,"[""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [3], ""R4"": []}
+NEW_DOMAINS: {""R2"": [3, 5], ""R4"": []}
+CLEARED_DOMAIN: [5, 6, 7]","{""old"": {""R1"": [1, 5], ""R3"": [1, 5], ""R6"": [4, 6], ""R7"": [1, 5, 6]}, ""new"": {""R1"": [1, 3, 5], ""R3"": [1, 3, 5], ""R6"": [4, 6], ""R7"": [1, 3, 5, 6]}, ""cleared"": [1, 3, 4, 6]}",11.2,2728,724,"Rows 1, 3, 6 and 7 are the only rows without a queen besides row 2. For each, I listed the columns not in use by the queens at (2,3), (4,7) and (5,2) and not on their diagonals. Before the removal, the queen at (2,3) blocks column 3 and its diagonals. After the removal, I dropped (2,3) from the check and rechecked each column. Column 3 is now free in rows 1, 3 and 7, but still attacked in row 6 by the queen at (5,2). Row 2 has no queen, so its domain is every column not attacked by (4,7) or (5,2): columns 1, 3, 4 and 6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5], ""R3"": [1, 5], ""R6"": [4, 6], ""R7"": [1, 5, 6]}
+NEW_DOMAINS: {""R1"": [1, 3, 5], ""R3"": [1, 3, 5], ""R6"": [4, 6], ""R7"": [1, 3, 5, 6]}
+CLEARED_DOMAIN: [1, 3, 4, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 5], ""R3"": [1, 5], ""R6"": [4, 6], ""R7"": [1, 5, 6]}","{""R1"": [1, 3, 5], ""R3"": [1, 3, 5], ""R6"": [4, 6], ""R7"": [1, 3, 5, 6]}","[1, 3, 4, 6]",[],[],ok,4-6
+1,nq_07_4,2,7,medium,grid,2,"{""1"": 1, ""5"": 2}",1,1,top,5,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R6"": []}
+NEW_DOMAINS: {""R1"": [6], ""R6"": []}
+CLEARED_DOMAIN: [3, 4]","{""old"": {""R2"": [3, 4, 6, 7], ""R3"": [5, 6, 7], ""R4"": [5, 6, 7], ""R6"": [4, 5, 7], ""R7"": [3, 5, 6]}, ""new"": {""R2"": [1, 3, 4, 6, 7], ""R3"": [1, 3, 5, 6, 7], ""R4"": [4, 5, 6, 7], ""R6"": [4, 5, 6, 7], ""R7"": [1, 3, 5, 6, 7]}, ""cleared"": [1, 3, 4, 5, 7]}",7.02,2721,671,"I found the removed queen at (1,1) and the remaining queen at (5,2). The rows without queens other than row 1 are R2, R3, R4, R6 and R7. For each, I listed the columns attacked by the queen at (5,2), then added the squares that the queen at (1,1) also attacked before removal. Row 1's domain comes from the remaining queen at (5,2) alone, which attacks column 2 and the square (1,6) on its diagonal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3, 4, 6, 7], ""R3"": [5, 6, 7], ""R4"": [5, 6, 7], ""R6"": [4, 5, 7], ""R7"": [3, 5, 6]}
+NEW_DOMAINS: {""R2"": [1, 3, 4, 6, 7], ""R3"": [1, 3, 5, 6, 7], ""R4"": [4, 5, 6, 7], ""R6"": [4, 5, 6, 7], ""R7"": [1, 3, 5, 6, 7]}
+CLEARED_DOMAIN: [1, 3, 4, 5, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3, 4, 6, 7], ""R3"": [5, 6, 7], ""R4"": [5, 6, 7], ""R6"": [4, 5, 7], ""R7"": [3, 5, 6]}","{""R2"": [1, 3, 4, 6, 7], ""R3"": [1, 3, 5, 6, 7], ""R4"": [4, 5, 6, 7], ""R6"": [4, 5, 6, 7], ""R7"": [1, 3, 5, 6, 7]}","[1, 3, 4, 5, 7]",[],[],ok,4-6
+1,nq_07_5,1,7,medium,grid,4,"{""2"": 6, ""4"": 7, ""5"": 4, ""7"": 5}",2,6,top,3,"[""R3""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [], ""R6"": [2, 7]}
+NEW_DOMAINS: {""R3"": [2], ""R6"": [2, 7]}
+CLEARED_DOMAIN: [2, 3, 7]","{""old"": {""R1"": [1, 2, 3], ""R3"": [3], ""R6"": [1]}, ""new"": {""R1"": [1, 2, 3, 6], ""R3"": [3], ""R6"": [1, 2]}, ""cleared"": [2, 3, 6]}",10.58,2732,754,"Rows without a queen, other than row 2, are R1, R3 and R6. The queens before removal are at (2,6), (4,7), (5,4) and (7,5). For each candidate column in each empty row, I checked the same-column and diagonal attacks from the remaining queens, first with (2,6) present for the OLD domains and then without it for the NEW domains. Removing (2,6) releases column 6 and the diagonals through (2,6). That frees column 2 in R6, and column 6 is excluded in R3 by the queen at (4,7). For row 2 after removal, I checked columns 1, 2, 3 and 6 against queens at (4,7), (5,4) and (7,5); column 1 is attacked by (5,4).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3], ""R3"": [3], ""R6"": [1]}
+NEW_DOMAINS: {""R1"": [1, 2, 3], ""R3"": [3], ""R6"": [1, 2]}
+CLEARED_DOMAIN: [2, 3, 6]",85.0,15.0,25.0,16.67,15.0,13.33,10.0,False,True,"{""R1"": [1, 2, 3], ""R3"": [3], ""R6"": [1]}","{""R1"": [1, 2, 3], ""R3"": [3], ""R6"": [1, 2]}","[2, 3, 6]",[],[],ok,1-3
+1,nq_07_5,2,7,medium,grid,5,"{""2"": 6, ""3"": 3, ""4"": 7, ""5"": 4, ""7"": 5}",2,6,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R3"": [6], ""R5"": []}
+NEW_DOMAINS: {""R3"": [4, 6], ""R5"": []}
+CLEARED_DOMAIN: [1, 3]","{""old"": {""R1"": [2], ""R6"": [1]}, ""new"": {""R1"": [2, 6], ""R6"": [1, 2]}, ""cleared"": [6]}",8.09,2725,653,"I listed the queens' positions: (2,6) is removed, leaving (3,3), (4,7), (5,4), and (7,5). Rows 1 and 6 are the only other rows without a queen. For each square, I excluded columns already used by a queen and columns on a diagonal with any queen, using the board before removal for OLD_DOMAINS and the board without (2,6) for NEW_DOMAINS. Removing (2,6) frees column 6, which opens up column 6 in row 1 and column 2 in row 6. Row 2's domain is computed on the post-removal board, where columns 1 and 2 are attacked and only column 6 remains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R6"": [1]}
+NEW_DOMAINS: {""R1"": [2, 6], ""R6"": [1, 2]}
+CLEARED_DOMAIN: [6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R6"": [1]}","{""R1"": [2, 6], ""R6"": [1, 2]}",[6],[],[],ok,1-3
+1,nq_07_6,1,7,medium,grid,5,"{""2"": 7, ""3"": 2, ""5"": 3, ""6"": 1, ""7"": 4}",6,1,bottom,2,"[""R4""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [3], ""R3"": [7]}
+NEW_DOMAINS: {""R2"": [3, 7], ""R3"": [7]}
+CLEARED_DOMAIN: [2, 5]","{""old"": {""R1"": [5], ""R4"": [6]}, ""new"": {""R1"": [1, 5], ""R4"": [6]}, ""cleared"": [1, 6]}",7.83,2727,761,"I listed the queens that stay on the board: (R2,C7), (R3,C2), (R5,C3), (R7,C4). Rows 1 and 4 are the only rows without a queen other than row 6. For each, I tested every column for shared column or diagonal attacks against the remaining queens, first with the removed queen at (R6,C1) present and then without it. Removing (R6,C1) frees column 1 for row 1, since column 1 was used only by that queen. Row 4's column 1 stays attacked by the diagonal from (R3,C2). Row 1's column 6 stays attacked by (R2,C7). Row 6's domain uses the same test against the four remaining queens: column 1 is free, column 5 is attacked by (R3,C2), and column 6 is free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5], ""R4"": [6]}
+NEW_DOMAINS: {""R1"": [1, 5], ""R4"": [6]}
+CLEARED_DOMAIN: [1, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [5], ""R4"": [6]}","{""R1"": [1, 5], ""R4"": [6]}","[1, 6]",[],[],ok,1-3
+1,nq_07_6,2,7,medium,grid,5,"{""3"": 2, ""4"": 6, ""5"": 3, ""6"": 1, ""7"": 4}",6,1,bottom,2,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R1"": [3, 5], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [3, 5, 7], ""R6"": [4]}
+CLEARED_DOMAIN: [2]","{""old"": {""R1"": [5], ""R2"": [7]}, ""new"": {""R1"": [1, 5], ""R2"": [5, 7]}, ""cleared"": [1, 7]}",9.42,2730,714,"Rows without a queen besides row 6 are R1 and R2. The queens that remain are at R3C2, R4C6, R5C3 and R7C4, and the removed queen was at R6C1. For each free row, I listed the columns not used by any queen and then removed those on a diagonal from a queen. Before the removal, the queen at R6C1 blocked column 1 and the diagonal through C5 in R2, and the R5C3 queen blocked C7 in R1. Removing R6C1 frees column 1 in R1 and column 5 in R2. Column 1 in R2 stays blocked by the R3C2 queen's diagonal. For row 6, column 5 is blocked by the R3C2 and R7C4 diagonals, while columns 1 and 7 are not attacked.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5], ""R2"": [7]}
+NEW_DOMAINS: {""R1"": [1, 5], ""R2"": [5, 7]}
+CLEARED_DOMAIN: [1, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [5], ""R2"": [7]}","{""R1"": [1, 5], ""R2"": [5, 7]}","[1, 7]",[],[],ok,1-3
+1,nq_07_7,1,7,medium,grid,4,"{""3"": 2, ""4"": 4, ""5"": 6, ""7"": 3}",3,2,top,3,"[""R1"", ""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [2, 4], ""R7"": [3, 7]}
+NEW_DOMAINS: {""R2"": [2, 4, 6], ""R7"": [3, 7]}
+CLEARED_DOMAIN: [6]","{""old"": {""R1"": [5], ""R2"": [5, 7], ""R6"": [1]}, ""new"": {""R1"": [5], ""R2"": [1, 5, 7], ""R6"": [1]}, ""cleared"": [1, 2]}",15.18,2736,676,"I listed the queens before removal: R3C2 (removed), R4C4, R5C6, R7C3. Rows without a queen other than row 3 are R1, R2 and R6. For each, I marked squares attacked by the remaining queens (columns and diagonals) to get the BEFORE domain. For the AFTER domain, I dropped the R3C2 attacks, which cover column 2 and the diagonals through (3,2). Row 3's AFTER domain is the squares not attacked by R4C4, R5C6 and R7C3. Only R2 gains a column (1), because column 2 and most of the removed queen's diagonals are still covered by other queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5], ""R2"": [5, 7], ""R6"": [1]}
+NEW_DOMAINS: {""R1"": [5], ""R2"": [1, 5, 7], ""R6"": [1]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [5], ""R2"": [5, 7], ""R6"": [1]}","{""R1"": [5], ""R2"": [1, 5, 7], ""R6"": [1]}","[1, 2]",[],[],ok,1-3
+1,nq_07_7,2,7,medium,grid,5,"{""1"": 5, ""2"": 7, ""4"": 4, ""6"": 1, ""7"": 3}",2,7,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [7], ""R3"": [7]}
+NEW_DOMAINS: {""R1"": [4, 7], ""R3"": [7]}
+CLEARED_DOMAIN: [1, 4]","{""old"": {""R3"": [2], ""R5"": [6]}, ""new"": {""R3"": [2, 6], ""R5"": [6, 7]}, ""cleared"": [7]}",8.67,2727,763,"Rows 3 and 5 are the only rows without a queen besides row 2. For each, I listed the columns not used by any queen and removed those on a diagonal of a remaining queen. The removed queen at (2,7) only blocked row 3 column 6 and row 5 column 7 through its own diagonal and column, so the new domains add those columns. Row 3 column 6 is now free because the (2,7) diagonal no longer blocks it. Row 5 column 7 is now free because column 7 was only blocked by the removed queen. Row 5 column 2 stays attacked by the queen at (6,1). For row 2 after removal, columns 2 and 6 are attacked diagonally by the queens at (4,4) and (1,5), leaving only column 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [2], ""R5"": [6]}
+NEW_DOMAINS: {""R3"": [2, 6], ""R5"": [6, 7]}
+CLEARED_DOMAIN: [7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [2], ""R5"": [6]}","{""R3"": [2, 6], ""R5"": [6, 7]}",[7],[],[],ok,1-3
+1,nq_07_8,1,7,medium,grid,4,"{""2"": 7, ""4"": 4, ""5"": 6, ""6"": 1}",4,4,middle,3,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R2"": [1], ""R7"": [4]}
+NEW_DOMAINS: {""R2"": [1, 2], ""R7"": [4]}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [3, 5], ""R3"": [2], ""R7"": [3, 5]}, ""new"": {""R1"": [3, 4, 5], ""R3"": [2, 3, 5], ""R7"": [3, 5]}, ""cleared"": [2, 4]}",10.64,2724,650,"I listed the queens that remain after the removal: (2,7), (5,6), (6,1). The rows without queens, other than row 4, are R1, R3 and R7. For each, I took the columns not used by a queen and removed any column on a diagonal with a queen, once with (4,4) present and once without it. Removing (4,4) only frees squares it attacked: column 4 in R1, columns 3 and 5 in R3. R7 is unchanged. For row 4 after removal, I checked columns 2 to 5 against the three remaining queens, which leaves columns 2 and 4.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5], ""R3"": [2], ""R7"": [3, 5]}
+NEW_DOMAINS: {""R1"": [3, 4, 5], ""R3"": [2, 3, 5], ""R7"": [3, 5]}
+CLEARED_DOMAIN: [2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 5], ""R3"": [2], ""R7"": [3, 5]}","{""R1"": [3, 4, 5], ""R3"": [2, 3, 5], ""R7"": [3, 5]}","[2, 4]",[],[],ok,1-3
+1,nq_07_8,2,7,medium,grid,3,"{""4"": 4, ""5"": 6, ""6"": 1}",4,4,middle,4,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [1, 2], ""R2"": []}
+NEW_DOMAINS: {""R1"": [1, 2, 5], ""R2"": []}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [3, 5], ""R2"": [7], ""R3"": [2, 7], ""R7"": [3, 5]}, ""new"": {""R1"": [3, 4, 5, 7], ""R2"": [2, 4, 7], ""R3"": [2, 3, 5, 7], ""R7"": [3, 5, 7]}, ""cleared"": [2, 4]}",10.44,2728,672,"I found the rows without queens (R1, R2, R3, R7) and checked each column against the diagonals of the remaining queens at (5,6) and (6,1). Before the removal, the queen at (4,4) also blocked columns 4 and its diagonals. For each row I took the columns not in column 1, 6 or 4, and removed any on a diagonal from (5,6) or (6,1). After the removal I dropped the (4,4) exclusions and recomputed the same way. Row 4's domain after the removal uses only the queens at (5,6) and (6,1).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 5], ""R2"": [7], ""R3"": [2, 7], ""R7"": [3, 5]}
+NEW_DOMAINS: {""R1"": [3, 4, 5, 7], ""R2"": [2, 4, 7], ""R3"": [2, 3, 5, 7], ""R7"": [3, 5, 7]}
+CLEARED_DOMAIN: [2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 5], ""R2"": [7], ""R3"": [2, 7], ""R7"": [3, 5]}","{""R1"": [3, 4, 5, 7], ""R2"": [2, 4, 7], ""R3"": [2, 3, 5, 7], ""R7"": [3, 5, 7]}","[2, 4]",[],[],ok,4-6
+1,nq_08_1,1,8,medium,grid,3,"{""1"": 8, ""2"": 4, ""8"": 5}",2,4,top,5,"[""R7""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [6, 7], ""R8"": [2]}
+NEW_DOMAINS: {""R1"": [1, 6, 7], ""R8"": [2]}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [1, 2, 7], ""R4"": [3, 7], ""R5"": [3, 6], ""R6"": [1, 2, 6], ""R7"": [1, 3, 7]}, ""new"": {""R3"": [1, 2, 3, 4, 7], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}, ""cleared"": [1, 2, 3, 4, 6]}",11.79,2767,736,"The removed queen's column (4) and its diagonals only affected rows 3 to 7, the rows with no queen besides row 2. For each of these rows, I listed the columns not blocked by the remaining queens at (1,8) and (8,5), then the columns not blocked by any of the three queens before removal. Row 2's domain after removal uses only the two remaining queens: column 5 and column 8 are blocked, and column 7 is blocked diagonally by (1,8). Rows 1 and 8 have queens, so they are excluded.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1, 2, 7], ""R4"": [3, 7], ""R5"": [3, 6], ""R6"": [1, 2, 6], ""R7"": [1, 3, 7]}
+NEW_DOMAINS: {""R3"": [1, 2, 3, 4, 7], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [1, 2, 7], ""R4"": [3, 7], ""R5"": [3, 6], ""R6"": [1, 2, 6], ""R7"": [1, 3, 7]}","{""R3"": [1, 2, 3, 4, 7], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}","[1, 2, 3, 4, 6]",[],[],ok,4-6
+1,nq_08_1,2,8,medium,grid,3,"{""1"": 8, ""3"": 1, ""8"": 5}",3,1,top,5,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R6"": [2, 3], ""R7"": [3, 6]}
+NEW_DOMAINS: {""R6"": [2, 3, 4], ""R7"": [3, 6]}
+CLEARED_DOMAIN: [5, 7]","{""old"": {""R2"": [3, 4, 6], ""R4"": [3, 4, 6, 7], ""R5"": [6, 7], ""R6"": [2, 6], ""R7"": [3, 7]}, ""new"": {""R2"": [1, 2, 3, 4, 6], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}, ""cleared"": [1, 2, 3, 4, 7]}",11.23,2776,687,"I listed the rows with no queen (2, 4, 5, 6, 7) and computed attacks from the remaining queens at (R1,C8) and (R8,C5) before the removal. Before the removal, the removed queen at (R3,C1) also contributed its column and diagonals. After the removal, I dropped its column and diagonal attacks and rechecked each square against the other queens. Row 3's domain was computed the same way, using only the queens at (R1,C8) and (R8,C5).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3, 4, 6], ""R4"": [3, 4, 6, 7], ""R5"": [6, 7], ""R6"": [2, 6], ""R7"": [3, 7]}
+NEW_DOMAINS: {""R2"": [1, 2, 3, 4, 6], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}
+CLEARED_DOMAIN: [1, 2, 3, 4, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3, 4, 6], ""R4"": [3, 4, 6, 7], ""R5"": [6, 7], ""R6"": [2, 6], ""R7"": [3, 7]}","{""R2"": [1, 2, 3, 4, 6], ""R4"": [2, 3, 4, 6, 7], ""R5"": [1, 3, 6, 7], ""R6"": [1, 2, 4, 6], ""R7"": [1, 3, 7]}","[1, 2, 3, 4, 7]",[],[],ok,4-6
+1,nq_08_2,1,8,medium,grid,4,"{""2"": 7, ""3"": 5, ""4"": 8, ""6"": 4}",6,4,middle,4,"[""R5""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [3, 4], ""R8"": [1, 2]}
+NEW_DOMAINS: {""R3"": [3, 4, 6], ""R8"": [1, 2]}
+CLEARED_DOMAIN: [4, 8]","{""old"": {""R1"": [1, 2], ""R5"": [1, 2, 6], ""R7"": [6], ""R8"": [3]}, ""new"": {""R1"": [1, 2, 4], ""R5"": [1, 2, 6], ""R7"": [3, 4, 6], ""R8"": [2, 3, 6]}, ""cleared"": [1, 4]}",10.99,2776,692,"Before the removal, the queens are at (R2,C7), (R3,C5), (R4,C8), and (R6,C4). The rows without queens, excluding row 6, are R1, R5, R7, and R8. For each row I listed the columns not used by a queen and not on a diagonal of any queen, using the four queens before the removal for OLD_DOMAINS. For NEW_DOMAINS I repeated this with (R6,C4) removed, which frees column 4 and drops its diagonal attacks. For row 6 after the removal, I checked columns against the three remaining queens at (R2,C7), (R3,C5), and (R4,C8).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2], ""R5"": [1, 2, 6], ""R7"": [6], ""R8"": [3]}
+NEW_DOMAINS: {""R1"": [1, 2, 4], ""R5"": [1, 2, 6], ""R7"": [4, 6], ""R8"": [3]}
+CLEARED_DOMAIN: [1, 4]",78.93,15.0,25.0,12.5,15.0,11.43,10.0,False,True,"{""R1"": [1, 2], ""R5"": [1, 2, 6], ""R7"": [6], ""R8"": [3]}","{""R1"": [1, 2, 4], ""R5"": [1, 2, 6], ""R7"": [4, 6], ""R8"": [3]}","[1, 4]",[],[],ok,4-6
+1,nq_08_2,2,8,medium,grid,5,"{""2"": 7, ""4"": 8, ""5"": 1, ""7"": 6, ""8"": 3}",5,1,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [6, 7], ""R4"": [4]}
+NEW_DOMAINS: {""R1"": [1, 6, 7], ""R4"": [4]}
+CLEARED_DOMAIN: [2, 3]","{""old"": {""R1"": [2, 4], ""R3"": [4, 5], ""R6"": [4]}, ""new"": {""R1"": [1, 2, 4], ""R3"": [1, 4, 5], ""R6"": [2, 4]}, ""cleared"": [1, 2, 5]}",10.81,2770,666,"Removing the queen at R5C1 leaves queens at R2C7, R4C8, R7C6, and R8C3. The rows without queens, other than row 5, are R1, R3, and R6. For each, I listed the columns not used by any queen and removed those on a diagonal with a remaining queen. I computed the ""before"" domains with R5C1 still present and the ""after"" domains without it. Column 1 becomes free after the removal, so it can enter a domain only where no other queen attacks it. For row 5, I checked columns 1 to 8 against the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 4], ""R3"": [4, 5], ""R6"": [4]}
+NEW_DOMAINS: {""R1"": [1, 2, 4], ""R3"": [1, 4, 5], ""R6"": [2, 4]}
+CLEARED_DOMAIN: [1, 2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2, 4], ""R3"": [4, 5], ""R6"": [4]}","{""R1"": [1, 2, 4], ""R3"": [1, 4, 5], ""R6"": [2, 4]}","[1, 2, 5]",[],[],ok,1-3
+1,nq_08_3,1,8,medium,grid,5,"{""2"": 7, ""3"": 3, ""4"": 6, ""6"": 5, ""8"": 4}",8,4,bottom,3,"[""R5"", ""R7""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [1], ""R8"": [4]}
+NEW_DOMAINS: {""R2"": [1, 3], ""R8"": [4]}
+CLEARED_DOMAIN: [1, 5, 7]","{""old"": {""R1"": [2], ""R5"": [2, 8], ""R7"": [1, 8]}, ""new"": {""R1"": [2, 4], ""R5"": [2, 8], ""R7"": [1, 8]}, ""cleared"": [4]}",10.48,2767,797,"I listed the queens before removal: R2C7, R3C3, R4C6, R6C5, R8C4. The rows without a queen, other than row 8, are R1, R5, and R7. For each row, I took the columns not used by any queen and checked each candidate against every remaining queen's diagonals. Before removal, R1 is [2] and R5 is [2, 8], and R7 is [1, 8]. Removing R8C4 only changes R5, since it attacked R5C1 along the diagonal (distance 3 rows and 3 columns). R1 and R7 are unaffected because (8,4) does not attack any of their free squares. For row 8 after removal, columns 1, 2, and 4 are free of attacks from the other four queens, and column 8 is attacked by R3C3 on the diagonal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R5"": [2, 8], ""R7"": [1, 8]}
+NEW_DOMAINS: {""R1"": [2], ""R5"": [1, 2, 8], ""R7"": [1, 8]}
+CLEARED_DOMAIN: [1, 2, 4]",48.33,15.0,25.0,8.33,0.0,0.0,10.0,False,True,"{""R1"": [2], ""R5"": [2, 8], ""R7"": [1, 8]}","{""R1"": [2], ""R5"": [1, 2, 8], ""R7"": [1, 8]}","[1, 2, 4]",[],[],ok,1-3
+1,nq_08_3,2,8,medium,grid,4,"{""3"": 3, ""4"": 6, ""5"": 8, ""7"": 1}",7,1,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R6"": []}
+NEW_DOMAINS: {""R2"": [7], ""R6"": []}
+CLEARED_DOMAIN: [6, 8]","{""old"": {""R1"": [2], ""R2"": [7], ""R6"": [5], ""R8"": [4, 7]}, ""new"": {""R1"": [2, 7], ""R2"": [1, 7], ""R6"": [1, 2, 5], ""R8"": [1, 4, 7]}, ""cleared"": [1, 2, 4, 5]}",10.35,2758,629,"The queens left after the removal are at (3,3), (4,6) and (5,8). The rows without a queen, other than row 7, are R1, R2, R6 and R8. For each row I marked the columns hit by a queen's column or diagonal, computed once with the (7,1) queen present (OLD) and once without it (NEW). Row 7's domain uses only the three remaining queens. Removing (7,1) frees column 1 and the diagonal squares it covered, so the new domains are supersets of the old ones.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R2"": [7], ""R6"": [5], ""R8"": [4, 7]}
+NEW_DOMAINS: {""R1"": [2, 7], ""R2"": [1, 7], ""R6"": [1, 2, 5], ""R8"": [1, 4, 7]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R2"": [7], ""R6"": [5], ""R8"": [4, 7]}","{""R1"": [2, 7], ""R2"": [1, 7], ""R6"": [1, 2, 5], ""R8"": [1, 4, 7]}","[1, 2, 4, 5]",[],[],ok,4-6
+1,nq_08_4,1,8,medium,grid,6,"{""1"": 5, ""2"": 7, ""3"": 1, ""6"": 6, ""7"": 4, ""8"": 2}",3,1,top,2,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R4"": [6], ""R8"": [2, 4]}
+NEW_DOMAINS: {""R4"": [5, 6], ""R8"": [2, 4]}
+CLEARED_DOMAIN: [7]","{""old"": {""R4"": [3], ""R5"": [8]}, ""new"": {""R4"": [3], ""R5"": [3, 8]}, ""cleared"": [1]}",9.28,2767,646,"I listed the queens left on the board after the removal: (1,5), (2,7), (6,6), (7,4), (8,2). The only rows without queens are R4 and R5. Free columns for both rows were checked against column use and the diagonal rule. Before the removal, column 3 in R5 was attacked by the queen at (3,1), since |5-3| = |3-1| = 2. Removing that queen frees column 3 in R5. In R4, column 3 was already free and column 8 was attacked by (1,5) and (6,6). Row 3 keeps only column 1 after the removal, because columns 3 and 8 are attacked by (1,5) and (2,7).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [3], ""R5"": [8]}
+NEW_DOMAINS: {""R4"": [3], ""R5"": [3, 8]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [3], ""R5"": [8]}","{""R4"": [3], ""R5"": [3, 8]}",[1],[],[],ok,1-3
+1,nq_08_4,2,8,medium,grid,5,"{""1"": 5, ""2"": 7, ""5"": 8, ""7"": 4, ""8"": 2}",8,2,bottom,3,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [], ""R3"": [2, 5]}
+NEW_DOMAINS: {""R2"": [7], ""R3"": [2, 5]}
+CLEARED_DOMAIN: [6]","{""old"": {""R3"": [1], ""R4"": [3], ""R6"": [1, 6]}, ""new"": {""R3"": [1, 2], ""R4"": [3, 6], ""R6"": [1, 2, 6]}, ""cleared"": [2, 6]}",12.87,2763,681,"I listed the queens that remain after removing the one at R8C2: (1,5), (2,7), (5,8), (7,4). The rows without queens other than row 8 are R3, R4 and R6. For each, I checked the candidate columns against the remaining queens' columns and diagonals (sum r+c and difference r−c) and recorded which squares were free before and after the removal. Column 2 was blocked only by the removed queen, so it becomes free in rows where no diagonal attack remains. Row 8's domain after removal is computed the same way against the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [1], ""R4"": [3], ""R6"": [1, 6]}
+NEW_DOMAINS: {""R3"": [1, 2], ""R4"": [3, 6], ""R6"": [1, 2, 6]}
+CLEARED_DOMAIN: [2, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [1], ""R4"": [3], ""R6"": [1, 6]}","{""R3"": [1, 2], ""R4"": [3, 6], ""R6"": [1, 2, 6]}","[2, 6]",[],[],ok,1-3
+1,nq_08_5,1,8,medium,grid,5,"{""1"": 5, ""2"": 1, ""4"": 4, ""5"": 2, ""7"": 3}",4,4,middle,3,"[""R3""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [8], ""R8"": []}
+NEW_DOMAINS: {""R3"": [3, 8], ""R8"": []}
+CLEARED_DOMAIN: [1, 3, 7]","{""old"": {""R3"": [6, 8], ""R6"": [7, 8], ""R8"": [6]}, ""new"": {""R3"": [6, 8], ""R6"": [6, 7, 8], ""R8"": [6, 8]}, ""cleared"": [4, 7]}",10.0,2765,531,"The removed queen was at R4C4. The rows without queens are R3, R6, and R8. For each, I listed the columns not in use and not on a diagonal of the queens at (1,5), (2,1), (4,4), (5,2), and (7,3) before removal. After removal I dropped (4,4) and recomputed. Row 4's domain uses the remaining queens at (1,5), (2,1), (5,2), and (7,3). Only R6 and R8 gain columns, and R3 is unchanged.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [6, 8], ""R6"": [7, 8], ""R8"": [6]}
+NEW_DOMAINS: {""R3"": [6, 8], ""R6"": [6, 7, 8], ""R8"": [6, 8]}
+CLEARED_DOMAIN: [4, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [6, 8], ""R6"": [7, 8], ""R8"": [6]}","{""R3"": [6, 8], ""R6"": [6, 7, 8], ""R8"": [6, 8]}","[4, 7]",[],[],ok,1-3
+1,nq_08_5,2,8,medium,grid,3,"{""1"": 5, ""4"": 4, ""7"": 3}",4,4,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [1], ""R6"": []}
+NEW_DOMAINS: {""R2"": [1, 6], ""R6"": []}
+CLEARED_DOMAIN: [1, 4, 6]","{""old"": {""R2"": [1, 7], ""R3"": [1, 2, 6, 8], ""R5"": [2, 6, 7, 8], ""R6"": [1, 7, 8], ""R8"": [1, 6, 7]}, ""new"": {""R2"": [1, 2, 7], ""R3"": [1, 2, 4, 6, 8], ""R5"": [2, 4, 6, 7, 8], ""R6"": [1, 6, 7, 8], ""R8"": [1, 6, 7, 8]}, ""cleared"": [1, 4, 7]}",10.72,2765,728,"The queens left after removal are at (R1,C5) and (R7,C3), and rows 2, 3, 5, 6, and 8 are the rows without queens. For each row, I marked columns attacked by the column or diagonals of the queens at C5, C4 (before removal only), and C3. Rows 2 and 3 can gain column 4 or 2, and row 6 can gain column 6 because the removed queen's diagonal no longer covers it. Row 8 gains column 8 and row 5 gains column 4. Row 4's domain is computed from the two remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 7], ""R3"": [1, 2, 6, 8], ""R5"": [2, 6, 7, 8], ""R6"": [1, 7, 8], ""R8"": [1, 6, 7]}
+NEW_DOMAINS: {""R2"": [1, 2, 7], ""R3"": [1, 2, 4, 6, 8], ""R5"": [2, 4, 6, 7, 8], ""R6"": [1, 6, 7, 8], ""R8"": [1, 6, 7, 8]}
+CLEARED_DOMAIN: [1, 4, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [1, 7], ""R3"": [1, 2, 6, 8], ""R5"": [2, 6, 7, 8], ""R6"": [1, 7, 8], ""R8"": [1, 6, 7]}","{""R2"": [1, 2, 7], ""R3"": [1, 2, 4, 6, 8], ""R5"": [2, 4, 6, 7, 8], ""R6"": [1, 6, 7, 8], ""R8"": [1, 6, 7, 8]}","[1, 4, 7]",[],[],ok,4-6
+1,nq_08_6,1,8,medium,grid,5,"{""2"": 2, ""3"": 4, ""5"": 8, ""6"": 3, ""7"": 1}",7,1,bottom,3,"[""R4"", ""R8""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R7"": [6, 8]}
+NEW_DOMAINS: {""R1"": [1], ""R7"": [6, 8]}
+CLEARED_DOMAIN: [8]","{""old"": {""R1"": [5], ""R4"": [6], ""R8"": [6, 7]}, ""new"": {""R1"": [5, 7], ""R4"": [6], ""R8"": [6, 7]}, ""cleared"": [1, 5]}",10.34,2763,804,"I listed the queens left on the board: R2C2, R3C4, R5C8, R6C3, and the removed R7C1. The rows without queens, other than row 7, are R1, R4, and R8. For each row, I marked the columns blocked by the four remaining queens' columns and diagonals, then added the removed queen's column and diagonal to get the before-removal domain. Removing the queen only frees a column if no remaining queen still attacks it. In R1, column 7 is freed, and column 1 stays blocked by R2C2's diagonal. In R4 and R8, column 1 stays blocked by R6C3's diagonal, so those domains are unchanged. For row 7, the remaining queens attack columns 2, 3, 4, 6, 7, and 8, leaving columns 1 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5], ""R4"": [6], ""R8"": [6, 7]}
+NEW_DOMAINS: {""R1"": [5, 7], ""R4"": [6], ""R8"": [6, 7]}
+CLEARED_DOMAIN: [1, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [5], ""R4"": [6], ""R8"": [6, 7]}","{""R1"": [5, 7], ""R4"": [6], ""R8"": [6, 7]}","[1, 5]",[],[],ok,1-3
+1,nq_08_6,2,8,medium,grid,4,"{""3"": 4, ""4"": 6, ""5"": 8, ""8"": 7}",8,7,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [6], ""R5"": [2]}
+NEW_DOMAINS: {""R2"": [4, 6], ""R5"": [2]}
+CLEARED_DOMAIN: [4, 8]","{""old"": {""R1"": [1, 5], ""R2"": [2], ""R6"": [2, 3], ""R7"": [1, 2, 5]}, ""new"": {""R1"": [1, 5, 7], ""R2"": [1, 2, 7], ""R6"": [2, 3, 5], ""R7"": [1, 2, 5, 7]}, ""cleared"": [1, 3, 7]}",10.25,2764,682,"I found the rows without queens (excluding row 8) and checked each square against the remaining queens at (3,4), (4,6), and (5,8). The removed queen at (8,7) could only newly free squares that lie on its column 7 or its diagonals. Rows 1 and 7 have no squares on those lines, so their domains stay the same. Row 2 gains column 1 and row 6 gains column 5, both on the (8,7) diagonals. For row 8, I excluded columns 4, 6, and 8, which are occupied, and removed squares attacked by (4,6) and (5,8).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5], ""R2"": [2], ""R6"": [2, 3], ""R7"": [1, 2, 5]}
+NEW_DOMAINS: {""R1"": [1, 5], ""R2"": [1, 2], ""R6"": [2, 3, 5], ""R7"": [1, 2, 5]}
+CLEARED_DOMAIN: [1, 3, 7]",72.68,15.0,25.0,6.25,15.0,11.43,10.0,False,True,"{""R1"": [1, 5], ""R2"": [2], ""R6"": [2, 3], ""R7"": [1, 2, 5]}","{""R1"": [1, 5], ""R2"": [1, 2], ""R6"": [2, 3, 5], ""R7"": [1, 2, 5]}","[1, 3, 7]",[],[],ok,4-6
+1,nq_08_7,1,8,medium,grid,5,"{""1"": 5, ""2"": 1, ""3"": 8, ""5"": 3, ""6"": 7}",3,8,top,3,"[""R4""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [2], ""R4"": [2, 6]}
+NEW_DOMAINS: {""R3"": [2, 4], ""R4"": [2, 6]}
+CLEARED_DOMAIN: [2]","{""old"": {""R4"": [6], ""R7"": [2], ""R8"": [2, 4]}, ""new"": {""R4"": [6], ""R7"": [2, 4], ""R8"": [2, 4, 8]}, ""cleared"": [6, 8]}",9.01,2767,504,"I listed the queens left after the removal: (1,5), (2,1), (5,3), (6,7). The rows without queens other than row 3 are R4, R7 and R8. For each, I checked every column against the column and both diagonals of each queen. The OLD domains also count the removed queen at (3,8). For row 3, I checked the columns not used by the remaining queens against their diagonals.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [6], ""R7"": [2], ""R8"": [2, 4]}
+NEW_DOMAINS: {""R4"": [6], ""R7"": [2, 4], ""R8"": [2, 4]}
+CLEARED_DOMAIN: [6, 8]",85.0,15.0,25.0,16.67,15.0,13.33,10.0,False,True,"{""R4"": [6], ""R7"": [2], ""R8"": [2, 4]}","{""R4"": [6], ""R7"": [2, 4], ""R8"": [2, 4]}","[6, 8]",[],[],ok,1-3
+1,nq_08_7,2,8,medium,grid,4,"{""1"": 5, ""2"": 1, ""3"": 8, ""5"": 3}",3,8,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R3"": [1, 2]}
+NEW_DOMAINS: {""R1"": [7], ""R3"": [1, 2]}
+CLEARED_DOMAIN: [3]","{""old"": {""R4"": [6], ""R6"": [6, 7], ""R7"": [2, 7], ""R8"": [2, 4]}, ""new"": {""R4"": [6, 7], ""R6"": [6, 7, 8], ""R7"": [2, 4, 7, 8], ""R8"": [2, 4, 8]}, ""cleared"": [4, 6, 8]}",11.8,2763,703,"I listed the queens on the board before removal: (1,5), (2,1), (3,8), (5,3). The rows without queens other than row 3 are R4, R6, R7, and R8. The used columns are 1, 3, 5, and 8, so the candidate columns are 2, 4, 6, and 7. For each row, I removed candidates on the diagonals of the four queens. For the ""after"" domains, I dropped the queen at (3,8) and rechecked each candidate against the remaining three queens. For row 3 after removal, I checked columns 2, 4, 6, 7, and 8 against the queens at (1,5), (2,1), and (5,3).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [6], ""R6"": [6, 7], ""R7"": [2, 7], ""R8"": [2, 4]}
+NEW_DOMAINS: {""R4"": [6, 7], ""R6"": [6, 7], ""R7"": [2, 4, 7], ""R8"": [2, 4]}
+CLEARED_DOMAIN: [4, 6, 8]",72.68,15.0,25.0,6.25,15.0,11.43,10.0,False,True,"{""R4"": [6], ""R6"": [6, 7], ""R7"": [2, 7], ""R8"": [2, 4]}","{""R4"": [6, 7], ""R6"": [6, 7], ""R7"": [2, 4, 7], ""R8"": [2, 4]}","[4, 6, 8]",[],[],ok,4-6
+1,nq_08_8,1,8,medium,grid,4,"{""3"": 2, ""5"": 5, ""6"": 1, ""8"": 6}",6,1,middle,4,"[""R1"", ""R2"", ""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [2], ""R3"": [6, 7]}
+NEW_DOMAINS: {""R1"": [2, 3], ""R3"": [6, 7]}
+CLEARED_DOMAIN: [1, 8]","{""old"": {""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [4, 8]}, ""new"": {""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [1, 4, 8]}, ""cleared"": [1, 3, 7]}",11.84,2770,782,"I listed the queens that remain after the removal: R3C2, R5C5, R8C6. The empty rows other than row 6 are R1, R2, R4 and R7. For each row, I checked every column against the queens on the board, first with R6C1 present (OLD) and then without it (NEW). Column 1 was the only column the removal could free up, and it did not become available in R1, R2 or R4 because another queen still attacked it there. R7C1 became free after the removal. For row 6, I checked columns 1, 3, 4, 7 and 8 against the remaining queens. Columns 2, 5 and 6 were already blocked by the columns of R3C2, R5C5 and R8C6.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [4, 8]}
+NEW_DOMAINS: {""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [1, 4, 8]}
+CLEARED_DOMAIN: [1, 3, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [4, 8]}","{""R1"": [3, 7, 8], ""R2"": [4, 7], ""R4"": [7, 8], ""R7"": [1, 4, 8]}","[1, 3, 7]",[],[],ok,4-6
+1,nq_08_8,2,8,medium,grid,6,"{""2"": 7, ""3"": 2, ""4"": 8, ""5"": 5, ""7"": 4, ""8"": 6}",2,7,top,2,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 6], ""R6"": [2, 3]}
+NEW_DOMAINS: {""R2"": [2, 4, 6], ""R6"": [2, 3]}
+CLEARED_DOMAIN: [1, 3, 6]","{""old"": {""R1"": [3], ""R6"": [1]}, ""new"": {""R1"": [3, 7], ""R6"": [1, 7]}, ""cleared"": [7]}",8.47,2779,628,"The queens left on the board after the removal are at (3,2), (4,8), (5,5), (7,4), and (8,6), so the empty rows besides row 2 are R1 and R6. Before the removal, column 7 was used by the queen at (2,7). For each empty row, I listed the columns not used by any queen and then removed those on a diagonal with a queen. Dropping (2,7) frees column 7, which becomes available in R1 and R6. For row 2, the remaining free columns are 1, 3, and 7; columns 1 and 3 are blocked by the queen at (3,2), so only column 7 is left.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R6"": [1]}
+NEW_DOMAINS: {""R1"": [3, 7], ""R6"": [1, 7]}
+CLEARED_DOMAIN: [7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R6"": [1]}","{""R1"": [3, 7], ""R6"": [1, 7]}",[7],[],[],ok,1-3
+1,nq_09_1,1,9,medium,grid,6,"{""1"": 3, ""2"": 6, ""3"": 9, ""5"": 1, ""6"": 4, ""9"": 8}",3,9,top,3,"[""R7"", ""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R8"": [6, 7]}
+NEW_DOMAINS: {""R1"": [9], ""R8"": [6, 7]}
+CLEARED_DOMAIN: [7]","{""old"": {""R4"": [5, 7], ""R7"": [2, 7], ""R8"": [5]}, ""new"": {""R4"": [5, 7, 9], ""R7"": [2, 7], ""R8"": [5]}, ""cleared"": [9]}",11.63,2804,895,"Rows 4, 7, and 8 are the only rows without a queen other than row 3. The remaining queens are at (1,3), (2,6), (5,1), (6,4), and (9,8), and the removed queen was at (3,9). For each empty row, I marked every column that a remaining queen attacks by column or diagonal, then took the unmarked columns. Before the removal, the queen at (3,9) also attacked column 9 and the diagonal squares in rows 4 and 8. Removing it frees column 9 and those two diagonal squares. Row 4 gains column 9, since no other queen attacks it. Rows 7 and 8 gain nothing, because column 9 is still attacked there by the queens at (1,3) and (9,8). For row 3, I took the columns not used by any queen and not attacked diagonally by any remaining queen, which leaves only column 9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [5, 7], ""R7"": [2, 7], ""R8"": [5]}
+NEW_DOMAINS: {""R4"": [5, 7, 9], ""R7"": [2, 7], ""R8"": [5]}
+CLEARED_DOMAIN: [9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [5, 7], ""R7"": [2, 7], ""R8"": [5]}","{""R4"": [5, 7, 9], ""R7"": [2, 7], ""R8"": [5]}",[9],[],[],ok,1-3
+1,nq_09_1,2,9,medium,grid,7,"{""1"": 3, ""2"": 6, ""3"": 9, ""4"": 7, ""5"": 1, ""6"": 4, ""7"": 2}",3,9,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [1, 9], ""R4"": [4, 8]}
+NEW_DOMAINS: {""R3"": [1, 6, 9], ""R4"": [4, 8]}
+CLEARED_DOMAIN: [4, 7]","{""old"": {""R8"": [5, 8], ""R9"": [8]}, ""new"": {""R8"": [5, 8, 9], ""R9"": [8, 9]}, ""cleared"": [9]}",12.06,2817,829,"Rows 8 and 9 are the only rows without a queen besides row 3. Before the removal, column 9 is blocked by the queen in row 3, and the used columns are 1, 2, 3, 4, 6, 7, 9. For row 8, the free columns 5 and 8 are not on any diagonal of a queen, so its old domain is [5, 8]. For row 9, column 5 is on the diagonal of the queen at (5,1), leaving only column 8 as its old domain. After the removal, column 9 is no longer attacked, and I checked it against all remaining queens: it is free in row 8 and row 9, and column 5 stays blocked in row 9. For row 3, the candidate columns are 5, 8, 9 (the unused ones). Column 5 is on the diagonal of (1,3), and column 8 is on the diagonal of (4,7), so only column 9 remains.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R8"": [5, 8], ""R9"": [8]}
+NEW_DOMAINS: {""R8"": [5, 8, 9], ""R9"": [8, 9]}
+CLEARED_DOMAIN: [9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R8"": [5, 8], ""R9"": [8]}","{""R8"": [5, 8, 9], ""R9"": [8, 9]}",[9],[],[],ok,1-3
+1,nq_09_2,1,9,medium,grid,4,"{""1"": 3, ""3"": 8, ""4"": 2, ""5"": 9}",4,2,middle,5,"[""R2""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R7"": [2], ""R8"": [7, 8]}
+NEW_DOMAINS: {""R7"": [2, 7], ""R8"": [7, 8]}
+CLEARED_DOMAIN: [1, 3, 7]","{""old"": {""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6]}, ""new"": {""R2"": [1, 5], ""R6"": [1, 2, 4, 6, 7], ""R7"": [1, 2, 5, 6], ""R8"": [1, 2, 4, 5, 7], ""R9"": [1, 4, 6, 7]}, ""cleared"": [1, 2, 4, 5]}",14.45,2814,629,"I listed the queens left on the board after removing the one at (4,2): (1,3), (3,8), (5,9). The empty rows other than 4 are R2, R6, R7, R8 and R9. For each, I took the columns not used by any queen and removed those on a diagonal with a queen, once with the (4,2) queen present and once without it. Row 4's domain was computed the same way from the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6]}
+NEW_DOMAINS: {""R2"": [1, 5], ""R6"": [1, 2, 4, 6, 7], ""R7"": [1, 2, 5, 6], ""R8"": [1, 2, 4, 5, 7], ""R9"": [1, 2, 4, 6, 7]}
+CLEARED_DOMAIN: [1, 2, 4, 5]",93.46,15.0,25.0,20.0,15.0,18.46,10.0,False,True,"{""R2"": [1, 5], ""R6"": [1, 6, 7], ""R7"": [1, 6], ""R8"": [1, 4, 5, 7], ""R9"": [1, 4, 6]}","{""R2"": [1, 5], ""R6"": [1, 2, 4, 6, 7], ""R7"": [1, 2, 5, 6], ""R8"": [1, 2, 4, 5, 7], ""R9"": [1, 2, 4, 6, 7]}","[1, 2, 4, 5]",[],[],ok,4-6
+1,nq_09_2,2,9,medium,grid,6,"{""1"": 3, ""2"": 5, ""3"": 8, ""4"": 2, ""5"": 9, ""9"": 6}",4,2,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [2, 7], ""R5"": [2, 5]}
+NEW_DOMAINS: {""R2"": [2, 3, 7], ""R5"": [2, 5]}
+CLEARED_DOMAIN: [2, 4, 8]","{""old"": {""R6"": [7], ""R7"": [1], ""R8"": [1, 4]}, ""new"": {""R6"": [2, 4, 7], ""R7"": [1, 2], ""R8"": [1, 2, 4]}, ""cleared"": [2, 4]}",11.07,2820,545,"The removed queen at R4C2 leaves rows 6, 7 and 8 as the only other rows without a queen. For each, I listed the columns not in use by any queen and not on a diagonal with any queen, first with the queen at C2 present and then with it gone. Removing it frees column 2, so column 2 becomes a candidate in each of these rows. Row 4's domain is found the same way, using the board after the removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [7], ""R7"": [1], ""R8"": [1, 4]}
+NEW_DOMAINS: {""R6"": [2, 4, 7], ""R7"": [1, 2], ""R8"": [1, 2, 4]}
+CLEARED_DOMAIN: [2, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R6"": [7], ""R7"": [1], ""R8"": [1, 4]}","{""R6"": [2, 4, 7], ""R7"": [1, 2], ""R8"": [1, 2, 4]}","[2, 4]",[],[],ok,1-3
+1,nq_09_3,1,9,medium,grid,4,"{""4"": 6, ""7"": 4, ""8"": 7, ""9"": 9}",4,6,middle,5,"[""R5""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R5"": [6], ""R9"": [1]}
+NEW_DOMAINS: {""R5"": [6, 8], ""R9"": [1]}
+CLEARED_DOMAIN: [1, 6, 9]","{""old"": {""R1"": [2, 5, 8], ""R2"": [3, 5], ""R3"": [1], ""R5"": [1, 3, 8], ""R6"": [1, 2]}, ""new"": {""R1"": [2, 3, 5, 6, 8], ""R2"": [3, 5, 6, 8], ""R3"": [1, 5, 6], ""R5"": [1, 3, 8], ""R6"": [1, 2, 8]}, ""cleared"": [2, 5, 6, 8]}",17.54,2808,715,"I listed the rows without queens (other than row 4): rows 1, 2, 3, 5 and 6. Before the removal, the queens were at (4,6), (7,4), (8,7) and (9,9). For each row, I excluded columns 4, 6, 7 and 9 and any square on a diagonal of a queen. For the ""before"" domains I included all four queens, and for the ""after"" domains I dropped (4,6). Row 4's cleared domain uses only the three remaining queens. Row 5 is unchanged, because the removed queen's column and diagonals reach no new square there.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 5, 8], ""R2"": [3, 5], ""R3"": [1], ""R5"": [1, 3, 8], ""R6"": [1, 2]}
+NEW_DOMAINS: {""R1"": [2, 3, 5, 8], ""R2"": [3, 5, 8], ""R3"": [1, 5], ""R5"": [1, 3, 8], ""R6"": [1, 2, 8]}
+CLEARED_DOMAIN: [2, 5, 8]",64.55,15.0,25.0,10.0,0.0,14.55,10.0,False,True,"{""R1"": [2, 5, 8], ""R2"": [3, 5], ""R3"": [1], ""R5"": [1, 3, 8], ""R6"": [1, 2]}","{""R1"": [2, 3, 5, 8], ""R2"": [3, 5, 8], ""R3"": [1, 5], ""R5"": [1, 3, 8], ""R6"": [1, 2, 8]}","[2, 5, 8]",[],[],ok,4-6
+1,nq_09_3,2,9,medium,grid,4,"{""5"": 8, ""7"": 4, ""8"": 7, ""9"": 9}",5,8,middle,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R3"": [9], ""R5"": [8]}
+NEW_DOMAINS: {""R3"": [5, 9], ""R5"": [8]}
+CLEARED_DOMAIN: [2, 9]","{""old"": {""R1"": [2, 3, 5, 6], ""R2"": [3, 6], ""R3"": [1, 5], ""R4"": [2, 5, 6], ""R6"": [1, 2]}, ""new"": {""R1"": [2, 3, 5, 6, 8], ""R2"": [3, 5, 6, 8], ""R3"": [1, 5, 6], ""R4"": [2, 5, 6, 8], ""R6"": [1, 2, 8]}, ""cleared"": [1, 3, 8]}",11.54,2805,686,"The removed queen's column (8) is blocked for every row only while it stands, so I dropped column 8 from the blocked set for the ""after"" domains. The remaining queens are at (7,4), (8,7) and (9,9), and I excluded any column they occupy or attack diagonally. For the ""before"" domains I also excluded columns attacked by the queen at (5,8). Rows 1, 2, 3, 4 and 6 have no queen, and the row 5 domain is computed the same way without a row-5 queen.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 5, 6], ""R2"": [3, 6], ""R3"": [1, 5], ""R4"": [2, 5, 6], ""R6"": [1, 2]}
+NEW_DOMAINS: {""R1"": [2, 3, 5, 6, 8], ""R2"": [3, 6, 8], ""R3"": [1, 5, 6], ""R4"": [2, 5, 6, 8], ""R6"": [1, 2, 8]}
+CLEARED_DOMAIN: [1, 3, 8]",93.18,15.0,25.0,20.0,15.0,18.18,10.0,False,True,"{""R1"": [2, 3, 5, 6], ""R2"": [3, 6], ""R3"": [1, 5], ""R4"": [2, 5, 6], ""R6"": [1, 2]}","{""R1"": [2, 3, 5, 6, 8], ""R2"": [3, 6, 8], ""R3"": [1, 5, 6], ""R4"": [2, 5, 6, 8], ""R6"": [1, 2, 8]}","[1, 3, 8]",[],[],ok,4-6
+1,nq_09_4,1,9,medium,grid,5,"{""2"": 6, ""3"": 1, ""4"": 7, ""5"": 5, ""9"": 8}",3,1,top,4,"[""R7""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [6, 8], ""R6"": [5]}
+NEW_DOMAINS: {""R3"": [3, 6, 8], ""R6"": [5]}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [2], ""R6"": [3], ""R7"": [2, 9], ""R8"": [4]}, ""new"": {""R1"": [2, 3], ""R6"": [1, 3], ""R7"": [2, 9], ""R8"": [1, 4]}, ""cleared"": [1, 4, 9]}",11.69,2808,671,"I listed the queens after the removal: R2C6, R4C7, R5C5 and R9C8. The rows without queens other than row 3 are R1, R6, R7 and R8. For each row, I excluded columns taken by a queen, columns on the diagonals of each queen (|Δrow| = |Δcol|), and, for the ""before"" domains, the column and diagonals of the removed queen at R3C1. Column 1 was attacked by the removed queen, so it is now free in some rows. For row 3, I applied the same test to the four remaining queens and found columns 1, 4 and 9 free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2], ""R6"": [3], ""R7"": [2, 9], ""R8"": [4]}
+NEW_DOMAINS: {""R1"": [2, 3], ""R6"": [1, 3], ""R7"": [2, 9], ""R8"": [1, 4]}
+CLEARED_DOMAIN: [1, 4, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2], ""R6"": [3], ""R7"": [2, 9], ""R8"": [4]}","{""R1"": [2, 3], ""R6"": [1, 3], ""R7"": [2, 9], ""R8"": [1, 4]}","[1, 4, 9]",[],[],ok,4-6
+1,nq_09_4,2,9,medium,grid,3,"{""2"": 6, ""4"": 7, ""9"": 8}",2,6,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [4, 7], ""R6"": []}
+NEW_DOMAINS: {""R3"": [1, 4, 7], ""R6"": []}
+CLEARED_DOMAIN: [1]","{""old"": {""R1"": [1, 2, 3, 9], ""R3"": [1, 3, 4, 9], ""R5"": [1, 2, 5], ""R6"": [1, 3, 4], ""R7"": [2, 3, 5, 9], ""R8"": [1, 2, 4, 5]}, ""new"": {""R1"": [1, 2, 3, 5, 6, 9], ""R3"": [1, 3, 4, 5, 9], ""R5"": [1, 2, 3, 5, 9], ""R6"": [1, 2, 3, 4, 6], ""R7"": [1, 2, 3, 5, 9], ""R8"": [1, 2, 4, 5, 6]}, ""cleared"": [2, 3, 4, 6]}",9.69,2806,772,"Queens remain at R4C7 and R9C8 after the removal, so each empty row's domain is the columns not hit by those two queens (plus the removed queen before removal). I checked each row by listing the column and both diagonals of every queen. Before removal, R2C6 also attacks its column 6 and diagonals. Row 2's domain after removal excludes columns hit by R4C7 (5, 7, 9) and R9C8 (1, 8). Rows 1, 3, 5, 6, 7 and 8 are the empty rows other than row 2.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 2, 3, 9], ""R3"": [1, 3, 4, 9], ""R5"": [1, 2, 5], ""R6"": [1, 3, 4], ""R7"": [2, 3, 5, 9], ""R8"": [1, 2, 4, 5]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 9], ""R3"": [1, 3, 4, 5, 9], ""R5"": [1, 2, 3, 5, 9], ""R6"": [1, 2, 3, 4, 6], ""R7"": [1, 2, 3, 5, 9], ""R8"": [1, 2, 4, 5, 6]}
+CLEARED_DOMAIN: [2, 3, 4, 6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 2, 3, 9], ""R3"": [1, 3, 4, 9], ""R5"": [1, 2, 5], ""R6"": [1, 3, 4], ""R7"": [2, 3, 5, 9], ""R8"": [1, 2, 4, 5]}","{""R1"": [1, 2, 3, 5, 6, 9], ""R3"": [1, 3, 4, 5, 9], ""R5"": [1, 2, 3, 5, 9], ""R6"": [1, 2, 3, 4, 6], ""R7"": [1, 2, 3, 5, 9], ""R8"": [1, 2, 4, 5, 6]}","[2, 3, 4, 6]",[],[],ok,4-6
+1,nq_09_5,1,9,medium,grid,6,"{""1"": 4, ""2"": 8, ""3"": 1, ""4"": 5, ""5"": 7, ""6"": 2}",6,2,middle,3,"[""R7"", ""R8""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [3, 9], ""R6"": [2, 6]}
+NEW_DOMAINS: {""R3"": [3, 6, 9], ""R6"": [2, 6]}
+CLEARED_DOMAIN: [3, 9]","{""old"": {""R7"": [6], ""R8"": [3], ""R9"": [6, 9]}, ""new"": {""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}, ""cleared"": [2]}",10.84,2817,930,"The queen at (6,2) was the only one in column 2 and the only one on the diagonals r−c=4 and r+c=8. Rows 7, 8 and 9 are the only other rows without queens. Before the removal, columns 1, 2, 4, 5, 7 and 8 were used, so only columns 3, 6 and 9 were candidates there. I checked each candidate against the remaining queens' diagonals, which gave R7 [6], R8 [3] and R9 [6, 9]. After the removal, column 2 is free and the two diagonals are cleared, so I rechecked each row with columns 2, 3, 6 and 9 as candidates. Column 2 is blocked in R7 and R8 but not in R9, which gives R7 [6], R8 [3] and R9 [2, 6, 9]. For row 6, the candidates are columns 2, 3, 6 and 9 with the removed queen gone. Column 9 is blocked by the diagonal of (1,4), column 3 by (4,5), and column 6 by (5,7), leaving only column 2.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R7"": [6], ""R8"": [3], ""R9"": [6, 9]}
+NEW_DOMAINS: {""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}
+CLEARED_DOMAIN: [2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R7"": [6], ""R8"": [3], ""R9"": [6, 9]}","{""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}",[2],[],[],ok,1-3
+1,nq_09_5,2,9,medium,grid,5,"{""1"": 4, ""2"": 8, ""3"": 1, ""4"": 5, ""5"": 7}",4,5,middle,4,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [4], ""R5"": []}
+NEW_DOMAINS: {""R1"": [4, 5], ""R5"": []}
+CLEARED_DOMAIN: [3]","{""old"": {""R6"": [2], ""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}, ""new"": {""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}, ""cleared"": [3, 5, 9]}",14.08,2800,655,"I listed the queens on the board: R1 C4, R2 C8, R3 C1, R5 C7, plus the removed R4 C5. The rows without queens are R6, R7, R8 and R9. For each, I marked columns blocked by a queen's column or diagonal, using |r1-r2| = |c1-c2|, once with the (4,5) queen present and once without it. Column 5 becomes free after removal, and the diagonals from (4,5) no longer block columns 2, 3, 5, 7 or 8 in those rows. Row 4's domain uses the same check with the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [2], ""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}
+NEW_DOMAINS: {""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}
+CLEARED_DOMAIN: [3, 5, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R6"": [2], ""R7"": [6], ""R8"": [3], ""R9"": [2, 6, 9]}","{""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}","[3, 5, 9]",[],[],ok,4-6
+1,nq_09_6,1,9,medium,grid,6,"{""1"": 7, ""3"": 1, ""6"": 3, ""7"": 6, ""8"": 9, ""9"": 2}",7,6,bottom,3,"[""R2""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R7"": [], ""R8"": [6]}
+NEW_DOMAINS: {""R7"": [2], ""R8"": [6]}
+CLEARED_DOMAIN: [7, 8]","{""old"": {""R2"": [4, 5], ""R4"": [8], ""R5"": [5]}, ""new"": {""R2"": [4, 5], ""R4"": [6, 8], ""R5"": [5, 8]}, ""cleared"": [6]}",10.64,2801,595,"I listed the queens left after the removal: (1,7), (3,1), (6,3), (8,9), (9,2). The empty rows other than row 7 are R2, R4 and R5. For each row, I excluded columns occupied by a queen and columns on a diagonal of a queen, using |row difference| = |column difference|. For the BEFORE domains I also counted the removed queen at (7,6). Row 7's domain after removal uses the same queens, with the empty row's own queen-free squares checked against diagonals.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4, 5], ""R4"": [8], ""R5"": [5]}
+NEW_DOMAINS: {""R2"": [4, 5], ""R4"": [6, 8], ""R5"": [5, 8]}
+CLEARED_DOMAIN: [6]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [4, 5], ""R4"": [8], ""R5"": [5]}","{""R2"": [4, 5], ""R4"": [6, 8], ""R5"": [5, 8]}",[6],[],[],ok,1-3
+1,nq_09_6,2,9,medium,grid,5,"{""2"": 4, ""3"": 1, ""6"": 3, ""8"": 9, ""9"": 2}",8,9,bottom,4,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R2"": [6, 7], ""R9"": []}
+NEW_DOMAINS: {""R2"": [4, 6, 7], ""R9"": []}
+CLEARED_DOMAIN: [3, 5, 7]","{""old"": {""R1"": [6, 7], ""R4"": [8], ""R5"": [5, 8], ""R7"": [6, 7]}, ""new"": {""R1"": [6, 7, 9], ""R4"": [8, 9], ""R5"": [5, 8, 9], ""R7"": [6, 7, 8]}, ""cleared"": [7, 8, 9]}",10.91,2812,667,"I listed the queens before removal: (2,4), (3,1), (6,3), (8,9), (9,2). Rows without a queen other than row 8 are R1, R4, R5 and R7. For each, I marked the columns taken by a queen or on a diagonal from one. Before removal, the queen at (8,9) blocked column 9 and some diagonals. After removal, column 9 is open except where the queen at (2,4) attacks it diagonally, which affects R7. For row 8, I removed the columns and diagonals of the four remaining queens from columns 1 to 9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [6, 7], ""R4"": [8], ""R5"": [5, 8], ""R7"": [6, 7]}
+NEW_DOMAINS: {""R1"": [6, 7, 9], ""R4"": [8, 9], ""R5"": [5, 8, 9], ""R7"": [6, 7, 8]}
+CLEARED_DOMAIN: [7, 8, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [6, 7], ""R4"": [8], ""R5"": [5, 8], ""R7"": [6, 7]}","{""R1"": [6, 7, 9], ""R4"": [8, 9], ""R5"": [5, 8, 9], ""R7"": [6, 7, 8]}","[7, 8, 9]",[],[],ok,4-6
+1,nq_09_7,1,9,medium,grid,6,"{""1"": 5, ""2"": 2, ""3"": 6, ""4"": 9, ""6"": 4, ""8"": 3}",1,5,top,3,"[""R7""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [1, 2], ""R8"": [1]}
+NEW_DOMAINS: {""R2"": [1, 2, 6], ""R8"": [1]}
+CLEARED_DOMAIN: [2, 7]","{""old"": {""R5"": [7], ""R7"": [1, 8], ""R9"": [8]}, ""new"": {""R5"": [1, 7], ""R7"": [1, 8], ""R9"": [5, 8]}, ""cleared"": [5, 7]}",10.1,2811,754,"I listed the queens left after the removal: (2,2), (3,6), (4,9), (6,4), (8,3). Before the removal, (1,5) was also on the board. Rows 5, 7 and 9 have no queen. For each, I took the columns not used by any queen and removed those on a diagonal with a queen, computing the domains with and without (1,5). Row 5 gains column 1 after the removal, because (1,5) was the only queen attacking it there. Rows 7 and 9 are unchanged, since (1,5) did not attack any of their free squares. For row 1 after the removal, columns 2, 3, 4, 6 and 9 are used, column 1 is hit by (2,2), and column 8 is hit by (3,6), leaving 5 and 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R5"": [7], ""R7"": [1, 8], ""R9"": [8]}
+NEW_DOMAINS: {""R5"": [1, 7], ""R7"": [1, 8], ""R9"": [8]}
+CLEARED_DOMAIN: [5, 7]",85.0,15.0,25.0,16.67,15.0,13.33,10.0,False,True,"{""R5"": [7], ""R7"": [1, 8], ""R9"": [8]}","{""R5"": [1, 7], ""R7"": [1, 8], ""R9"": [8]}","[5, 7]",[],[],ok,1-3
+1,nq_09_7,2,9,medium,grid,5,"{""1"": 5, ""2"": 2, ""3"": 6, ""6"": 4, ""7"": 1}",1,5,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [4], ""R5"": [9]}
+NEW_DOMAINS: {""R2"": [4, 6], ""R5"": [9]}
+CLEARED_DOMAIN: [6, 8, 9]","{""old"": {""R4"": [3, 9], ""R5"": [7], ""R8"": [3, 7, 9], ""R9"": [8]}, ""new"": {""R4"": [3, 8, 9], ""R5"": [7, 9], ""R8"": [3, 5, 7, 9], ""R9"": [5, 8]}, ""cleared"": [5]}",14.02,2808,731,"I listed the queens left on the board: R2C2, R3C6, R6C4, and R7C1. The rows without queens, other than row 1, are R4, R5, R8, and R9. For each of these rows I checked every column not used by a queen, testing the column and both diagonals against the four remaining queens to get the BEFORE domains. I then checked which columns were attacked only by the removed queen at R1C5, which is the column-5 line and the diagonals through (1,5), to get the AFTER domains. For row 1, I tested the columns not used by the remaining queens against those queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [3, 9], ""R5"": [7], ""R8"": [3, 7, 9], ""R9"": [8]}
+NEW_DOMAINS: {""R4"": [3, 8, 9], ""R5"": [7, 9], ""R8"": [3, 5, 7, 9], ""R9"": [5, 8]}
+CLEARED_DOMAIN: [5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [3, 9], ""R5"": [7], ""R8"": [3, 7, 9], ""R9"": [8]}","{""R4"": [3, 8, 9], ""R5"": [7, 9], ""R8"": [3, 5, 7, 9], ""R9"": [5, 8]}",[5],[],[],ok,4-6
+1,nq_09_8,1,9,medium,grid,7,"{""1"": 8, ""2"": 5, ""3"": 2, ""4"": 9, ""5"": 1, ""8"": 3, ""9"": 6}",5,1,middle,2,"[""R6""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R5"": [3, 5], ""R6"": []}
+NEW_DOMAINS: {""R5"": [3, 5, 8], ""R6"": []}
+CLEARED_DOMAIN: [4, 5]","{""old"": {""R6"": [4], ""R7"": [7]}, ""new"": {""R6"": [4], ""R7"": [1, 7]}, ""cleared"": [1, 7]}",9.44,2809,734,"I listed the queens left after the removal: (1,8), (2,5), (3,2), (4,9), (8,3), (9,6). The rows without queens, other than row 5, are rows 6 and 7. For each square, I checked its column against the used columns and its diagonals against every queen. Before the removal, the free columns were 4 and 7. Row 6 keeps column 4 and loses column 7 to the diagonal from (4,9). Row 7 keeps column 7 and loses column 4 to the diagonal from (8,3). Removing (5,1) frees column 1, which is then free for row 7 but still attacked by (2,5) for row 6. Row 5 is checked the same way, giving columns 1 and 7 (column 4 is attacked by (1,8)).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [4], ""R7"": [7]}
+NEW_DOMAINS: {""R6"": [4], ""R7"": [1, 7]}
+CLEARED_DOMAIN: [1, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R6"": [4], ""R7"": [7]}","{""R6"": [4], ""R7"": [1, 7]}","[1, 7]",[],[],ok,1-3
+1,nq_09_8,2,9,medium,grid,6,"{""1"": 8, ""2"": 5, ""4"": 9, ""5"": 1, ""8"": 3, ""9"": 6}",5,1,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R2"": [], ""R3"": []}
+NEW_DOMAINS: {""R2"": [1], ""R3"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [2, 7], ""R6"": [4], ""R7"": [7]}, ""new"": {""R3"": [1, 2, 7], ""R6"": [2, 4], ""R7"": [1, 7]}, ""cleared"": [1, 7]}",12.01,2796,677,"I found the rows without a queen (other than row 5): R3, R6, and R7. For each, I took the columns not used by any queen and removed those on a diagonal of a placed queen. Before the removal, the queens were at (1,8), (2,5), (4,9), (5,1), (8,3), and (9,6). Removing (5,1) frees column 1 for every row, and it also unblocks column 2 in R6 and the diagonal squares it attacked. For row 5, I used the queens remaining after the removal: columns 1, 2, 4, and 7 were unused, and 2 and 4 were attacked diagonally, so only 1 and 7 remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [2, 7], ""R6"": [4], ""R7"": [7]}
+NEW_DOMAINS: {""R3"": [1, 2, 7], ""R6"": [2, 4], ""R7"": [1, 7]}
+CLEARED_DOMAIN: [1, 7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [2, 7], ""R6"": [4], ""R7"": [7]}","{""R3"": [1, 2, 7], ""R6"": [2, 4], ""R7"": [1, 7]}","[1, 7]",[],[],ok,1-3
+1,nq_10_1,1,10,large,grid,7,"{""2"": 5, ""3"": 3, ""4"": 8, ""6"": 2, ""7"": 9, ""9"": 1, ""10"": 7}",4,8,top,3,"[""R5"", ""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R4"": [2, 3], ""R9"": [4, 10]}
+NEW_DOMAINS: {""R4"": [2, 3, 10], ""R9"": [4, 10]}
+CLEARED_DOMAIN: [8]","{""old"": {""R1"": [10], ""R5"": [4, 6, 10], ""R8"": [6]}, ""new"": {""R1"": [8, 10], ""R5"": [4, 6, 10], ""R8"": [6]}, ""cleared"": [8, 10]}",12.6,2870,648,"Rows without a queen (besides row 4) are R1, R5, and R8. I took the six remaining queens at (2,5), (3,3), (6,2), (7,9), (9,1), and (10,7) and, for each free row, removed the columns they occupy or attack along diagonals. For R1, column 8 was blocked only by the removed queen, so it opens up after removal. For R5 and R8, the removed queen's column or diagonals were already covered by other queens, so their domains do not change. For row 4, the six remaining queens leave columns 8 and 10 free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [10], ""R5"": [4, 6, 10], ""R8"": [6]}
+NEW_DOMAINS: {""R1"": [8, 10], ""R5"": [4, 6, 10], ""R8"": [6]}
+CLEARED_DOMAIN: [8, 10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [10], ""R5"": [4, 6, 10], ""R8"": [6]}","{""R1"": [8, 10], ""R5"": [4, 6, 10], ""R8"": [6]}","[8, 10]",[],[],ok,1-3
+1,nq_10_1,2,10,large,grid,8,"{""1"": 10, ""2"": 5, ""3"": 3, ""4"": 8, ""5"": 4, ""6"": 2, ""7"": 9, ""9"": 1}",2,5,top,2,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [], ""R6"": [7, 8]}
+NEW_DOMAINS: {""R3"": [9], ""R6"": [7, 8]}
+CLEARED_DOMAIN: [3]","{""old"": {""R8"": [6], ""R10"": [7]}, ""new"": {""R8"": [5, 6], ""R10"": [5, 7]}, ""cleared"": [5]}",11.41,2857,1088,"I listed the queens that remain after row 2's queen is removed: (1,10), (3,3), (4,8), (5,4), (6,2), (7,9), (9,1). The rows without queens other than row 2 are R8 and R10. The columns still free are 5, 6 and 7. For each candidate square I checked its diagonals (r−c and r+c) against the remaining queens. Before the removal, column 5 was blocked by the queen at (2,5), and that queen also occupied diagonals r−c = −3 and r+c = 7. For R8, column 5 is (8,5) with diagonals 3 and 13, which are free, so it joins the domain. Column 6 is (8,6) with diagonals 2 and 14, which are free. Column 7 is blocked by (5,4) on diagonal 1. For R10, column 5 is blocked by (6,2)? No, it is free: (10,5) has diagonals 5 and 15. Column 6 is blocked by (6,2) on diagonal 4. Column 7 is (10,7) with diagonals 3 and 17, which are free. For row 2 after the removal, column 5 is free with diagonals −3 and 7. Column 6 is blocked by (4,8) on diagonal −4, and column 7 is blocked by (5,4) on r+c = 9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R8"": [6], ""R10"": [7]}
+NEW_DOMAINS: {""R8"": [5, 6], ""R10"": [5, 7]}
+CLEARED_DOMAIN: [5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R8"": [6], ""R10"": [7]}","{""R8"": [5, 6], ""R10"": [5, 7]}",[5],[],[],ok,1-3
+1,nq_10_2,1,10,large,grid,8,"{""1"": 4, ""3"": 1, ""4"": 10, ""5"": 7, ""6"": 5, ""8"": 2, ""9"": 9, ""10"": 3}",5,7,middle,2,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R5"": [4], ""R10"": []}
+NEW_DOMAINS: {""R5"": [4, 6], ""R10"": []}
+CLEARED_DOMAIN: [2, 7, 8]","{""old"": {""R2"": [6], ""R7"": [8]}, ""new"": {""R2"": [6, 7], ""R7"": [8]}, ""cleared"": [7]}",10.71,2861,786,"I listed the queens on the board, which rows lack one (R2 and R7, besides R5), and the columns still free of queens. For each candidate square I checked diagonals against every placed queen, first with the removed queen at (5,7) present and then without it. The removal frees column 7 for R2 and R7, and it also removes the diagonal attack from (5,7) on R2's column 4 and 10 squares. For R2, column 6 stays free and column 7 becomes free. For R7, column 8 stays free, while column 6 is blocked by the queen at (6,5) and column 7 by the queen at (4,10). For row 5, the free columns are 6, 7 and 8, but column 6 is attacked by (6,5) and column 8 by (1,4), leaving only column 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [6], ""R7"": [8]}
+NEW_DOMAINS: {""R2"": [6, 7], ""R7"": [8]}
+CLEARED_DOMAIN: [7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [6], ""R7"": [8]}","{""R2"": [6, 7], ""R7"": [8]}",[7],[],[],ok,1-3
+1,nq_10_2,2,10,large,grid,5,"{""1"": 4, ""4"": 10, ""6"": 5, ""9"": 9, ""10"": 3}",6,5,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R4"": [6], ""R5"": [6]}
+NEW_DOMAINS: {""R4"": [6, 10], ""R5"": [6]}
+CLEARED_DOMAIN: [9]","{""old"": {""R2"": [6, 7], ""R3"": [1, 7], ""R5"": [1, 2, 7], ""R7"": [1, 2, 8], ""R8"": [2]}, ""new"": {""R2"": [1, 6, 7], ""R3"": [1, 5, 7, 8], ""R5"": [1, 2, 6, 7], ""R7"": [1, 2, 5, 8], ""R8"": [2, 7]}, ""cleared"": [1, 2, 5]}",11.83,2856,813,"Removing the queen at (6,5) leaves queens at (1,4), (4,10), (9,9), and (10,3). The rows without queens other than row 6 are R2, R3, R5, R7, and R8. For each row, I checked columns 1–10 against the column and diagonal attacks of the queens present. Before the removal, the (6,5) queen's column 5 and its diagonals (row−col = 1, row+col = 11) were included in those attacks. After the removal, column 5 and those two diagonals are no longer blocked, so the domains of rows 2, 3, 5, 7, and 8 can only grow. For row 6, I checked the same four remaining queens' attacks on each column.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [6, 7], ""R3"": [1, 7], ""R5"": [1, 2, 7], ""R7"": [1, 2, 8], ""R8"": [2]}
+NEW_DOMAINS: {""R2"": [1, 6, 7], ""R3"": [1, 5, 7, 8], ""R5"": [1, 2, 6, 7], ""R7"": [1, 2, 5, 8], ""R8"": [2, 7]}
+CLEARED_DOMAIN: [1, 2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [6, 7], ""R3"": [1, 7], ""R5"": [1, 2, 7], ""R7"": [1, 2, 8], ""R8"": [2]}","{""R2"": [1, 6, 7], ""R3"": [1, 5, 7, 8], ""R5"": [1, 2, 6, 7], ""R7"": [1, 2, 5, 8], ""R8"": [2, 7]}","[1, 2, 5]",[],[],ok,4-6
+1,nq_10_3,1,10,large,grid,7,"{""1"": 10, ""3"": 4, ""4"": 1, ""6"": 9, ""8"": 8, ""9"": 5, ""10"": 3}",8,8,bottom,3,"[""R5"", ""R7""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R6"": [2, 10], ""R10"": [2]}
+NEW_DOMAINS: {""R6"": [2, 7, 10], ""R10"": [2]}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [6, 7], ""R5"": [7], ""R7"": [2]}, ""new"": {""R2"": [2, 6, 7, 8], ""R5"": [7], ""R7"": [2]}, ""cleared"": [2, 8]}",12.41,2865,735,"The queens left after removal are at (1,10), (3,4), (4,1), (6,9), (9,5), and (10,3), so the rows without a queen besides row 8 are R2, R5, and R7. For each row, I took the columns not used by any queen and removed those on a diagonal with a queen, first with the (8,8) queen present (OLD) and then without it (NEW). Column 2 is freed for R2 and column 8 is freed for R5, but column 8 stays attacked by (6,9) for R5. For row 8 after removal, I checked the free columns 2, 6, 7, and 8 against the six remaining queens. Column 6 is attacked by (9,5) and column 7 by (6,9), leaving columns 2 and 8.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [6, 7], ""R5"": [7], ""R7"": [2]}
+NEW_DOMAINS: {""R2"": [2, 6, 7], ""R5"": [7], ""R7"": [2]}
+CLEARED_DOMAIN: [2, 8]",85.0,15.0,25.0,16.67,15.0,13.33,10.0,False,True,"{""R2"": [6, 7], ""R5"": [7], ""R7"": [2]}","{""R2"": [2, 6, 7], ""R5"": [7], ""R7"": [2]}","[2, 8]",[],[],ok,1-3
+1,nq_10_3,2,10,large,grid,5,"{""1"": 10, ""3"": 4, ""5"": 7, ""9"": 5, ""10"": 3}",5,7,middle,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R7"": [10], ""R8"": [1, 9]}
+NEW_DOMAINS: {""R7"": [5, 10], ""R8"": [1, 9]}
+CLEARED_DOMAIN: [4, 6, 8]","{""old"": {""R2"": [1, 2, 6, 8], ""R4"": [1, 2], ""R6"": [9], ""R7"": [1, 2], ""R8"": [2, 8]}, ""new"": {""R2"": [1, 2, 6, 7, 8], ""R4"": [1, 2, 6, 8], ""R6"": [6, 9], ""R7"": [1, 2, 9], ""R8"": [2, 7, 8]}, ""cleared"": [7]}",16.93,2869,1016,"I listed the queens on the board: (1,10), (3,4), (5,7), (9,5), (10,3). The rows without a queen, other than row 5, are R2, R4, R6, R7 and R8.
+
+For each such row, I excluded columns already used by a queen, then excluded squares on a diagonal with any queen. The ""before"" domains use all five queens. The ""after"" domains use the four queens that remain once (5,7) is removed.
+
+Removing (5,7) frees column 7 and the diagonals it blocked, so some domains gain columns. Column 7 is free in R2 and R8, and 6 and 8 are unblocked in R4 and R6. Two columns that (5,7) had blocked stay blocked by other queens: 9 in R2 and 4 and 10 in R8 are still blocked.
+
+For row 5 after removal, the column-free candidates are {1,2,6,7,8,9}. The diagonals of (1,10), (3,4), (9,5) and (10,3) leave only column 7.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [1, 2, 6, 8], ""R4"": [1, 2], ""R6"": [9], ""R7"": [1, 2], ""R8"": [2, 8]}
+NEW_DOMAINS: {""R2"": [1, 2, 6, 7, 8], ""R4"": [1, 2, 6, 8], ""R6"": [6, 9], ""R7"": [1, 2, 9], ""R8"": [2, 7, 8]}
+CLEARED_DOMAIN: [7]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [1, 2, 6, 8], ""R4"": [1, 2], ""R6"": [9], ""R7"": [1, 2], ""R8"": [2, 8]}","{""R2"": [1, 2, 6, 7, 8], ""R4"": [1, 2, 6, 8], ""R6"": [6, 9], ""R7"": [1, 2, 9], ""R8"": [2, 7, 8]}",[7],[],[],ok,4-6
+1,nq_10_4,1,10,large,grid,5,"{""2"": 8, ""3"": 6, ""4"": 1, ""9"": 4, ""10"": 10}",4,1,top,5,"[""R1"", ""R6"", ""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [6, 9], ""R7"": []}
+NEW_DOMAINS: {""R2"": [6, 8, 9], ""R7"": []}
+CLEARED_DOMAIN: [6, 10]","{""old"": {""R1"": [2, 3, 5], ""R5"": [3, 7, 9], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}, ""new"": {""R1"": [2, 3, 5], ""R5"": [1, 2, 3, 7, 9], ""R6"": [2, 5], ""R7"": [1, 5, 9], ""R8"": [7, 9]}, ""cleared"": [1, 2, 3]}",14.71,2863,712,"The removed queen is at (4,1). The rows without a queen, other than row 4, are R1, R5, R6, R7 and R8. Before the removal, the placed queens are (2,8), (3,6), (4,1), (9,4) and (10,10). For each free row, I excluded columns already used by a queen and columns on a diagonal of a queen. For the ""after"" domains, I recomputed with (4,1) removed, which frees column 1 and the diagonals with r−c=3 and r+c=5. Row 4's domain is computed against the four remaining queens, with column 1 now free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 5], ""R5"": [3, 7, 9], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}
+NEW_DOMAINS: {""R1"": [2, 3, 5], ""R5"": [2, 3, 7, 9], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}
+CLEARED_DOMAIN: [1, 2, 3]",80.0,15.0,25.0,15.0,15.0,10.0,10.0,False,True,"{""R1"": [2, 3, 5], ""R5"": [3, 7, 9], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}","{""R1"": [2, 3, 5], ""R5"": [2, 3, 7, 9], ""R6"": [2, 5], ""R7"": [5, 9], ""R8"": [7, 9]}","[1, 2, 3]",[],[],ok,4-6
+1,nq_10_4,2,10,large,grid,4,"{""2"": 8, ""4"": 1, ""8"": 7, ""9"": 4}",4,1,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [3, 4], ""R9"": []}
+NEW_DOMAINS: {""R2"": [3, 4, 8], ""R9"": []}
+CLEARED_DOMAIN: [2, 9, 10]","{""old"": {""R1"": [2, 3, 5, 6, 10], ""R3"": [3, 5, 6], ""R5"": [3, 6, 9], ""R6"": [2, 6, 10], ""R7"": [5, 9, 10], ""R10"": [2, 6, 10]}, ""new"": {""R1"": [1, 2, 3, 5, 6, 10], ""R3"": [1, 3, 5, 6], ""R5"": [1, 2, 3, 6, 9], ""R6"": [2, 3, 6, 10], ""R7"": [1, 5, 9, 10], ""R10"": [1, 2, 6, 10]}, ""cleared"": [1, 2, 5]}",17.47,2866,739,"I listed the queens left after the removal: (2,8), (8,7), and (9,4). Rows 1, 3, 5, 6, 7 and 10 have no queen. For each free square I checked its column and both diagonals against the queens present before the removal, which gives OLD_DOMAINS. For AFTER, I repeated the check with (4,1) dropped, which frees column 1 and the diagonals r−c=3 and r+c=5. Row 4's domain is computed the same way with the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 5, 6, 10], ""R3"": [3, 5, 6], ""R5"": [3, 6, 9], ""R6"": [2, 6, 10], ""R7"": [5, 9, 10], ""R10"": [2, 6, 10]}
+NEW_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 10], ""R3"": [1, 3, 5, 6], ""R5"": [1, 2, 3, 6, 9], ""R6"": [2, 3, 6, 10], ""R7"": [1, 5, 9, 10], ""R10"": [1, 2, 6, 10]}
+CLEARED_DOMAIN: [1, 2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2, 3, 5, 6, 10], ""R3"": [3, 5, 6], ""R5"": [3, 6, 9], ""R6"": [2, 6, 10], ""R7"": [5, 9, 10], ""R10"": [2, 6, 10]}","{""R1"": [1, 2, 3, 5, 6, 10], ""R3"": [1, 3, 5, 6], ""R5"": [1, 2, 3, 6, 9], ""R6"": [2, 3, 6, 10], ""R7"": [1, 5, 9, 10], ""R10"": [1, 2, 6, 10]}","[1, 2, 5]",[],[],ok,4-6
+1,nq_10_5,1,10,large,grid,6,"{""2"": 2, ""5"": 10, ""6"": 5, ""7"": 9, ""8"": 6, ""10"": 3}",7,9,middle,4,"[""R4"", ""R9""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [], ""R9"": []}
+NEW_DOMAINS: {""R4"": [4], ""R9"": []}
+CLEARED_DOMAIN: [9]","{""old"": {""R1"": [4, 7, 8], ""R3"": [4, 7], ""R4"": [1, 8], ""R9"": [1]}, ""new"": {""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R9"": [1]}, ""cleared"": [1, 9]}",12.9,2849,813,"I listed the queens left after removing (7,9): (2,2), (5,10), (6,5), (8,6), (10,3). Rows without a queen, other than row 7, are R1, R3, R4 and R9. For each row I excluded columns used by those five queens, then excluded diagonals (same r+c or same r−c). For the ""before"" domains I also excluded column 9, which the removed queen occupied. Column 9 is the only column the removed queen's column could affect in these rows, and its diagonals (sum 16, difference −2) only hit squares that were already excluded or that lie outside the candidate columns. Row 7's domain is computed the same way, using only the five remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4, 7, 8], ""R3"": [4, 7], ""R4"": [1, 8], ""R9"": [1]}
+NEW_DOMAINS: {""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R9"": [1]}
+CLEARED_DOMAIN: [1, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [4, 7, 8], ""R3"": [4, 7], ""R4"": [1, 8], ""R9"": [1]}","{""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R9"": [1]}","[1, 9]",[],[],ok,4-6
+1,nq_10_5,2,10,large,grid,6,"{""2"": 2, ""5"": 10, ""6"": 5, ""8"": 6, ""9"": 1, ""10"": 3}",9,1,bottom,4,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [3], ""R2"": [1, 5]}
+NEW_DOMAINS: {""R1"": [3, 10], ""R2"": [1, 5]}
+CLEARED_DOMAIN: [10]","{""old"": {""R1"": [4, 7, 8], ""R3"": [4, 9], ""R4"": [8], ""R7"": [9]}, ""new"": {""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R7"": [1, 9]}, ""cleared"": [1]}",16.07,2863,767,"I listed the rows with no queen (1, 3, 4, 7, excluding row 9). For each, I removed columns used by the remaining queens (2, 3, 5, 6, 10) and columns on their diagonals. The removed queen at (9,1) still blocked column 1 and the diagonals through (9,1), so I recomputed each domain with and without it. Column 1 was blocked before the removal and is open afterward except where another queen's diagonal covers it. Row 1 column 1 stays blocked by the queen at (2,2), and row 3 column 1 stays blocked by the queen at (8,6). Row 9 was computed the same way, and only column 1 survives there.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4, 7, 8], ""R3"": [4, 9], ""R4"": [8], ""R7"": [9]}
+NEW_DOMAINS: {""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R7"": [1, 9]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [4, 7, 8], ""R3"": [4, 9], ""R4"": [8], ""R7"": [9]}","{""R1"": [4, 7, 8, 9], ""R3"": [4, 7, 9], ""R4"": [1, 8], ""R7"": [1, 9]}",[1],[],[],ok,4-6
+1,nq_10_6,1,10,large,grid,8,"{""1"": 1, ""2"": 6, ""3"": 8, ""5"": 7, ""6"": 9, ""7"": 2, ""8"": 5, ""9"": 10}",9,10,bottom,2,"[""R10""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R5"": [], ""R10"": [3]}
+NEW_DOMAINS: {""R5"": [8], ""R10"": [3]}
+CLEARED_DOMAIN: [4, 6, 10]","{""old"": {""R4"": [3], ""R10"": [4]}, ""new"": {""R4"": [3, 10], ""R10"": [4]}, ""cleared"": [10]}",11.32,2861,856,"I listed the queens that remain after removing (9,10): (1,1), (2,6), (3,8), (5,7), (6,9), (7,2), (8,5). The rows without a queen, other than row 9, are R4 and R10. Column 10 was used only by the removed queen, so it is free after the removal. For each candidate column, I checked the used columns and the diagonals r−c and r+c against the remaining queens. In R4, column 3 is free before and after, column 4 is blocked by (1,1) on a diagonal, and column 10 was blocked only by the column. In R10, column 4 is free before and after, column 3 is blocked by (8,5) on an anti-diagonal, and column 10 is blocked by (1,1) on a diagonal. For row 9 after the removal, column 3 is blocked by (5,7), column 4 is blocked by (7,2), and column 10 is free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [3], ""R10"": [4]}
+NEW_DOMAINS: {""R4"": [3, 10], ""R10"": [4]}
+CLEARED_DOMAIN: [10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [3], ""R10"": [4]}","{""R4"": [3, 10], ""R10"": [4]}",[10],[],[],ok,1-3
+1,nq_10_6,2,10,large,grid,5,"{""1"": 1, ""3"": 8, ""6"": 9, ""7"": 2, ""8"": 5}",3,8,top,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R6"": [4, 8], ""R8"": [3, 7]}
+NEW_DOMAINS: {""R6"": [4, 5, 8], ""R8"": [3, 7]}
+CLEARED_DOMAIN: [3]","{""old"": {""R2"": [3, 4, 6, 10], ""R4"": [3, 6, 10], ""R5"": [3, 7], ""R9"": [3, 7, 10], ""R10"": [4, 6]}, ""new"": {""R2"": [3, 4, 6, 8, 10], ""R4"": [3, 6, 8, 10], ""R5"": [3, 6, 7], ""R9"": [3, 7, 8, 10], ""R10"": [4, 6, 8]}, ""cleared"": [4, 7, 8]}",16.6,2867,760,"I listed the queens that stay on the board after the removal: (1,1), (6,9), (7,2), (8,5). The removed queen was at (3,8). The rows without queens, other than row 3, are R2, R4, R5, R9 and R10. For each row I checked every column not already taken by a queen's column. I then tested each candidate square against the diagonals r−c and r+c of the queens. The ""before"" domains also include the queen at (3,8). The ""after"" domains exclude it. Row 3's domain after removal uses the four remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3, 4, 6, 10], ""R4"": [3, 6, 10], ""R5"": [3, 7], ""R9"": [3, 7, 10], ""R10"": [4, 6]}
+NEW_DOMAINS: {""R2"": [3, 4, 6, 8, 10], ""R4"": [3, 6, 8, 10], ""R5"": [3, 6, 7], ""R9"": [3, 7, 8, 10], ""R10"": [4, 6, 8]}
+CLEARED_DOMAIN: [4, 7, 8]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3, 4, 6, 10], ""R4"": [3, 6, 10], ""R5"": [3, 7], ""R9"": [3, 7, 10], ""R10"": [4, 6]}","{""R2"": [3, 4, 6, 8, 10], ""R4"": [3, 6, 8, 10], ""R5"": [3, 6, 7], ""R9"": [3, 7, 8, 10], ""R10"": [4, 6, 8]}","[4, 7, 8]",[],[],ok,4-6
+1,nq_10_7,1,10,large,grid,7,"{""1"": 4, ""3"": 10, ""5"": 5, ""6"": 8, ""7"": 2, ""9"": 7, ""10"": 1}",3,10,top,3,"[""R8""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R8"": [5], ""R9"": []}
+NEW_DOMAINS: {""R8"": [4, 5], ""R9"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [6], ""R4"": [3], ""R8"": [9]}, ""new"": {""R2"": [6, 10], ""R4"": [3, 9], ""R8"": [9]}, ""cleared"": [9, 10]}",13.16,2854,594,"I listed the seven queens before removal and found the empty rows other than row 3: R2, R4 and R8. For each row, I took the columns not occupied by any queen, then removed those on a diagonal with a queen. I repeated this with the queen at (3,10) excluded to get the AFTER domains. For row 3 after removal, I applied the same test using the six remaining queens. In R2 the column-10 square becomes free, and in R4 and R8 the column-9 square becomes free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [6], ""R4"": [3], ""R8"": [9]}
+NEW_DOMAINS: {""R2"": [6, 10], ""R4"": [3, 9], ""R8"": [9]}
+CLEARED_DOMAIN: [9, 10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [6], ""R4"": [3], ""R8"": [9]}","{""R2"": [6, 10], ""R4"": [3, 9], ""R8"": [9]}","[9, 10]",[],[],ok,1-3
+1,nq_10_7,2,10,large,grid,4,"{""1"": 4, ""4"": 3, ""6"": 8, ""9"": 7}",4,3,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R5"": [10], ""R9"": [1]}
+NEW_DOMAINS: {""R5"": [5, 10], ""R9"": [1]}
+CLEARED_DOMAIN: [1, 3, 7]","{""old"": {""R2"": [2, 6, 9, 10], ""R3"": [9, 10], ""R5"": [1, 5, 6, 10], ""R7"": [1, 2], ""R8"": [1, 2, 5, 9], ""R10"": [1, 2, 5, 10]}, ""new"": {""R2"": [1, 2, 6, 9, 10], ""R3"": [3, 9, 10], ""R5"": [1, 2, 5, 6, 10], ""R7"": [1, 2, 3, 6], ""R8"": [1, 2, 3, 5, 9], ""R10"": [1, 2, 3, 5, 9, 10]}, ""cleared"": [3, 5, 9]}",15.45,2863,763,"I listed the queens left after the removal: (R1,C4), (R6,C8), (R9,C7). The rows without a queen, other than row 4, are R2, R3, R5, R7, R8 and R10. For each, I excluded columns already used (3, 4, 7, 8) and checked every remaining column against the diagonals of the queens. For the ""before"" domains I included the removed queen at (R4,C3), and for the ""after"" domains I left it out. Row 4's domain was computed the same way against the three remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 6, 9, 10], ""R3"": [9, 10], ""R5"": [1, 5, 6, 10], ""R7"": [1, 2], ""R8"": [1, 2, 5, 9], ""R10"": [1, 2, 5, 10]}
+NEW_DOMAINS: {""R2"": [1, 2, 6, 9, 10], ""R3"": [9, 10], ""R5"": [1, 2, 5, 6, 10], ""R7"": [1, 2, 6], ""R8"": [1, 2, 5, 9], ""R10"": [1, 2, 5, 9, 10]}
+CLEARED_DOMAIN: [5, 9]",61.66,15.0,25.0,8.33,0.0,13.33,10.0,False,True,"{""R2"": [2, 6, 9, 10], ""R3"": [9, 10], ""R5"": [1, 5, 6, 10], ""R7"": [1, 2], ""R8"": [1, 2, 5, 9], ""R10"": [1, 2, 5, 10]}","{""R2"": [1, 2, 6, 9, 10], ""R3"": [9, 10], ""R5"": [1, 2, 5, 6, 10], ""R7"": [1, 2, 6], ""R8"": [1, 2, 5, 9], ""R10"": [1, 2, 5, 9, 10]}","[5, 9]",[],[],ok,4-6
+1,nq_10_8,1,10,large,grid,5,"{""3"": 10, ""5"": 1, ""7"": 5, ""8"": 8, ""10"": 4}",7,5,middle,5,"[""R1"", ""R9""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R7"": [2, 6], ""R9"": [3]}
+NEW_DOMAINS: {""R7"": [2, 3, 6], ""R9"": [3]}
+CLEARED_DOMAIN: [10]","{""old"": {""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 6, 7], ""R4"": [3, 6, 7], ""R6"": [3, 9], ""R9"": [2, 6]}, ""new"": {""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 5, 6, 7], ""R4"": [3, 5, 6, 7], ""R6"": [3, 5, 9], ""R9"": [2, 6]}, ""cleared"": [2, 5]}",12.3,2862,917,"I listed the queens before and after the removal. Before: (3,10), (5,1), (7,5), (8,8), (10,4). After removing (7,5), the remaining queens are (3,10), (5,1), (8,8), (10,4). The rows without queens other than row 7 are R1, R2, R4, R6, and R9. For each, I found the free columns with the old queen set, then with the new set. Column 5 becomes free after the removal, and I checked whether any remaining queen's diagonal still attacks it in each row. It is attacked in R1 by (5,1) but free in R2, R4, and R6. In R9 it stays attacked by (5,1) and (10,4). For row 7, I excluded columns used by queens or attacked diagonally by the four remaining queens, leaving columns 2 and 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 6, 7], ""R4"": [3, 6, 7], ""R6"": [3, 9], ""R9"": [2, 6]}
+NEW_DOMAINS: {""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 5, 6, 7], ""R4"": [3, 5, 6, 7], ""R6"": [3, 5, 9], ""R9"": [2, 6]}
+CLEARED_DOMAIN: [2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 6, 7], ""R4"": [3, 6, 7], ""R6"": [3, 9], ""R9"": [2, 6]}","{""R1"": [2, 3, 6, 7, 9], ""R2"": [3, 5, 6, 7], ""R4"": [3, 5, 6, 7], ""R6"": [3, 5, 9], ""R9"": [2, 6]}","[2, 5]",[],[],ok,4-6
+1,nq_10_8,2,10,large,grid,5,"{""1"": 7, ""3"": 10, ""5"": 1, ""7"": 5, ""8"": 8}",7,5,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R4"": [5], ""R7"": [1, 7]}
+NEW_DOMAINS: {""R4"": [3, 5], ""R7"": [1, 7]}
+CLEARED_DOMAIN: [3, 7]","{""old"": {""R2"": [3], ""R4"": [3, 6], ""R6"": [3, 9], ""R9"": [2, 6], ""R10"": [4, 9]}, ""new"": {""R2"": [3, 5], ""R4"": [3, 5, 6], ""R6"": [3, 4, 5, 9], ""R9"": [2, 3, 6], ""R10"": [2, 4, 5, 9]}, ""cleared"": [2, 4, 5]}",15.03,2864,874,"I read the board as queens at (R1,C7), (R3,C10), (R5,C1), (R7,C5, removed) and (R8,C8). The rows without a queen, other than row 7, are R2, R4, R6, R9 and R10. For each, I took the columns not in use by any queen and checked each candidate against the diagonals (row+column and row−column) of the queens present. Before the removal, the queens at (R7,C5) and column 5 were included in the checks. After the removal, column 5 becomes free and the diagonals through (R7,C5) (sum 12, difference 2) no longer block squares. I rechecked each new domain against the remaining four queens. Row 7 was checked the same way against the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3], ""R4"": [3, 6], ""R6"": [3, 9], ""R9"": [2, 6], ""R10"": [4, 9]}
+NEW_DOMAINS: {""R2"": [3, 5], ""R4"": [3, 5, 6], ""R6"": [3, 4, 5, 9], ""R9"": [2, 3, 6], ""R10"": [2, 4, 5, 9]}
+CLEARED_DOMAIN: [2, 4, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3], ""R4"": [3, 6], ""R6"": [3, 9], ""R9"": [2, 6], ""R10"": [4, 9]}","{""R2"": [3, 5], ""R4"": [3, 5, 6], ""R6"": [3, 4, 5, 9], ""R9"": [2, 3, 6], ""R10"": [2, 4, 5, 9]}","[2, 4, 5]",[],[],ok,4-6
+1,nq_11_1,1,11,large,grid,8,"{""1"": 3, ""3"": 2, ""4"": 10, ""6"": 4, ""7"": 11, ""8"": 9, ""9"": 6, ""11"": 5}",4,10,top,3,"[""R5""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R4"": [], ""R7"": [7]}
+NEW_DOMAINS: {""R4"": [10], ""R7"": [7]}
+CLEARED_DOMAIN: [3, 5]","{""old"": {""R2"": [7], ""R5"": [1, 8], ""R10"": [1]}, ""new"": {""R2"": [7, 10], ""R5"": [1, 8], ""R10"": [1, 10]}, ""cleared"": [7, 10]}",10.48,2906,543,"Rows without a queen other than row 4 are R2, R5 and R10. For each, I listed the columns not used by any queen and removed those on a diagonal with a placed queen. Before the removal, the queen at (4,10) counts as placed; after it, it doesn't. Column 10 becomes free for every row, so it can now enter a domain. Row 4's own domain uses the board without the removed queen, checked the same way.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [7], ""R5"": [1, 8], ""R10"": [1]}
+NEW_DOMAINS: {""R2"": [7, 10], ""R5"": [1, 8], ""R10"": [1, 10]}
+CLEARED_DOMAIN: [7, 10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [7], ""R5"": [1, 8], ""R10"": [1]}","{""R2"": [7, 10], ""R5"": [1, 8], ""R10"": [1, 10]}","[7, 10]",[],[],ok,1-3
+1,nq_11_1,2,11,large,grid,5,"{""1"": 3, ""3"": 2, ""7"": 11, ""10"": 1, ""11"": 5}",10,1,bottom,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R6"": [3, 7], ""R11"": []}
+NEW_DOMAINS: {""R6"": [3, 7, 8], ""R11"": []}
+CLEARED_DOMAIN: [1, 6, 7]","{""old"": {""R2"": [7, 8, 10], ""R4"": [4, 9, 10], ""R5"": [8, 10], ""R6"": [4, 6, 7, 9], ""R8"": [4, 6, 9], ""R9"": [4, 6, 10]}, ""new"": {""R2"": [7, 8, 9, 10], ""R4"": [4, 7, 9, 10], ""R5"": [1, 6, 8, 10], ""R6"": [1, 4, 6, 7, 9], ""R8"": [1, 4, 6, 9], ""R9"": [1, 4, 6, 10]}, ""cleared"": [1, 7, 10]}",14.45,2922,895,"The removed queen was at (10,1). The queens left after removal are (1,3), (3,2), (7,11), and (11,5). The rows without a queen, other than row 10, are R2, R4, R5, R6, R8, and R9. For each row I checked every column, excluding columns used by a queen, and tested the diagonals r−c and r+c against the queens. ""Before"" uses all five queens, and ""after"" uses the four remaining ones. The removal frees column 1 and the diagonals with r+c=11 (r−c=9), so a square is newly free only if it was blocked solely by that queen. Row 10's domain is computed the same way against the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [7, 8, 10], ""R4"": [4, 9, 10], ""R5"": [8, 10], ""R6"": [4, 6, 7, 9], ""R8"": [4, 6, 9], ""R9"": [4, 6, 10]}
+NEW_DOMAINS: {""R2"": [7, 8, 9, 10], ""R4"": [4, 7, 9, 10], ""R5"": [1, 6, 8, 10], ""R6"": [1, 4, 6, 7, 9], ""R8"": [1, 4, 6, 9], ""R9"": [1, 4, 6, 10]}
+CLEARED_DOMAIN: [1, 7, 10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [7, 8, 10], ""R4"": [4, 9, 10], ""R5"": [8, 10], ""R6"": [4, 6, 7, 9], ""R8"": [4, 6, 9], ""R9"": [4, 6, 10]}","{""R2"": [7, 8, 9, 10], ""R4"": [4, 7, 9, 10], ""R5"": [1, 6, 8, 10], ""R6"": [1, 4, 6, 7, 9], ""R8"": [1, 4, 6, 9], ""R9"": [1, 4, 6, 10]}","[1, 7, 10]",[],[],ok,4-6
+1,nq_11_2,1,11,large,grid,7,"{""2"": 2, ""3"": 11, ""5"": 10, ""6"": 7, ""7"": 9, ""9"": 1, ""11"": 6}",5,10,middle,4,"[""R4"", ""R8"", ""R10""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [7], ""R9"": [3, 11]}
+NEW_DOMAINS: {""R1"": [5, 7], ""R9"": [3, 11]}
+CLEARED_DOMAIN: [1, 4, 5]","{""old"": {""R1"": [4, 5, 8], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}, ""new"": {""R1"": [4, 5, 8, 10], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}, ""cleared"": [3, 4, 10]}",10.47,2920,653,"I listed the queens on the board: (R2,C2), (R3,C11), (R5,C10, removed), (R6,C7), (R7,C9), (R9,C1), (R11,C6). The rows without a queen, other than row 5, are R1, R4, R8 and R10. For each row, I took the columns not used by any queen and removed those on a diagonal (row−column or row+column) of a queen. Before the removal, columns 3, 4, 5 and 8 were free. After it, column 10 is also free. Row 5's domain after removal was computed the same way from the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4, 5, 8], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}
+NEW_DOMAINS: {""R1"": [4, 5, 8, 10], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}
+CLEARED_DOMAIN: [3, 4, 10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [4, 5, 8], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}","{""R1"": [4, 5, 8, 10], ""R4"": [3, 8], ""R8"": [4], ""R10"": [8]}","[3, 4, 10]",[],[],ok,4-6
+1,nq_11_2,2,11,large,grid,5,"{""2"": 2, ""5"": 10, ""6"": 7, ""7"": 9, ""8"": 4}",5,10,middle,6,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R10"": [1, 7], ""R11"": []}
+NEW_DOMAINS: {""R10"": [1, 5, 7], ""R11"": []}
+CLEARED_DOMAIN: [5, 9]","{""old"": {""R1"": [5, 8], ""R3"": [6, 11], ""R4"": [1, 3], ""R9"": [1, 8], ""R10"": [1, 8], ""R11"": [3, 6, 8]}, ""new"": {""R1"": [5, 6, 8, 10], ""R3"": [6, 8, 11], ""R4"": [1, 3, 10, 11], ""R9"": [1, 6, 8], ""R10"": [1, 5, 8], ""R11"": [3, 6, 8, 10]}, ""cleared"": [3, 10]}",19.04,2917,981,"The removed queen was at R5C10. The remaining queens are at R2C2, R6C7, R7C9 and R8C4. The rows without queens, other than row 5, are R1, R3, R4, R9, R10 and R11.
+
+For each row, I excluded every column that shares a column or diagonal with a queen, using the 5-queen board for the ""before"" domains. The ""after"" domains use the 4-queen board, where column 10 and the diagonals r-c=-5 and r+c=15 are no longer blocked. The changes are: R1 gains column 10, R3 gains column 8, R4 gains columns 10 and 11, R10 gains column 5, and R11 gains column 10. R9 is unchanged.
+
+For row 5, after removal, the columns excluded by the four remaining queens leave only columns 3 and 10. I checked each candidate against all four queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5, 8], ""R3"": [6, 11], ""R4"": [1, 3], ""R9"": [1, 8], ""R10"": [8], ""R11"": [3, 6, 8]}
+NEW_DOMAINS: {""R1"": [5, 8, 10], ""R3"": [6, 8, 11], ""R4"": [1, 3, 10, 11], ""R9"": [1, 8], ""R10"": [5, 8], ""R11"": [3, 6, 8, 10]}
+CLEARED_DOMAIN: [3, 10]",80.47,15.0,20.83,12.5,15.0,17.14,10.0,False,True,"{""R1"": [5, 8], ""R3"": [6, 11], ""R4"": [1, 3], ""R9"": [1, 8], ""R10"": [8], ""R11"": [3, 6, 8]}","{""R1"": [5, 8, 10], ""R3"": [6, 8, 11], ""R4"": [1, 3, 10, 11], ""R9"": [1, 8], ""R10"": [5, 8], ""R11"": [3, 6, 8, 10]}","[3, 10]",[],[],ok,4-6
+1,nq_11_3,1,11,large,grid,7,"{""1"": 6, ""2"": 8, ""3"": 5, ""6"": 3, ""7"": 11, ""10"": 2, ""11"": 10}",10,2,bottom,4,"[""R5""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [8, 10], ""R5"": []}
+NEW_DOMAINS: {""R1"": [2, 8, 10], ""R5"": []}
+CLEARED_DOMAIN: [5, 9]","{""old"": {""R4"": [7], ""R5"": [1], ""R8"": [9], ""R9"": [4, 7]}, ""new"": {""R4"": [2, 7], ""R5"": [1], ""R8"": [4, 9], ""R9"": [2, 4, 7]}, ""cleared"": [1, 2, 4]}",10.93,2919,934,"I listed the queens still on the board (R1:6, R2:8, R3:5, R6:3, R7:11, R11:10) and found the empty rows other than row 10: R4, R5, R8, R9. The free columns (not used by any queen) are 1, 4, 7, 9 before removal. For each square I checked the column and both diagonals (row−col and row+col) against the placed queens. Removing the queen at (10,2) frees column 2 and its diagonals, row−col = 8 and row+col = 12. Only squares on those two diagonals can change status. In R8, column 4 (row−col = 4, row+col = 12) becomes free. In R9, column 1 stays blocked by the queen at (2,8) on the diagonal row+col = 10. R4 and R5 are unaffected. For row 10, column 2 is now free, and columns 1 and 4 are also free, while columns 7 and 9 are blocked by the queens at (6,3) and (11,10).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [7], ""R5"": [1], ""R8"": [9], ""R9"": [4, 7]}
+NEW_DOMAINS: {""R4"": [7], ""R5"": [1], ""R8"": [4, 9], ""R9"": [4, 7]}
+CLEARED_DOMAIN: [1, 2, 4]",77.5,15.0,25.0,12.5,15.0,10.0,10.0,False,True,"{""R4"": [7], ""R5"": [1], ""R8"": [9], ""R9"": [4, 7]}","{""R4"": [7], ""R5"": [1], ""R8"": [4, 9], ""R9"": [4, 7]}","[1, 2, 4]",[],[],ok,4-6
+1,nq_11_3,2,11,large,grid,6,"{""1"": 6, ""6"": 3, ""7"": 11, ""9"": 4, ""10"": 2, ""11"": 10}",10,2,bottom,5,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R10"": [7], ""R11"": []}
+NEW_DOMAINS: {""R10"": [7, 8], ""R11"": []}
+CLEARED_DOMAIN: [3, 5]","{""old"": {""R2"": [8, 9], ""R3"": [1, 5], ""R4"": [7], ""R5"": [1, 5], ""R8"": [8, 9]}, ""new"": {""R2"": [2, 8, 9], ""R3"": [1, 5, 9], ""R4"": [2, 7], ""R5"": [1, 5, 7], ""R8"": [2, 8, 9]}, ""cleared"": [1, 2]}",14.86,2915,774,"The queen at (10,2) is removed, so the rows without queens other than row 10 are R2, R3, R4, R5 and R8. For each row I listed the columns not in the occupied set {3, 4, 6, 10, 11}, then excluded any column on a diagonal of the remaining queens at (1,6), (6,3), (7,11), (9,4) and (11,10). Before the removal, column 2 and the diagonals of (10,2) were also excluded. After the removal, column 2 and those diagonals are freed, but any column still on another queen's diagonal stays excluded. Row 10 is then checked the same way against the remaining queens only.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [8, 9], ""R3"": [1, 5], ""R4"": [7], ""R5"": [1, 5], ""R8"": [8, 9]}
+NEW_DOMAINS: {""R2"": [2, 8, 9], ""R3"": [1, 5, 9], ""R4"": [2, 7], ""R5"": [1, 5, 7], ""R8"": [2, 8, 9]}
+CLEARED_DOMAIN: [1, 2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [8, 9], ""R3"": [1, 5], ""R4"": [7], ""R5"": [1, 5], ""R8"": [8, 9]}","{""R2"": [2, 8, 9], ""R3"": [1, 5, 9], ""R4"": [2, 7], ""R5"": [1, 5, 7], ""R8"": [2, 8, 9]}","[1, 2]",[],[],ok,4-6
+1,nq_11_4,1,11,large,grid,7,"{""2"": 11, ""4"": 10, ""5"": 5, ""7"": 9, ""8"": 7, ""9"": 3, ""11"": 6}",2,11,top,4,"[""R1"", ""R3"", ""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [6], ""R6"": [6, 8]}
+NEW_DOMAINS: {""R3"": [3, 6], ""R6"": [6, 8]}
+CLEARED_DOMAIN: [6, 9, 10]","{""old"": {""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8]}, ""new"": {""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8, 11]}, ""cleared"": [11]}",14.72,2919,829,"The queens left on the board after the removal are at (R4,C10), (R5,C5), (R7,C9), (R8,C7), (R9,C3), and (R11,C6). The rows without a queen, other than row 2, are R1, R3, R6, and R10. For each, I removed columns already occupied by a queen, then removed squares on a diagonal of any queen, both before and after removing (R2,C11). The removed queen only attacks column 11 in row 1, row 3, and row 6, and column 11 is already excluded in those rows by other queens' diagonals or by the column of (R2,C11) itself. So no domain changes. For row 2, I applied the same column and diagonal exclusions to the post-removal queens, leaving only column 11.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8]}
+NEW_DOMAINS: {""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8]}
+CLEARED_DOMAIN: [11]",73.75,15.0,25.0,18.75,15.0,0.0,10.0,False,True,"{""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8]}","{""R1"": [2, 4, 8], ""R3"": [1, 4, 8], ""R6"": [2], ""R10"": [1, 8]}",[11],[],[],ok,4-6
+1,nq_11_4,2,11,large,grid,7,"{""2"": 11, ""3"": 4, ""7"": 9, ""8"": 7, ""9"": 3, ""10"": 1, ""11"": 6}",3,4,top,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R6"": [], ""R9"": [3, 7]}
+NEW_DOMAINS: {""R6"": [5], ""R9"": [3, 7]}
+CLEARED_DOMAIN: [8, 9]","{""old"": {""R1"": [5, 8], ""R4"": [2, 10], ""R5"": [5], ""R6"": [2]}, ""new"": {""R1"": [2, 4, 5, 8], ""R4"": [2, 4, 5, 10], ""R5"": [2, 5], ""R6"": [2, 4]}, ""cleared"": [4]}",13.52,2910,638,"I listed the queens on the board, which are (row, column): R2C11, R3C4 (removed), R7C9, R8C7, R9C3, R10C1, R11C6. The rows without queens other than row 3 are R1, R4, R5, and R6. For each row, I started from the columns not used by any queen and removed those on a diagonal with a queen still on the board. The ""before"" domains also include the removed queen at R3C4, which blocks column 4 and its diagonals. Row 3's domain uses only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [5, 8], ""R4"": [2, 10], ""R5"": [5], ""R6"": [2]}
+NEW_DOMAINS: {""R1"": [2, 4, 5, 8], ""R4"": [2, 4, 5, 10], ""R5"": [2, 5], ""R6"": [2, 4]}
+CLEARED_DOMAIN: [4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [5, 8], ""R4"": [2, 10], ""R5"": [5], ""R6"": [2]}","{""R1"": [2, 4, 5, 8], ""R4"": [2, 4, 5, 10], ""R5"": [2, 5], ""R6"": [2, 4]}",[4],[],[],ok,4-6
+1,nq_11_5,1,11,large,grid,6,"{""1"": 6, ""3"": 1, ""5"": 8, ""6"": 3, ""7"": 11, ""9"": 10}",6,3,middle,5,"[""R2"", ""R4""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R9"": [3, 11], ""R11"": [1, 10]}
+NEW_DOMAINS: {""R9"": [3, 10, 11], ""R11"": [1, 10]}
+CLEARED_DOMAIN: [1, 7, 8]","{""old"": {""R2"": [4, 9], ""R4"": [4], ""R8"": [2, 4, 7], ""R10"": [2, 4, 5], ""R11"": [4, 5]}, ""new"": {""R2"": [4, 9], ""R4"": [4], ""R8"": [2, 3, 4, 7], ""R10"": [2, 4, 5, 7], ""R11"": [3, 4, 5]}, ""cleared"": [2, 3, 5]}",12.3,2930,693,"I listed the queens before removal: (1,6), (3,1), (5,8), (6,3), (7,11), (9,10). The rows without a queen other than row 6 are R2, R4, R8, R10 and R11. For each, I found the columns not used by any queen and not on a diagonal of any queen, first with (6,3) present and then without it. Column 3 is the only column that becomes free, so only rows where column 3 is not diagonally blocked gain it. Row 6's domain was found the same way, using the queens after removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [4, 9], ""R4"": [4], ""R8"": [2, 4, 7], ""R10"": [2, 4, 5], ""R11"": [4, 5]}
+NEW_DOMAINS: {""R2"": [3, 4, 9], ""R4"": [4], ""R8"": [2, 3, 4, 7], ""R10"": [2, 4, 5], ""R11"": [3, 4, 5]}
+CLEARED_DOMAIN: [2, 3, 5]",83.33,15.0,25.0,15.0,15.0,13.33,10.0,False,True,"{""R2"": [4, 9], ""R4"": [4], ""R8"": [2, 4, 7], ""R10"": [2, 4, 5], ""R11"": [4, 5]}","{""R2"": [3, 4, 9], ""R4"": [4], ""R8"": [2, 3, 4, 7], ""R10"": [2, 4, 5], ""R11"": [3, 4, 5]}","[2, 3, 5]",[],[],ok,4-6
+1,nq_11_5,2,11,large,grid,6,"{""1"": 6, ""3"": 1, ""4"": 4, ""5"": 8, ""6"": 3, ""7"": 11}",6,3,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R9"": [1, 6], ""R10"": [1]}
+NEW_DOMAINS: {""R9"": [1, 2, 6], ""R10"": [1]}
+CLEARED_DOMAIN: [9]","{""old"": {""R2"": [9, 10], ""R8"": [2, 7, 9], ""R9"": [2, 5, 10], ""R10"": [2, 5, 9], ""R11"": [5, 10]}, ""new"": {""R2"": [3, 9, 10], ""R8"": [2, 3, 7, 9], ""R9"": [2, 3, 5, 10], ""R10"": [2, 5, 7, 9], ""R11"": [3, 5, 10]}, ""cleared"": [3, 5]}",15.52,2913,737,"I listed the queens that stay on the board: (R1,C6), (R3,C1), (R4,C4), (R5,C8), (R7,C11). The rows without queens other than row 6 are R2, R8, R9, R10 and R11. For each row, I removed columns already used by a queen and columns on a diagonal of a queen, using the board before and after the removal of (R6,C3). The removed queen's column (3) becomes free everywhere, and its diagonals no longer block squares. Row 6's domain comes from the same check against the five remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [9, 10], ""R8"": [2, 7, 9], ""R9"": [2, 5, 10], ""R10"": [2, 5, 9], ""R11"": [5, 10]}
+NEW_DOMAINS: {""R2"": [3, 9, 10], ""R8"": [2, 3, 7, 9], ""R9"": [2, 3, 5, 10], ""R10"": [2, 3, 5, 7, 9], ""R11"": [3, 5, 10]}
+CLEARED_DOMAIN: [3, 5]",93.18,15.0,25.0,20.0,15.0,18.18,10.0,False,True,"{""R2"": [9, 10], ""R8"": [2, 7, 9], ""R9"": [2, 5, 10], ""R10"": [2, 5, 9], ""R11"": [5, 10]}","{""R2"": [3, 9, 10], ""R8"": [2, 3, 7, 9], ""R9"": [2, 3, 5, 10], ""R10"": [2, 3, 5, 7, 9], ""R11"": [3, 5, 10]}","[3, 5]",[],[],ok,4-6
+1,nq_11_6,1,11,large,grid,7,"{""2"": 7, ""3"": 11, ""5"": 8, ""7"": 3, ""9"": 6, ""10"": 2, ""11"": 5}",10,2,bottom,4,"[""R6"", ""R8""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R10"": []}
+NEW_DOMAINS: {""R1"": [4], ""R10"": []}
+CLEARED_DOMAIN: [4, 6]","{""old"": {""R1"": [1, 10], ""R4"": [4], ""R6"": [1], ""R8"": [9, 10]}, ""new"": {""R1"": [1, 2, 10], ""R4"": [2, 4], ""R6"": [1], ""R8"": [9, 10]}, ""cleared"": [1, 2, 9, 10]}",16.79,2909,875,"The queens before removal are at R2C7, R3C11, R5C8, R7C3, R9C6, R10C2, and R11C5. The rows without a queen, other than row 10, are R1, R4, R6, and R8. For each row I checked the candidate columns against every placed queen for same-column and same-diagonal attacks. Before removal, only columns 1, 4, 9, and 10 are free of queens. After removal, column 2 also becomes free of queens, so I checked it separately for each row and for row 10. Column 2 is blocked in R8 by the queen at R11C5 (row difference 3, column difference 3). Column 2 is open in R1, R4, R6, and R10. Row 10's domain excludes column 4, which is attacked by the queen at R3C11 on a diagonal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 9, 10], ""R4"": [4, 9], ""R6"": [1, 4], ""R8"": [1, 4, 9, 10]}
+NEW_DOMAINS: {""R1"": [1, 2, 9, 10], ""R4"": [2, 4, 9], ""R6"": [1, 2, 4], ""R8"": [1, 4, 9, 10]}
+CLEARED_DOMAIN: [1, 2, 9, 10]",46.0,15.0,0.0,0.0,15.0,16.0,10.0,False,True,"{""R1"": [1, 9, 10], ""R4"": [4, 9], ""R6"": [1, 4], ""R8"": [1, 4, 9, 10]}","{""R1"": [1, 2, 9, 10], ""R4"": [2, 4, 9], ""R6"": [1, 2, 4], ""R8"": [1, 4, 9, 10]}","[1, 2, 9, 10]",[],[],ok,4-6
+1,nq_11_6,2,11,large,grid,8,"{""4"": 4, ""5"": 8, ""6"": 1, ""7"": 3, ""8"": 9, ""9"": 6, ""10"": 2, ""11"": 5}",10,2,bottom,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R1"": [], ""R9"": [3, 6]}
+NEW_DOMAINS: {""R1"": [3], ""R9"": [3, 6]}
+CLEARED_DOMAIN: [5, 6, 10]","{""old"": {""R1"": [10], ""R2"": [7], ""R3"": [11]}, ""new"": {""R1"": [10, 11], ""R2"": [7, 10], ""R3"": [2, 11]}, ""cleared"": [2]}",12.58,2919,650,"Rows 1, 2, and 3 are the only empty rows besides row 10. I listed the queens that remain after the removal and found the free columns, then checked each candidate column against every queen's diagonals. Before the removal, column 2 was blocked by the removed queen's column, and the diagonals through (10,2) blocked some squares. After the removal, column 2 opens up and those diagonal blocks lift. For row 10, I checked the columns not used by remaining queens against the seven queens still on the board.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [10], ""R2"": [7], ""R3"": [11]}
+NEW_DOMAINS: {""R1"": [10, 11], ""R2"": [7, 10], ""R3"": [2, 11]}
+CLEARED_DOMAIN: [2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [10], ""R2"": [7], ""R3"": [11]}","{""R1"": [10, 11], ""R2"": [7, 10], ""R3"": [2, 11]}",[2],[],[],ok,1-3
+1,nq_11_7,1,11,large,grid,4,"{""2"": 3, ""4"": 10, ""5"": 2, ""9"": 11}",2,3,top,7,"[""R11""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [1, 6], ""R10"": [2]}
+NEW_DOMAINS: {""R3"": [1, 6, 7], ""R10"": [2]}
+CLEARED_DOMAIN: [11]","{""old"": {""R1"": [1, 5, 8, 9], ""R3"": [1, 6, 7, 8], ""R6"": [4, 5, 6, 9], ""R7"": [1, 5, 6], ""R8"": [1, 4, 7, 8], ""R10"": [1, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}, ""new"": {""R1"": [1, 4, 5, 8, 9], ""R3"": [1, 3, 6, 7, 8], ""R6"": [4, 5, 6, 7, 9], ""R7"": [1, 3, 5, 6, 8], ""R8"": [1, 3, 4, 7, 8, 9], ""R10"": [1, 3, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}, ""cleared"": [1, 3, 6, 7, 9]}",12.98,2914,926,"I listed the remaining queens at (row 4, col 10), (row 5, col 2) and (row 9, col 11), since the row 2 queen at column 3 is removed. Rows without a queen other than row 2 are R1, R3, R6, R7, R8, R10 and R11. For each such row, I marked as attacked every column holding a remaining queen and every column on a diagonal from a remaining queen. The domain is the set of unmarked columns. I computed each row's domain with the removed queen present, then again without it. For row 2, I applied the same method using only the remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5, 8, 9], ""R3"": [1, 6, 7, 8], ""R6"": [4, 5, 6, 9], ""R7"": [1, 5, 6], ""R8"": [1, 4, 7, 8], ""R10"": [1, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}
+NEW_DOMAINS: {""R1"": [1, 4, 5, 8, 9], ""R3"": [1, 3, 6, 7, 8], ""R6"": [4, 5, 6, 7, 9], ""R7"": [1, 3, 5, 6, 8], ""R8"": [1, 3, 4, 7, 8, 9], ""R10"": [1, 3, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}
+CLEARED_DOMAIN: [1, 3, 6, 7, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 5, 8, 9], ""R3"": [1, 6, 7, 8], ""R6"": [4, 5, 6, 9], ""R7"": [1, 5, 6], ""R8"": [1, 4, 7, 8], ""R10"": [1, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}","{""R1"": [1, 4, 5, 8, 9], ""R3"": [1, 3, 6, 7, 8], ""R6"": [4, 5, 6, 7, 9], ""R7"": [1, 3, 5, 6, 8], ""R8"": [1, 3, 4, 7, 8, 9], ""R10"": [1, 3, 5, 6, 8, 9], ""R11"": [1, 4, 5, 6, 7]}","[1, 3, 6, 7, 9]",[],[],ok,7-10
+1,nq_11_7,2,11,large,grid,6,"{""2"": 3, ""3"": 6, ""4"": 10, ""5"": 2, ""6"": 4, ""9"": 11}",3,6,top,5,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R1"": [], ""R7"": [6]}
+NEW_DOMAINS: {""R1"": [6], ""R7"": [6]}
+CLEARED_DOMAIN: [2, 4]","{""old"": {""R1"": [1, 5], ""R7"": [1], ""R8"": [7, 8], ""R10"": [1, 5, 9], ""R11"": [1, 5, 7]}, ""new"": {""R1"": [1, 5, 8], ""R7"": [1, 6], ""R8"": [1, 7, 8], ""R10"": [1, 5, 6, 9], ""R11"": [1, 5, 6, 7]}, ""cleared"": [6, 8]}",18.48,2904,927,"I listed the queens that remain after removing (row 3, col 6): (2,3), (4,10), (5,2), (6,4), (9,11). The empty rows other than row 3 are R1, R7, R8, R10 and R11. For each, I took the columns not used by any queen and checked each one against the diagonals of every queen. For the ""before"" domains, the removed queen at (3,6) was still on the board. For the ""after"" domains, I dropped it and re-checked. Freeing column 6 adds it to a domain only if no remaining queen attacks it there. Removing (3,6) also frees diagonals, so some columns such as 1 in R8 and 8 in R1 can newly enter a domain. For row 3 after removal, I applied the same column and diagonal checks against the five remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5], ""R7"": [1], ""R8"": [7, 8], ""R10"": [1, 5, 9], ""R11"": [1, 5, 7]}
+NEW_DOMAINS: {""R1"": [1, 5, 8], ""R7"": [1, 6], ""R8"": [1, 7, 8], ""R10"": [1, 5, 6, 9], ""R11"": [1, 5, 6, 7]}
+CLEARED_DOMAIN: [6, 8]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 5], ""R7"": [1], ""R8"": [7, 8], ""R10"": [1, 5, 9], ""R11"": [1, 5, 7]}","{""R1"": [1, 5, 8], ""R7"": [1, 6], ""R8"": [1, 7, 8], ""R10"": [1, 5, 6, 9], ""R11"": [1, 5, 6, 7]}","[6, 8]",[],[],ok,4-6
+1,nq_11_8,1,11,large,grid,8,"{""1"": 6, ""2"": 1, ""5"": 8, ""6"": 4, ""7"": 2, ""9"": 3, ""10"": 10, ""11"": 7}",7,2,middle,3,"[""R3"", ""R8""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R4"": [], ""R10"": [4, 7]}
+NEW_DOMAINS: {""R4"": [1], ""R10"": [4, 7]}
+CLEARED_DOMAIN: [5]","{""old"": {""R3"": [5, 11], ""R4"": [11], ""R8"": [9]}, ""new"": {""R3"": [5, 11], ""R4"": [5, 11], ""R8"": [9]}, ""cleared"": [2, 9]}",23.84,2909,834,"I listed the queens left on the board, which are in rows 1, 2, 5, 6, 9, 10 and 11, and the rows without a queen other than row 7 are R3, R4 and R8. For each of these rows I took the columns not used by any queen and removed those on a diagonal with a remaining queen. For the BEFORE domains I also applied the removed queen at (7,2), and for the AFTER domains I dropped it. The removed queen attacked column 5 in R4 by diagonal, so R4 gains column 5 after the removal. Its other attacks in R3 and R8 fell on squares that were already excluded or not in the domain. For row 7 I applied the remaining queens to the free columns 2, 5, 9 and 11 without the removed queen, which leaves 2 and 9.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [5, 11], ""R4"": [11], ""R8"": [9]}
+NEW_DOMAINS: {""R3"": [5, 11], ""R4"": [5, 11], ""R8"": [9]}
+CLEARED_DOMAIN: [2, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [5, 11], ""R4"": [11], ""R8"": [9]}","{""R3"": [5, 11], ""R4"": [5, 11], ""R8"": [9]}","[2, 9]",[],[],ok,1-3
+1,nq_11_8,2,11,large,grid,8,"{""1"": 6, ""2"": 1, ""3"": 5, ""4"": 11, ""5"": 8, ""6"": 4, ""7"": 2, ""11"": 7}",7,2,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R5"": [], ""R7"": [7, 8]}
+NEW_DOMAINS: {""R5"": [1], ""R7"": [7, 8]}
+CLEARED_DOMAIN: [1]","{""old"": {""R8"": [9], ""R9"": [3, 10], ""R10"": [10]}, ""new"": {""R8"": [3, 9], ""R9"": [2, 3, 10], ""R10"": [2, 10]}, ""cleared"": [2]}",13.01,2907,593,"The queens left on the board are in rows 1–6 and 11, so the rows without a queen other than row 7 are R8, R9 and R10. For each, I listed the columns not used by any queen and removed those on a diagonal of another queen. The ""before"" domains include the removed queen at (7,2), and the ""after"" domains drop it. For row 7 after removal, I took the free columns that no remaining queen attacks diagonally. Column 2 is the only one that survives.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R8"": [9], ""R9"": [3, 10], ""R10"": [10]}
+NEW_DOMAINS: {""R8"": [3, 9], ""R9"": [2, 3, 10], ""R10"": [2, 10]}
+CLEARED_DOMAIN: [2]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R8"": [9], ""R9"": [3, 10], ""R10"": [10]}","{""R8"": [3, 9], ""R9"": [2, 3, 10], ""R10"": [2, 10]}",[2],[],[],ok,1-3
+1,nq_12_1,1,12,large,grid,7,"{""2"": 11, ""3"": 4, ""7"": 12, ""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",2,11,top,5,"[""R5"", ""R6""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R2"": [1, 2], ""R6"": []}
+NEW_DOMAINS: {""R2"": [1, 2, 11], ""R6"": []}
+CLEARED_DOMAIN: [4, 8, 11]","{""old"": {""R1"": [1, 5, 7, 9], ""R4"": [1, 7], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2]}, ""new"": {""R1"": [1, 5, 7, 9, 11], ""R4"": [1, 7, 11], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2, 5]}, ""cleared"": [2, 9, 11]}",16.82,2972,976,"I listed the queens left after the removal: (3,4), (7,12), (9,8), (10,6), (11,3), (12,10). The rows without a queen other than row 2 are R1, R4, R5, R6 and R8. For each row, I marked the columns blocked by occupied columns and by diagonals from each queen. The old domains include the removed queen at (2,11), which blocks column 11 and the diagonals at columns 10 and 12 in row 1, and columns 9 and 13 in row 4, and so on. In the new domains, a column is freed only if no remaining queen still attacks it. Column 11 becomes free in R1 and R4, and column 5 becomes free in R8. In R4 and R5, column 11 stays attacked by (10,6) and (12,10). For row 2 after removal, I checked each column against the six remaining queens: columns 2, 9 and 11 are free.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [1, 5, 7, 9], ""R4"": [1, 7], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2]}
+NEW_DOMAINS: {""R1"": [1, 5, 7, 9, 11], ""R4"": [1, 7, 11], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2, 5]}
+CLEARED_DOMAIN: [2, 9, 11]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [1, 5, 7, 9], ""R4"": [1, 7], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2]}","{""R1"": [1, 5, 7, 9, 11], ""R4"": [1, 7, 11], ""R5"": [5, 7], ""R6"": [9], ""R8"": [1, 2, 5]}","[2, 9, 11]",[],[],ok,4-6
+1,nq_12_1,2,12,large,grid,6,"{""1"": 5, ""6"": 9, ""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",1,5,top,6,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R8"": [], ""R10"": [3]}
+NEW_DOMAINS: {""R8"": [8], ""R10"": [3]}
+CLEARED_DOMAIN: [4, 8, 12]","{""old"": {""R2"": [2, 7, 11], ""R3"": [4], ""R4"": [1, 4], ""R5"": [2, 7], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2]}, ""new"": {""R2"": [2, 4, 7, 11], ""R3"": [4, 5, 7], ""R4"": [1, 4, 5], ""R5"": [2, 5, 7], ""R7"": [1, 2, 4, 11, 12], ""R8"": [1, 2, 5, 12]}, ""cleared"": [1, 2, 5, 7, 11, 12]}",15.6,2964,908,"I listed the queens left on the board after the removal: (6,9), (9,8), (10,6), (11,3), (12,10). The empty rows other than row 1 are R2, R3, R4, R5, R7 and R8. For each, I marked the columns blocked by those five queens (their columns plus both diagonals) and got the domain after the removal. Before the removal, the queen at (1,5) also blocked column 5 and its diagonals in each row. Adding that queen's attacks back gives the old domains. For row 1, I excluded the columns used by the five queens and the squares on their diagonals. Column 5 is now free, and the square (1,4) is still attacked by the queen at (6,9).
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 7, 11], ""R3"": [4], ""R4"": [1, 4], ""R5"": [2, 7], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2]}
+NEW_DOMAINS: {""R2"": [2, 4, 7, 11], ""R3"": [4, 5, 7], ""R4"": [1, 4, 5], ""R5"": [2, 5, 7], ""R7"": [1, 2, 4, 11, 12], ""R8"": [1, 2, 5, 12]}
+CLEARED_DOMAIN: [1, 2, 5, 7, 11, 12]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [2, 7, 11], ""R3"": [4], ""R4"": [1, 4], ""R5"": [2, 7], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2]}","{""R2"": [2, 4, 7, 11], ""R3"": [4, 5, 7], ""R4"": [1, 4, 5], ""R5"": [2, 5, 7], ""R7"": [1, 2, 4, 11, 12], ""R8"": [1, 2, 5, 12]}","[1, 2, 5, 7, 11, 12]",[],[],ok,4-6
+1,nq_12_2,1,12,large,grid,8,"{""1"": 4, ""2"": 9, ""3"": 3, ""4"": 5, ""6"": 2, ""9"": 8, ""11"": 1, ""12"": 7}",6,2,middle,4,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R1"": [2, 5], ""R6"": [3]}
+NEW_DOMAINS: {""R1"": [2, 5, 11], ""R6"": [3]}
+CLEARED_DOMAIN: [5, 6, 9]","{""old"": {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}, ""new"": {""R5"": [2, 10, 11], ""R7"": [11], ""R8"": [2, 6, 10, 12], ""R10"": [6, 12]}, ""cleared"": [2, 10, 12]}",17.86,2972,692,"Rows without a queen, other than row 6, are R5, R7, R8 and R10. Before the removal, column 2 was blocked in every row by the queen at (6,2). For each free row, I checked every column not occupied by a queen against all placed queens on both diagonals. After the removal, the queens are (1,4), (2,9), (3,3), (4,5), (9,8), (11,1) and (12,7), and column 2 is open again. I then rechecked each candidate column against those seven queens. Row 6 was checked the same way, with no queen of its own.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}
+NEW_DOMAINS: {""R5"": [2, 10, 11], ""R7"": [11], ""R8"": [2, 6, 10, 12], ""R10"": [6, 12]}
+CLEARED_DOMAIN: [2, 10, 12]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12]}","{""R5"": [2, 10, 11], ""R7"": [11], ""R8"": [2, 6, 10, 12], ""R10"": [6, 12]}","[2, 10, 12]",[],[],ok,4-6
+1,nq_12_2,2,12,large,grid,7,"{""1"": 4, ""2"": 9, ""3"": 3, ""4"": 5, ""6"": 2, ""9"": 8, ""12"": 7}",6,2,middle,5,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R8"": [4, 10], ""R11"": []}
+NEW_DOMAINS: {""R8"": [4, 9, 10], ""R11"": []}
+CLEARED_DOMAIN: [8]","{""old"": {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12], ""R11"": [1]}, ""new"": {""R5"": [2, 10, 11], ""R7"": [1, 11], ""R8"": [2, 6, 10, 12], ""R10"": [2, 6, 12], ""R11"": [1, 2]}, ""cleared"": [2, 10, 12]}",15.86,2967,825,"Queens other than row 6's are at (1,4), (2,9), (3,3), (4,5), (9,8), (12,7). Rows 5, 7, 8, 10, and 11 have no queen. For each square I checked its column (used or free) and its two diagonals, using c−r and c+r. The removed queen at (6,2) freed column 2 and the diagonals c−r = −4 and c+r = 8. Before removal, column 2 was occupied, so it was excluded everywhere. After removal, column 2 becomes free for every empty row where its diagonals are clear. Row 7 column 1 also opens because its c+r = 8 diagonal is cleared. Row 6 is checked against the post-removal queens to get its cleared domain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12], ""R11"": [1]}
+NEW_DOMAINS: {""R5"": [2, 10, 11], ""R7"": [1, 11], ""R8"": [2, 6, 10, 12], ""R10"": [2, 6, 12], ""R11"": [1, 2]}
+CLEARED_DOMAIN: [2, 10, 12]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R5"": [10, 11], ""R7"": [11], ""R8"": [6, 10, 12], ""R10"": [12], ""R11"": [1]}","{""R5"": [2, 10, 11], ""R7"": [1, 11], ""R8"": [2, 6, 10, 12], ""R10"": [2, 6, 12], ""R11"": [1, 2]}","[2, 10, 12]",[],[],ok,4-6
+1,nq_12_3,1,12,large,grid,5,"{""1"": 8, ""6"": 1, ""10"": 6, ""11"": 4, ""12"": 9}",10,6,bottom,7,"[""R3""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R9"": [], ""R10"": [8, 11]}
+NEW_DOMAINS: {""R9"": [5], ""R10"": [8, 11]}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7], ""R7"": [5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 10, 11]}, ""new"": {""R2"": [2, 3, 6, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 6, 7, 10, 12], ""R5"": [3, 5, 6, 7, 11], ""R7"": [3, 5, 6, 7, 10, 11, 12], ""R8"": [2, 6, 10, 11, 12], ""R9"": [3, 5, 7, 10, 11]}, ""cleared"": [2, 6, 10, 12]}",13.94,2970,874,"I listed the five remaining queens: (1,8), (6,1), (10,6), (11,4), (12,9). The empty rows other than row 10 are rows 2, 3, 4, 5, 7, 8 and 9. For each, I removed columns occupied by queens and columns on a diagonal from any queen, giving the BEFORE domain. For the AFTER domain, I dropped the removed queen's column-6 and diagonal attacks and checked which squares they had alone blocked. Row 10's domain after removal was computed the same way, using only the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7], ""R7"": [5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 10, 11]}
+NEW_DOMAINS: {""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7, 11], ""R7"": [3, 5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 5, 7, 10, 11]}
+CLEARED_DOMAIN: [2, 6, 10, 12]",73.57,15.0,25.0,7.14,15.0,11.43,10.0,False,True,"{""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7], ""R7"": [5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 10, 11]}","{""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7, 11], ""R7"": [3, 5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 5, 7, 10, 11]}","[2, 6, 10, 12]",[],[],ok,7-10
+1,nq_12_3,2,12,large,grid,9,"{""1"": 8, ""2"": 11, ""4"": 7, ""6"": 1, ""8"": 10, ""9"": 3, ""10"": 6, ""11"": 4, ""12"": 9}",9,3,bottom,3,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R4"": [], ""R12"": [3, 7]}
+NEW_DOMAINS: {""R4"": [9], ""R12"": [3, 7]}
+CLEARED_DOMAIN: [9, 11]","{""old"": {""R3"": [2], ""R5"": [5], ""R7"": [12]}, ""new"": {""R3"": [2, 3], ""R5"": [3, 5], ""R7"": [5, 12]}, ""cleared"": [3]}",13.07,2967,597,"I listed the queens left on the board after the removal and found the empty rows: R3, R5, and R7, plus R9 itself. For each row, I checked every column against the column and both diagonals of each remaining queen. Before the removal, column 3 was occupied, so I dropped it from the candidates. After the removal, I rechecked the candidates for each row. Row 9's cleared domain comes from testing columns 2, 3, 5, and 12 against all remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [2], ""R5"": [5, 12], ""R7"": [12]}
+NEW_DOMAINS: {""R3"": [2, 3], ""R5"": [3, 5, 12], ""R7"": [5, 12]}
+CLEARED_DOMAIN: [3]",83.34,15.0,16.67,16.67,15.0,20.0,10.0,False,True,"{""R3"": [2], ""R5"": [5, 12], ""R7"": [12]}","{""R3"": [2, 3], ""R5"": [3, 5, 12], ""R7"": [5, 12]}",[3],[],[],ok,1-3
+1,nq_12_4,1,12,large,grid,7,"{""1"": 7, ""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2, ""9"": 10, ""10"": 8}",1,7,top,5,"[""R6"", ""R8"", ""R11"", ""R12""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R3"": [4, 10], ""R8"": [2, 6]}
+NEW_DOMAINS: {""R3"": [2, 4, 10], ""R8"": [2, 6]}
+CLEARED_DOMAIN: [2, 9, 11]","{""old"": {""R6"": [5], ""R7"": [6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}, ""new"": {""R6"": [5], ""R7"": [1, 6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}, ""cleared"": [4, 7, 9]}",14.91,2980,810,"I listed the queens on the board, which are at (1,7), (2,12), (3,3), (4,11), (5,2), (9,10) and (10,8). The rows without a queen, other than row 1, are R6, R7, R8, R11 and R12. For each of these rows I took the columns not used by any queen and removed those on a diagonal of a queen. For the OLD domains I included the queen at (1,7), and for the NEW domains I left it out. For row 1 after removal, I checked columns 1 to 12 against the six remaining queens. Column 7 is the only column freed by the removal, and it stays attacked in R7, R11 and R12, so it appears only in row 1's domain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R6"": [5], ""R7"": [6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}
+NEW_DOMAINS: {""R6"": [5], ""R7"": [1, 6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}
+CLEARED_DOMAIN: [4, 7, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R6"": [5], ""R7"": [6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}","{""R6"": [5], ""R7"": [1, 6, 9], ""R8"": [1, 4], ""R11"": [1, 5, 6], ""R12"": [1, 4, 5]}","[4, 7, 9]",[],[],ok,4-6
+1,nq_12_4,2,12,large,grid,5,"{""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2, ""7"": 9}",7,9,middle,7,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R2"": [], ""R10"": [3, 11]}
+NEW_DOMAINS: {""R2"": [11], ""R10"": [3, 11]}
+CLEARED_DOMAIN: [9, 11, 12]","{""old"": {""R1"": [4, 7, 10], ""R6"": [4, 5, 7], ""R8"": [1, 4], ""R9"": [1, 4, 8, 10], ""R10"": [1, 8], ""R11"": [1, 6, 7, 10], ""R12"": [1, 5, 6, 7, 8, 10]}, ""new"": {""R1"": [4, 7, 9, 10], ""R6"": [4, 5, 7, 10], ""R8"": [1, 4, 9, 10], ""R9"": [1, 4, 7, 8, 10], ""R10"": [1, 6, 8, 9], ""R11"": [1, 5, 6, 7, 9, 10], ""R12"": [1, 4, 5, 6, 7, 8, 10]}, ""cleared"": [1, 5, 6, 9, 10]}",12.72,2974,885,"I took the queens that remain after the removal: R2C12, R3C3, R4C11, R5C2. The rows without a queen, other than row 7, are R1, R6, R8, R9, R10, R11 and R12. For each row I excluded columns 2, 3, 11 and 12 (column attacks from the remaining queens), then removed squares on diagonals from those four queens. The old domains also exclude column 9 and the diagonals of the removed queen R7C9. The new domains drop those last two effects. Row 7's domain is computed the same way, using only the four remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [4, 7, 10], ""R6"": [4, 5, 7], ""R8"": [1, 4], ""R9"": [1, 4, 8, 10], ""R10"": [1, 8], ""R11"": [1, 6, 7, 10], ""R12"": [1, 5, 6, 7, 8, 10]}
+NEW_DOMAINS: {""R1"": [4, 7, 9, 10], ""R6"": [4, 5, 7, 10], ""R8"": [1, 4, 10], ""R9"": [1, 4, 7, 8, 10], ""R10"": [1, 6, 8], ""R11"": [1, 5, 6, 7, 10], ""R12"": [1, 4, 5, 6, 7, 8, 10]}
+CLEARED_DOMAIN: [1, 4, 5, 6, 9, 10]",70.76,15.0,25.0,14.29,0.0,16.47,10.0,False,True,"{""R1"": [4, 7, 10], ""R6"": [4, 5, 7], ""R8"": [1, 4], ""R9"": [1, 4, 8, 10], ""R10"": [1, 8], ""R11"": [1, 6, 7, 10], ""R12"": [1, 5, 6, 7, 8, 10]}","{""R1"": [4, 7, 9, 10], ""R6"": [4, 5, 7, 10], ""R8"": [1, 4, 10], ""R9"": [1, 4, 7, 8, 10], ""R10"": [1, 6, 8], ""R11"": [1, 5, 6, 7, 10], ""R12"": [1, 4, 5, 6, 7, 8, 10]}","[1, 4, 5, 6, 9, 10]",[],[],ok,7-10
+1,nq_12_5,1,12,large,grid,8,"{""1"": 6, ""3"": 10, ""4"": 4, ""5"": 11, ""7"": 5, ""8"": 12, ""9"": 8, ""10"": 1}",8,12,middle,4,"[""R6"", ""R12""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R9"": [6], ""R10"": [9]}
+NEW_DOMAINS: {""R9"": [6, 9], ""R10"": [9]}
+CLEARED_DOMAIN: [4]","{""old"": {""R2"": [3], ""R6"": [3, 9], ""R11"": [3, 7], ""R12"": [2, 7, 9]}, ""new"": {""R2"": [3, 12], ""R6"": [3, 9], ""R11"": [3, 7, 12], ""R12"": [2, 7, 9]}, ""cleared"": [2, 12]}",13.49,2962,826,"Removing the queen at R8C12 frees column 12 and the diagonals it covered. The remaining queens are at R1C6, R3C10, R4C4, R5C11, R7C5, R9C8, and R10C1. The rows without queens, other than row 8, are R2, R6, R11, and R12. For each row, I excluded columns used by any queen and columns on a diagonal from any queen, then took the rest as the domain. Before removal, the old queen blocked column 12 and its diagonals. After removal, column 12 opens for R2, R11, and R12 unless another queen still attacks it. Row 6's column 12 stays attacked by R5C11's diagonal. Row 8's domain is found the same way, using only the seven remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [3], ""R6"": [3, 9], ""R11"": [3, 7], ""R12"": [2, 7, 9]}
+NEW_DOMAINS: {""R2"": [3, 12], ""R6"": [3, 9], ""R11"": [3, 7, 12], ""R12"": [2, 7, 9]}
+CLEARED_DOMAIN: [2, 12]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R2"": [3], ""R6"": [3, 9], ""R11"": [3, 7], ""R12"": [2, 7, 9]}","{""R2"": [3, 12], ""R6"": [3, 9], ""R11"": [3, 7, 12], ""R12"": [2, 7, 9]}","[2, 12]",[],[],ok,4-6
+1,nq_12_5,2,12,large,grid,9,"{""2"": 3, ""3"": 10, ""4"": 4, ""5"": 11, ""6"": 9, ""7"": 5, ""8"": 12, ""10"": 1, ""11"": 7}",6,9,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R1"": [11, 12], ""R4"": []}
+NEW_DOMAINS: {""R1"": [5, 11, 12], ""R4"": []}
+CLEARED_DOMAIN: [5, 9]","{""old"": {""R1"": [6], ""R9"": [8], ""R12"": [2]}, ""new"": {""R1"": [6, 9], ""R9"": [6, 8], ""R12"": [2, 9]}, ""cleared"": [8, 9]}",13.83,2970,561,"The rows without a queen, other than row 6, are R1, R9 and R12. For each, I listed the columns not used by any queen and removed those on a diagonal from a queen. Before the removal, column 9 was occupied by the row-6 queen. After it, column 9 is free, and I rechecked each row's domain with that change. For row 6, I checked columns 2, 6, 8 and 9 (the only unoccupied columns) against the remaining queens' diagonals.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [6], ""R9"": [8], ""R12"": [2]}
+NEW_DOMAINS: {""R1"": [6, 9], ""R9"": [6, 8], ""R12"": [2, 9]}
+CLEARED_DOMAIN: [8, 9]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [6], ""R9"": [8], ""R12"": [2]}","{""R1"": [6, 9], ""R9"": [6, 8], ""R12"": [2, 9]}","[8, 9]",[],[],ok,1-3
+1,nq_12_6,1,12,large,grid,9,"{""1"": 7, ""2"": 11, ""4"": 1, ""5"": 5, ""6"": 9, ""7"": 2, ""8"": 12, ""11"": 3, ""12"": 10}",12,10,bottom,3,"[""R3""]",some_blocked,some_blocked/bottom,"OLD_DOMAINS: {""R2"": [], ""R12"": []}
+NEW_DOMAINS: {""R2"": [5], ""R12"": []}
+CLEARED_DOMAIN: [5, 8, 11]","{""old"": {""R3"": [4, 8], ""R9"": [8], ""R10"": [6]}, ""new"": {""R3"": [4, 8], ""R9"": [8, 10], ""R10"": [6, 8]}, ""cleared"": [6, 10]}",12.51,2968,754,"I listed the queens that remain after the removal: (R1,C7), (R2,C11), (R4,C1), (R5,C5), (R6,C9), (R7,C2), (R8,C12), (R11,C3). The rows without a queen, other than row 12, are R3, R9 and R10. For each row I checked the columns not used by any queen. Then I excluded columns on a diagonal with each remaining queen. Before the removal, the removed queen at (R12,C10) also blocked column 10 and its diagonals. After the removal, column 10 is free, but it is still blocked for R3 by (R2,C11) and for R10 by (R8,C12). For row 12, I applied the same column and diagonal checks against all eight remaining queens.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [4, 8], ""R9"": [8], ""R10"": [6]}
+NEW_DOMAINS: {""R3"": [4, 8], ""R9"": [8, 10], ""R10"": [6, 8]}
+CLEARED_DOMAIN: [6, 10]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [4, 8], ""R9"": [8], ""R10"": [6]}","{""R3"": [4, 8], ""R9"": [8, 10], ""R10"": [6, 8]}","[6, 10]",[],[],ok,1-3
+1,nq_12_6,2,12,large,grid,4,"{""1"": 7, ""6"": 9, ""9"": 8, ""11"": 3}",9,8,bottom,8,[],none_blocked,none_blocked/bottom,"OLD_DOMAINS: {""R1"": [4], ""R6"": [6, 12]}
+NEW_DOMAINS: {""R1"": [3, 4], ""R6"": [6, 12]}
+CLEARED_DOMAIN: [2, 11]","{""old"": {""R2"": [2, 4, 10, 11], ""R3"": [1, 4, 10], ""R4"": [1, 2, 5, 6, 12], ""R5"": [1, 2, 5, 6], ""R7"": [2, 4, 5, 11, 12], ""R8"": [1, 2, 4, 5, 10, 12], ""R10"": [1, 6, 10, 11, 12], ""R12"": [1, 6, 10, 12]}, ""new"": {""R2"": [1, 2, 4, 10, 11], ""R3"": [1, 2, 4, 8, 10], ""R4"": [1, 2, 5, 6, 8, 12], ""R5"": [1, 2, 4, 5, 6, 12], ""R7"": [2, 4, 5, 6, 11, 12], ""R8"": [1, 2, 4, 5, 8, 10, 12], ""R10"": [1, 6, 8, 10, 11, 12], ""R12"": [1, 5, 6, 8, 10, 11, 12]}, ""cleared"": [2, 4, 8, 10, 11]}",15.08,2971,1176,"I found the queens still on the board: (R1,C7), (R6,C9), (R11,C3), plus the removed (R9,C8). The rows without a queen, other than row 9, are R2, R3, R4, R5, R7, R8, R10 and R12. For each row I excluded the columns used by queens and the columns on diagonals from the three remaining queens to get the old domain. The removed queen's diagonals were then dropped and any column freed only by it was added back to get the new domain. Row 9's domain is computed the same way from the three remaining queens, with column 8 now available. Rows R4, R8 and R10 gain no columns, because the removed queen's diagonals in those rows fall on columns already occupied. Rows R2, R3, R5, R7 and R12 each gain columns.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R2"": [2, 4, 10, 11], ""R3"": [1, 4, 10], ""R4"": [1, 2, 5, 6, 12], ""R5"": [1, 2, 5, 6], ""R7"": [2, 4, 5, 11, 12], ""R8"": [1, 2, 4, 5, 10, 12], ""R10"": [1, 6, 10, 11, 12], ""R12"": [1, 6, 10, 12]}
+NEW_DOMAINS: {""R2"": [1, 2, 4, 10, 11], ""R3"": [1, 2, 4, 10], ""R4"": [1, 2, 5, 6, 12], ""R5"": [1, 2, 4, 5, 6, 12], ""R7"": [2, 4, 5, 6, 11, 12], ""R8"": [1, 2, 4, 5, 10, 12], ""R10"": [1, 6, 10, 11, 12], ""R12"": [1, 5, 6, 10, 11, 12]}
+CLEARED_DOMAIN: [2, 4, 8, 10, 11]",79.12,15.0,25.0,9.38,15.0,14.74,10.0,False,True,"{""R2"": [2, 4, 10, 11], ""R3"": [1, 4, 10], ""R4"": [1, 2, 5, 6, 12], ""R5"": [1, 2, 5, 6], ""R7"": [2, 4, 5, 11, 12], ""R8"": [1, 2, 4, 5, 10, 12], ""R10"": [1, 6, 10, 11, 12], ""R12"": [1, 6, 10, 12]}","{""R2"": [1, 2, 4, 10, 11], ""R3"": [1, 2, 4, 10], ""R4"": [1, 2, 5, 6, 12], ""R5"": [1, 2, 4, 5, 6, 12], ""R7"": [2, 4, 5, 6, 11, 12], ""R8"": [1, 2, 4, 5, 10, 12], ""R10"": [1, 6, 10, 11, 12], ""R12"": [1, 5, 6, 10, 11, 12]}","[2, 4, 8, 10, 11]",[],[],ok,7-10
+1,nq_12_7,1,12,large,grid,8,"{""1"": 8, ""2"": 11, ""4"": 1, ""6"": 4, ""7"": 10, ""8"": 12, ""9"": 3, ""10"": 9}",4,1,top,4,"[""R3"", ""R11"", ""R12""]",some_blocked,some_blocked/top,"OLD_DOMAINS: {""R7"": [1, 10], ""R8"": []}
+NEW_DOMAINS: {""R7"": [1, 2, 10], ""R8"": []}
+CLEARED_DOMAIN: [4]","{""old"": {""R3"": [5], ""R5"": [6], ""R11"": [7], ""R12"": [2]}, ""new"": {""R3"": [5], ""R5"": [1, 2, 6], ""R11"": [7], ""R12"": [2]}, ""cleared"": [1]}",17.48,2965,680,"I took the queens on the board, removed the one at row 4, column 1, and listed the rows still without a queen: R3, R5, R11 and R12. For each, I checked every column against the column and diagonal attacks of the remaining queens, before and after the removal. The removal only frees column 1 and the diagonals from (4,1), so the only domain that changes is R5, which gains columns 1 and 2. For row 4 after the removal, columns 2, 5, 6 and 7 are each attacked by a diagonal from a remaining queen, leaving only column 1.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [5], ""R5"": [6], ""R11"": [7], ""R12"": [2]}
+NEW_DOMAINS: {""R3"": [5], ""R5"": [1, 2, 6], ""R11"": [7], ""R12"": [2]}
+CLEARED_DOMAIN: [1]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [5], ""R5"": [6], ""R11"": [7], ""R12"": [2]}","{""R3"": [5], ""R5"": [1, 2, 6], ""R11"": [7], ""R12"": [2]}",[1],[],[],ok,4-6
+1,nq_12_7,2,12,large,grid,8,"{""1"": 8, ""2"": 11, ""6"": 4, ""7"": 10, ""8"": 12, ""9"": 3, ""10"": 9, ""12"": 2}",6,4,middle,4,[],none_blocked,none_blocked/top,"OLD_DOMAINS: {""R3"": [5, 10], ""R5"": [6, 11]}
+NEW_DOMAINS: {""R3"": [3, 5, 10], ""R5"": [6, 11]}
+CLEARED_DOMAIN: [1, 5, 12]","{""old"": {""R3"": [5], ""R4"": [1], ""R5"": [1, 6], ""R11"": [7]}, ""new"": {""R3"": [1, 4, 5], ""R4"": [1, 4, 6], ""R5"": [1, 5, 6], ""R11"": [4, 7]}, ""cleared"": [1, 4]}",16.04,2982,686,"Removing the queen at (6,4) leaves rows 3, 4, 5, and 11 without a queen. For each, I marked every column hit by a remaining queen's column or diagonal (same column, or row and column differing by the same amount), then listed the unmarked columns. Before the removal, the (6,4) queen was included in the check. After the removal, it was dropped. Row 6's domain was found the same way from the seven remaining queens. Queens are at (1,8), (2,11), (7,10), (8,12), (9,3), (10,9), and (12,2) after the removal.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R3"": [5], ""R4"": [1], ""R5"": [1, 6], ""R11"": [7]}
+NEW_DOMAINS: {""R3"": [1, 4, 5], ""R4"": [1, 4, 6], ""R5"": [1, 5, 6], ""R11"": [4, 7]}
+CLEARED_DOMAIN: [1, 4]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R3"": [5], ""R4"": [1], ""R5"": [1, 6], ""R11"": [7]}","{""R3"": [1, 4, 5], ""R4"": [1, 4, 6], ""R5"": [1, 5, 6], ""R11"": [4, 7]}","[1, 4]",[],[],ok,4-6
+1,nq_12_8,1,12,large,grid,9,"{""2"": 7, ""3"": 11, ""4"": 2, ""5"": 6, ""8"": 5, ""9"": 1, ""10"": 9, ""11"": 4, ""12"": 8}",5,6,middle,3,"[""R7""]",some_blocked,some_blocked/middle,"OLD_DOMAINS: {""R3"": [1, 9], ""R7"": []}
+NEW_DOMAINS: {""R3"": [1, 9, 12], ""R7"": []}
+CLEARED_DOMAIN: [5]","{""old"": {""R1"": [3], ""R6"": [10, 12], ""R7"": [10]}, ""new"": {""R1"": [3, 10], ""R6"": [6, 10, 12], ""R7"": [10]}, ""cleared"": [6, 12]}",12.76,2964,636,"Rows without a queen, other than row 5, are R1, R6 and R7. The queen at (5,6) only blocks column 6 and its diagonals, so only those rows can change. Before removal, column 6 is blocked for every row, and the free columns are 3, 10 and 12, filtered by diagonals. After removal, column 6 is open again, so I recheck it and the other columns against the eight remaining queens. Row 5's domain is taken from the same remaining queens, with the column and diagonal checks applied to row 5.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R1"": [3], ""R6"": [10, 12], ""R7"": [10]}
+NEW_DOMAINS: {""R1"": [3, 10], ""R6"": [6, 10, 12], ""R7"": [10]}
+CLEARED_DOMAIN: [6, 12]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R1"": [3], ""R6"": [10, 12], ""R7"": [10]}","{""R1"": [3, 10], ""R6"": [6, 10, 12], ""R7"": [10]}","[6, 12]",[],[],ok,1-3
+1,nq_12_8,2,12,large,grid,9,"{""1"": 3, ""2"": 7, ""3"": 11, ""5"": 6, ""6"": 12, ""7"": 10, ""8"": 5, ""10"": 9, ""12"": 8}",8,5,middle,3,[],none_blocked,none_blocked/middle,"OLD_DOMAINS: {""R9"": [6], ""R12"": []}
+NEW_DOMAINS: {""R9"": [6, 11], ""R12"": []}
+CLEARED_DOMAIN: [1, 2, 4]","{""old"": {""R4"": [2, 4], ""R9"": [1], ""R11"": [1, 4]}, ""new"": {""R4"": [1, 2, 4], ""R9"": [1, 4], ""R11"": [1, 2, 4, 5]}, ""cleared"": [2, 5]}",12.55,2966,736,"I listed the queens: (1,3), (2,7), (3,11), (5,6), (6,12), (7,10), (8,5), (10,9), (12,8). Rows without a queen other than row 8 are R4, R9 and R11. Before the removal, the free columns (not used by any queen) were 1, 2 and 4. I checked each candidate square against the occupied columns and the r−c and r+c diagonals of the queens still on the board. For the old domains, I included the queen at (8,5). For the new domains, I dropped that queen, which frees column 5 and removes its two diagonals. Row 8's domain after the removal uses the same check with the queens that remain.
+
+FINAL ANSWER:
+OLD_DOMAINS: {""R4"": [2, 4], ""R9"": [1], ""R11"": [1, 4]}
+NEW_DOMAINS: {""R4"": [1, 2, 4], ""R9"": [1, 4], ""R11"": [1, 2, 4, 5]}
+CLEARED_DOMAIN: [2, 5]",100.0,15.0,25.0,25.0,15.0,20.0,10.0,True,True,"{""R4"": [2, 4], ""R9"": [1], ""R11"": [1, 4]}","{""R4"": [1, 2, 4], ""R9"": [1, 4], ""R11"": [1, 2, 4, 5]}","[2, 5]",[],[],ok,1-3
