@@ -1,4 +1,4 @@
-"""Ask three independent structure questions per graph and score responses locally."""
+"""Ask three independent structure questions (adjacency matrix, cycles/self-loops, and vertex degrees) per graph and score responses locally."""
 import ast
 import argparse
 import csv
@@ -242,11 +242,11 @@ def score_response(response, graph, question):
 
 def make_combinations(mode="main"):
     candidates = [(kind, p.name) for kind in ("directed", "undirected")
-                  for p in sorted((BASE_DIR / "graph_samples" / kind).glob("*.txt"))]
+                  for p in sorted((BASE_DIR / "Graph samples" / kind).glob("*.txt"))]
     if mode == "paired":
         groups = {}
         for kind, filename in candidates:
-            graph = Graph.from_file(str(BASE_DIR / "graph_samples" / kind / filename))
+            graph = Graph.from_file(str(BASE_DIR / "Graph samples" / kind / filename))
             n = graph.get_number_of_vertices()
             size = "small" if n < 20 else "medium" if n <= 50 else "large"
             groups.setdefault((kind, size, graph.is_dense()), []).append((kind, filename))
@@ -284,7 +284,7 @@ def run_slm_inference():
     print(f"Processing {len(combinations)} prompts; resuming at {start}.", flush=True)
     for index in range(start, len(combinations)):
         item = combinations[index]
-        graph = Graph.from_file(str(BASE_DIR / "graph_samples" / item["graph_type"] / item["graph_file"]))
+        graph = Graph.from_file(str(BASE_DIR / "Graph samples" / item["graph_type"] / item["graph_file"]))
         encoding = item["encoding"]
         prompt = build_prompt(graph, item["question"], encoding)
         started = time.time()
@@ -317,7 +317,7 @@ def run_graph_structure_judge():
     for row in rows:
         if row["Status"] != "ok":
             continue
-        graph = Graph.from_file(str(BASE_DIR / "graph_samples" / row["Graph Type"] / row["Graph File"]))
+        graph = Graph.from_file(str(BASE_DIR / "Graph samples" / row["Graph Type"] / row["Graph File"]))
         result = score_response(row["Raw Response"], graph, row["Question"])
         row.update({"Total Score (100)": result["score"], "Exact": result["exact"],
                     "Expected Answer": json.dumps(result["expected"]), "Parsed Answer": json.dumps(result["parsed"]),
