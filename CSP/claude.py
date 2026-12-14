@@ -60,7 +60,7 @@ for _stream in (sys.stdout, sys.stderr):          # the judges print emoji; Wind
 MODEL = "claude-sonnet-5-5"
 EFFORT = "medium"                 # low, medium, high, xhigh, max
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
-LAST_2500 = False                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl
+LAST_2500 = True                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl
                                   # False = send everything EXCEPT the last SPLIT_SIZE prompts
 SPLIT_SIZE = 2500                 # the size of the "last" part (a file with <= this many prompts
                                   # is all "last": True sends everything, False sends nothing)
@@ -225,6 +225,13 @@ def append_result(result: dict):
 # SENDING
 # ============================================================================
 
+def run_and_save(*args) -> dict:
+    """Worker: one prompt, saved the moment its call finishes, so a Ctrl+C never loses a paid-for reply."""
+    result = run_one(*args)
+    append_result(result)
+    return result
+
+
 def send_all(records: list):
     os.makedirs(RUN_DIR, exist_ok=True)
     done = {i for i, r in load_results().items() if r.get("status") == "ok"}
@@ -236,31 +243,32 @@ def send_all(records: list):
     cmd = claude_command()
     empty_cwd = tempfile.mkdtemp(prefix="claude_empty_")    # no CLAUDE.md, no project memory here
     sent, failed, cost, start = 0, 0, 0.0, time.time()
+    pool = ThreadPoolExecutor(max_workers=WORKERS)
     try:
-        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            futures = {pool.submit(run_one, cmd, r, empty_cwd): r for r in todo}
-            for fut in as_completed(futures):
-                res = fut.result()
-                append_result(res)
-                sent += 1
-                if res["status"] == "ok":
-                    cost += res.get("cost_usd") or 0
-                    note = ""
-                    if res["models_used"] != [MODEL]:
-                        note = f"  WARNING: models used {res['models_used']}"
-                    if res["permission_denials"]:
-                        note += "  WARNING: tried to use a tool"
-                else:
-                    failed += 1
-                    note = f"  FAILED: {res['error'][:120]}"
-                rate = sent / max(1e-9, time.time() - start)
-                eta = (len(todo) - sent) / rate if rate else 0
-                print(f"[{sent}/{len(todo)}] {res['id']:<28} {res['status']:<5} "
-                      f"cost so far ${cost:.2f}  eta {eta / 60:.0f} min{note}", flush=True)
+        futures = [pool.submit(run_and_save, cmd, r, empty_cwd) for r in todo]
+        for fut in as_completed(futures):
+            res = fut.result()
+            sent += 1
+            if res["status"] == "ok":
+                cost += res.get("cost_usd") or 0
+                note = ""
+                if res["models_used"] != [MODEL]:
+                    note = f"  WARNING: models used {res['models_used']}"
+                if res["permission_denials"]:
+                    note += "  WARNING: tried to use a tool"
+            else:
+                failed += 1
+                note = f"  FAILED: {res['error'][:120]}"
+            rate = sent / max(1e-9, time.time() - start)
+            eta = (len(todo) - sent) / rate if rate else 0
+            print(f"[{sent}/{len(todo)}] {res['id']:<28} {res['status']:<5} "
+                  f"cost so far ${cost:.2f}  eta {eta / 60:.0f} min{note}", flush=True)
     except KeyboardInterrupt:
-        print("\nStopped. Everything answered so far is saved; run again to continue.")
+        print("\nStopped: the queued prompts are cancelled; the calls already running finish and are saved "
+              "(press Ctrl+C again to abort at once). Run again to continue.")
         raise
     finally:
+        pool.shutdown(wait=True, cancel_futures=True)
         shutil.rmtree(empty_cwd, ignore_errors=True)
     print(f"\nSent {sent}, failed {failed}, reported cost ${cost:.2f}, {(time.time() - start) / 60:.1f} min")
 
@@ -319,8 +327,22 @@ def export_and_judge(records: list, everything: list):
             pg.judge_function(module)()
 
 
+def check_saved_ids(everything: list):
+    """Stop if responses.jsonl holds replies whose ids are not in prompts.jsonl (for example after a
+    task was renamed or prompts.jsonl was regenerated with other ids). Those replies would never match,
+    so every prompt would silently be sent AGAIN. Fix the ids (or move the run folder away) first."""
+    known = {r["id"] for r in everything}
+    stale = sorted(i for i in load_results() if i not in known)
+    if stale:
+        raise SystemExit(
+            f"\nSTOP: {len(stale)} saved replies in {RESPONSES_FILE}\nhave ids that are not in prompts.jsonl "
+            f"(e.g. {', '.join(stale[:3])}).\nSending now would repeat prompts that are already answered. "
+            "Rename those ids to the current ones,\nor move this run folder away, then run again.")
+
+
 def main():
     everything = load_all_prompts()
+    check_saved_ids(everything)
     records = select_prompts(everything)
     print(describe_selection(everything))
     if not records:

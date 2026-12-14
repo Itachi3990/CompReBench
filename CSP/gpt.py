@@ -55,9 +55,9 @@ for _stream in (sys.stdout, sys.stderr):          # the judges print emoji; Wind
 # ============================================================================
 # SETTINGS
 # ============================================================================
-MODEL = "gpt-6-luna"
+MODEL = "gpt-6.1-terra"
 EFFORT = "medium"                 # model_reasoning_effort: minimal, low, medium, high, xhigh
-WORKERS = 2                       # parallel calls; lower it if you hit rate limits
+WORKERS = 4                       # parallel calls; lower it if you hit rate limits
 LAST_2500 = True                  # True  = send ONLY the last SPLIT_SIZE prompts of prompts.jsonl
                                   # False = send everything EXCEPT the last SPLIT_SIZE prompts
 SPLIT_SIZE = 2500                 # the size of the "last" part (a file with <= this many prompts
@@ -79,8 +79,7 @@ SYSTEM_PROMPT = ("You are a helpful assistant. Answer the user's question from y
 DISABLED_FEATURES = ["shell_tool", "unified_exec", "apps", "plugins", "remote_plugin",
                      "image_generation", "view_image", "browser_use", "browser_use_external",
                      "in_app_browser", "computer_use", "multi_agent", "code_mode_host", "hooks",
-                     "goals", "sleep_tool", "tool_suggest", "memories", "skill_mcp_dependency_install",
-                     "web_search_request", "web_search_cached"]
+                     "goals", "sleep_tool", "tool_suggest", "memories", "skill_mcp_dependency_install"]
 # Event item types that are NOT tool use (everything else counts as a tool event).
 TEXT_ITEMS = {"agent_message", "reasoning", "todo_list", "error"}
 
@@ -169,7 +168,9 @@ def call_codex(cmd: list, prompt: str) -> dict:
                           errors="replace", timeout=TIMEOUT_SECONDS)
     ev = parse_events(proc.stdout)
     if not ev["messages"] or not ev["messages"][-1].strip():
-        why = "; ".join(e for e in ev["errors"] if e) or (proc.stderr or proc.stdout).strip()[-300:]
+        # Startup warnings can precede the actual failure in the event stream.
+        # Keep the last error so warnings cannot hide the useful diagnostic.
+        why = next((e for e in reversed(ev["errors"]) if e), "") or (proc.stderr or proc.stdout).strip()[-300:]
         raise RuntimeError(f"exit {proc.returncode}, no reply: {why[:300]}")
     usage = ev["usage"]
     return {
@@ -275,6 +276,13 @@ def append_result(result: dict):
 # SENDING
 # ============================================================================
 
+def run_and_save(*args) -> dict:
+    """Worker: one prompt, saved the moment its call finishes, so a Ctrl+C never loses a paid-for reply."""
+    result = run_one(*args)
+    append_result(result)
+    return result
+
+
 def send_all(records: list):
     os.makedirs(RUN_DIR, exist_ok=True)
     done = {i for i, r in load_results().items() if r.get("status") == "ok"}
@@ -289,30 +297,31 @@ def send_all(records: list):
         f.write(SYSTEM_PROMPT)
     cmd = codex_command(empty_cwd, instructions)
     sent, failed, tokens, start = 0, 0, 0, time.time()
+    pool = ThreadPoolExecutor(max_workers=WORKERS)
     try:
-        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            futures = {pool.submit(run_one, cmd, r): r for r in todo}
-            for fut in as_completed(futures):
-                res = fut.result()
-                append_result(res)
-                sent += 1
-                if res["status"] == "ok":
-                    tokens += (res.get("input_tokens") or 0) + (res.get("output_tokens") or 0)
-                    note = ""
-                    if res["tool_events"]:
-                        kinds = sorted({t.get("type", "?") for t in res["tool_events"]})
-                        note = f"  WARNING: used a tool {kinds}"
-                else:
-                    failed += 1
-                    note = f"  FAILED: {res['error'][:120]}"
-                rate = sent / max(1e-9, time.time() - start)
-                eta = (len(todo) - sent) / rate if rate else 0
-                print(f"[{sent}/{len(todo)}] {res['id']:<28} {res['status']:<5} "
-                      f"tokens so far {tokens:,}  eta {eta / 60:.0f} min{note}", flush=True)
+        futures = [pool.submit(run_and_save, cmd, r) for r in todo]
+        for fut in as_completed(futures):
+            res = fut.result()
+            sent += 1
+            if res["status"] == "ok":
+                tokens += (res.get("input_tokens") or 0) + (res.get("output_tokens") or 0)
+                note = ""
+                if res["tool_events"]:
+                    kinds = sorted({t.get("type", "?") for t in res["tool_events"]})
+                    note = f"  WARNING: used a tool {kinds}"
+            else:
+                failed += 1
+                note = f"  FAILED: {res['error'][:120]}"
+            rate = sent / max(1e-9, time.time() - start)
+            eta = (len(todo) - sent) / rate if rate else 0
+            print(f"[{sent}/{len(todo)}] {res['id']:<28} {res['status']:<5} "
+                  f"tokens so far {tokens:,}  eta {eta / 60:.0f} min{note}", flush=True)
     except KeyboardInterrupt:
-        print("\nStopped. Everything answered so far is saved; run again to continue.")
+        print("\nStopped: the queued prompts are cancelled; the calls already running finish and are saved "
+              "(press Ctrl+C again to abort at once). Run again to continue.")
         raise
     finally:
+        pool.shutdown(wait=True, cancel_futures=True)
         shutil.rmtree(empty_cwd, ignore_errors=True)
         shutil.rmtree(os.path.dirname(instructions), ignore_errors=True)
     print(f"\nSent {sent}, failed {failed}, {tokens:,} tokens, {(time.time() - start) / 60:.1f} min")
@@ -372,8 +381,22 @@ def export_and_judge(records: list, everything: list):
             pg.judge_function(module)()
 
 
+def check_saved_ids(everything: list):
+    """Stop if responses.jsonl holds replies whose ids are not in prompts.jsonl (for example after a
+    task was renamed or prompts.jsonl was regenerated with other ids). Those replies would never match,
+    so every prompt would silently be sent AGAIN. Fix the ids (or move the run folder away) first."""
+    known = {r["id"] for r in everything}
+    stale = sorted(i for i in load_results() if i not in known)
+    if stale:
+        raise SystemExit(
+            f"\nSTOP: {len(stale)} saved replies in {RESPONSES_FILE}\nhave ids that are not in prompts.jsonl "
+            f"(e.g. {', '.join(stale[:3])}).\nSending now would repeat prompts that are already answered. "
+            "Rename those ids to the current ones,\nor move this run folder away, then run again.")
+
+
 def main():
     everything = load_all_prompts()
+    check_saved_ids(everything)
     records = select_prompts(everything)
     print(describe_selection(everything))
     if not records:

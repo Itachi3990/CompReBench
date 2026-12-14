@@ -1,10 +1,8 @@
 """Select one algorithm for each scenario and grade the selection deterministically."""
 import csv
 import json
-import os
 import random
 import re
-import subprocess
 import sys
 import time
 import unicodedata
@@ -13,20 +11,18 @@ from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-USE_SLM = True
 LM_STUDIO_URL = "http://127.0.0.1:1234/v1/chat/completions"
 LM_STUDIO_MODEL = "qwen/qwen3-4b-2507"
 SLM_TEMPERATURE = 0.3
-LLM = "gemini-3.8-flash-high"
 MAX_PROMPTS_COUNT = None
 PROBLEMS_FROM_EACH_CATEGORY = None
-NUMBER_OF_PROMPTS_PER_PROBLEM_SCENARIO = 3
+NUMBER_OF_PROMPTS_PER_PROBLEM_SCENARIO = 1
 PROBLEM_TYPE_FILTER = "all"  # all, standard, distractor
 SEED = 42
 
 BASE_DIR = Path(__file__).resolve().parent
 PROBLEMS_BASE = BASE_DIR / "Problems"
-OUTPUT_DIR = BASE_DIR / (LM_STUDIO_MODEL if USE_SLM else LLM)
+OUTPUT_DIR = BASE_DIR / LM_STUDIO_MODEL
 CSV_FILE = OUTPUT_DIR / "llm_log_problem_choices.csv"
 LOG_FILE = OUTPUT_DIR / "llm_log_problem_choices.txt"
 PROGRESS_FILE = OUTPUT_DIR / "progress_problem_choices.json"
@@ -94,19 +90,15 @@ SCENARIO:
 
 
 def call_model(prompt):
-    if USE_SLM:
-        import requests
-        response = requests.post(LM_STUDIO_URL, json={
-            "model": LM_STUDIO_MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": SLM_TEMPERATURE,
-            "seed": random.randint(1, 10000000),
-        }, timeout=600)
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"].strip()
-    result = subprocess.run(["agy", "--model", LLM, "-p", prompt],
-                            capture_output=True, text=True, timeout=600, check=True)
-    return result.stdout.strip()
+    import requests
+    response = requests.post(LM_STUDIO_URL, json={
+        "model": LM_STUDIO_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": SLM_TEMPERATURE,
+        "seed": random.randint(1, 10000000),
+    }, timeout=1200)
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"].strip()
 
 
 def make_combinations():

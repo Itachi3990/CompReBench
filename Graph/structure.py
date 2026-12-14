@@ -3,28 +3,27 @@ import ast
 import argparse
 import csv
 import json
-import os
 import random
 import re
-import subprocess
 import sys
 import time
 from pathlib import Path
 
 from graph import Graph
 
+# Prompts of the largest graphs are over 250,000 characters; the judge reads them back from the CSV.
+csv.field_size_limit(2**31 - 1)
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-USE_SLM = True
 LM_STUDIO_URL = "http://127.0.0.1:1234/v1/chat/completions"
 LM_STUDIO_MODEL = "qwen/qwen3-4b-2507"
 SLM_TEMPERATURE = 0.3
-LLM = "gemini-3.8-flash-high"
 MAX_PROMPTS_COUNT = None
 NUMBER_OF_GRAPHS = None
 NUMBER_OF_PROMPTS_PER_GRAPH = 1  # repetitions of each of the three questions
-PAIRED_GRAPHS_PER_CELL = 2  # direction x size x density; up to 24 graphs
+PAIRED_MAX_VERTICES = 40  # paired mode uses EVERY graph with at most this many vertices (no sampling)
 ITEM_SEED = 42
 QUESTIONS = ("cycles", "adjacency_matrix", "vertex_degrees")
 
@@ -32,7 +31,8 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / LM_STUDIO_MODEL
 LLM_LOG_FILE = OUTPUT_DIR / "llm_log_structure_separate.txt"
 LLM_CSV_LOG_FILE = OUTPUT_DIR / "llm_log_structure_separate.csv"
-PROGRESS_FILE = OUTPUT_DIR / "progress_structure_separate.json"
+PROGRESS_FILE = OUTPUT_DIR / "progress_structure.json"
+MODES = ("main", "paired")  # both are always run, each with its own CSV and summary file
 
 TWINPORT_EXPLANATION = """Each edge ticket lists its endpoints and weight. For a directed graph,
 A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
@@ -106,24 +106,15 @@ def is_context_limit_error(message):
 
 
 def call_model(prompt):
-    if USE_SLM:
-        import requests
-        response = requests.post(LM_STUDIO_URL, json={"model": LM_STUDIO_MODEL,
-            "messages": [{"role": "user", "content": prompt}], "temperature": SLM_TEMPERATURE,
-            "seed": random.randint(1, 10000000)}, timeout=600)
-        if not response.ok:
-            if is_context_limit_error(response.text):
-                raise ContextTooLargeError(response.text)
-            response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"].strip()
-    result = subprocess.run(["agy", "--model", LLM, "-p", prompt], capture_output=True,
-                            text=True, timeout=600)
-    if result.returncode:
-        message = result.stderr or result.stdout or f"exit code {result.returncode}"
-        if is_context_limit_error(message):
-            raise ContextTooLargeError(message)
-        raise RuntimeError(message)
-    return result.stdout.strip()
+    import requests
+    response = requests.post(LM_STUDIO_URL, json={"model": LM_STUDIO_MODEL,
+        "messages": [{"role": "user", "content": prompt}], "temperature": SLM_TEMPERATURE,
+        "seed": random.randint(1, 10000000)}, timeout=600)
+    if not response.ok:
+        if is_context_limit_error(response.text):
+            raise ContextTooLargeError(response.text)
+        response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"].strip()
 
 
 def find_cycle(graph):
@@ -244,15 +235,9 @@ def make_combinations(mode="main"):
     candidates = [(kind, p.name) for kind in ("directed", "undirected")
                   for p in sorted((BASE_DIR / "Graph samples" / kind).glob("*.txt"))]
     if mode == "paired":
-        groups = {}
-        for kind, filename in candidates:
-            graph = Graph.from_file(str(BASE_DIR / "Graph samples" / kind / filename))
-            n = graph.get_number_of_vertices()
-            size = "small" if n < 20 else "medium" if n <= 50 else "large"
-            groups.setdefault((kind, size, graph.is_dense()), []).append((kind, filename))
-        rng = random.Random(ITEM_SEED)
-        candidates = [item for key in sorted(groups) for item in
-                      rng.sample(groups[key], min(PAIRED_GRAPHS_PER_CELL, len(groups[key])))]
+        candidates = [(kind, filename) for kind, filename in candidates
+                      if Graph.from_file(str(BASE_DIR / "Graph samples" / kind / filename)
+                                         ).get_number_of_vertices() <= PAIRED_MAX_VERTICES]
     elif NUMBER_OF_GRAPHS is not None:
         candidates = random.Random(ITEM_SEED).sample(candidates, min(NUMBER_OF_GRAPHS, len(candidates)))
     encodings = ("twinport_compressed", "twinport") if mode == "paired" else ("twinport_compressed",)
@@ -270,29 +255,61 @@ FIELDS = ["Graph Type", "Graph File", "Question", "Attempt", "Encoding", "Number
           "Total Score (100)", "Exact", "Expected Answer", "Parsed Answer", "Score Detail"]
 
 
+def make_all_combinations():
+    """Main prompts first, then the paired ones, each tagged with its mode ("main" or "paired")."""
+    return [dict(item, mode=mode) for mode in MODES for item in make_combinations(mode)]
+
+
+def mode_files(mode):
+    return OUTPUT_DIR / f"llm_log_structure_{mode}.csv", OUTPUT_DIR / f"llm_log_structure_{mode}.txt"
+
+
+def read_replies(csv_file):
+    """Finished (ok) rows of a results CSV, keyed by (graph type, graph file, question, attempt, encoding)."""
+    if not csv_file.exists():
+        return {}
+    with csv_file.open(newline="", encoding="utf-8") as f:
+        return {(r["Graph Type"], r["Graph File"], r["Question"], r["Attempt"], r["Encoding"]): r
+                for r in csv.DictReader(f) if r["Status"] == "ok"}
+
+
 def run_slm_inference():
+    """Asks every main prompt, then every paired prompt, in one run. A paired prompt in the compressed
+    encoding is identical to its main prompt, so it reuses main's reply instead of asking again.
+    Main and paired rows go to separate CSV files."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     if PROGRESS_FILE.exists():
         state = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
         combinations, start = state["combinations"], state["next_idx"]
     else:
-        combinations, start = make_combinations(), 0
-        if LLM_CSV_LOG_FILE.exists():
-            raise RuntimeError(f"Results already exist at {LLM_CSV_LOG_FILE}; move them to start a new run.")
-        with LLM_CSV_LOG_FILE.open("w", newline="", encoding="utf-8") as f:
-            csv.DictWriter(f, fieldnames=FIELDS).writeheader()
-    print(f"Processing {len(combinations)} prompts; resuming at {start}.", flush=True)
+        combinations, start = make_all_combinations(), 0
+        for mode in MODES:
+            if mode_files(mode)[0].exists():
+                raise RuntimeError(f"Results already exist at {mode_files(mode)[0]}; move them to start a new run.")
+        for mode in MODES:
+            with mode_files(mode)[0].open("w", newline="", encoding="utf-8") as f:
+                csv.DictWriter(f, fieldnames=FIELDS).writeheader()
+    main_replies = read_replies(mode_files("main")[0])
+    to_send = sum(1 for i in combinations if not (i["mode"] == "paired" and i["encoding"] == "twinport_compressed"))
+    print(f"Processing {len(combinations)} prompts ({to_send} sent to the model, the rest reuse main's replies); "
+          f"resuming at {start}.", flush=True)
     for index in range(start, len(combinations)):
         item = combinations[index]
+        mode, encoding = item["mode"], item["encoding"]
         graph = Graph.from_file(str(BASE_DIR / "Graph samples" / item["graph_type"] / item["graph_file"]))
-        encoding = item["encoding"]
         prompt = build_prompt(graph, item["question"], encoding)
         started = time.time()
+        earlier = main_replies.get((item["graph_type"], item["graph_file"], item["question"],
+                                    str(item["attempt"]), encoding)) if mode == "paired" else None
+        reused = earlier is not None and earlier["Prompt"] == prompt
         try:
-            response = call_model(prompt)
-            if not response:
-                raise ValueError("Empty model response")
-            status = "ok"
+            if reused:
+                response, status = earlier["Raw Response"], "ok"
+            else:
+                response = call_model(prompt)
+                if not response:
+                    raise ValueError("Empty model response")
+                status = "ok"
         except Exception as exc:
             response = f"ERROR: {exc}"
             status = "context_limit" if isinstance(exc, ContextTooLargeError) else "error"
@@ -300,12 +317,16 @@ def run_slm_inference():
                "Question": item["question"], "Attempt": item["attempt"], "Encoding": encoding,
                "Number of Nodes": graph.get_number_of_vertices(), "Number of Edges": graph.get_number_of_edges(),
                "Density": "dense" if graph.is_dense() else "sparse",
-               "Execution Time (s)": round(time.time() - started, 2), "Prompt": prompt,
-               "Raw Response": response, "Status": status}
-        with LLM_CSV_LOG_FILE.open("a", newline="", encoding="utf-8") as f:
+               "Execution Time (s)": earlier["Execution Time (s)"] if reused else round(time.time() - started, 2),
+               "Prompt": prompt, "Raw Response": response, "Status": status}
+        with mode_files(mode)[0].open("a", newline="", encoding="utf-8") as f:
             csv.DictWriter(f, fieldnames=FIELDS).writerow(row)
+        if mode == "main" and status == "ok":
+            main_replies[(item["graph_type"], item["graph_file"], item["question"],
+                          str(item["attempt"]), encoding)] = row
         PROGRESS_FILE.write_text(json.dumps({"combinations": combinations, "next_idx": index + 1}, indent=2), encoding="utf-8")
-        print(f"[{index + 1}/{len(combinations)}] {item['graph_type']}/{item['graph_file']} {item['question']}: {status}", flush=True)
+        print(f"[{index + 1}/{len(combinations)}] {mode} {item['graph_type']}/{item['graph_file']} {item['question']} "
+              f"{encoding}: {status}" + (" (reused from main)" if reused else ""), flush=True)
     PROGRESS_FILE.unlink(missing_ok=True)
 
 
@@ -370,14 +391,8 @@ def run_graph_structure_judge():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("main", "paired"), default="main")
-    args = parser.parse_args()
-    OUTPUT_DIR = BASE_DIR / (LM_STUDIO_MODEL if USE_SLM else LLM)
-    LLM_LOG_FILE = OUTPUT_DIR / f"llm_log_structure_{args.mode}.txt"
-    LLM_CSV_LOG_FILE = OUTPUT_DIR / f"llm_log_structure_{args.mode}.csv"
-    PROGRESS_FILE = OUTPUT_DIR / f"progress_structure_{args.mode}.json"
-    original_make_combinations = make_combinations
-    make_combinations = lambda: original_make_combinations(args.mode)
+    argparse.ArgumentParser(description=__doc__).parse_args()
     run_slm_inference()
-    run_graph_structure_judge()
+    for mode in MODES:          # scored separately: main and paired each get their own CSV and summary
+        LLM_CSV_LOG_FILE, LLM_LOG_FILE = mode_files(mode)
+        run_graph_structure_judge()

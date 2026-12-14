@@ -1,18 +1,16 @@
 UNDIRECTED
-6 16
-A B 1
-A C 15
-A D 10
-A E -10
-A F -10
-B C 4
-B D -4
-B E 8
-B F -3
-C D 12
-C E -5
-C F 1
-D E 7
-D F -5
-E F -4
-A A 1
+6 14
+P Q 1
+P R 1
+P T 1
+P U 1
+Q R 1
+Q S 1
+Q U 1
+R S 1
+R T 1
+R U 1
+S T 1
+S U 1
+T U 1
+P P 1
