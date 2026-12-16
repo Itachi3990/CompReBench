@@ -1,0 +1,15 @@
+Deterministic algorithm selection results
+All_Pairs_Shortest_Path: 8/8 correct; 0 inference errors
+BFS_DFS: 8/8 correct; 0 inference errors
+Bipartite_Matching: 8/8 correct; 0 inference errors
+Cycle_Check: 7/8 correct; 0 inference errors
+MST: 8/8 correct; 0 inference errors
+Max_Flow: 8/8 correct; 0 inference errors
+Minimum_Cut: 8/8 correct; 0 inference errors
+SCC: 8/8 correct; 0 inference errors
+Shortest_Path: 8/8 correct; 0 inference errors
+Shortest_Path_Negative_Weights: 4/4 correct; 0 inference errors
+TSP: 8/8 correct; 0 inference errors
+Topological_Sort: 8/8 correct; 0 inference errors
+Overall: 91/92 correct; 0 inference errors
+Explanations are recorded but not scored.

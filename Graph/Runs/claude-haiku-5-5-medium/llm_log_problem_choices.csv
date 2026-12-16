@@ -1,0 +1,79 @@
+Problem Category,Problem Name,Is Distractor,Attempt,Status,Execution Time (s),Prompt,Raw Response,Algorithm Choice,Explanation,Choice Listed,Correct,Accepted Answers,Error
+All_Pairs_Shortest_Path,problem1.txt,False,1,ok,2.58,"DO NOT USE THE INTERNET.
+Read the scenario and select exactly one algorithm from the list below that can
+solve its main objective. Do not solve the scenario. Give an explanation in one or two brief sentences.
+
+ALGORITHM CHOICES:
+- Floyd-Warshall algorithm
+- Breadth-first search
+- Hopcroft-Karp algorithm
+- Depth-first search
+- Kruskal's algorithm
+- Dinic's algorithm
+- Edmonds-Karp algorithm
+- Tarjan's strongly connected components algorithm
+- Bellman-Ford algorithm
+- Dijkstra's algorithm
+- Kahn's algorithm
+- Held-Karp algorithm
+- Quicksort
+- Merge sort
+- Binary search
+- Euclidean algorithm
+- Fast Fourier transform
+- K-means clustering
+- Newton's method
+
+Use exactly these two labelled lines below. Copy the selected algorithm name exactly
+as it appears in the list. Do not give a problem category or multiple choices.
+ALGORITHM NAME: <one algorithm from the list>
+EXPLANATION OF ALGORITHM CHOICE: <one or two brief sentences>
+
+SCENARIO:
+A national courier company operates dozens of sorting hubs across the country. Trucks constantly travel between these hubs, with each route having a specific fuel cost and toll fee. 
+
+To instantly calculate the cheapest shipping rate for customers dropping off packages at any hub destined for any other hub, the company wants to build a master lookup table. This table must contain the absolute minimum cost to move a package between every possible pair of hubs in the network. 
+
+Because trucks often take indirect routes to save money, the system must account for multi-hop journeys through intermediate hubs. The goal is to compute the lowest-cost path between all hub pairs simultaneously so that any shipping query can be answered immediately without running complex route calculations on the fly.
+
+","ALGORITHM NAME: Floyd-Warshall algorithm
+EXPLANATION OF ALGORITHM CHOICE: The goal is to compute shortest path costs between all pairs of nodes at once, which is exactly the all-pairs shortest path problem. Floyd-Warshall precomputes the full distance matrix so any query can be answered by a simple lookup, and it handles multi-hop routes through intermediate hubs.",Floyd-Warshall algorithm,"The goal is to compute shortest path costs between all pairs of nodes at once, which is exactly the all-pairs shortest path problem. Floyd-Warshall precomputes the full distance matrix so any query can be answered by a simple lookup, and it handles multi-hop routes through intermediate hubs.",True,True,"[""Floyd-Warshall algorithm""]",
+All_Pairs_Shortest_Path,problem2.txt,False,1,ok,2.2,"DO NOT USE THE INTERNET.
+Read the scenario and select exactly one algorithm from the list below that can
+solve its main objective. Do not solve the scenario. Give an explanation in one or two brief sentences.
+
+ALGORITHM CHOICES:
+- Floyd-Warshall algorithm
+- Breadth-first search
+- Hopcroft-Karp algorithm
+- Depth-first search
+- Kruskal's algorithm
+- Dinic's algorithm
+- Edmonds-Karp algorithm
+- Tarjan's strongly connected components algorithm
+- Bellman-Ford algorithm
+- Dijkstra's algorithm
+- Kahn's algorithm
+- Held-Karp algorithm
+- Quicksort
+- Merge sort
+- Binary search
+- Euclidean algorithm
+- Fast Fourier transform
+- K-means clustering
+- Newton's method
+
+Use exactly these two labelled lines below. Copy the selected algorithm name exactly
+as it appears in the list. Do not give a problem category or multiple choices.
+ALGORITHM NAME: <one algorithm from the list>
+EXPLANATION OF ALGORITHM CHOICE: <one or two brief sentences>
+
+SCENARIO:
+A major Internet Service Provider operates a backbone network of hundreds of core optical routers. Each fiber-optic link between routers has a measured latency in milliseconds. 
+
+To ensure data packets are routed as efficiently as possible, the network engineers need to populate the routing tables of every single router in the network. Instead of calculating paths dynamically every time a packet arrives, they want to run a centralized offline process. 
+
+This process must determine the lowest-latency path between every single pair of routers in the entire network. By pre-calculating the least costly route from every source router to every destination router, the ISP can ensure that hardware can make instantaneous, optimal forwarding decisions for all network traffic.
+
+","ALGORITHM NAME: Floyd-Warshall algorithm
+EXPLANATION OF ALGORITHM CHOICE: The objective is to compute shortest (lowest-latency) paths between every pair of routers in a weighted network, which is the all-pairs shortest path problem. Floyd-Warshall solves this directly with non-negative latency weights and produces a complete distance matrix for populating routing tables offline.",Floyd-Warshall algorithm,"The objective is to compute shortest (lowest-latency) paths between every pair of routers in a weighted network, which is the all-pairs shortest path problem. Floyd-Warshall solves this directly with non-negative latency weights and produces a complete distance matrix for populating routing tables offline.",True,True,"[""Floyd-Warshall algorithm""]",

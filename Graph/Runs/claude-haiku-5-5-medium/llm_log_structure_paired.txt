@@ -1,0 +1,14 @@
+directed/graph_01.txt cycles: 100/100 exact=True
+directed/graph_01.txt cycles: 100/100 exact=True
+cycles: 2 judged, mean 100.00, exact 2/2
+Inference errors: 0
+PAIRED COMPARISON (only pairs with two successful calls; errors listed separately)
+cycles: complete=1/1; incomplete=0
+  twinport_compressed: mean=100.00; exact=1/1
+  twinport: mean=100.00; exact=1/1
+  mean paired difference (full minus compressed): 0.00
+adjacency_matrix: complete=0/0; incomplete=0
+vertex_degrees: complete=0/0; incomplete=0
+BREAKDOWN BY DIRECTION, SIZE, DENSITY, QUESTION AND ENCODING
+('directed', 'small', 'sparse', 'cycles', 'twinport'): attempted=1, completed=1, context_limit=0, other_errors=0, mean=100.00
+('directed', 'small', 'sparse', 'cycles', 'twinport_compressed'): attempted=1, completed=1, context_limit=0, other_errors=0, mean=100.00

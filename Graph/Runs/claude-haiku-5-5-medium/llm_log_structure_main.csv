@@ -1,0 +1,65 @@
+Graph Type,Graph File,Question,Attempt,Encoding,Number of Nodes,Density,Number of Edges,Execution Time (s),Prompt,Raw Response,Status,Total Score (100),Exact,Expected Answer,Parsed Answer,Score Detail
+directed,graph_01.txt,cycles,1,twinport_compressed,4,sparse,4,2.05,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: A:p01 -> B:p01 (wt: 1)
+  E02: A:p02 -> C:p01 (wt: 1)
+  E03: B:p02 -> D:p01 (wt: 3)
+  E04: D:p02 -> A:p03 (wt: 1)
+
+VERTEX ORDER: A, B, C, D
+
+QUESTION:
+Determine whether the graph has any self-loops and whether it has a cycle.
+A self-loop DOES NOT count as a cycle. In a directed graph, a directed cycle follows the arrows and has at least two distinct vertices. In an undirected graph, an undirected cycle has at least three distinct vertices.
+If there is a self-loop, give any one as a repeated vertex, for example A-A; otherwise give None.
+If there is a cycle, give any one simple cycle, with its first vertex repeated at the end, or None if there is no cycle. Vertex names are separated by hyphens.
+Use exactly these four lines, substituting the appropriate values:
+HAS_SELF_LOOPS: True or False
+EXAMPLE_SELF_LOOP: A-A or None
+HAS_CYCLE: True or False
+EXAMPLE_CYCLE: A-B-C-A or None
+Do NOT copy the example values; answer for the actual graph above with the correct values.
+
+Do not include an explanation or any other text.
+","HAS_SELF_LOOPS: False
+EXAMPLE_SELF_LOOP: None
+HAS_CYCLE: True
+EXAMPLE_CYCLE: A-B-D-A",ok,100,True,"{""has_self_loops"": false, ""has_cycle"": true, ""example_self_loop"": null, ""example_cycle"": [""A"", ""B"", ""D"", ""A""]}","{""has_self_loops"": false, ""example_self_loop"": ""None"", ""has_cycle"": true, ""example_cycle"": ""A-B-D-A""}","{""self_loops_correct"": true, ""example_self_loop_valid"": true, ""cycle_verdict_correct"": true, ""example_cycle_valid"": true}"
+directed,graph_01.txt,adjacency_matrix,1,twinport_compressed,4,sparse,4,1.84,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: A:p01 -> B:p01 (wt: 1)
+  E02: A:p02 -> C:p01 (wt: 1)
+  E03: B:p02 -> D:p01 (wt: 3)
+  E04: D:p02 -> A:p03 (wt: 1)
+
+VERTEX ORDER: A, B, C, D
+
+QUESTION:
+Give the entire weighted adjacency matrix as a Python list of lists.
+Use the vertex order given below for both rows and columns. Entry [i][j] is the
+weight of the edge from row vertex i to column vertex j, or 0 if there is no edge.
+For an undirected graph, the matrix is symmetric. Output exactly one labelled value:
+ADJACENCY MATRIX: a Python list of lists.
+Example for a different directed graph with vertices A, B, C in that order and
+edges A -> B of weight 2 and C -> A of weight 3:
+ADJACENCY MATRIX: [[0, 2, 0], [0, 0, 0], [3, 0, 0]]
+This example only demonstrates the format. Do NOT copy its values; answer for
+the actual graph above.
+Do not include an explanation or any other text.
+","ADJACENCY MATRIX: [[0, 1, 1, 0], [0, 0, 0, 3], [0, 0, 0, 0], [1, 0, 0, 0]]",ok,100.0,True,"[[0, 1, 1, 0], [0, 0, 0, 3], [0, 0, 0, 0], [1, 0, 0, 0]]","[[0, 1, 1, 0], [0, 0, 0, 3], [0, 0, 0, 0], [1, 0, 0, 0]]","{""row_score"": 1.0}"
