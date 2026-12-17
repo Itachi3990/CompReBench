@@ -1,0 +1,1792 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Initial Queens,Initial Placement,Move Row,Move Column,Move Impact Rows,Expected Domains,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),Row Score (40),Move Impact Score (30),Column F1 Score (30),"Format Check (0-10, not scored)",Parsed,Parse Method,Rows Correct,Move Impact Correct,Move Impact Perfect,Move Row Correct,Columns Wrongly Removed,Columns Wrongly Kept,Missing Rows,Extra Rows,Judge Note
+1,nq_04_1,1,4,small,grid,1,"{""4"": 2}",2,1,"[""R1"", ""R2""]","{""R1"": [3, 4], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",39.1,2521,501,"**Explanation:**
+We start with the initial board (row 4 has a queen in column 2) and add the new queen in row 2, column 1. Row 2’s domain is now just its own column [1]. For rows without queens, we check which columns are attacked by existing queens: row 1 attacks columns 3–4 (diagonal from Q at row 4, col 2), and row 3 has no attacks yet. Rows 1 and 3 retain all columns except those blocked by diagonals.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2], ""R2"": [1], ""R3"": [1, 2, 3, 4], ""R4"": [2]}",48.85,20.0,15.0,13.85,10.0,True,json,2/4,1/2,False,True,2,5,[],[],ok
+1,nq_04_1,2,4,small,grid,1,"{""4"": 2}",1,3,"[""R1"", ""R2""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",34.03,2521,491,"We start with the given board (row 4 has a queen in column 2) and add the new queen in row 1, column 3.
+
+**Explanation:**
+- Row 4’s queen blocks column 2; no diagonal conflicts yet since it’s only one queen.
+- The new queen in row 1, column 3 attacks columns 1 and 4 diagonally (|r1−r2|=3≠|c1−c2| for any other placed queens).
+- Rows without queens must exclude attacked columns: rows 1–3 lose columns 1/4.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3], ""R2"": [1, 2, 4], ""R3"": [1, 2, 4]}",15.0,0.0,0.0,15.0,5.0,True,json,0/4,0/2,False,False,1,5,"[""R4""]",[],ok
+1,nq_04_2,1,4,small,grid,1,"{""2"": 1}",3,4,"[""R1"", ""R3"", ""R4""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",33.27,2521,419,"**Explanation:**
+We start with queens in rows 2 (col 1) and 3 (now col 4). The new queen in row 3 blocks column 4 from all other rows. Diagonals are checked for each existing queen:
+- Row 2’s queen attacks diagonals (row 1, col 2), (row 3, col 3), (row 4, col 4).
+Row 3’s queen now occupies its own column (4) and blocks it from others.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1], ""R3"": [], ""R4"": [1, 2]}",25.0,10.0,0.0,15.0,10.0,True,json,1/4,0/3,False,False,2,2,[],[],ok
+1,nq_04_2,2,4,small,grid,1,"{""2"": 1}",1,3,"[""R1"", ""R3""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2, 4]}",41.71,2521,593,"The board now has queens in row 1 (column 3) and row 2 (column 1). We check each row for columns under attack by these placed queens.
+
+- **Row 1** already has its queen, so its domain is just `[3]`.
+- **Row 2** has a queen at column 1, so we exclude it. No diagonals are blocked yet.
+- **Row 3**: Check if any placed queen attacks columns 1–4 diagonally. Queen in row 2 (col 1) blocks column 4 (diagonal: |3-2| = |4-1|).
+- **Row 4**: Same as row 3; column 4 is blocked by the diagonal of the queen in row 2.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [2, 4], ""R3"": [1, 2], ""R4"": [1, 2]}",35.0,10.0,15.0,10.0,10.0,True,json,1/4,1/2,False,True,3,5,[],[],ok
+1,nq_04_3,1,4,small,grid,1,"{""2"": 4}",3,1,"[""R1"", ""R3"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",31.84,2521,405,"**Explanation:**
+We start with queens in rows 2 (col 4) and 3 (new col 1). For each row, we check columns attacked by existing queens:
+- Row 2’s queen blocks column 4.
+- Diagonals from row 2 (cols 1–3) and row 3 (cols 2–4) must be excluded in other rows.
+Row 4 has no queens yet, so only its own columns are blocked.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3], ""R2"": [], ""R3"": [4], ""R4"": [1, 2, 3]}",12.0,0.0,0.0,12.0,10.0,True,json,0/4,0/3,False,False,2,4,[],[],ok
+1,nq_04_3,2,4,small,grid,1,"{""2"": 4}",4,3,"[""R3"", ""R4""]","{""R1"": [1, 2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",42.19,2521,586,"**Explanation:**
+We start with queens in rows 2 (col 4) and 4 (new col 3). For each row, we remove columns attacked by existing queens:
+- Row 1 has no queens; check diagonals from placed queens (row 2, col 4 attacks cols 1/3 in row 1; row 4, col 3 attacks cols 1/5 in row 1 → only col 2/4 remain).
+- Row 2’s queen is fixed at col 4.
+- Row 3 has no queens; diagonals from row 2 (col 4) attack cols 1/3 in row 3, and row 4 (col 3) attacks cols 1/5 → only col 2 remains.
+- Row 4’s queen is fixed at col 3.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 4], ""R2"": [4], ""R3"": [2], ""R4"": [3]}",53.0,20.0,15.0,18.0,10.0,True,json,2/4,1/2,False,True,2,2,[],[],ok
+1,nq_04_4,1,4,small,grid,1,"{""4"": 3}",1,2,"[""R1"", ""R2""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",35.55,2521,580,"After placing a queen in row 1, column 2, we check which columns are still safe for each row by eliminating those attacked by existing queens (row 4, column 4).
+
+- **Row 4** already has its queen at column 4, so its domain is just `[4]`.
+- For rows without queens, we remove columns where any placed queen attacks diagonally:
+  - Row 1’s new queen blocks columns 2 and 3 (diagonal from row 4, column 4).
+  - Rows 2 and 3 have no queens yet but must exclude columns attacked by row 4’s queen.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [1, 3, 4], ""R3"": [1, 2, 4], ""R4"": [4]}",10.0,0.0,0.0,10.0,10.0,True,json,0/4,0/2,False,False,2,6,[],[],ok
+1,nq_04_4,2,4,small,grid,1,"{""4"": 3}",2,4,"[""R1"", ""R2""]","{""R1"": [1, 2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",33.86,2521,453,"**Explanation:**
+We start with an empty board except for row 4 (column 4). After placing a queen in row 2 (column 4), we check each row’s columns:
+- Row 1 has no queens, so only remove columns attacked by existing queens (only row 4’s column 4).
+- Row 2 now has its own queen, so domain is just [4].
+- Rows 3 and 4 are unchanged except for row 4’s fixed queen.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3], ""R2"": [4], ""R3"": [1, 2, 3], ""R4"": [4]}",43.46,10.0,15.0,18.46,10.0,True,json,1/4,1/2,False,True,1,4,[],[],ok
+1,nq_04_5,1,4,small,grid,1,"{""1"": 2}",3,1,"[""R3"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 4]}",56.36,2521,796,"The board now has queens in rows 1 (column 2) and 3 (column 1). We calculate domains by excluding columns attacked diagonally or vertically by placed queens.
+
+- **Row 1**: Already has queen at column 2 → domain is just [2].
+- **Row 2**: No queens yet; check diagonals from existing queens.
+  - Queen in row 1, column 2 attacks diagonals: (row 1, col 2) ±Δr = ±Δc.
+    Diagonals: (1,2)-(2,4), (1,2)-(3,1). Thus columns 4 and 1 are blocked for row 2.
+- **Row 3**: Has queen at column 1 → domain is just [1].
+- **Row 4**: Check diagonals from queens in rows 1 and 3:
+  - Queen in row 1, column 2 blocks (row 4, col 4) because |4−1| = |4−2|.
+  - Queen in row 3, column 1 blocks (row 4, col 3) because |4−3| = |3−1|.
+
+FINAL ANSWER: `UPDATED_DOMAINS: {""R1"": [2], ""R2"": [3, 4], ""R3"": [1], ""R4"": [2, 4]}`",56.82,20.0,15.0,21.82,10.0,True,json,2/4,1/2,False,True,1,2,[],[],ok
+1,nq_04_5,2,4,small,grid,1,"{""1"": 2}",4,3,"[""R3"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",32.58,2521,411,"**Explanation:**
+We start with queens in rows 1 (column 2) and 4 (column 3). The new queen in row 4 blocks column 3 for all other rows. For row 1, its existing queen restricts it to column 2 only. For rows 2 and 3, we check diagonals: the queen in row 1 attacks columns 1+3=4 (row 2) and 2+2=4 (row 3), so those are blocked.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 4], ""R3"": [1, 3], ""R4"": [3]}",59.0,20.0,15.0,24.0,10.0,True,json,2/4,1/2,False,True,0,2,[],[],ok
+1,nq_04_6,1,4,small,grid,1,"{""1"": 3}",3,4,"[""R3"", ""R4""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [1, 2]}",33.6,2521,485,"**Explanation:**
+We start with queens in rows 1 (column 2), 3 (newly placed in column 4), and no queens in rows 2/4 initially. Only row 3’s queen restricts its own column, so it remains empty. For rows without queens, we check columns attacked by existing queens: row 1’s queen blocks diagonals, so columns {1,4} are unsafe for rows 2/4 (and vice versa). No other conflicts exist beyond these.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 2, 4], ""R3"": [], ""R4"": [1, 2, 4]}",30.0,10.0,0.0,20.0,10.0,True,json,1/4,0/2,False,False,1,3,[],[],ok
+1,nq_04_6,2,4,small,grid,1,"{""1"": 3}",4,2,"[""R3"", ""R4""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",39.36,2521,590,"**Explanation:**
+We start with queens in rows 1 (col 3) and 4 (col 2). Row 4’s domain is fixed to [2] since it already has a queen there. For row 1, column 3 is blocked by its own queen, so we check diagonals: the queen at (1,3) attacks columns 1 (row 2, col 1) and 4 (row 2, col 4). Thus, row 1’s domain excludes these, leaving only [1,2]—but column 3 is already occupied, so we remove it. Rows 2/3 have no queens yet; their domains are all columns except those attacked by existing queens.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [1, 2, 3, 4], ""R3"": [1, 2, 3, 4], ""R4"": [2]}",37.86,10.0,15.0,12.86,10.0,True,json,1/4,1/2,False,True,1,7,[],[],ok
+1,nq_04_7,1,4,small,grid,1,"{""3"": 4}",1,3,"[""R1"", ""R2""]","{""R1"": [3], ""R2"": [1], ""R3"": [4], ""R4"": [1, 2]}",43.56,2521,590,"After placing a queen in row 1, column 3, we now analyze attacks from all placed queens (row 3, column 4) to determine forbidden columns for each row.
+
+- **Row 1** has its queen at column 3 → domain is just `[3]`.
+- **Row 2**: No queens block columns 1–4; diagonals from row 3 (column 4) forbid only column 1 (since |3−2|=|4−1|).
+- **Row 3** has its queen at column 4 → domain is just `[4]`.
+- **Row 4**: No queens block columns 1–4; diagonals from row 3 (column 4) forbid only column 2 (since |3−4|=|4−2|).
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [2, 4], ""R3"": [4], ""R4"": [1, 3]}",51.36,20.0,15.0,16.36,10.0,True,json,2/4,1/2,False,True,2,3,[],[],ok
+1,nq_04_7,2,4,small,grid,1,"{""3"": 4}",4,2,"[""R2"", ""R4""]","{""R1"": [1, 3], ""R2"": [1], ""R3"": [4], ""R4"": [2]}",50.11,2521,764,"After placing a queen in row 4, column 2, we analyze which columns are still safe by checking attacks from all placed queens (rows 3 and 4).
+
+- **Row 1**: No queens block columns; only check diagonals from existing queens. Columns attacked: none → [1, 2, 3, 4].
+- **Row 2**: No queens block columns; check diagonals from row 3 (col Q=4) and row 4 (col Q=2).
+  - Row 3 attacks: |3-2|=1 → cols 3 and 5 (invalid), so only col 3.
+  - Row 4 attacks: |4-2|=2 → cols 0, 2±2 (invalid/outbound) → only col 2 (already blocked).
+  Safe columns: [1, 4].
+- **Row 3**: Already has a queen in column 4 → domain is just [4].
+- **Row 4**: Already has a queen in column 2 → domain is just [2].
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4], ""R2"": [1, 4], ""R3"": [4], ""R4"": [2]}",58.08,20.0,15.0,23.08,10.0,True,json,2/4,1/2,False,True,0,3,[],[],ok
+1,nq_04_8,1,4,small,grid,1,"{""3"": 1}",2,4,"[""R1"", ""R2"", ""R4""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",37.26,2521,618,"After placing a queen in row 2, column 4, we analyze each row's attacks from existing queens (row 3, column 1). Row 2’s domain is now just its own column [4]. For rows without queens, we exclude columns attacked by any placed queen: diagonals are blocked if |r1 - r2| = |c1 - c2|.
+
+**Explanation:**
+- Rows with queens (R3 and the newly added R2) have domain = their own column.
+- Check all existing queens for diagonal/column conflicts in empty rows (R1, R4).
+- Remove columns where diagonals intersect or columns already occupied by queens.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3]}",100.0,40.0,30.0,30.0,10.0,True,json,4/4,3/3,True,True,0,0,[],[],ok
+1,nq_04_8,2,4,small,grid,1,"{""3"": 1}",1,2,"[""R1"", ""R2""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 4]}",26.19,2521,377,"**Explanation:**
+We start with queens in row 3 (column 1) and add one in row 1 (column 2). For each row, we exclude columns already occupied by placed queens or those under attack diagonally. Row 4 has no queens yet, so its domain is all columns except those attacked by existing queens.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [3, 4], ""R3"": [2], ""R4"": [1, 3, 4]}",15.0,0.0,0.0,15.0,10.0,True,json,0/4,0/2,False,False,2,4,[],[],ok
+1,nq_05_1,1,5,small,grid,1,"{""4"": 3}",3,5,"[""R1"", ""R2"", ""R3"", ""R5""]","{""R1"": [1, 2, 4], ""R2"": [2], ""R3"": [5], ""R4"": [3], ""R5"": [1]}",36.54,2551,485,"**Explanation:**
+We start with queens in row 4 (column 3) and add one to row 3 (column 5). For each row, we check columns not attacked by existing queens—columns already occupied or those on shared diagonals (|r1-r2|=|c1-c2|). Row 3’s domain is just its own column since it now has a queen. Other rows filter out columns where diagonals intersect with placed queens.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5], ""R2"": [1, 3, 4, 5], ""R3"": [3], ""R4"": [3], ""R5"": [1, 2, 4, 5]}",22.29,8.0,0.0,14.29,10.0,True,json,1/5,0/4,False,False,2,9,[],[],ok
+1,nq_05_1,2,5,small,grid,1,"{""4"": 3}",5,1,"[""R1"", ""R2"", ""R3"", ""R5""]","{""R1"": [2, 4], ""R2"": [2], ""R3"": [5], ""R4"": [3], ""R5"": [1]}",40.97,2551,584,"The existing queens are in row 4 (column 3) and row 5 now has a queen in column 1. We check each row’s columns for attacks from these queens.
+
+- **Row 1**: No queens attack it yet, so all columns remain possible.
+- **Row 2**: Checked against row 4 (col 3) → no diagonal conflict; also no column conflicts. All columns are safe.
+- **Row 3**: Same logic as row 2—no attacks from existing queens.
+- **Rows with queens** (R4, R5): Only their own column is allowed.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5], ""R2"": [1, 2, 3, 4, 5], ""R3"": [1, 2, 3, 4, 5], ""R4"": [3], ""R5"": [1]}",39.15,16.0,7.5,15.65,10.0,True,json,2/5,1/4,False,True,0,11,[],[],ok
+1,nq_05_2,1,5,small,grid,1,"{""5"": 2}",3,1,"[""R1"", ""R2"", ""R3""]","{""R1"": [4, 5], ""R2"": [3, 4], ""R3"": [1], ""R4"": [4, 5], ""R5"": [2]}",36.97,2551,572,"**Explanation:**
+We start by identifying all placed queens (row 3 now has one; row 5 had one before). For each column attacked by these queens, we mark it as invalid for other rows. Row 3’s domain is fixed at `[1]` since its queen is placed there. For rows without queens, we exclude columns where any placed queen attacks diagonally (e.g., row 1 cannot use column 5 because row 5’s queen blocks diagonals). Rows 2 and 4 must avoid columns attacked by row 3 or 5.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3, 4], ""R2"": [2, 3, 5], ""R3"": [1], ""R4"": [2, 3, 5], ""R5"": []}",31.33,8.0,10.0,13.33,10.0,True,json,1/5,1/3,False,True,4,6,[],[],ok
+1,nq_05_2,2,5,small,grid,1,"{""5"": 2}",1,5,"[""R1"", ""R2"", ""R3"", ""R4""]","{""R1"": [5], ""R2"": [1, 3], ""R3"": [1], ""R4"": [4], ""R5"": [2]}",32.75,2551,472,"**Explanation:**
+We start with row 1 now having its queen in column 5 (previously empty). The existing queens are on rows 3 and 5 (columns unknown initially but fixed by given moves). For each row, we check which columns remain safe: no column conflicts with other queens or diagonal attacks. Only columns where no placed queen threatens the row are kept.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4], ""R2"": [1, 2, 3, 5], ""R3"": [], ""R4"": [1, 2, 3, 5], ""R5"": []}",6.67,0.0,0.0,6.67,10.0,True,json,0/5,0/4,False,False,4,10,[],[],ok
+1,nq_05_3,1,5,small,grid,1,"{""3"": 2}",1,3,"[""R1"", ""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4, 5], ""R5"": [1, 5]}",38.5,2551,543,"**Explanation:**
+We placed a queen in row 1, column 3. Now we check each row’s columns:
+- **Row 1** has its queen (domain = [3]).
+- Rows 2–5 have no queens yet; their domains exclude columns attacked by existing queens (row 3’s queen blocks diagonals: `|r−3| = |c−4|` → rows 1/5, cols 1/5 and rows 2/4, cols 2/3).
+- For each row, we remove:
+  - Columns already occupied (none yet).
+  - Columns where the diagonal condition holds with row 3’s queen.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [5], ""R3"": [4], ""R4"": [1, 5], ""R5"": [2]}",49.85,16.0,20.0,13.85,10.0,True,json,2/5,2/3,False,True,4,3,[],[],ok
+1,nq_05_3,2,5,small,grid,1,"{""3"": 2}",5,1,"[""R1"", ""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4, 5], ""R5"": [1]}",42.81,2551,572,"**Explanation:**
+We start with queens placed in row 3 (column 2) and row 5 (column 1). We check each column for attacks from these queens:
+- Row 5’s queen blocks columns 1, 4 (diagonal: |5-3|=2 = |3-1|), and 3 (diagonal: |5-3|=2 ≠ |3-3|).
+- Row 3’s queen blocks column 2 (its own position) and diagonals: row 1/column 1, row 1/column 3, row 4/column 1, row 4/column 3.
+No other queens exist yet. For each empty row, we exclude columns attacked by these two queens.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 4, 5], ""R3"": [], ""R4"": [1, 2, 3, 5], ""R5"": []}",8.0,0.0,0.0,8.0,10.0,True,json,0/5,0/3,False,False,4,7,[],[],ok
+1,nq_05_4,1,5,small,grid,2,"{""1"": 5, ""5"": 3}",2,2,"[""R2"", ""R3""]","{""R1"": [5], ""R2"": [2], ""R3"": [4], ""R4"": [1], ""R5"": [3]}",36.75,2551,455,"**Explanation:**
+We start with queens placed in rows 1 (col 5), 2 (new col 2), and 5 (col 3). For each row, we check columns attacked by existing queens:
+- Row 1’s queen blocks only its own column (5).
+- Row 2’s queen now restricts itself to [2].
+- Rows without queens (3,4) exclude columns where placed queens attack diagonally or vertically.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4], ""R2"": [2], ""R3"": [1, 3, 5], ""R4"": [1, 3, 5], ""R5"": []}",30.5,8.0,15.0,7.5,10.0,True,json,1/5,1/2,False,True,3,9,[],[],ok
+1,nq_05_4,2,5,small,grid,2,"{""1"": 5, ""5"": 3}",3,4,"[""R3""]","{""R1"": [5], ""R2"": [1, 2], ""R3"": [4], ""R4"": [1], ""R5"": [3]}",33.92,2551,441,"**Explanation:**
+We start by identifying all currently placed queens (rows 1 and 5) and their attacking columns/diagonals. Row 3’s new queen in column 4 blocks its own column but also attacks diagonals (e.g., row 2, col 3; row 4, col 5). For each empty row, we remove columns where placed queens attack diagonally or share a column.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3, 4], ""R2"": [1, 3, 5], ""R3"": [4], ""R4"": [1, 2, 5], ""R5"": []}",49.25,8.0,30.0,11.25,10.0,True,json,1/5,1/1,True,True,3,7,[],[],ok
+1,nq_05_5,1,5,small,grid,2,"{""1"": 3, ""4"": 4}",5,1,"[""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4], ""R5"": [1]}",35.61,2551,508,"**Explanation:**
+We start with queens in rows 1 (col 3) and 4 (col 5). After placing a queen in row 5 (col 1), we check each row’s columns for attacks:
+- Rows 1/4 already have fixed domains ([3] and [5], respectively).
+- For empty rows, we remove columns attacked by placed queens: diagonals are checked via `|row_diff| = |col_diff|`.
+Row 2/3 must exclude columns where queens’ diagonals intersect their row.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 2, 4], ""R3"": [1, 5], ""R4"": [5], ""R5"": []}",13.0,8.0,0.0,5.0,10.0,True,json,1/5,0/2,False,False,4,6,[],[],ok
+1,nq_05_5,2,5,small,grid,2,"{""1"": 3, ""4"": 4}",2,5,"[""R2"", ""R5""]","{""R1"": [3], ""R2"": [5], ""R3"": [2], ""R4"": [4], ""R5"": [1]}",42.23,2551,525,"**Explanation:**
+We start with queens in rows 1 (col 3) and 4 (col 5). After placing a queen in row 2 (col 5), we check each row’s columns for attacks:
+- Row 1: Only col 3 is occupied; no diagonal conflicts yet.
+- Rows 3/5 have no queens, so all columns are valid unless attacked by existing queens.
+- Row 4: Col 5 is already occupied, so its domain remains [5].
+- Row 2 (new queen): Domain is just [5].
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4], ""R2"": [5], ""R3"": [1, 2, 3, 4, 5], ""R4"": [5], ""R5"": [1, 2, 3, 4]}",35.0,8.0,15.0,12.0,10.0,True,json,1/5,1/2,False,True,1,11,[],[],ok
+1,nq_05_6,1,5,small,grid,1,"{""3"": 4}",4,2,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [1, 3], ""R2"": [1], ""R3"": [4], ""R4"": [2], ""R5"": [5]}",33.61,2551,430,"**Explanation:**
+We start with queens in row 3 (column 4) and add one in row 4 (column 2). For each row, we remove columns attacked by placed queens:
+- Rows without queens exclude their own column + diagonals of existing queens.
+- Attacking columns are those where |row1 - row2| = |col1 - col| for any queen.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 5], ""R2"": [1, 3, 4, 5], ""R3"": [1, 2], ""R4"": [4], ""R5"": [1, 2, 3, 5]}",11.43,0.0,0.0,11.43,10.0,True,json,0/5,0/4,False,False,2,11,[],[],ok
+1,nq_05_6,2,5,small,grid,1,"{""3"": 4}",2,1,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [3, 5], ""R2"": [1], ""R3"": [4], ""R4"": [2], ""R5"": [3, 5]}",35.37,2551,451,"**Explanation:**
+We start with queens in row 3 (column 4) and add one in row 2 (column 1). For each row, we check columns not already under attack by existing queens. Row 2’s domain is just its own column (1), since it blocks all others diagonally. Rows without queens exclude columns where placed queens threaten them via same-diagonal lines.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,4], ""R2"": [1], ""R3"": [4], ""R4"": [1,2,3,5], ""R5"": [1,2,3,5]}",41.5,16.0,7.5,18.0,10.0,True,json,2/5,1/4,False,True,1,7,[],[],ok
+1,nq_05_7,1,5,small,grid,1,"{""5"": 4}",3,3,"[""R1"", ""R2"", ""R3"", ""R4""]","{""R1"": [2], ""R2"": [5], ""R3"": [3], ""R4"": [1], ""R5"": [4]}",37.51,2551,453,"**Explanation:**
+We start with row 5 having a queen in column 5 (attacking diagonals: R1C1, R2C3). Row 3 now has a queen in column 3 (attacking diagonals: R1C4, R5C2). We compute domains by removing columns where placed queens attack:
+- Columns with existing queens (R5).
+- Columns whose squares lie on the same diagonal as any placed queen.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 4], ""R2"": [1, 3, 5], ""R3"": [], ""R4"": [1, 2, 4, 5], ""R5"": [5]}",11.25,0.0,0.0,11.25,10.0,True,json,0/5,0/4,False,False,2,8,[],[],ok
+1,nq_05_7,2,5,small,grid,1,"{""5"": 4}",1,2,"[""R1"", ""R2"", ""R4""]","{""R1"": [2], ""R2"": [5], ""R3"": [1, 3, 5], ""R4"": [1], ""R5"": [4]}",33.19,2551,445,"**Explanation:**
+We placed a queen in row 1, column 2. Now we check each row’s columns for attacks:
+- **Row 1** has its own queen, so domain is just [2].
+- For rows without queens (R2–R5), we remove columns where any placed queen attacks them: diagonals and full columns.
+Only columns not attacked by any existing queen remain.
+
+---
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 3, 4, 5], ""R3"": [1, 3, 4, 5], ""R4"": [1, 3, 4, 5], ""R5"": []}",36.0,8.0,10.0,18.0,10.0,True,json,1/5,1/3,False,True,1,7,[],[],ok
+1,nq_05_8,1,5,small,grid,1,"{""3"": 1}",5,5,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [2, 4], ""R2"": [3, 4], ""R3"": [1], ""R4"": [3], ""R5"": [5]}",36.63,2551,484,"**Explanation:**
+We start with queens placed in row 3 (column 1) and row 5 (column 5). For each existing queen, we mark columns it attacks:
+- Row 3’s queen blocks column 1 and diagonals (row 2–col 2, row 4–col 4).
+- Row 5’s queen blocks column 5 and diagonals (row 1–col 4, row 2–col 3).
+
+For each row, we remove columns already occupied or under attack by any placed queens.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3, 4], ""R2"": [1, 3, 5], ""R3"": [1], ""R4"": [2, 3, 5], ""R5"": []}",25.65,8.0,0.0,17.65,10.0,True,json,1/5,0/4,False,False,2,5,[],[],ok
+1,nq_05_8,2,5,small,grid,1,"{""3"": 1}",2,4,"[""R1"", ""R2"", ""R4"", ""R5""]","{""R1"": [2], ""R2"": [4], ""R3"": [1], ""R4"": [3, 5], ""R5"": [2, 5]}",34.7,2551,558,"**Explanation:**
+We start with queens in row 3 (column 1) and add one in row 2 (column 4). For each row, we check which columns are blocked by existing queens’ attacks:
+- Rows 3/5 have no other queens → their domain remains just their own column.
+- Row 2’s new queen blocks its own column (4), but we also check diagonals: column 1 is attacked by the queen in row 3 (same diagonal).
+- Empty rows (1,4) lose columns where placed queens attack them diagonally.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,5], ""R2"": [], ""R3"": [1], ""R4"": [1,2,3,5], ""R5"": []}",24.0,8.0,0.0,16.0,10.0,True,json,1/5,0/4,False,False,3,4,[],[],ok
+1,nq_06_1,1,6,small,grid,2,"{""4"": 6, ""6"": 2}",2,3,"[""R1"", ""R2"", ""R3""]","{""R1"": [1, 5], ""R2"": [3], ""R3"": [1], ""R4"": [6], ""R5"": [4], ""R6"": [2]}",53.56,2580,704,"**Explanation:**
+We analyzed each row’s constraints after placing a queen in **row 2, column 3**. Rows with queens (4, 6) have only their own column as valid. For rows without queens (1–3, 5), we removed columns attacked by existing queens: those in the same column or diagonal.
+- Row 4’s queen blocks all columns (its own).
+- Row 6’s queen blocks column 1 (same column) and diagonals (row 2, col 3 → row 6, col 1 is diagonal; row 5, col x → row 6, col y requires |y−x|=|6−5|=1).
+- The new queen in **row 2, col 3** blocks columns 1–2 and 4–6 for rows 1,3,5 (diagonals: |r−2|=|c−3|).
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [3], ""R3"": [1, 2, 4, 6], ""R4"": [4], ""R5"": [2, 5, 6], ""R6"": []}",23.73,6.67,10.0,7.06,10.0,True,json,1/6,1/3,False,True,5,8,[],[],ok
+1,nq_06_1,2,6,small,grid,2,"{""4"": 6, ""6"": 2}",3,1,"[""R1"", ""R2"", ""R3""]","{""R1"": [4, 5], ""R2"": [3, 5], ""R3"": [1], ""R4"": [6], ""R5"": [4], ""R6"": [2]}",34.25,2580,455,"**Explanation:**
+We start with the given board (rows 1–6) plus the new queen in row 3, column 1. The placed queens are:
+- Row 4, col 5
+- Row 6, col 2
+
+For each row, we remove columns where any placed queen attacks it: a queen blocks its own column and all diagonals (|row1−row2|=|col1−col2|). For rows without queens, we exclude those columns.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [4, 6], ""R3"": [], ""R4"": [], ""R5"": [1, 2, 4, 6], ""R6"": []}",4.0,0.0,0.0,4.0,10.0,True,json,0/6,0/3,False,False,7,6,[],[],ok
+1,nq_06_2,1,6,small,grid,2,"{""1"": 4, ""6"": 3}",5,6,"[""R2"", ""R4"", ""R5""]","{""R1"": [4], ""R2"": [1, 2], ""R3"": [1, 5], ""R4"": [2], ""R5"": [6], ""R6"": [3]}",37.68,2580,489,"**Explanation:**
+We start by identifying all placed queens (rows 1, 4, 6) and row 5’s new queen in column 6. For each row, we remove columns:
+- Already occupied by another queen.
+- Attacked diagonally by any other queen (using |r1−r2|=|c1−c2|).
+Row 5’s domain is fixed to [6]. Rows without queens filter out all columns that conflict with placed queens’ diagonals.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [], ""R2"": [1, 3, 4, 5], ""R3"": [1, 3, 4, 5], ""R4"": [2, 3, 5], ""R5"": [6], ""R6"": []}",31.67,6.67,10.0,15.0,10.0,True,json,1/6,1/3,False,True,3,7,[],[],ok
+1,nq_06_2,2,6,small,grid,2,"{""1"": 4, ""6"": 3}",3,5,"[""R2"", ""R3"", ""R4"", ""R5""]","{""R1"": [4], ""R2"": [1, 2], ""R3"": [5], ""R4"": [2], ""R5"": [1, 6], ""R6"": [3]}",41.38,2580,550,"**Explanation:**
+We start with queens in rows 1 (col 4), 6 (col 3), and add row 3 (col 5). For each row’s domain, we remove columns attacked by any placed queen:
+- **Row 1**: Queen at col 4 blocks all columns except its own.
+- **Row 2**: No queens block any column yet.
+- **Row 3**: Already has a queen; domain is just [5].
+- **Row 4–6**: Check diagonals from existing queens (e.g., row 1’s queen attacks cols 1,2,3,5 in row 4).
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [1,2,3,5,6], ""R3"": [5], ""R4"": [2,3,6], ""R5"": [1,2,3,4,6], ""R6"": []}",39.09,13.33,7.5,18.26,10.0,True,json,2/6,1/4,False,True,1,8,[],[],ok
+1,nq_06_3,1,6,small,grid,2,"{""1"": 2, ""2"": 4}",6,5,"[""R4"", ""R5"", ""R6""]","{""R1"": [2], ""R2"": [4], ""R3"": [1, 6], ""R4"": [1], ""R5"": [3], ""R6"": [5]}",61.46,2580,874,"**Explanation:**
+We start with queens in rows 1 (col 2) and 2 (col 4). After placing a queen in row 6 (col 5), we check each row’s columns for attacks:
+- **Row 1**: Queen at col 2 blocks its own column; no diagonals conflict → only [2].
+- **Row 2**: Queen at col 4 blocks its own column; diagonals from it block cols 3 and 6 → remaining [1, 3] (but 3 is not listed in the initial setup).
+- **Row 3–5**: No queens yet → check all columns (1–6) but exclude those attacked by existing queens:
+  - Row 3: Diagonals from row 1’s queen block cols 1 and 4; row 2’s queen blocks col 3 → remaining [2, 5, 6].
+  - Rows 4–5: No attacks yet → full domain [1, 2, 3, 4, 5, 6].
+
+Final domains reflect only columns not attacked by any placed queens.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 3], ""R3"": [2, 5, 6], ""R4"": [1, 2, 3, 4, 5, 6], ""R5"": [1, 2, 3, 4, 5, 6], ""R6"": []}",16.27,6.67,0.0,9.6,10.0,True,json,1/6,0/3,False,False,3,14,[],[],ok
+1,nq_06_3,2,6,small,grid,2,"{""1"": 2, ""2"": 4}",5,3,"[""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [2], ""R2"": [4], ""R3"": [6], ""R4"": [1], ""R5"": [3], ""R6"": [1, 5, 6]}",36.63,2580,442,"**Explanation:**
+We start with queens in rows 1 (col 2), 2 (col 4), and now add one to row 5 (col 3). For each row, we check columns not attacked by existing queens: blocked if they share a column or diagonal. Rows without queens exclude all columns where placed queens attack diagonally.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 3, 5, 6], ""R2"": [1, 3, 4, 6], ""R3"": [1, 2, 4, 6], ""R4"": [1, 2, 3, 4, 5, 6], ""R5"": [2], ""R6"": [1, 2, 4, 6]}",9.68,0.0,0.0,9.68,10.0,True,json,0/6,0/4,False,False,3,18,[],[],ok
+1,nq_06_4,1,6,small,grid,2,"{""2"": 6, ""3"": 2}",1,3,"[""R1"", ""R6""]","{""R1"": [3], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 4]}",52.19,2580,679,"**Explanation:**
+We updated row 1’s domain to `[3]` since its queen is placed there. For rows with queens (2, 3), their domains remain fixed at `[Q’s column]`. Rows 4–6 have no queens yet; we check each column for attacks from existing queens in rows 2 and 3.
+- Row 2’s Q at col 6 blocks cols where |row−2|=|col−6| (diagonals: `1,5`; `2,7` invalid). On row 4, these map to cols `[1,5]` (but exclude its own queens).
+- Row 3’s Q at col 2 blocks `|row−3|=|col−2|`. On row 6, this gives cols `[1,4]` (since `col=3` is invalid as it conflicts with the queen’s column).
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [6], ""R3"": [2], ""R4"": [3, 5], ""R5"": [1, 4, 6], ""R6"": [1, 4]}",80.0,26.67,30.0,23.33,10.0,True,json,4/6,2/2,True,True,1,3,[],[],ok
+1,nq_06_4,2,6,small,grid,2,"{""2"": 6, ""3"": 2}",5,1,"[""R1"", ""R5"", ""R6""]","{""R1"": [3], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1], ""R6"": [3, 4]}",40.72,2580,550,"**Explanation:**
+We start with queens in rows 2 (col 6), 3 (col 1), and now add one in row 5 (col 1). For each row, we check which columns are still safe by excluding:
+- Columns already occupied by other queens.
+- Diagonals attacked by those queens (using `|row1 - row2| = |col1 - col2|`).
+Row 5’s domain is just `[1]` since its queen is fixed. For empty rows, we remove columns where any placed queen would attack diagonally.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,4,6], ""R2"": [], ""R3"": [5,6], ""R4"": [1,2,3,4,6], ""R5"": [1], ""R6"": [2,3,4,5]}",27.1,6.67,10.0,10.43,10.0,True,json,1/6,1/3,False,True,3,12,[],[],ok
+1,nq_06_5,1,6,small,grid,2,"{""2"": 6, ""4"": 5}",6,4,"[""R1"", ""R3"", ""R6""]","{""R1"": [1, 3], ""R2"": [6], ""R3"": [2, 3], ""R4"": [5], ""R5"": [1, 2], ""R6"": [4]}",38.7,2580,461,"**Explanation:**
+We start with queens in rows 2 (col 6), 4 (cols 1 & 6), and add one in row 6 (col 4). For each empty row, we remove columns attacked by existing queens: diagonals are checked via `|row1–row2| = |col1–col2|`. Row 6’s queen blocks its own column. Rows 3/5 have no queens yet; only check for diagonal conflicts.
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5], ""R2"": [], ""R3"": [1, 2, 3, 5], ""R4"": [2], ""R5"": [1, 2, 3, 6], ""R6"": [4]}",34.17,6.67,10.0,17.5,10.0,True,json,1/6,1/3,False,True,2,8,[],[],ok
+1,nq_06_5,2,6,small,grid,2,"{""2"": 6, ""4"": 5}",5,1,"[""R1"", ""R3"", ""R5"", ""R6""]","{""R1"": [3, 4], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1], ""R6"": [4]}",29.75,2580,387,"**Explanation:**
+We start with queens in rows 2 (col 6), 4 (cols 1/6), and now row 5 (col 1). For each empty row, we check which columns are safe by removing those attacked diagonally or vertically. Row 5’s queen blocks its own column, so it has no remaining options.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,4,5], ""R2"": [], ""R3"": [1,2,3,4,6], ""R4"": [], ""R5"": [], ""R6"": [2,3,4,5]}",12.0,0.0,0.0,12.0,10.0,True,json,0/6,0/4,False,False,3,9,[],[],ok
+1,nq_06_6,1,6,small,grid,2,"{""1"": 5, ""6"": 2}",5,4,"[""R2"", ""R3"", ""R4"", ""R5""]","{""R1"": [5], ""R2"": [3], ""R3"": [1], ""R4"": [1, 6], ""R5"": [4], ""R6"": [2]}",31.96,2580,405,"**Explanation:**
+We start by identifying all placed queens (rows 1, 5, 6). For each row without a queen, we eliminate columns where any existing queen attacks diagonally or directly in its column. Row 5’s new queen at column 4 blocks those columns for other rows.
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3, 6], ""R2"": [1, 3, 5, 6], ""R3"": [1, 2, 5, 6], ""R4"": [1, 2, 3, 5, 6], ""R5"": [4], ""R6"": []}",26.67,6.67,7.5,12.5,10.0,True,json,1/6,1/4,False,True,2,12,[],[],ok
+1,nq_06_6,2,6,small,grid,2,"{""1"": 5, ""6"": 2}",2,3,"[""R2"", ""R3"", ""R4"", ""R5""]","{""R1"": [5], ""R2"": [3], ""R3"": [1, 6], ""R4"": [6], ""R5"": [4], ""R6"": [2]}",33.63,2580,472,"**Explanation:**
+We start by identifying all placed queens on the board (row 1, col 5; row 6, col 2). After placing a queen in **row 2, col 3**, we compute forbidden columns for each row:
+- Rows with queens restrict their domain to just that column.
+- For empty rows, we exclude columns where any placed queen attacks (same column or diagonal).
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [], ""R3"": [1, 2, 4, 6], ""R4"": [1, 2, 4, 6], ""R5"": [1, 2, 4, 6], ""R6"": []}",21.67,6.67,0.0,15.0,10.0,True,json,1/6,0/4,False,False,2,8,[],[],ok
+1,nq_06_7,1,6,small,grid,1,"{""3"": 2}",6,4,"[""R2"", ""R4"", ""R5"", ""R6""]","{""R1"": [1, 3, 5, 6], ""R2"": [5, 6], ""R3"": [2], ""R4"": [5], ""R5"": [1, 6], ""R6"": [4]}",43.32,2580,541,"**Explanation:**
+We start with queens in row 3 (column 2) and add one in row 6 (column 4). We check each row’s columns for attacks:
+- **R1–R2, R4–R5**: No queens → all columns (1–6) are safe.
+- **R3** has a queen → only column 2 remains.
+- **R6** now has a queen → only column 4 remains.
+
+Diagonals from existing queens don’t block any new rows here since no conflicts arise with row 6’s placement.
+
+---
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,6], ""R2"": [1,2,3,4,5,6], ""R3"": [2], ""R4"": [1,2,3,4,5,6], ""R5"": [1,2,3,4,5,6], ""R6"": [4]}",38.67,13.33,7.5,17.84,10.0,True,json,2/6,1/4,False,True,0,15,[],[],ok
+1,nq_06_7,2,6,small,grid,1,"{""3"": 2}",2,6,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6""]","{""R1"": [1, 3], ""R2"": [6], ""R3"": [2], ""R4"": [5], ""R5"": [1, 5], ""R6"": [1, 3, 4]}",43.29,2580,573,"**Explanation:**
+We start with queens in row 3 (column 2) and add one in row 2 (column 6). For each row, we remove columns attacked by existing queens:
+- **Row 2** already has its queen at column 6 → domain is just `[6]`.
+- **Row 3**’s queen blocks column 2; diagonals from it block columns 1 and 4 (since |r| = |c−2|).
+- Other rows have no queens yet, so we exclude only columns already occupied by existing queens.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5], ""R2"": [6], ""R3"": [3, 5, 6], ""R4"": [1, 2, 3, 4, 5], ""R5"": [1, 2, 3, 4, 5], ""R6"": [1, 2, 3, 4, 5]}",28.55,6.67,6.0,15.88,10.0,True,json,1/6,1/5,False,True,1,15,[],[],ok
+1,nq_06_8,1,6,small,grid,2,"{""2"": 4, ""5"": 3}",4,1,"[""R1"", ""R3"", ""R4"", ""R6""]","{""R1"": [2, 6], ""R2"": [4], ""R3"": [6], ""R4"": [1], ""R5"": [3], ""R6"": [5, 6]}",37.51,2580,521,"**Explanation:**
+We start by noting placed queens in rows 2 (col 3) and 5 (col 2). After placing a queen in row 4 (col 1), we check each row’s columns for attacks:
+- Rows with queens restrict their domain to the column of that queen.
+- For empty rows, we remove columns attacked diagonally by existing queens. Columns are invalid if they share diagonals with any placed queen.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 6], ""R2"": [1], ""R3"": [2, 3, 4, 5, 6], ""R4"": [2, 3, 5, 6], ""R5"": [1], ""R6"": [1, 2, 4, 5, 6]}",10.71,0.0,0.0,10.71,10.0,True,json,0/6,0/4,False,False,3,15,[],[],ok
+1,nq_06_8,2,6,small,grid,2,"{""2"": 4, ""5"": 3}",3,6,"[""R1"", ""R3"", ""R4"", ""R6""]","{""R1"": [1, 2], ""R2"": [4], ""R3"": [6], ""R4"": [1], ""R5"": [3], ""R6"": [1, 5]}",58.14,2580,808,"The board now has queens in rows 2 (column 4), 3 (column 6), and 5 (column 1). For each row, we check which columns are safe by removing those attacked by any existing queen.
+
+- **Row 1**: No queens block columns diagonally; all columns remain possible.
+- **Row 2**: Queen in column 4 blocks it. Diagonals from row 3 and 5 must be checked but no conflict here.
+- **Row 3**: Only its own column (6) is allowed.
+- **Row 4**: No queens block diagonally; all columns remain possible.
+- **Row 5**: Queen in column 1 blocks it. Diagonals from row 2 and 3 must be checked, but no conflict here.
+- **Row 6**: No queens attack any diagonal in this row.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6], ""R2"": [2, 3, 5, 6], ""R3"": [6], ""R4"": [1, 2, 3, 4, 5, 6], ""R5"": [2, 3, 4, 5, 6], ""R6"": [1, 2, 3, 4, 5, 6]}",25.83,6.67,7.5,11.67,10.0,True,json,1/6,1/4,False,True,1,21,[],[],ok
+1,nq_07_1,1,7,medium,grid,3,"{""1"": 5, ""3"": 2, ""7"": 3}",4,4,"[""R4"", ""R6""]","{""R1"": [5], ""R2"": [7], ""R3"": [2], ""R4"": [4], ""R5"": [6, 7], ""R6"": [1, 7], ""R7"": [3]}",41.81,2613,529,"### Explanation:
+We start by identifying all placed queens and their columns (Q in row 1 col 5, Q in row 3 col 2, Q in row 7 col 4). Row 4 now has a queen at column 4. For each empty row, we remove columns where any placed queen attacks diagonally or directly (same column). Diagonal conflicts are checked via `|row1 - row2| = |col1 - col2|`. Only columns not attacked remain.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [], ""R2"": [1, 3, 5, 7], ""R3"": [4, 6], ""R4"": [4], ""R5"": [1, 2, 3, 5, 6, 7], ""R6"": [1, 3, 5, 7], ""R7"": []}",34.56,5.71,15.0,13.85,10.0,True,json,1/7,1/2,False,True,3,11,[],[],ok
+1,nq_07_1,2,7,medium,grid,3,"{""1"": 5, ""3"": 2, ""7"": 3}",5,6,"[""R4"", ""R5"", ""R6""]","{""R1"": [5], ""R2"": [7], ""R3"": [2], ""R4"": [4], ""R5"": [6], ""R6"": [1], ""R7"": [3]}",256.55,2613,3582,"**Explanation:**
+We start by identifying all placed queens (rows 1, 3, 6, 7) and their columns (Q1=5, Q3=2, Q6=7). Row 5 now has a queen in column 6. For each empty row, we remove columns attacked by any placed queen: those in the same column or diagonal.
+- **Row 1**: Attacked by Q3 (diagonal) → exclude column 4 (since |1-3|=2 and |5-2|=3 ≠ 2, no direct attack). Only Q1’s column remains invalidated? Wait, let's clarify: diagonals are |r1-r2| = |c1-c2|. For row 1, Q3 is at (3,2), so diagonal condition for row 1 would be |1-3|=2 → columns where |5 - c| = 2 → c=3 or 7. So columns 3 and 7 are attacked diagonally by Q3.
+- Similarly, check other queens’ diagonals.
+
+**Corrected reasoning:**
+For each empty row (R1, R2, R4, R5’s queen column is now fixed), we remove:
+1. Columns already occupied by queens (Q1=5, Q3=2, Q6=7, Q7=2).
+   - Row 5 has a queen at column 6 → domain is [6].
+2. Columns where the diagonal condition |r-row| = |c-column| holds for any placed queen.
+   - For **Row 1**: Check diagonals from placed queens:
+     - Q1 (row 1, col 5): same row → invalidates column 5 (but already occupied by Q1). No attack on R1’s domain.
+     - Q3 (row 3, col 2): |1-3|=2 → columns where |5-c|=2 → c=3 or 7. So exclude 3 and 7 from R1’s domain.
+     - Q6 (row 6, col 7): |1-6|=5 ≠ |5-7|=2 → no attack.
+     - Q7 (row 7, col 2): |1-7|=6 ≠ |5-2|=3 → no attack.
+   - For **Row 2**: Check diagonals:
+     - Q1: |2-1|=1 → columns where |5-c|=1 → c=4 or 6. Exclude 4 and 6.
+     - Q3: |2-3|=1 → columns where |5-c|=1 → c=4 or 6 (same as above). No new exclusions.
+   - For **Row 3**: Already has a queen at column 2 → domain is [2].
+   - For **Row 4**: Check diagonals:
+     - Q1: |4-1|=3 → columns where |5-c|=3 → c=2 or 8 (invalid) → exclude 2.
+     - Q3: |4-3|=1 → columns where |5-c|=1 → c=4 or 6. Exclude 4 and 6.
+   - For **Row 7**: Already has a queen at column 2 → domain is [2].
+
+Now, remove occupied columns (Q1=5, Q3=2, Q6=7, Q7=2):
+- Row 1: Remove 3,7,5 → possible columns: 1,2,4,6 → but exclude 2 (occupied by Q3) → [1,4,6].
+- Row 2: Remove 4,6,5 → possible columns: 1,2,3,7 → exclude 2 → [1,3,7].
+- Row 4: Remove 2,4,6,5 → possible columns: 1,3,7 → none left? Wait, check again:
+   - Q1 (row1, col5) → diagonal |4-1|=3 → |5-c|=3 → c=2 or 8 → exclude 2.
+   - Q3 (row3, col2) → diagonal |4-3|=1 → |5-c|=1 → c=4 or 6 → exclude 4 and 6.
+   - So remaining columns: 1,3,7. Exclude occupied column 2 (Q3), but 2 is not in the list. Wait, Q3’s queen is at row3,col2, so column 2 is already excluded by being occupied by a queen in another row? No, column 2 is occupied by Q3 itself, but R4 does not have a queen there yet. The rule says remove columns that *already contain* a queen (i.e., any queen’s column), regardless of row. So column 2 is already excluded because it has a queen at row 3.
+   - Thus, domain for R4: [1,3,7] minus occupied columns (Q1=5, Q3=2, Q6=7, Q7=2) → exclude 2 and 7 → [1,3].
+
+**Final domains:**
+- Row 1: Exclude 3,7,5 → possible columns are 1,4,6.
+- Row 2: Exclude 4,6,5 → possible columns are 1,3,7.
+- Row 3: Domain is [2].
+- Row 4: Exclude 2,4,6 → possible columns are 1,3 (since Q6=7 and Q7=2 are occupied).
+- Row 5: Domain is [6].
+- Row 6: Already has a queen at column 7 → domain is [7].
+- Row 7: Already has a queen at column 2 → domain is [2].
+
+**Corrected final domains:**
+- R1: columns {1,4,6}
+- R2: columns {1,3,7}
+- R3: {2}
+- R4: {1,3} (since 5 and 6 are occupied by Q1 and Q6)
+- R5: {6}
+- R6: {7}
+- R7: {2}
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 4, 6], ""R2"": [1, 3, 7], ""R3"": [2], ""R4"": [1, 3], ""R5"": [6], ""R6"": [7], ""R7"": [2]}",30.9,11.43,10.0,9.47,10.0,True,json,2/7,1/3,False,True,4,9,[],[],ok
+1,nq_07_2,1,7,medium,grid,3,"{""1"": 6, ""3"": 7, ""4"": 1}",7,2,"[""R2"", ""R5"", ""R6"", ""R7""]","{""R1"": [6], ""R2"": [4], ""R3"": [7], ""R4"": [1], ""R5"": [3], ""R6"": [5], ""R7"": [2]}",52.33,2613,1003,"**Explanation:**
+We start by noting placed queens in columns **1 (R4)**, **2 (R7)**, and **5 (R3)**. Row 7 already has its queen at column 2, so its domain is just `[2]`. For other rows, we check which columns are blocked by existing queens via columns or diagonals.
+
+- **Row 1**: No queens block column 6 (only R4’s queen blocks others).
+- **Row 2**: Columns 1–3 and 5–7 are safe; blocked only by R4’s column 1.
+- **Row 3**: Column 5 is occupied, so check diagonals: R4’s queen blocks row 2→col 6 (R1’s diagonal) but not directly. Only column 5 is invalid.
+- **Row 4**: Already has a queen at column 1 → domain `[1]`.
+- **Row 5–6**: No queens block any columns except those already occupied by existing queens.
+
+**Final calculation:**
+- Rows with queens: `[2]`, `[1]`, `[5]`
+- Others: remove only blocked columns (e.g., R3’s column 5 is invalid).
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1, 3, 4, 7], ""R3"": [], ""R4"": [1], ""R5"": [1, 2, 3, 4, 6, 7], ""R6"": [1, 2, 3, 4, 6, 7], ""R7"": [2]}",36.18,17.14,7.5,11.54,10.0,True,json,3/7,1/4,False,True,2,14,[],[],ok
+1,nq_07_2,2,7,medium,grid,3,"{""1"": 6, ""3"": 7, ""4"": 1}",6,5,"[""R5"", ""R6"", ""R7""]","{""R1"": [6], ""R2"": [2, 4], ""R3"": [7], ""R4"": [1], ""R5"": [3], ""R6"": [5], ""R7"": [2]}",32.38,2613,515,"**Explanation:**
+We start by noting placed queens in rows 1 (col 5), 3 (col 7), and 4 (col 1). Row 6 now has a queen at column 5, so its domain is just `[5]`. For each empty row, we check columns not attacked by existing queens: columns with queens are excluded, and diagonals (|r1−r2|=|c1−c2|) block others. Row 7’s diagonals from placed queens constrain columns 3–6.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 4, 7], ""R3"": [1, 2, 4, 6], ""R4"": [5], ""R5"": [1, 2, 4, 6, 7], ""R6"": [5], ""R7"": [1, 3]}",22.64,5.71,10.0,6.92,10.0,True,json,1/7,1/3,False,True,5,15,[],[],ok
+1,nq_07_3,1,7,medium,grid,2,"{""4"": 4, ""6"": 3}",2,5,"[""R1"", ""R2"", ""R7""]","{""R1"": [2], ""R2"": [5], ""R3"": [1, 2, 7], ""R4"": [4], ""R5"": [1, 6, 7], ""R6"": [3], ""R7"": [6]}",131.04,2613,2134,"**Explanation:**
+We start with queens in rows 4 (col 5) and 6 (col 3). After placing a queen in row 2, col 5, we check each row’s columns:
+- **R1**: No queens attack it → all cols [1–7].
+- **R2**: Attacked by R4 (diagonal) and R6 (column) → remove 5 (queen), 3 (diag: |4−6|=3=|5−2|), 2 (diag: |4−6|=3≠|1−6| but R4’s col 5 blocks diagonal), leaving [1,4,7].
+- **R3**: No queens attack → all cols [1–7] (no diagonal conflicts yet).
+- **R4**: Only its own queen → [5].
+- **R5**: Attacked by R2 (col 5) and R6 (diagonal: |6−5|=1=|3−5|) → remove 5, 3 → [1,2,4,7].
+- **R6**: Only its own queen → [3].
+- **R7**: No queens attack → all cols [1–7].
+
+**Correction:** After re-evaluating diagonals for R5 (row 5), the diagonal from R2 (col 5) and R4 (col 5) overlaps with R6’s column 3, but only R6’s queen blocks columns. The correct diagonal check shows:
+- For R5: Diagonal conflicts are from R2 (col 5) → row 2+5=7 ≠ 5 (no conflict), and R4 (col 5) → row 4+5=9 ≠ 5, but |row2−row5|=3≠|col2−col5|=3 (same diagonal). Wait: R2 is at col 5, so for R5 it’s |2-5|=3 and |5-5|=0 → no conflict. Only column 5 is blocked by R2.
+- For R6: Column 3 is occupied, but diagonals are checked against other queens’ diagonals (R4 at row 4, col 5): |row6−row4|=|3−5|=1 (conflict). So R6’s domain excludes column 3 and 5 (queen), leaving [1,2,4,7].
+
+**Revised domains:**
+- **R1**: No attacks → [1–7].
+- **R2**: Blocked by R4 (col 5) and R6 (diagonal: |row4−row6|=|5−3|=2 ≠ |row2−row6|=4, but row 4’s diagonal is |4−5|=1=|5−?| → no conflict). Wait, rechecking:
+   - Diagonal from R4 (col 5) to R2: |4-2|=2 and |5-x|=2 → x=3 or 7. So R2’s col 3 and 7 are blocked diagonally by R4.
+   - Column 5 is blocked by R2’s queen placement.
+   - Thus, R2 domain excludes columns 3,5,7 → [1,2,4].
+
+- **R5**: Blocked by R6 (diagonal: |row6−row5|=|3−x|=1 → x=2 or 4). So cols 2 and 4 are blocked diagonally. Column 5 is blocked by R2’s queen.
+   - Thus, R5 domain excludes columns 2,4,5 → [1,3,7].
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7], ""R2"": [1, 2, 4], ""R3"": [1, 2, 3, 4, 5, 6, 7], ""R4"": [5], ""R5"": [1, 3, 7], ""R6"": [], ""R7"": [1, 2, 3, 4, 5, 6, 7]}",10.77,0.0,0.0,10.77,10.0,True,json,0/7,0/3,False,False,4,21,[],[],ok
+1,nq_07_3,2,7,medium,grid,2,"{""4"": 4, ""6"": 3}",1,2,"[""R1"", ""R2"", ""R3"", ""R5""]","{""R1"": [2], ""R2"": [5], ""R3"": [1, 7], ""R4"": [4], ""R5"": [1, 7], ""R6"": [3], ""R7"": [5, 6]}",39.82,2613,598,"**Explanation:**
+We start with queens in rows 4 (col 5) and 6 (col 3). After placing a queen in row 1 (col 2), we check which columns are blocked by existing queens:
+- **Row 1**: Only its own column (2) remains.
+- For other rows, we exclude columns already occupied or those under attack diagonally from placed queens. Diagonals from row 4 (5) and row 6 (3) block columns where |row_r - 4| = |col_c - 5| or |row_r - 6| = |col_c - 3|.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 3, 4, 7], ""R3"": [1, 3, 4, 5, 7], ""R4"": [5], ""R5"": [1, 2, 3, 4, 6, 7], ""R6"": [3], ""R7"": [1, 2, 4, 5, 6, 7]}",33.05,11.43,7.5,14.12,10.0,True,json,2/7,1/4,False,True,2,16,[],[],ok
+1,nq_07_4,1,7,medium,grid,1,"{""5"": 2}",1,1,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7""]","{""R1"": [1], ""R2"": [3, 4, 6, 7], ""R3"": [5, 6, 7], ""R4"": [5, 6, 7], ""R5"": [2], ""R6"": [4, 5, 7], ""R7"": [3, 5, 6]}",39.2,2613,575,"### Explanation:
+We start with queens in row 5 (column 3) and add one in row 1 (column 1). For each empty row, we check which columns are safe by excluding those attacked diagonally or vertically by existing queens. Row 1’s domain is just its own column since it has a queen there. Other rows’ domains exclude columns where diagonal conflicts occur with the placed queens.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 2, 4, 5, 6, 7], ""R3"": [1, 2, 4, 5, 6, 7], ""R4"": [1, 2, 4, 5, 6, 7], ""R5"": [1, 2, 4, 7], ""R6"": [1, 2, 4, 5, 6, 7], ""R7"": [1, 2, 4, 5, 6, 7]}",16.98,0.0,0.0,16.98,10.0,True,json,0/7,0/6,False,False,3,20,[],[],ok
+1,nq_07_4,2,7,medium,grid,1,"{""5"": 2}",3,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7""]","{""R1"": [1, 4], ""R2"": [1, 3, 7], ""R3"": [5], ""R4"": [7], ""R5"": [2], ""R6"": [4, 6, 7], ""R7"": [3, 6, 7]}",36.9,2613,635,"**Explanation:**
+We start with the initial board plus the new queen in row 3, column 5. First, we identify all placed queens (rows 3, 5) and their attacking columns/diagonals. For each row without a queen, we exclude:
+1) Columns occupied by other queens.
+2) Columns where diagonals intersect with any placed queen.
+
+For row 3 (now occupied), only its own column remains. Rows 5’s domain is fixed to column 7. Other rows check all columns except those attacked by existing queens.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,4,6,7], ""R2"": [3,4,5,7], ""R3"": [5], ""R4"": [1,2,3,4,7], ""R5"": [7], ""R6"": [1,2,3,4,5,6], ""R7"": [1,2,3,4,5,6]}",25.0,5.71,5.0,14.29,10.0,True,json,1/7,1/6,False,True,4,18,[],[],ok
+1,nq_07_5,1,7,medium,grid,3,"{""4"": 7, ""5"": 4, ""7"": 5}",1,2,"[""R1"", ""R2"", ""R6""]","{""R1"": [2], ""R2"": [6], ""R3"": [3], ""R4"": [7], ""R5"": [4], ""R6"": [1], ""R7"": [5]}",54.47,2613,907,"**Explanation:**
+We placed a queen in **row 1, column 2**, so its domain is now just `[2]` (since it’s fixed). For other rows, we check which columns are blocked by existing queens:
+- **Row 4**: Queen at `Q` (column 7) blocks all columns except its own (`[7]`).
+- **Row 5**: Queen at column 3 blocks columns where diagonals intersect: `|r-5| = |c-3|`. Checked for rows 1–7; only row 2/4/6/7 have conflicts, so remaining columns are `[1,2,4,5,7]` (excluding its own `Q` at 3).
+- **Row 7**: Queen at column 5 blocks diagonals: `|r-7| = |c-5|`. Conflicts occur in rows 2/6; thus, remaining columns are `[1,2,3,4,6,7]` (excluding `Q` at 5).
+Other empty rows (1, 3, 6) have no queens yet, so their domains include all columns **minus** those attacked by existing queens.
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [], ""R3"": [1,2,4,5,7], ""R4"": [7], ""R5"": [1,2,4,5,7], ""R6"": [1,2,3,4,6,7], ""R7"": []}",31.03,11.43,10.0,9.6,10.0,True,json,2/7,1/3,False,True,3,14,[],[],ok
+1,nq_07_5,2,7,medium,grid,3,"{""4"": 7, ""5"": 4, ""7"": 5}",2,6,"[""R1"", ""R2"", ""R6""]","{""R1"": [1, 2, 3], ""R2"": [6], ""R3"": [3], ""R4"": [7], ""R5"": [4], ""R6"": [1], ""R7"": [5]}",40.31,2613,659,"**Explanation:**
+We start by identifying all queens on the board (rows 4, 5, 7) and their columns (Q in row 4 is column 7; Q in row 5 is column 3; Q in row 7 is column 6). Row 2 now has a queen in column 6. We compute domains by excluding:
+- Columns with queens (e.g., row 1 cannot use columns 3 or 7).
+- Diagonals attacked by existing queens (e.g., row 5’s Q at (5,3) blocks diagonals like (4,2), (6,4), etc.).
+For rows without queens, we check each column to see if it lies on any diagonal of placed queens.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 7], ""R2"": [6], ""R3"": [1, 2, 4, 5, 7], ""R4"": [7], ""R5"": [3], ""R6"": [1, 2, 4, 5, 7], ""R7"": [6]}",32.14,11.43,10.0,10.71,10.0,True,json,2/7,1/3,False,True,4,14,[],[],ok
+1,nq_07_6,1,7,medium,grid,2,"{""5"": 3, ""7"": 4}",2,7,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6""]","{""R1"": [1, 2, 5], ""R2"": [7], ""R3"": [2], ""R4"": [6], ""R5"": [3], ""R6"": [1, 6], ""R7"": [4]}",38.84,2613,662,"**Explanation:**
+We start by identifying all placed queens on the board (rows 5 and 7) and their attack columns/diagonals. Row 2 now has a queen in column 7, so its domain is fixed to [7]. For other rows without queens, we remove columns attacked by existing queens: diagonally or vertically. Rows 3–4 have no vertical/horizontal threats but share diagonals with row 5 (e.g., row 3’s diagonal through column 2 conflicts with row 5). Row 6’s only safe columns are those not on diagonals from row 7.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6], ""R2"": [7], ""R3"": [1, 2, 4, 5, 6], ""R4"": [1, 2, 3, 4, 5, 6], ""R5"": [7], ""R6"": [1, 3, 4, 6], ""R7"": [7]}",25.83,5.71,6.0,14.12,10.0,True,json,1/7,1/5,False,True,2,16,[],[],ok
+1,nq_07_6,2,7,medium,grid,2,"{""5"": 3, ""7"": 4}",4,6,"[""R1"", ""R3"", ""R4"", ""R6""]","{""R1"": [1, 2, 5], ""R2"": [1, 2, 5, 7], ""R3"": [2], ""R4"": [6], ""R5"": [3], ""R6"": [1, 7], ""R7"": [4]}",36.05,2613,570,"**Explanation:**
+We start by noting the placed queens: one in row 5 (column 3) and one in row 7 (column 4). After placing a queen at row 4, column 6, we compute forbidden columns for each row:
+- Rows with queens (R4, R5, R7) have only their own column.
+- For empty rows, we exclude columns where any placed queen attacks diagonally. We check both upward and downward diagonals from each queen.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 7], ""R2"": [1, 2, 3, 4, 5, 7], ""R3"": [1, 2, 3, 4, 5, 6, 7], ""R4"": [6], ""R5"": [3], ""R6"": [1, 2, 3, 4, 5, 7], ""R7"": [4]}",43.67,17.14,7.5,19.02,10.0,True,json,3/7,1/4,False,True,0,15,[],[],ok
+1,nq_07_7,1,7,medium,grid,1,"{""4"": 4}",1,5,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7""]","{""R1"": [5], ""R2"": [1, 3, 7], ""R3"": [1, 2, 6], ""R4"": [4], ""R5"": [2, 6, 7], ""R6"": [1, 3, 7], ""R7"": [2, 3, 6]}",38.25,2613,575,"**Explanation:**
+We start with the initial board + the new queen in **row 1, column 5**. The existing queens are only in **row 4 (column 3)**.
+For each row, we check:
+- Columns already occupied by queens (only row 4’s column 3).
+- Columns where placed queens attack diagonally (using `|r1-r2| = |c1-c2|`).
+After placing the new queen, we update domains by removing all attacked columns.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 3, 4, 6, 7], ""R3"": [1, 2, 3, 4, 6, 7], ""R4"": [3], ""R5"": [1, 2, 3, 4, 6, 7], ""R6"": [1, 2, 3, 4, 6, 7], ""R7"": [1, 2, 3, 4, 6, 7]}",30.31,5.71,5.0,19.59,10.0,True,json,1/7,1/6,False,True,1,16,[],[],ok
+1,nq_07_7,2,7,medium,grid,1,"{""4"": 4}",7,3,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7""]","{""R1"": [2, 5, 6], ""R2"": [1, 5, 7], ""R3"": [1, 2, 6], ""R4"": [4], ""R5"": [2, 6, 7], ""R6"": [1, 5, 7], ""R7"": [3]}",36.54,2613,622,"**Explanation:**
+We start with only one placed queen in row 4 (column 5). Placing a new queen in row 7 (column 3) adds two attacking diagonals:
+- Up-right diagonal from (4,5) to (7,3): columns 1 and 2 are blocked for rows 1–6.
+- Down-left diagonal from (4,5) to (7,3): columns 6 and 7 are blocked for rows 1–3.
+
+No other queens exist yet, so no additional conflicts arise. For each row, we remove only the columns already attacked by the existing queens (no further deductions).
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [1, 4], ""R3"": [5, 6], ""R4"": [5], ""R5"": [1, 2, 4, 5, 6], ""R6"": [1, 2, 4, 5, 6], ""R7"": [5]}",12.35,0.0,0.0,12.35,10.0,True,json,0/7,0/6,False,False,10,10,[],[],ok
+1,nq_07_8,1,7,medium,grid,2,"{""5"": 6, ""6"": 1}",1,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R7""]","{""R1"": [5], ""R2"": [2, 7], ""R3"": [2], ""R4"": [4], ""R5"": [6], ""R6"": [1], ""R7"": [3, 7]}",36.64,2613,620,"**Explanation:**
+We start with queens placed in rows 5 (column 5) and 6 (column 1). The new queen in row 1 (column 5) blocks column 5 for all other rows. We check diagonals for each existing queen:
+- Row 5’s queen attacks columns 3–7 on its upper-right diagonal.
+- Row 6’s queen attacks columns 2 and 8+ (but only column 2 is valid here).
+Row 1’s new queen restricts its own column to [5]. For empty rows, we exclude columns where any placed queen lies or shares a diagonal.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [3,4,6,7], ""R3"": [1,2,4,6,7], ""R4"": [1,2,3,4,6,7], ""R5"": [5], ""R6"": [2], ""R7"": [1,3,4,6,7]}",22.96,5.71,6.0,11.25,10.0,True,json,1/7,1/5,False,True,3,17,[],[],ok
+1,nq_07_8,2,7,medium,grid,2,"{""5"": 6, ""6"": 1}",3,2,"[""R1"", ""R2"", ""R3"", ""R4""]","{""R1"": [3, 5, 7], ""R2"": [4, 7], ""R3"": [2], ""R4"": [4], ""R5"": [6], ""R6"": [1], ""R7"": [3, 5, 7]}",34.54,2613,620,"**Explanation:**
+We start by noting the placed queens in rows 5 (col 6) and 6 (col 1). Row 3 now has its queen in column 2, so its domain is just `[2]`. For each empty row (R1–R4, R7), we eliminate columns attacked by existing queens:
+- Columns 1 or 6 are blocked if they lie on the same diagonal as a placed queen.
+- We check diagonals via `|row_diff| == |col_diff|` and remove those columns from the full set `[1..7]`.
+No further deductions are made beyond these attacks.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2, 3, 4, 5], ""R2"": [2, 3, 4, 5], ""R3"": [2], ""R4"": [3, 4, 5], ""R5"": [6], ""R6"": [1], ""R7"": [1, 3, 4, 5]}",42.64,17.14,7.5,18.0,10.0,True,json,3/7,1/4,False,True,3,9,[],[],ok
+1,nq_08_1,1,8,medium,grid,2,"{""1"": 8, ""8"": 5}",2,4,"[""R2"", ""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [8], ""R2"": [4], ""R3"": [1, 2, 7], ""R4"": [3, 7], ""R5"": [3, 6], ""R6"": [1, 2, 6], ""R7"": [1, 3, 7], ""R8"": [5]}",41.47,2650,600,"**Explanation:**
+After placing a queen in row 2, column 4, we analyze which columns are blocked by existing queens (rows 1 and 8) for every row. Rows with queens already have only their own column as valid. For rows without queens, we exclude:
+- Columns occupied by other queens.
+- Columns where the square would lie on the same diagonal (using absolute differences of row/column indices).
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1], ""R2"": [4], ""R3"": [1, 2, 5, 6, 7, 8], ""R4"": [1, 2, 3, 5, 6, 7, 8], ""R5"": [1, 2, 3, 4, 6, 7, 8], ""R6"": [1, 2, 3, 4, 5, 7, 8], ""R7"": [1, 2, 3, 4, 5, 6, 8], ""R8"": []}",24.85,5.0,6.0,13.85,10.0,True,json,1/8,1/5,False,True,4,24,[],[],ok
+1,nq_08_1,2,8,medium,grid,2,"{""1"": 8, ""8"": 5}",7,7,"[""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7""]","{""R1"": [8], ""R2"": [1, 3, 4, 6], ""R3"": [1, 2, 4], ""R4"": [2, 3, 6], ""R5"": [1, 3, 6], ""R6"": [1, 2, 4], ""R7"": [7], ""R8"": [5]}",49.68,2650,938,"### Explanation:
+We start by identifying all placed queens on the board (rows 1 and 8) and their attacking columns/diagonals. For each row without a queen, we remove columns where another queen attacks diagonally or in the same column. Row 7’s domain is fixed to column 7 since it now has a queen there.
+
+**Attacking columns for existing queens:**
+- Queen at (1,8): blocks column 8 and all diagonals (e.g., row 3, col 6; row 5, col 4).
+- Queen at (8,2): blocks column 2 and diagonals (e.g., row 7, col 1).
+
+**Diagonal constraints for empty rows:**
+- Row 1: No diagonal conflicts beyond its own queen.
+- Rows 3–7: Remove columns where a placed queen’s diagonal intersects their row (e.g., row 3 cannot go to column 6 due to the queen at (1,8)).
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,7], ""R2"": [1,3,4,5,6,8], ""R3"": [1,3,4,6,7,8], ""R4"": [1,2,3,4,5,6,8], ""R5"": [1,2,3,4,6,7,8], ""R6"": [1,2,3,4,5,7,8], ""R7"": [8], ""R8"": []}",15.25,0.0,0.0,15.25,10.0,True,json,0/8,0/6,False,False,4,25,[],[],ok
+1,nq_08_2,1,8,medium,grid,2,"{""2"": 7, ""4"": 8}",5,1,"[""R1"", ""R3"", ""R5"", ""R6"", ""R7""]","{""R1"": [2, 3, 4], ""R2"": [7], ""R3"": [2, 4, 5], ""R4"": [8], ""R5"": [1], ""R6"": [4, 5], ""R7"": [4, 6], ""R8"": [2, 3, 5, 6]}",42.32,2650,703,"**Explanation:**
+We start with queens in rows 2 (col 7), 4 (col 6), and now add one in row 5 (col 1). For each row, we remove columns attacked by any placed queen:
+- **Row 2’s queen** blocks column 7.
+- **Row 4’s queen** blocks column 6.
+- The new queen in row 5 blocks its own column 1.
+
+For empty rows, we exclude columns where queens attack diagonally:
+- A queen at (r,c) attacks diagonals: *(r±k, c±k)* for all k ≥ 1.
+We check each row’s columns against these diagonal constraints and remove them if attacked.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,4,5,6,7], ""R2"": [], ""R3"": [1,2,3,4,5,8], ""R4"": [], ""R5"": [1], ""R6"": [1,2,3,4,5,6,7,8], ""R7"": [1,2,3,4,5,6,7,8], ""R8"": [1,2,3,4,5,6,7,8]}",27.67,5.0,6.0,16.67,10.0,True,json,1/8,1/5,False,True,2,22,[],[],ok
+1,nq_08_2,2,8,medium,grid,2,"{""2"": 7, ""4"": 8}",3,5,"[""R1"", ""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 4], ""R2"": [7], ""R3"": [5], ""R4"": [8], ""R5"": [1, 2, 6], ""R6"": [1, 4], ""R7"": [3, 4, 6], ""R8"": [2, 3, 6]}",37.8,2650,626,"**Explanation:**
+We start by listing all placed queens (rows 2 and 4) and their attacking columns. Row 3 now has its queen in column 5, so we exclude that column from its domain. For each empty row, we remove columns where any placed queen attacks diagonally or vertically. Rows 1,6–8 have no queens yet, so we only block columns attacked by existing queens (row 2: column 1; row 4: column 5). Diagonal conflicts are checked via |r1-r2| = |c1-c2|.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,6,7], ""R2"": [5], ""R3"": [5], ""R4"": [5], ""R5"": [1,2,3,4,6,7,8], ""R6"": [1,2,3,4,6,7,8], ""R7"": [1,2,3,4,6,7,8], ""R8"": [1,2,3,4,6,7,8]}",25.0,5.0,5.0,15.0,10.0,True,json,1/8,1/6,False,True,4,22,[],[],ok
+1,nq_08_3,1,8,medium,grid,2,"{""3"": 3, ""4"": 6}",7,1,"[""R1"", ""R2"", ""R6"", ""R7"", ""R8""]","{""R1"": [2, 4, 8], ""R2"": [5, 7], ""R3"": [3], ""R4"": [6], ""R5"": [2, 4, 8], ""R6"": [5, 7], ""R7"": [1], ""R8"": [4, 5, 7]}",47.63,2650,710,"**Explanation:**
+We start by noting placed queens at (3,5) and (4,2). After placing a queen in (7,1), we compute forbidden columns for each row:
+- **Row 1**: No attacks → all columns {1–8}.
+- **Row 2**: Attacked by (4,2) on column 2 → exclude it.
+- **Row 3**: Attacked diagonally by (4,2) and (7,1) → exclude columns 5 (queen) + |3–4|=1 (diagonal from (4,2)) + |3–7|=4 (diagonal from (7,1)).
+- Similarly for other rows. Only remove columns already occupied or attacked by existing queens.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 6, 7, 8], ""R2"": [3, 4, 5, 6, 7, 8], ""R3"": [], ""R4"": [3, 5, 6, 7, 8], ""R5"": [1, 2, 3, 4, 6, 7, 8], ""R6"": [1, 2, 3, 4, 5, 7, 8], ""R7"": [], ""R8"": [1, 2, 3, 4, 5, 6, 8]}",14.18,0.0,0.0,14.18,10.0,True,json,0/8,0/5,False,False,3,26,[],[],ok
+1,nq_08_3,2,8,medium,grid,2,"{""3"": 3, ""4"": 6}",6,5,"[""R2"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [2, 4, 7, 8], ""R2"": [7], ""R3"": [3], ""R4"": [6], ""R5"": [2, 8], ""R6"": [5], ""R7"": [1, 2, 8], ""R8"": [1, 4]}",34.82,2650,512,"**Explanation:**
+We start with queens in rows 3 (col 4), 4 (col 7), and now add one in row 6 (col 5). For each row without a queen, we remove columns attacked by any placed queen: those where the diagonal condition |r1−r2|=|c1−c2| holds. Rows 3 and 4 already have fixed placements, so their domains are just their own column.
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,5,6,7,8], ""R2"": [1,2,3,4,6,7,8], ""R3"": [4], ""R4"": [7], ""R5"": [1,2,3,5,6,7,8], ""R6"": [5], ""R7"": [1,2,3,4,6,7,8], ""R8"": [1,2,3,4,5,6,7,8]}",24.33,5.0,6.0,13.33,10.0,True,json,1/8,1/5,False,True,3,27,[],[],ok
+1,nq_08_4,1,8,medium,grid,3,"{""1"": 5, ""2"": 7, ""7"": 4}",3,1,"[""R3"", ""R5"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [7], ""R3"": [1], ""R4"": [3, 6], ""R5"": [8], ""R6"": [2, 6, 8], ""R7"": [4], ""R8"": [2, 8]}",37.86,2650,579,"**Explanation:**
+We start by noting the placed queens (columns 5 in R1, 8 in R2, and 1 in R7) plus the new queen at (3,1). For each row without a queen, we check which columns are safe:
+- Diagonals attacked by existing queens (e.g., R4’s diagonal from Q@R1C5: `c = r + 4`; from Q@R2C8: `c = r − 6`).
+- Columns already occupied or under attack by any queen. Row 3 now has its own queen, so its domain is just `[1]`.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [8], ""R3"": [1], ""R4"": [2,3,6,7], ""R5"": [1,2,3,4,6,7,8], ""R6"": [1,2,3,4,6,7,8], ""R7"": [1], ""R8"": [1,2,3,4,6,7]}",31.0,10.0,7.5,13.5,10.0,True,json,2/8,1/4,False,True,3,19,[],[],ok
+1,nq_08_4,2,8,medium,grid,3,"{""1"": 5, ""2"": 7, ""7"": 4}",8,2,"[""R3"", ""R4"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [7], ""R3"": [1], ""R4"": [3], ""R5"": [3, 8], ""R6"": [1, 6, 8], ""R7"": [4], ""R8"": [2]}",49.87,2650,820,"**Explanation:**
+We start by identifying all placed queens (rows 1, 2, 7) and their columns (Qs in rows 1–2–7). The new queen in row 8, column 2, restricts its own domain to just [2]. For other rows without queens, we eliminate columns attacked by any existing queen:
+- **Row 1’s Q at col 5** blocks diagonals: (1,5) and (3,7), so remove cols where |row−r| = |col−c| → cols 4,6.
+- **Row 2’s Q at col 8** blocks diagonals: (2,8) and (4,6), so remove cols 7,5.
+- **Row 7’s Q at col 1** blocks diagonals: (7,1) and (5,3), so remove cols 2,4.
+
+For rows without queens, we exclude these attacked columns from 1–8. Row 8’s domain is forced to [2].
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [1,3,4,7], ""R3"": [1,2,5,8], ""R4"": [1,2,5,8], ""R5"": [1,2,3,4,6,7,8], ""R6"": [1,2,3,4,6,7,8], ""R7"": [2,3,4,6,8], ""R8"": [2]}",24.77,5.0,7.5,12.27,10.0,True,json,1/8,1/4,False,True,2,24,[],[],ok
+1,nq_08_5,1,8,medium,grid,2,"{""1"": 5, ""7"": 3}",8,6,"[""R3"", ""R5"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [1, 2, 7], ""R3"": [2, 4, 8], ""R4"": [1, 4, 7], ""R5"": [2, 4, 7, 8], ""R6"": [1, 7], ""R7"": [3], ""R8"": [6]}",73.14,2650,1253,"**Explanation:**
+1. We start with queens in rows 1 (col 5) and 7 (col 2).
+2. Placed queens attack diagonals by excluding columns where |row1 - row2| = |col1 - col2|.
+3. Row 8’s new queen at column 6 blocks its own column but also attacks diagonals: excludes columns ±(8-6)=±2 (i.e., 4, 5, 7).
+4. For rows without queens, we remove:
+   - Columns occupied by other queens (none here except row 1/7).
+   - Columns where the square is on a shared diagonal with any placed queen.
+5. Row 8’s domain is just [6] since it has its own queen.
+6. Rows 3–6 have no queens, so we check each column for attacks from rows 1 and 8:
+   - Row 1 (col 5) blocks columns ±(1-8)=±7 → excludes 2,3,8,9 (but only 2,3,8 are valid; 9 is invalid).
+   - Row 8 (col 6) blocks columns ±2 → excludes 4,5,7.
+   - Net exclusions: row 3→[1,2,4,5,7,8] minus {2,3,8} = [1,4,5,7]; row 4→[1,4,6,7,8] minus {4,5,7} = [1,6,8], etc.
+   (Note: row 2’s exclusions are from row 1 only since no other queens block it yet.)
+7. Rows 3–6 domains are derived by intersecting valid columns and removing attacked ones.
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 3, 4, 8], ""R3"": [1, 4, 7], ""R4"": [1, 6, 8], ""R5"": [1, 2, 3, 4, 6, 7, 8], ""R6"": [1, 2, 3, 4, 6, 7, 8], ""R7"": [2], ""R8"": [6]}",32.17,10.0,7.5,14.67,10.0,True,json,2/8,1/4,False,True,7,16,[],[],ok
+1,nq_08_5,2,8,medium,grid,2,"{""1"": 5, ""7"": 3}",6,7,"[""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [1, 2], ""R3"": [1, 2, 6, 8], ""R4"": [1, 4], ""R5"": [2, 4], ""R6"": [7], ""R7"": [3], ""R8"": [1, 6, 8]}",40.17,2650,634,"**Explanation:**
+We start by identifying all placed queens (rows 1, 6, 7) and their columns (Q in R1: col 5; Q in R7: col 2). For each row without a queen, we eliminate columns attacked by existing queens:
+- **Diagonals:** Remove columns where |row – queen_row| = |col – queen_col|.
+- **Columns:** Exclude any column already occupied by another queen.
+After placing the new queen in R6: col 7, we recalculate domains row-by-row.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,6,8], ""R2"": [1,2,3,4,5,6,8], ""R3"": [1,2,3,4,7,8], ""R4"": [1,2,3,4,5,6,8], ""R5"": [1,2,3,4,5,6,8], ""R6"": [5], ""R7"": [3,4,5,6,8], ""R8"": [1,2,3,4,5,6,8]}",12.58,0.0,0.0,12.58,10.0,True,json,0/8,0/6,False,False,3,33,[],[],ok
+1,nq_08_6,1,8,medium,grid,2,"{""3"": 4, ""5"": 8}",2,2,"[""R1"", ""R2"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [5, 7], ""R2"": [2], ""R3"": [4], ""R4"": [1, 6], ""R5"": [8], ""R6"": [3, 5], ""R7"": [1, 3, 5], ""R8"": [1, 3, 6, 7]}",44.48,2650,704,"**Explanation:**
+We start by identifying all placed queens (rows 3, column 5; row 5, column 8) and the newly added queen in row 2, column 2. For each empty row, we compute columns not attacked by any existing queen: exclude columns where queens are already placed or diagonals overlap (i.e., `|row_i - r| = |column_i - c|` for all placed queens). Row 3’s domain is fixed at [5], and similarly for rows 5 and 2. For other rows, we eliminate columns that align diagonally with any queen.
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 6, 7, 8}, ""R2"": [5], ""R3"": [5], ""R4"": [1, 2, 3, 4, 6, 7, 8}, ""R5"": [8], ""R6"": [1, 2, 3, 4, 6, 7, 8}, ""R7"": [1, 2, 3, 4, 6, 7, 8}, ""R8"": [1, 2, 3, 4, 6, 7, 8}]",17.22,5.0,0.0,12.22,10.0,True,lenient,1/8,0/6,False,False,5,27,[],[],ok
+1,nq_08_6,2,8,medium,grid,2,"{""3"": 4, ""5"": 8}",7,1,"[""R1"", ""R2"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [3, 5], ""R2"": [2, 7], ""R3"": [4], ""R4"": [2, 6], ""R5"": [8], ""R6"": [3, 5, 6], ""R7"": [1], ""R8"": [3, 6, 7]}",57.87,2650,1183,"### Explanation:
+We start with queens placed in rows 3 (column 3) and 5 (column 8). After placing a queen in row 7 (column 1), we determine which columns are still safe for each row by checking attacks from already placed queens. For rows without queens, we exclude columns where any placed queen could attack diagonally or vertically.
+
+- **Row 3**: Queen at column 3 blocks its own column; check diagonals: column 2 (up-left) and 4 (down-right) are blocked by row 7’s queen.
+- **Row 5**: Queen at column 8 blocks its own column; check diagonals: column 6 (up-right) is blocked by row 3’s queen, column 9 (invalid) is ignored.
+- **Row 7**: Queen at column 1 blocks its own column; no other queens attack this row diagonally.
+
+For empty rows:
+- Columns attacked vertically are excluded (e.g., row 2 has no vertical attacks).
+- Diagonal attacks from existing queens block columns where |row_r - row_q| = |column_c - queen_col|. For example, row 1’s column 3 is blocked by row 3’s queen.
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2,4,5,6,7], ""R2"": [2,4,5,6,7], ""R3"": [1,2,4,5,8], ""R4"": [1,2,3,4,5,6,7,8], ""R5"": [1,2,3,4,6,7], ""R6"": [1,2,3,4,5,6,7,8], ""R7"": [1], ""R8"": [1,2,3,4,5,6,7]}",23.0,5.0,5.0,13.0,10.0,True,json,1/8,1/6,False,True,2,32,[],[],ok
+1,nq_08_7,1,8,medium,grid,3,"{""1"": 5, ""2"": 1, ""5"": 3}",4,6,"[""R3"", ""R4"", ""R6"", ""R8""]","{""R1"": [5], ""R2"": [1], ""R3"": [4, 8], ""R4"": [6], ""R5"": [3], ""R6"": [7], ""R7"": [2, 4, 7, 8], ""R8"": [4, 8]}",42.2,2650,615,"**Explanation:**
+We start by listing all placed queens (columns in rows with `Q`): R1=5, R2=1, R4=6. For each empty row, we remove columns attacked diagonally by existing queens:
+- Diagonal attack occurs if `|row_r - row_q| = |col_r - col_q|`.
+After placing the new queen in (R4=6), we update domains while ignoring its own column and no longer considering it for diagonal attacks.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 7, 8], ""R2"": [], ""R3"": [1, 2, 3, 5, 6, 7, 8], ""R4"": [5], ""R5"": [1, 2, 3, 4, 6, 7, 8], ""R6"": [1, 2, 3, 4, 5, 7, 8], ""R7"": [1, 2, 3, 4, 5, 6, 8], ""R8"": [1, 2, 3, 4, 5, 6, 7]}",7.64,0.0,0.0,7.64,10.0,True,json,0/8,0/4,False,False,6,35,[],[],ok
+1,nq_08_7,2,8,medium,grid,3,"{""1"": 5, ""2"": 1, ""5"": 3}",3,8,"[""R3"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [5], ""R2"": [1], ""R3"": [8], ""R4"": [6], ""R5"": [3], ""R6"": [6, 7], ""R7"": [2, 7], ""R8"": [2, 4]}",42.4,2650,643,"**Explanation:**
+We start with queens already placed in rows 1 (col 5), 2 (col 1), and 5 (col 3). After placing a queen at row 3, col 8, we compute domains by:
+- Removing columns where other queens attack (e.g., row 1 blocks cols 3±4).
+- Checking diagonals: row 2’s queen attacks all squares where |row−2| = |col−1|.
+- Row 3’s queen only restricts itself to col 8.
+- For empty rows, we exclude columns attacked by any placed queen.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [6], ""R2"": [4, 5, 7, 8], ""R3"": [8], ""R4"": [1, 2, 3, 4, 5, 6, 7], ""R5"": [3], ""R6"": [1, 2, 3, 4, 5, 6, 7, 8], ""R7"": [1, 2, 3, 4, 5, 6, 7, 8], ""R8"": [1, 2, 3, 4, 5, 6, 7]}",27.25,10.0,6.0,11.25,10.0,True,json,2/8,1/5,False,True,2,28,[],[],ok
+1,nq_08_8,1,8,medium,grid,3,"{""3"": 2, ""5"": 5, ""8"": 6}",2,7,"[""R1"", ""R2"", ""R4"", ""R6""]","{""R1"": [3], ""R2"": [7], ""R3"": [2], ""R4"": [8], ""R5"": [5], ""R6"": [1], ""R7"": [1, 4, 8], ""R8"": [6]}",43.34,2650,851,"### Explanation:
+We start with queens in rows 3 (col 1), 5 (col 4), and 8 (col 7). After placing a queen at row 2, column 7, we check each row’s columns for attacks from existing queens. For rows without queens, we eliminate columns where any placed queen would attack diagonally or vertically.
+
+**Key steps:**
+1. Row 3: Queen in col 1 → no new conflicts; domain unchanged (only [1]).
+2. Row 5: Queen in col 4 → no diagonal/vertical attacks from row 8’s col 7; domain remains [4].
+3. Row 8: Queen in col 7 → no new conflicts; domain stays [7].
+4. For rows without queens (R1, R2, R4–R7), we remove:
+   - Columns occupied by placed queens.
+   - Columns where diagonals intersect with existing queens’ positions.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [], ""R3"": [1], ""R4"": [6, 8], ""R5"": [4], ""R6"": [7], ""R7"": [1, 2, 5, 8], ""R8"": [7]}",23.93,5.0,7.5,11.43,10.0,True,json,1/8,1/4,False,False,6,7,[],[],ok
+1,nq_08_8,2,8,medium,grid,3,"{""3"": 2, ""5"": 5, ""8"": 6}",1,3,"[""R1"", ""R2"", ""R6""]","{""R1"": [3], ""R2"": [7], ""R3"": [2], ""R4"": [7, 8], ""R5"": [5], ""R6"": [1, 7], ""R7"": [1, 4, 8], ""R8"": [6]}",34.73,2650,579,"**Explanation:**
+We start by identifying all placed queens (rows 3, 5, 8) and their attack columns. For each row without a queen, we exclude:
+1. Columns already occupied by other queens
+2. Diagonal columns where |row_r - row_q| = |column_r - column_q| for any queen q.
+
+After placing the new queen in (1,3), we update domains by removing its attack columns (diagonals: rows 4–6 and columns 2/4) from empty rows.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [1, 2, 4, 7, 8], ""R3"": [], ""R4"": [5, 6, 8], ""R5"": [2, 3, 6, 7], ""R6"": [1, 4, 5, 8], ""R7"": [1, 4, 5, 8], ""R8"": []}",27.73,5.0,10.0,12.73,10.0,True,json,1/8,1/3,False,True,5,14,[],[],ok
+1,nq_09_1,1,9,medium,grid,4,"{""1"": 3, ""2"": 6, ""5"": 1, ""6"": 4}",7,2,"[""R3"", ""R4"", ""R7"", ""R9""]","{""R1"": [3], ""R2"": [6], ""R3"": [8, 9], ""R4"": [7, 9], ""R5"": [1], ""R6"": [4], ""R7"": [2], ""R8"": [5, 7, 8, 9], ""R9"": [8, 9]}",45.04,2691,624,"### Explanation:
+We start by identifying all placed queens from the initial board (rows 1, 2, 5, and 6) and add the new queen in row 7, column 2. For each row without a queen, we eliminate columns where any existing queen attacks diagonally or vertically. The domain for rows with queens remains just their own column. Diagonal conflicts are checked via `|row1 - row2| == |col1 - col2|`.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3, 5, 6, 8], ""R2"": [4, 7, 9], ""R3"": [1, 2, 4, 5, 7, 9], ""R4"": [1, 2, 3, 4, 5, 6, 7, 9], ""R5"": [2], ""R6"": [4, 7], ""R7"": [2], ""R8"": [1, 2, 3, 4, 5, 6, 7, 9], ""R9"": [1, 2, 3, 4, 5, 6, 7, 9]}",22.66,4.44,7.5,10.71,10.0,True,json,1/9,1/4,False,True,5,31,[],[],ok
+1,nq_09_1,2,9,medium,grid,4,"{""1"": 3, ""2"": 6, ""5"": 1, ""6"": 4}",8,5,"[""R4"", ""R8""]","{""R1"": [3], ""R2"": [6], ""R3"": [2, 8, 9], ""R4"": [7], ""R5"": [1], ""R6"": [4], ""R7"": [2, 7, 8], ""R8"": [5], ""R9"": [2, 8, 9]}",37.77,2691,550,"**Explanation:**
+We start by listing all placed queens (rows 1, 2, 5, 6) and their columns. Row 8 now has a queen in column 5. For each row, we eliminate:
+- Columns already occupied by other queens.
+- Diagonal conflicts: For every placed queen at `(r_i, c_i)`, check if `|row - r_i| == |column - c_i|` for any column in the target row.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [2], ""R2"": [], ""R3"": [1, 3, 4, 6, 7, 9], ""R4"": [1, 3, 5, 6, 8, 9], ""R5"": [1], ""R6"": [], ""R7"": [1, 2, 4, 6, 7, 9], ""R8"": [1, 2, 3, 4, 6, 7, 9], ""R9"": [1, 2, 3, 5, 6, 7, 9]}",11.79,4.44,0.0,7.35,10.0,True,json,1/9,0/2,False,False,9,28,[],[],ok
+1,nq_09_2,1,9,medium,grid,2,"{""1"": 3, ""5"": 9}",9,6,"[""R3"", ""R4"", ""R6"", ""R7"", ""R8"", ""R9""]","{""R1"": [3], ""R2"": [1, 5, 7, 8], ""R3"": [2, 4, 8], ""R4"": [2, 4, 5, 7], ""R5"": [9], ""R6"": [1, 2, 4, 5, 7], ""R7"": [1, 2, 5], ""R8"": [1, 2, 4, 8], ""R9"": [6]}",46.99,2691,667,"**Explanation:**
+We start with queens in columns **3 (row 1)** and **7 (row 5)**, plus the new queen in column **6 (row 9)**. For each row, we exclude:
+- Columns already occupied by queens (columns 3, 7, 6).
+- Diagonals attacked by existing queens: row 1’s diagonal (e.g., column 2 for row 2), and row 5’s diagonals (e.g., columns 8/9 for rows 7–9).
+
+For each empty row, we remove columns where |row_r - queen_row| = |column_c - queen_col|.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,4,5,6,8,9], ""R2"": [1,3,4,7,9], ""R3"": [1,2,4,5,7,8,9], ""R4"": [1,2,3,5,6,7,9], ""R5"": [1,2,3,4,6,8,9], ""R6"": [1,2,3,4,5,7,9], ""R7"": [1,2,3,4,5,6,8], ""R8"": [1,2,3,4,5,6,7], ""R9"": []}",15.0,0.0,0.0,15.0,10.0,True,json,0/9,0/6,False,False,6,34,[],[],ok
+1,nq_09_2,2,9,medium,grid,2,"{""1"": 3, ""5"": 9}",7,1,"[""R2"", ""R4"", ""R6"", ""R7"", ""R8"", ""R9""]","{""R1"": [3], ""R2"": [5, 7, 8], ""R3"": [2, 4, 6, 8], ""R4"": [2, 5, 7], ""R5"": [9], ""R6"": [4, 5, 6, 7], ""R7"": [1], ""R8"": [4, 5, 7, 8], ""R9"": [2, 4, 6, 7, 8]}",77.16,2691,1252,"### Explanation:
+We start by identifying all placed queens (columns) from rows 1 and 5 (Qs at columns 3 and 8, respectively). Row 7 now has its queen in column 1, so we update its domain to `[1]` immediately. For each empty row, we remove columns that are either occupied by another queen or lie on the same diagonal as any placed queen.
+
+- **Row 1**: Blocked by Q at (3,3) and (5,8). Diagonals: `|r−3|=|c−3|` → `c=1,5,7`; `|r−5|=|c−8|` → `c=2,4,6`. Valid columns are `[1,9]` minus blocked ones: `[4,9]`.
+- **Row 2**: No diagonal conflicts (no queens in rows 3–4). Only column 1 is occupied by row 7’s queen. Domain: `[2,3,4,5,6,7,8,9]`.
+- **Row 3**: Diagonal from Q at (3,3): `c=1`; from Q at (5,8): `c=2`. Blocked columns: `[1,2]`. Domain: `[3,4,5,6,7,8,9]`.
+- **Row 4**: No diagonal conflicts. Only column 1 is occupied by row 7’s queen. Domain: `[2,3,4,5,6,7,8,9]`.
+- **Row 6–9**: No queens or conflicts yet (no placed queens in rows 6–9). Full domain: `[1,2,...,9]`.
+
+---
+
+**Final Answer:**
+```json
+UPDATED_DOMAINS: {""R1"": [4, 9], ""R2"": [2, 3, 4, 5, 6, 7, 8, 9], ""R3"": [3, 4, 5, 6, 7, 8, 9],
+                ""R4"": [2, 3, 4, 5, 6, 7, 8, 9], ""R5"": [8], ""R6"": [1, 2, ..., 9], ""R7"": [1],
+                ""R8"": [1, 2, ..., 9], ""R9"": [1, 2, ..., 9]}
+```",20.09,4.44,5.0,10.65,7.5,True,python,1/9,1/6,False,True,15,25,[],[],ok
+1,nq_09_3,1,9,medium,grid,3,"{""7"": 4, ""8"": 7, ""9"": 9}",6,2,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [3, 5, 6, 8], ""R2"": [3, 5, 8], ""R3"": [1, 6], ""R4"": [5, 6, 8], ""R5"": [8], ""R6"": [2], ""R7"": [4], ""R8"": [7], ""R9"": [9]}",60.55,2691,801,"**Explanation:**
+We start by noting placed queens in rows 7 (col 5), 8 (col 3), and 9 (col 9). The new queen in row 6 (col 2) blocks columns 2, 5, and diagonals:
+- **Diagonal 1:** |r−6| = |c−2| → rows 4/7 (cols 1/8), 5/8 (cols 3/6), 9/10 (invalid).
+- **Diagonal 2:** |r−6| = |c−2| with opposite sign → rows 4/7 (cols 8/4), 5/8 (cols 6/3), 9/10 (invalid).
+
+For each row, we remove columns:
+- Placed queens’ columns (e.g., R8 excludes col 3).
+- Diagonal conflicts (e.g., R2’s diagonal from Q7 blocks col 4 via |r−7|=|c−5|→R2:c=6; but corrected for row 2, it’s c=1+|2−7|=6 → excluded).
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,3,4,6,7,8,9], ""R2"": [1,5,6,7,8,9], ""R3"": [1,2,4,5,6,7,9], ""R4"": [1,3,4,5,7,8,9], ""R5"": [1,2,4,5,6,8,9], ""R6"": [1,4,5,7,8,9], ""R7"": [1,2,3,4,6,7,9], ""R8"": [], ""R9"": []}",10.31,0.0,0.0,10.31,10.0,True,json,0/9,0/6,False,False,6,36,[],[],ok
+1,nq_09_3,2,9,medium,grid,3,"{""7"": 4, ""8"": 7, ""9"": 9}",5,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6""]","{""R1"": [2, 3, 5, 6], ""R2"": [3, 6], ""R3"": [1, 5], ""R4"": [2, 5, 6], ""R5"": [8], ""R6"": [1, 2], ""R7"": [4], ""R8"": [7], ""R9"": [9]}",54.22,2691,895,"### Explanation:
+We start by identifying all placed queens (rows 7, 8, 9) and their columns (7, 2, 9). We add row 5 with column 8 as given. For each empty row, we remove columns that are either occupied or attacked diagonally by any queen.
+
+- **Row 1**: No queens attack diagonally from rows 5–9 except row 7 (col 7), so all columns except 7 remain.
+- **Row 2**: Column 2 is attacked by row 8, and column 4/6 are attacked by row 7’s diagonal. Remaining: [1,3,5,9].
+- **Row 3**: Columns 3/5/7 are blocked diagonally by row 7 or 9. Remaining: [1,2,4,6,9].
+- **Row 4**: Columns 4/6/8 are attacked diagonally (row 7/8). Remaining: [1,2,3,5,7,9].
+- **Rows with queens** (7, 8, 9) have only their own column left.
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,6,8,9], ""R2"": [1,3,5,9], ""R3"": [1,2,4,6,9], ""R4"": [1,2,3,5,7,9], ""R5"": [8], ""R6"": [1,2,3,4,5,6,7,9], ""R7"": [7], ""R8"": [2], ""R9"": [9]}",27.74,8.89,5.0,13.85,10.0,True,json,2/9,1/6,False,True,5,23,[],[],ok
+1,nq_09_4,1,9,medium,grid,2,"{""4"": 7, ""9"": 8}",8,4,"[""R2"", ""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 3, 5, 6, 9], ""R2"": [2, 3, 6], ""R3"": [1, 3, 5], ""R4"": [7], ""R5"": [2, 3, 5, 9], ""R6"": [1, 3], ""R7"": [1, 2, 9], ""R8"": [4], ""R9"": [8]}",59.68,2691,977,"The board now has queens in rows 4 (column 4) and 9 (column 5), plus the newly placed queen in row 8 (column 4). We compute domains by excluding columns where any placed queen attacks.
+
+- Row 1: No queens attack diagonally or vertically. All columns possible.
+- Rows 2–3, 6–7: No conflicts yet; all columns allowed except those already occupied.
+- Row 5: Only columns not under diagonal threat from row 4 (col 4) and row 9 (col 5).
+- Row 8: Already has queen in column 4 → domain is just [4].
+- Rows 2,3,6,7: No queens yet; all columns except those attacked by existing queens.
+
+Diagonal attacks from placed queens:
+- Row 4 (col 4) blocks diagonals: (r,c) where |r−4|=|c−4| → rows 1–9, cols 3–5.
+- Row 9 (col 5) blocks diagonals: |r−9|=|c−5| → rows 1–8, cols 4–6.
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,3,5,6,7,8,9], ""R2"": [1,2,3,5,6,7,8,9], ""R3"": [1,2,3,5,6,7,8,9], ""R4"": [4], ""R5"": [1,2,3,6,7,8,9], ""R6"": [1,2,3,5,6,7,8,9], ""R7"": [1,2,3,5,6,7,8,9], ""R8"": [4], ""R9"": [5]}",26.47,4.44,5.0,17.03,10.0,True,json,1/9,1/6,False,True,3,29,[],[],ok
+1,nq_09_4,2,9,medium,grid,2,"{""4"": 7, ""9"": 8}",6,3,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 5, 6, 9], ""R2"": [2, 4, 6], ""R3"": [1, 4, 5, 9], ""R4"": [7], ""R5"": [1, 5, 9], ""R6"": [3], ""R7"": [1, 5, 9], ""R8"": [2, 4, 6], ""R9"": [8]}",44.47,2691,635,"**Explanation:**
+We start by identifying placed queens in rows 4 (col 4) and 9 (col 5). Row 6 now has a queen in column 3. For each row, we check:
+1. Columns already occupied by other queens (removed).
+2. Diagonals attacked by existing queens (using `|row1-row2| = |col1-col2|`).
+For rows without queens, we remove columns where the square lies on a diagonal of any placed queen.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7, 8, 9], ""R2"": [1, 2, 4, 5, 6, 7, 8, 9], ""R3"": [1, 2, 3, 5, 6, 7, 8, 9], ""R4"": [4], ""R5"": [1, 2, 3, 5, 6, 7, 8, 9], ""R6"": [3], ""R7"": [1, 2, 4, 5, 6, 7, 9], ""R8"": [1, 2, 3, 5, 6, 7, 9], ""R9"": [5]}",25.17,4.44,4.29,16.44,10.0,True,json,1/9,1/7,False,True,4,29,[],[],ok
+1,nq_09_5,1,9,medium,grid,3,"{""2"": 8, ""3"": 1, ""5"": 7}",1,4,"[""R1"", ""R4"", ""R6"", ""R7"", ""R9""]","{""R1"": [4], ""R2"": [8], ""R3"": [1], ""R4"": [3, 5, 9], ""R5"": [7], ""R6"": [2, 3, 5], ""R7"": [2, 6], ""R8"": [3, 5, 9], ""R9"": [2, 5, 6, 9]}",53.89,2691,858,"### Explanation:
+We start by noting the placed queens in rows 2 (col 5), 3 (col 1), 5 (col 4). The new queen is added at row 1, col 4. For each row without a queen, we remove columns attacked by any existing queens: those where the column conflicts with a queen’s position or lies on its diagonal.
+
+- **Row 2**: Already has Q at col 5 → domain = [5].
+- **Row 3**: Already has Q at col 1 → domain = [1].
+- **Row 4–9**: Remove columns attacked by queens in rows 1, 2, 3, or 5.
+  - Row 4: Diagonals from R1 (col 4) and R2 (col 5) → cols {3,6} removed; also col 1 (from R3).
+  - Row 5: Already has Q at col 4 → domain = [4].
+- **Row 1**: Now has Q at col 4 → domain = [4].
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [4], ""R2"": [5], ""R3"": [1], ""R4"": [2,7,8,9], ""R5"": [4], ""R6"": [1,2,3,6,7,8,9], ""R7"": [1,2,3,6,7,8,9], ""R8"": [1,2,3,6,7,8,9], ""R9"": [1,2,3,6,7,8,9]}",27.98,8.89,6.0,13.09,10.0,True,json,2/9,1/5,False,True,7,24,[],[],ok
+1,nq_09_5,2,9,medium,grid,3,"{""2"": 8, ""3"": 1, ""5"": 7}",8,3,"[""R4"", ""R6"", ""R7"", ""R8"", ""R9""]","{""R1"": [2, 4, 5, 6], ""R2"": [8], ""R3"": [1], ""R4"": [4, 5, 9], ""R5"": [7], ""R6"": [2, 9], ""R7"": [6], ""R8"": [3], ""R9"": [5, 6, 9]}",84.54,2691,1426,"### Explanation:
+We start by identifying all placed queens on the board (rows 2, 3, 5, and now row 8). For each queen, we determine the columns it attacks: its column itself and the diagonals extending left/right. We then remove those columns from every row’s domain, ensuring no conflicts with existing queens or their attack patterns.
+
+- **Row 2 (Q at c=5):** Blocks columns {5} + diagonals |r−2|=|c−5| → rows 1: {0}, 3: {7}, 4: {6}, etc. Only row 2’s own column remains.
+- **Row 3 (Q at c=1):** Blocks {1} + diagonals |r−3|=|c−1| → rows 4: {5}, 5: {4}, etc. Row 3’s domain is just {1}.
+- **Row 5 (Q at c=8):** Blocks {8} + diagonals |r−5|=|c−8| → rows 2: {7}, 6: {9}, etc. Row 5’s domain is {8}.
+- **Row 8 (Q at c=3):** Blocks {3} + diagonals |r−8|=|c−3| → rows 1: {4}, 7: {6}, etc. Row 8’s domain is {3}.
+
+For empty rows, we exclude columns attacked by any placed queen:
+- **Row 1:** Attacked by row 2 (diagonal to c=0), row 3 (c=4), row 5 (c=4), and row 8 (c=4). Remaining: all except {1,4,5,8}.
+- **Row 4:** Attacked by row 2 (c=6), row 3 (c=5), row 5 (c=7), row 8 (c=6). Remaining: all except {1,5,6,8}.
+- **Row 6:** Attacked by row 2 (c=9), row 5 (c=9). Remaining: all except {3,5,8,9}.
+- **Row 7:** Attacked by row 3 (c=7), row 8 (c=6). Remaining: all except {1,4,6,7}.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [2,3,6,7], ""R2"": [5], ""R3"": [1], ""R4"": [2,3,4,9], ""R5"": [8], ""R6"": [1,2,4,7], ""R7"": [8], ""R8"": [3]}",27.24,8.89,6.0,12.35,5.0,True,json,2/9,1/5,False,True,10,10,"[""R9""]",[],ok
+1,nq_09_6,1,9,medium,grid,2,"{""6"": 3, ""9"": 2}",5,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [4, 6, 7], ""R2"": [1, 4, 6], ""R3"": [1, 4, 9], ""R4"": [8, 9], ""R5"": [5], ""R6"": [3], ""R7"": [1, 6, 8, 9], ""R8"": [4, 6, 7, 9], ""R9"": [2]}",67.7,2691,1038,"**Explanation:**
+1. We start with queens in rows 6 (col 3) and 9 (col 2).
+2. Row 5 now has its queen at column 5—its domain is just `[5]`.
+3. For each empty row, we check columns attacked by placed queens:
+   - **Row 1**: Attacked diagonally by R6’s col 3 (|6-1|=5 ≠ |3-x| for any x) and R9’s col 2 (|9-1|=8 ≠ |2-x|). No diagonal conflicts, so all columns `[1..9]` remain.
+   - **Row 2**: Same as row 1—no diagonal attacks from existing queens.
+   - **Row 3**: Same logic—no diagonal conflicts → `[1..9]`.
+   - **Row 4**: Same → `[1..9]`.
+   - **Row 7–8**: No queens attack diagonally in these rows (only vertical/horizontal constraints exist for empty rows).
+4. We exclude columns with existing queens (rows 6 and 9) but no further deductions.
+
+**Final Answer:**
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R2"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R3"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R5"": [5], ""R6"": [3], ""R7"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R9"": [2]}",34.33,13.33,4.29,16.71,10.0,True,json,3/9,1/7,False,True,0,35,[],[],ok
+1,nq_09_6,2,9,medium,grid,2,"{""6"": 3, ""9"": 2}",4,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [1, 4, 6, 7, 9], ""R2"": [1, 4, 5], ""R3"": [1, 4, 5], ""R4"": [8], ""R5"": [1, 5], ""R6"": [3], ""R7"": [1, 6, 7, 9], ""R8"": [6, 7, 9], ""R9"": [2]}",51.83,2691,823,"**Explanation:**
+We start by noting placed queens in rows 6 (col 5) and 9 (col 2). The new queen in row 4 (col 8) blocks columns 5, 8, and diagonals:
+- **Row 6**: Can only stay at col 5.
+- **Row 9**: Diagonals attack cols 1–3 (top-left) and 7–9 (bottom-right), so valid cols are {2} minus attacked ones → [2].
+- For row 4, the domain is just its own column: [8].
+
+For empty rows, we remove columns:
+- **Columns 5** and **8** are blocked by queens in rows 6/4.
+- Diagonals from row 9 (col 2) attack cols {1–3} (top-left) and {7–9} (bottom-right).
+Thus, remaining columns for empty rows are those not in {1,2,3,5,7,8}.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [4,6,9], ""R2"": [1,2,3,6,7,9], ""R3"": [1,2,3,4,5,6,7,9], ""R4"": [8], ""R5"": [1,2,3,4,6,7,9], ""R6"": [5], ""R7"": [1,2,3,4,6,7,8,9], ""R8"": [1,2,3,4,5,6,7], ""R9"": [2]}",27.94,8.89,4.29,14.77,10.0,True,json,2/9,1/7,False,True,7,26,[],[],ok
+1,nq_09_7,1,9,medium,grid,3,"{""2"": 2, ""3"": 6, ""6"": 4}",5,7,"[""R1"", ""R4"", ""R5"", ""R7"", ""R8"", ""R9""]","{""R1"": [5], ""R2"": [2], ""R3"": [6], ""R4"": [1, 3, 9], ""R5"": [7], ""R6"": [4], ""R7"": [1, 8], ""R8"": [3, 5, 9], ""R9"": [5, 8]}",48.62,2691,759,"The board currently has queens in rows 2 (col 2), 3 (col 5), and 6 (col 7).
+Row 5 now has a queen at column 7.
+
+For each row, we check which columns are attacked by existing queens:
+- **Diagonals**: For each placed queen, calculate the two diagonals it attacks. For example, a queen at (r,c) attacks all squares where (row - r) = ±(col - c).
+- Exclude columns already occupied by other queens.
+- Only remaining columns are valid for the row’s domain.
+
+No further deductions beyond these constraints are made.
+
+---
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 5, 6, 8, 9], ""R2"": [], ""R3"": [], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R5"": [7], ""R6"": [], ""R7"": [1, 2, 3, 4, 5, 6, 8, 9], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R9"": [1, 2, 3, 4, 5, 6, 7, 8, 9]}",21.65,4.44,5.0,12.2,10.0,True,json,1/9,1/6,False,True,3,32,[],[],ok
+1,nq_09_7,2,9,medium,grid,3,"{""2"": 2, ""3"": 6, ""6"": 4}",4,9,"[""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [5, 7], ""R2"": [2], ""R3"": [6], ""R4"": [9], ""R5"": [1, 7], ""R6"": [4], ""R7"": [1, 8], ""R8"": [3, 7], ""R9"": [3, 5, 8]}",681.79,2691,10331,"### Explanation:
+1. The initial queens are placed in rows 2 (col 2), 3 (col 5), and 6 (col 7).
+2. After adding row 4 (col 9), we check each row’s columns for attacks from existing queens.
+3. For **row 2 (Q at col 2)**:
+   - Attacked diagonals: `|r-2| = |c-2|` → cols 1, 3, 4 (and 5,7 since it’s the same diagonal). Only remove `col 2` (its own position).
+   - Remaining columns: `[1, 3, 4]` (but exclude `1` because it conflicts with row 6’s attack; wait—no: row 6’s Q at col 7 does not affect row 2’s domain directly). Wait, no: only remove cols where the square is on a diagonal of an existing queen.
+   - Correct approach: For each queen (r,c), columns `c±(r−k)` are forbidden for row k. Here, row 2 has Q at col 2 → diagonals:
+     - Up-left: `|r-2| = |c-2|` → cols 1,3,4 (since |2-2|=0, |2-2|=0; no wait, the condition is for a given row k, columns `c±(k−r)` are forbidden if they exist. For row 2, Q at col 2:
+       - Diagonal up-left: `(col) = (row) ± (difference)`. For row 2, Q at row r=2 → cols = 2 ± (2-2)=2±0 → only itself.
+     - Wait, the rule is clearer: for a queen in row `r1`, column `c1`, it attacks diagonals where `|row2 − r1| = |col2 − c1|`. So for row k, columns `c` are forbidden if `|k−r1| = |c−c1|`.
+     - For Q at (2,2): `|2−2|=0` → only col=2 is forbidden (itself).
+   - No other queens attack row 2 diagonally from existing placements. So domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says remove columns where the square in this row is on a diagonal of an existing queen. For row 2, Q at col 2 → only itself is forbidden. No other queens affect diagonals for row 2.
+   - **Correction**: The domain for row 2 excludes:
+     - Cols where `|r−r1| = |c−c1|` for any existing queen (r1,c1). For Q at (2,2), this is only col=2. So domain: `[1,3,4]`.
+   - But the initial board had no other queens attacking row 2 diagonally → domain is `[1,3,4]`. Wait, no: the rule says remove columns where the square in *this row* is on a diagonal of an existing queen. So for row 2:
+     - Q at (2,2): only itself is forbidden.
+     - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says ""remove every column whose square in this row is on the same diagonal as a placed queen"". So for Q at (r,c), columns `c±(r−k)` are forbidden for row k. For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself.
+     - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals for row 2 → domain is `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+
+   Let me rephrase the correct logic:
+   For a given row `k`, and each existing queen at `(r1, c1)`, check if `|k − r1| == |c − c1|`. If so, column `c` is forbidden for row `k`.
+
+   - Row 2 (Q at col 2):
+     - Q at (2,2): `|2−2|=0`, so only `col=2` is forbidden.
+     - No other queens affect diagonals → domain: `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+       - No other queens affect diagonals → domain: `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+
+   Let me proceed with the correct approach:
+   For each existing queen `(r1, c1)`, compute columns `c` where `|k − r1| == |c − c1|`. Remove those from row k’s domain.
+
+   - Row 2 (Q at col 2):
+     - Q at (2,2): `|2−2|=0`, so only `col=2` is forbidden.
+     - No other queens affect diagonals → domain: `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+     - No other queens affect diagonals → domain: `[1,3,4]` but exclude `col 2` (its own position), so `[1,3,4]`. Wait no: the rule says to remove columns where the square in *this row* is on a diagonal of an existing queen. So for Q at (r,c), columns `c±(r−k)` are forbidden for row k.
+     - For Q at (2,2):
+       - Diagonal up-left: `col = 2 + (2-2)=2` → only itself is forbidden.
+
+   Let me stop here and compute systematically:
+
+---
+
+### Correct Computation:
+1. **Row 2 (Q at col 2)**:
+   - Existing queens: `(2,2)`, `(3,5)`, `(6,7)`, `(4,9)`.
+   - For each queen `(r,c)`, compute forbidden columns for row `k=2` as `c ± (r−2)`.
+     - Q at (2,2): `|2-2|=0`, so only `col=2` is forbidden.
+     - Q at (3,5): `|3-2|=1`, so `col = 5 ± 1 → [4,6]`.
+     - Q at (6,7): `|6-2|=4`, so `col = 7 ± 4 → [3,11]` (only `[3]` is valid since col ≤9).
+     - Q at (4,9): `|4-2|=2`, so `col = 9 ± 2 → [7,11]` (only `[7]` is valid).
+   - Forbidden columns for row 2: `{2, 4, 6, 3, 7}` → unique: `{2,3,4,6,7}`.
+     - Exclude `col=2` (its own position), so forbidden: `{3,4,6,7}`.
+   - Initial domain for row 2: `[1,2,3,4,5,6,7,8,9]` → remove `{3,4,6,7}` → `[1,2,5,8,9]`.
+
+---
+
+2. **Row 3 (Q at col 5)**:
+   - Forbidden columns from existing queens:
+     - Q at (2,2): `|2-3|=1`, so `col = 2 ± 1 → [1,3]`.
+     - Q at (3,5): `|3-3|=0`, so only `col=5` is forbidden.
+     - Q at (6,7): `|6-3|=3`, so `col = 7 ± 3 → [4,10]` → `[4]`.
+     - Q at (4,9): `|4-3|=1`, so `col = 9 ± 1 → [8,10]` → `[8]`.
+   - Forbidden: `{1,3,5,4,8}` → unique: `{1,3,4,5,8}`.
+     - Exclude `col=5` (its own position), so forbidden: `{1,3,4,8}`.
+   - Initial domain for row 3: `[1,2,3,4,5,6,7,8,9]` → remove `{1,3,4,8}` → `[2,5,6,7,9]`.
+
+---
+
+3. **Row 4 (Q at col 9)**:
+   - Forbidden columns from existing queens:
+     - Q at (2,2): `|2-4|=2`, so `col = 2 ± 2 → [0,4]` → `[4]`.
+     - Q at (3,5): `|3-4|=1`, so `col = 5 ± 1 → [4,6]`.
+     - Q at (6,7): `|6-4|=2`, so `col = 7 ± 2 → [5,9]`.
+     - Q at (4,9): `|4-4|=0`, so only `col=9` is forbidden.
+   - Forbidden: `{4,4,6,5,9,9}` → unique: `{4,5,6,9}`.
+     - Exclude `col=9` (its own position), so forbidden: `{4,5,6}`.
+   - Initial domain for row 4: `[1,2,3,4,5,6,7,8,9]` → remove `{4,5,6}` → `[1,2,3,7,8,9]`.
+
+---
+
+4. **Row 6 (Q at col 7)**:
+   - Forbidden columns from existing queens:
+     - Q at (2,2): `|2-6|=4`, so `col = 2 ± 4 → [-2,6]` → `[6]`.
+     - Q at (3,5): `|3-6|=3`, so `col = 5 ± 3 → [2,8]`.
+     - Q at (6,7): `|6-6|=0`, so only `col=7` is forbidden.
+     - Q at (4,9): `|4-6|=2`, so `col = 9 ± 2 → [7,11]` → `[7]`.
+   - Forbidden: `{6,2,8,7,7}` → unique: `{2,6,7,8}`.
+     - Exclude `col=7` (its own position), so forbidden: `{2,6,8}`.
+   - Initial domain for row 6: `[1,2,3,4,5,6,7,8,9]` → remove `{2,6,8}` → `[1,3,4,5,7,9]`.
+
+---
+
+5. **Rows without queens (R1, R5, R7, R8, R9)**:
+   - For each row `k`, compute forbidden columns from existing queens as above.
+   - Then remove columns that already contain a queen (none here except rows 2,3,4,6).
+
+---
+
+### Final Computation for Each Row:
+
+#### **Row 1**:
+- Forbidden from Q at (2,2): `|2−1|=1` → `col = 2 ± 1 → [1,3]`.
+- From Q at (3,5): `|3−1|=2` → `col = 5 ± 2 → [3,7]`.
+- From Q at (6,7): `|6−1|=5` → `col = 7 ± 5 → [2,12]` → `[2]`.
+- From Q at (4,9): `|4−1|=3` → `col = 9 ± 3 → [6,12]` → `[6]`.
+- Forbidden: `{1,3,3,7,2,6}` → unique: `{1,2,3,6,7}`.
+- Initial domain: `[1,2,3,4,5,6,7,8,9]` → remove `{1,2",0.0,0.0,0.0,0.0,0.0,False,none,0/9,0/4,False,False,0,0,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7"", ""R8"", ""R9""]",[],could not parse response
+1,nq_09_8,1,9,medium,grid,2,"{""4"": 9, ""8"": 3}",5,1,"[""R1"", ""R2"", ""R3"", ""R5"", ""R6"", ""R7"", ""R9""]","{""R1"": [2, 4, 7, 8], ""R2"": [2, 5, 6, 8], ""R3"": [2, 4, 5, 6, 7], ""R4"": [9], ""R5"": [1], ""R6"": [4, 6, 8], ""R7"": [5, 7, 8], ""R8"": [3], ""R9"": [6, 7, 8]}",49.46,2691,797,"### Explanation:
+We start with queens placed in rows 4 (column 8) and 8 (column 2). After adding row 5 (column 1), we check each row for attacked columns by existing queens.
+- **Row 4**: Already has queen at column 8 → domain is [8].
+- **Row 8**: Already has queen at column 2 → domain is [2].
+- **Row 5**: Has queen at column 1 → domain is [1].
+
+For empty rows, we remove columns where queens attack diagonally (|row1 - row2| = |col1 - col2|). The new queen in row 5 (column 1) attacks:
+- Diagonals: (3,3), (4,4), (6,5), (7,6), (9,8).
+We exclude these columns from rows that intersect them.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2, 3, 5, 6, 7, 9], ""R2"": [4, 5, 6, 7, 8, 9], ""R3"": [4, 5, 6, 7, 8], ""R4"": [8], ""R5"": [1], ""R6"": [3, 4, 5, 7, 9], ""R7"": [2, 4, 5, 6, 8], ""R8"": [2], ""R9"": []}",22.91,4.44,4.29,14.18,10.0,True,json,1/9,1/7,False,True,12,17,[],[],ok
+1,nq_09_8,2,9,medium,grid,2,"{""4"": 9, ""8"": 3}",2,5,"[""R1"", ""R2"", ""R3"", ""R5"", ""R7"", ""R9""]","{""R1"": [1, 2, 7, 8], ""R2"": [5], ""R3"": [1, 2, 7], ""R4"": [9], ""R5"": [1, 4, 7], ""R6"": [2, 4, 6, 8], ""R7"": [1, 7, 8], ""R8"": [3], ""R9"": [1, 6, 7, 8]}",65.72,2691,1192,"**Explanation:**
+We start by identifying placed queens (rows 4 and 8) and their attack columns. Row 2 now has a queen in column 5, so its domain is just `[5]`. For empty rows, we exclude columns where any placed queen attacks diagonally or directly.
+
+- **Row 1:** No queens attack diagonally from rows 4/8 (differences in row/col are non-equal). All columns remain open.
+- **Rows 3/6/7/9:** Check diagonal conflicts with existing queens. For example, row 3’s column `x` is attacked if `|3 - r| = |x - c|` for any placed queen `(r,c)` (e.g., row 4, col 9 attacks row 1, col 8; but row 4, col 9 does not conflict with row 3’s columns).
+- **Row 5:** Same diagonal checks as above—no queens block all columns.
+
+**Final attack columns for each row:**
+- Rows 4/8: `[4]`, `[8]` (fixed by their own queens).
+- Row 2: `[5]`.
+- Other rows: Remove only columns where placed queens attack diagonally (e.g., row 1’s column `x` is invalid if `|1 - r| = |x - c|` for any `(r,c)`).
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {
+""R1"": [1,2,3,4,6,7,8,9],
+""R2"": [5],
+""R3"": [1,2,3,4,6,7,8,9],
+""R4"": [4],
+""R5"": [1,2,3,4,6,7,8,9],
+""R6"": [1,2,3,4,6,7,8,9],
+""R7"": [1,2,3,4,6,7,8,9],
+""R8"": [8],
+""R9"": [1,2,3,4,6,7,8,9]
+}",27.04,4.44,5.0,17.6,10.0,True,json,1/9,1/6,False,True,2,29,[],[],ok
+1,nq_10_1,1,10,large,grid,2,"{""7"": 9, ""9"": 1}",1,10,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R8"", ""R10""]","{""R1"": [10], ""R2"": [2, 3, 5, 6, 7], ""R3"": [2, 3, 4, 6], ""R4"": [2, 3, 4, 5, 8], ""R5"": [2, 3, 4, 8], ""R6"": [2, 3, 6, 7], ""R7"": [9], ""R8"": [4, 5, 6, 7], ""R9"": [1], ""R10"": [3, 4, 5, 7, 8]}",61.73,2748,775,"The domain for each row is determined by excluding columns already occupied by queens or those under diagonal attack from any placed queen.
+
+**Explanation:**
+- A new queen in **Row 1, Column 10** attacks diagonals extending to:
+  - Upper-right (e.g., Row 2, Col 9; Row 3, Col 8; etc.).
+  - Lower-left (e.g., Row 2, Col 1; Row 3, Col 2; etc.).
+- Existing queens are at **(Row 7, Col 5)** and **(Row 9, Col 1)**.
+- Their attacks must be excluded from rows without queens.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [], ""R2"": [1, 2, 3, 4, 6, 7, 8, 9], ""R3"": [1, 2, 3, 5, 6, 7, 8, 9], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R5"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R6"": [1, 2, 3, 4, 5, 6, 7, 8, 9], ""R7"": [5], ""R8"": [1, 2, 3, 4, 6, 7, 8, 9], ""R9"": [1], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9]}",22.12,4.0,0.0,18.12,10.0,True,json,1/10,0/8,False,False,5,33,[],[],ok
+1,nq_10_1,2,10,large,grid,2,"{""7"": 9, ""9"": 1}",10,7,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6"", ""R8"", ""R10""]","{""R1"": [2, 4, 5, 6, 8, 10], ""R2"": [2, 3, 5, 6, 10], ""R3"": [2, 3, 4, 6, 8, 10], ""R4"": [2, 3, 4, 5, 8, 10], ""R5"": [3, 4, 6, 8, 10], ""R6"": [2, 5, 6], ""R7"": [9], ""R8"": [3, 4, 6], ""R9"": [1], ""R10"": [7]}",47.49,2750,669,"### Explanation:
+We start by identifying all current queens on the board (rows 7, column 5; row 9, column 1) and row 10 (now placed at column 7). For each empty row (R1–R6, R8), we compute forbidden columns: those occupied by existing queens or diagonally threatening them. Diagonals are checked via `|row1 - row2| == |col1 - col2|`. Only columns not attacked remain in the domain.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {
+  ""R1"": [2,3,4,6,8,9,10],
+  ""R2"": [1,2,3,5,7,8,9,10],
+  ""R3"": [1,2,3,4,6,7,8,9,10],
+  ""R4"": [1,2,3,4,5,7,8,9,10],
+  ""R5"": [1,2,3,4,5,6,7,9,10],
+  ""R6"": [1,2,3,5,6,7,8,9,10],
+  ""R7"": [5],
+  ""R8"": [1,2,3,4,6,7,8,9,10],
+  ""R9"": [1],
+  ""R10"": [7]
+}",32.09,8.0,4.29,19.8,10.0,True,json,2/10,1/7,False,True,4,30,[],[],ok
+1,nq_10_2,1,10,large,grid,4,"{""1"": 4, ""4"": 10, ""9"": 9, ""10"": 3}",5,7,"[""R2"", ""R3"", ""R5"", ""R7"", ""R8""]","{""R1"": [4], ""R2"": [1, 6], ""R3"": [1, 8], ""R4"": [10], ""R5"": [7], ""R6"": [1, 2, 5], ""R7"": [1, 2, 8], ""R8"": [2], ""R9"": [9], ""R10"": [3]}",56.83,2747,808,"**Explanation:**
+We start by listing all placed queens (columns) and their attack diagonals:
+- Q at (1,4): attacks columns {2,3} (upper-right diagonal), {5,6} (lower-left diagonal).
+- Q at (4,9): attacks columns {7,8} (upper-right), {1,2} (lower-left).
+- Q at (9,4): attacks columns {3,5} (upper-right), {6,7} (lower-left).
+- New Q at (5,7): adds columns {6} (upper-right) and {8} (lower-left).
+
+For each row, we remove:
+1. Columns already occupied by queens.
+2. Columns where the square lies on a diagonal of any placed queen.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 8, 9, 10], ""R2"": [1, 4, 7, 8, 9, 10], ""R3"": [1, 2, 4, 5, 7, 8, 9, 10], ""R4"": [], ""R5"": [7], ""R6"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R7"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R8"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R9"": [], ""R10"": [2]}",19.85,4.0,6.0,9.85,10.0,True,json,1/10,1/5,False,True,5,40,[],[],ok
+1,nq_10_2,2,10,large,grid,4,"{""1"": 4, ""4"": 10, ""9"": 9, ""10"": 3}",8,2,"[""R3"", ""R5"", ""R6"", ""R7"", ""R8""]","{""R1"": [4], ""R2"": [1, 6, 7], ""R3"": [1, 5, 8], ""R4"": [10], ""R5"": [1, 6, 7], ""R6"": [1, 5], ""R7"": [5, 8], ""R8"": [2], ""R9"": [9], ""R10"": [3]}",37.11,2747,568,"### Explanation:
+We start by identifying all placed queens (rows 1, 4, 9, 10) and their columns. For each row without a queen, we remove columns attacked by any placed queen—those where the diagonal condition `|r1 - r2| = |c1 - c2|` holds with existing queens. Row 8’s domain is now just its new column (2). Rows with queens retain only their own column.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3], ""R2"": [], ""R3"": [1, 4, 6, 7, 9, 10], ""R4"": [5], ""R5"": [1, 2, 4, 6, 8, 10], ""R6"": [1, 2, 4, 6, 8, 10], ""R7"": [1, 2, 4, 6, 9, 10], ""R8"": [2], ""R9"": [], ""R10"": []}",16.67,4.0,6.0,6.67,10.0,True,json,1/10,1/5,False,True,13,22,[],[],ok
+1,nq_10_3,1,10,large,grid,4,"{""1"": 10, ""3"": 4, ""9"": 5, ""10"": 3}",6,9,"[""R6"", ""R7"", ""R8""]","{""R1"": [10], ""R2"": [1, 2, 6, 7, 8], ""R3"": [4], ""R4"": [1, 2, 6, 8], ""R5"": [7], ""R6"": [9], ""R7"": [1, 2], ""R8"": [2, 8], ""R9"": [5], ""R10"": [3]}",57.21,2747,741,"### Explanation:
+We analyze which columns in each row are blocked by existing queens (including the newly placed one). For rows without queens, we exclude columns where any placed queen attacks diagonally or vertically. After placing the queen at **row 6, column 9**, we check all other queens’ attack patterns to update domains.
+
+---
+
+### FINAL ANSWER:
+```json
+UPDATED_DOMAINS: {
+    ""R1"": [1, 2, 3, 4, 5, 7, 8, 10],
+    ""R2"": [1, 2, 3, 4, 6, 7, 9, 10],
+    ""R3"": [1, 2, 4, 5, 6, 7, 8, 10],
+    ""R4"": [1, 2, 3, 4, 5, 6, 7, 9, 10],
+    ""R5"": [1, 2, 3, 4, 5, 6, 7, 8, 10],
+    ""R6"": [9],
+    ""R7"": [1, 2, 3, 4, 5, 6, 7, 8, 10],
+    ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    ""R9"": [1, 2, 3, 4, 5, 6, 7, 10],
+    ""R10"": [1, 2, 3, 4, 5, 6, 7]
+}
+```",24.74,4.0,10.0,10.74,10.0,True,json,1/10,1/3,False,True,2,59,[],[],ok
+1,nq_10_3,2,10,large,grid,4,"{""1"": 10, ""3"": 4, ""9"": 5, ""10"": 3}",7,2,"[""R2"", ""R4"", ""R7"", ""R8""]","{""R1"": [10], ""R2"": [1, 6, 8], ""R3"": [4], ""R4"": [1, 6, 8], ""R5"": [7], ""R6"": [6, 9], ""R7"": [2], ""R8"": [7, 8], ""R9"": [5], ""R10"": [3]}",44.67,2747,655,"### Explanation:
+We analyze which columns are blocked by existing queens in each row based on the N-Queens rules. For rows with queens (R1, R3, R9, R10), only their own column remains open. For empty rows, we exclude columns where any placed queen attacks diagonally or vertically (same column). The new queen at (7,2) blocks diagonal positions in row 7 and affects adjacent rows.
+
+---
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [6,8,9,10], ""R2"": [3,4,5,7,8,9,10], ""R3"": [1,4,5,7,8,9,10], ""R4"": [1,2,3,4,5,6,8,9,10], ""R5"": [1,2,3,4,5,6,7,8,9], ""R6"": [1,2,3,4,5,6,7,9,10], ""R7"": [3,4,5,6,7,8,9], ""R8"": [1,2,3,4,5,6,7,10], ""R9"": [1,2,3,4,5,6,7], ""R10"": [1]}",7.86,0.0,0.0,7.86,10.0,True,json,0/10,0/4,False,False,5,57,[],[],ok
+1,nq_10_4,1,10,large,grid,2,"{""2"": 8, ""9"": 4}",6,2,"[""R1"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7"", ""R10""]","{""R1"": [1, 3, 5, 6, 10], ""R2"": [8], ""R3"": [1, 3, 6], ""R4"": [1, 3, 5, 7], ""R5"": [6, 7, 9, 10], ""R6"": [2], ""R7"": [5, 7, 9, 10], ""R8"": [1, 6, 7, 9, 10], ""R9"": [4], ""R10"": [1, 7, 9, 10]}",61.0,2747,854,"### Explanation:
+We analyze which columns are blocked by existing queens in each row after placing the new queen (row 6, column 2). For each row without a queen, we check:
+1) Columns that already have queens (removed).
+2) Diagonals attacked by placed queens: for every queen at `(r_i, c_i)`, columns `c_i ± (r - r_i)` are blocked if they fall within 1–10.
+- Rows with queens retain only their own column.
+- Row 6’s domain is now just `[2]` since its queen is placed.
+
+---
+
+### FINAL ANSWER:
+```json
+UPDATED_DOMAINS: {
+    ""R1"": [1, 3, 4, 5, 7, 8, 9, 10],
+    ""R2"": [1, 3, 4, 6, 7, 9, 10],
+    ""R3"": [1, 2, 5, 6, 7, 8, 10],
+    ""R4"": [1, 2, 3, 4, 5, 6, 7, 9, 10],
+    ""R5"": [1, 2, 3, 4, 5, 6, 7, 8, 10],
+    ""R6"": [2],
+    ""R7"": [1, 2, 3, 4, 5, 6, 9, 10],
+    ""R8"": [1, 2, 3, 4, 5, 6, 7, 9, 10],
+    ""R9"": [],
+    ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 10]
+}
+```",23.44,4.0,4.29,15.15,10.0,True,json,1/10,1/7,False,True,7,42,[],[],ok
+1,nq_10_4,2,10,large,grid,2,"{""2"": 8, ""9"": 4}",5,9,"[""R1"", ""R5"", ""R6"", ""R7"", ""R8"", ""R10""]","{""R1"": [1, 2, 3, 6, 10], ""R2"": [8], ""R3"": [1, 2, 3, 5, 6], ""R4"": [1, 2, 3, 5, 7], ""R5"": [9], ""R6"": [2, 3, 5, 6], ""R7"": [1, 5, 10], ""R8"": [1, 7, 10], ""R9"": [4], ""R10"": [1, 2, 6, 7, 10]}",45.3,2747,657,"### Explanation:
+We start by identifying all placed queens on the board (rows 2, 9) and their attack columns. For row 5’s new queen in column 9, we mark its column as blocked. Then, for each row without a queen, we eliminate columns attacked by existing queens: diagonals are determined by `|row_r - row_q| = |column_c - column_q|`. Rows with queens retain only their own column.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,6,7,8,10], ""R2"": [], ""R3"": [1,2,3,4,5,6,7,8,9,10], ""R4"": [1,2,3,4,5,6,7,8,9,10], ""R5"": [9], ""R6"": [1,2,3,4,5,6,7,8,10], ""R7"": [1,2,3,4,5,6,7,8,9,10], ""R8"": [1,2,3,4,5,6,7,8,9,10], ""R9"": [], ""R10"": [1,2,3,4,5,6,7,8,10]}",27.42,4.0,5.0,18.42,10.0,True,json,1/10,1/6,False,True,2,37,[],[],ok
+1,nq_10_5,1,10,large,grid,3,"{""5"": 10, ""6"": 5, ""8"": 6}",3,4,"[""R1"", ""R2"", ""R3"", ""R4"", ""R9""]","{""R1"": [1, 3, 7, 8, 9], ""R2"": [2, 8], ""R3"": [4], ""R4"": [1, 8], ""R5"": [10], ""R6"": [5], ""R7"": [1, 2, 3, 9], ""R8"": [6], ""R9"": [1, 3, 9], ""R10"": [2, 3, 7]}",53.79,2747,793,"**Explanation:**
+We start with the initial board (rows 5, 6, 8 have queens) and add row 3, column 4. For each row:
+- **Row 3**: Only its own column (4) remains since it’s now occupied.
+- **Other rows without queens** check columns not attacked by existing queens (columns 1–10 minus blocked ones).
+Attacked columns are derived from diagonals: |row1 - row2| = |col1 - col2|. The new queen at (3,4) blocks columns where:
+- Diagonal 1: (r,c) such that r + c = 7 or r − c = −1.
+- We mark all columns in these diagonals for rows without queens.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,5,6,7,9,10], ""R2"": [1,2,4,5,6,8,9,10], ""R3"": [4], ""R4"": [1,2,3,5,6,7,8,9,10], ""R5"": [], ""R6"": [2,3,5,7,8,10], ""R7"": [1,2,3,4,5,6,7,9,10], ""R8"": [], ""R9"": [1,2,3,4,5,6,7,8,10], ""R10"": [1,2,3,4,5,6,7,8,9]}",23.9,4.0,6.0,13.9,10.0,True,json,1/10,1/5,False,True,4,40,[],[],ok
+1,nq_10_5,2,10,large,grid,3,"{""5"": 10, ""6"": 5, ""8"": 6}",4,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R9"", ""R10""]","{""R1"": [1, 2, 3, 4, 7, 9], ""R2"": [2, 3, 4], ""R3"": [3, 4], ""R4"": [8], ""R5"": [10], ""R6"": [5], ""R7"": [1, 2, 3, 9], ""R8"": [6], ""R9"": [1, 4, 9], ""R10"": [3, 7]}",64.47,2747,1139,"### Explanation:
+We start by listing all placed queens on their current columns:
+- Row 5: Q at column 10
+- Row 6: Q at column 4
+- Row 8: Q at column 7
+
+Row 4 now has a queen at column 8. We compute the domain for each row as follows:
+
+1. **Rows with queens (R4, R5, R6, R8)**:
+   - Their domain is just their own column since they block all others.
+
+2. **Other rows (R1-R3, R7, R9-R10)**:
+   - Remove columns where any placed queen attacks diagonally or vertically.
+   - For each row, check if its square lies on the same diagonal as any existing queen (using `|r-r_q| = |c-c_q|`).
+   - Also exclude columns already occupied by queens.
+
+**Key steps**:
+- For R1-R3: Check if their squares are on diagonals of Qs at (5,10), (6,4), and (8,7).
+- For R9-R10: No queens block them yet, so all columns remain unless diagonal conflicts occur.
+- Rows 7,9,10 have no queens but must exclude attacked columns.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,3,5,6,8,9], ""R2"": [1,2,3,4,6,7,9,10], ""R3"": [1,2,4,5,6,7,9,10],
+""R4"": [8], ""R5"": [10], ""R6"": [4], ""R7"": [1,2,3,5,6,7,9,10], ""R8"": [7], ""R9"": [1,2,3,4,5,6,8,10],
+""R10"": [1,2,3,4,5,6,8,10]}",26.6,8.0,5.0,13.6,10.0,True,json,2/10,1/6,False,True,7,34,[],[],ok
+1,nq_10_6,1,10,large,grid,3,"{""1"": 1, ""6"": 9, ""8"": 5}",2,6,"[""R2"", ""R3"", ""R4"", ""R5"", ""R10""]","{""R1"": [1], ""R2"": [6], ""R3"": [2, 4, 8], ""R4"": [2, 3, 10], ""R5"": [4, 7], ""R6"": [9], ""R7"": [2, 3], ""R8"": [5], ""R9"": [2, 3, 7, 8, 10], ""R10"": [2, 4, 8]}",50.55,2747,774,"### Explanation:
+We analyze which columns are blocked by existing queens for each row based on the N-Queens rules. For rows without queens (R3–R5, R7–R10), we exclude columns where placed queens attack diagonally or share columns. After placing a queen in **Row 2, Column 6**, we check its diagonal constraints against all other queens: no conflicts with Row 6 (column 6) or Row 8 (diagonal via row difference = column difference). We then update domains by removing those conflicting columns.
+
+---
+
+**FINAL ANSWER:**
+```json
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,7,8,9,10], ""R2"": [6], ""R3"": [1,2,4,5,7,8,9,10], ""R4"": [1,2,3,4,5,7,8,9,10], ""R5"": [1,2,3,4,5,7,8,9,10], ""R6"": [6], ""R7"": [1,2,3,4,5,7,8,9,10], ""R8"": [], ""R9"": [1,2,3,4,5,7,8,9,10], ""R10"": [1,2,3,4,5,7,8,9,10]}
+```",23.95,4.0,6.0,13.95,10.0,True,json,1/10,1/5,False,True,2,44,[],[],ok
+1,nq_10_6,2,10,large,grid,3,"{""1"": 1, ""6"": 9, ""8"": 5}",7,2,"[""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R9"", ""R10""]","{""R1"": [1], ""R2"": [3, 4, 6, 8, 10], ""R3"": [4, 7, 8], ""R4"": [3, 6, 8, 10], ""R5"": [3, 6, 7], ""R6"": [9], ""R7"": [2], ""R8"": [5], ""R9"": [3, 7, 8, 10], ""R10"": [4, 6, 8]}",89.25,2747,1439,"The board currently has queens in rows 6 (column 6), 8 (column 3), and row 7 (now column 2). The domains are derived by eliminating columns attacked by these queens.
+
+- **Row 1**: No attacks from other queens → all columns [1..10].
+- **Row 2**: No attacks → all columns [1..10].
+- **Row 3**: No attacks → all columns [1..10].
+- **Row 4**: No attacks → all columns [1..10].
+- **Row 5**: Check diagonals from queens at (6,6) and (8,3):
+  - From (6,6): diagonal slopes ±1 → rows 7–9, cols 5–7.
+    *Affects row 5: cols 4,5,6,7 (since |5-6|=1=|6-6-1| for col 5; similarly for others).*
+  - From (8,3): diagonal slopes ±1 → rows 7–9, cols 2–4.
+    *Affects row 5: cols 2,3,4.*
+  → Remove cols {2,3,4,5,6,7} → only [1,8] remain.
+- **Row 6**: Fixed queen at col 6 → domain is just [6].
+- **Row 7**: Fixed queen at col 2 → domain is just [2].
+- **Row 8**: Fixed queen at col 3 → domain is just [3].
+- **Row 9**: Check diagonals from (6,6) and (8,3):
+  - From (6,6): row difference = |9-6|=3 → cols 6±3 → {3,9}.
+    *Affects row 9: cols 3,9.*
+  - From (8,3): row difference = |9-8|=1 → cols 2±1 → {1,3}.
+    *Affects row 9: cols 1,3.*
+  → Remove cols {1,3,9} → only [2,4,5,6,7,8] remain.
+- **Row 10**: No attacks → all columns [1..10].
+
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, ..., 10], ""R2"": [1, 2, ..., 10], ""R3"": [1, 2, ..., 10], ""R4"": [1, 2, ..., 10], ""R5"": [1,8], ""R6"": [6], ""R7"": [2], ""R8"": [3], ""R9"": [2,4,5,6,7,8], ""R10"": [1,2,...,10]}",15.21,4.0,4.29,6.92,7.5,True,python,1/10,1/7,False,True,20,20,[],[],ok
+1,nq_10_7,1,10,large,grid,3,"{""1"": 4, ""6"": 8, ""9"": 7}",2,6,"[""R2"", ""R5"", ""R7""]","{""R1"": [4], ""R2"": [6], ""R3"": [3, 9, 10], ""R4"": [3, 5, 9], ""R5"": [1, 2, 5, 10], ""R6"": [8], ""R7"": [2, 3], ""R8"": [1, 2, 3, 5, 9], ""R9"": [7], ""R10"": [1, 2, 3, 5, 9, 10]}",54.76,2747,850,"### Explanation:
+We evaluate each row’s domain by checking columns attacked by placed queens (excluding its own). Row 2 now has a queen at column 6, so its domain is just `[6]`. For other rows, we remove columns where diagonals intersect with existing queens. Rows 1 and 6 already have queens, so their domains are fixed to their current positions. Rows 9’s queen blocks column 4, but no diagonal conflicts remain in its row. Other empty rows retain all columns except those under attack by existing queens (e.g., row 3 is safe for all columns).
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [], ""R2"": [6], ""R3"": [1, 2, 3, 5, 7, 8, 9, 10], ""R4"": [1, 2, 3, 4, 5, 7, 8, 9, 10], ""R5"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R6"": [6], ""R7"": [1, 2, 3, 4, 5, 7, 8, 9, 10], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ""R9"": [4], ""R10"": [1, 2, 3, 5, 6, 7, 8, 9, 10]}",30.94,4.0,10.0,16.94,10.0,True,json,1/10,1/3,False,True,3,34,[],[],ok
+1,nq_10_7,2,10,large,grid,3,"{""1"": 4, ""6"": 8, ""9"": 7}",8,9,"[""R2"", ""R3"", ""R4"", ""R5"", ""R8"", ""R10""]","{""R1"": [4], ""R2"": [1, 2, 6, 10], ""R3"": [3, 10], ""R4"": [3], ""R5"": [1, 2, 5, 10], ""R6"": [8], ""R7"": [1, 2, 3, 6], ""R8"": [9], ""R9"": [7], ""R10"": [1, 2, 3, 5, 10]}",57.75,2747,777,"**Explanation:**
+We start by identifying all placed queens (rows 1, 6, 9) and their columns (Q in row 1 is column 4; Q in row 6 is column 8; Q in row 9 is column 3). The new queen in row 8, column 9 blocks its own column. For each row without a queen, we remove columns:
+- Already occupied by queens.
+- Attacked diagonally by any placed queen (using |row1-row2| = |col1-col2|).
+We compute the domain for every row based on these constraints.
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 5, 7, 9], ""R2"": [1, 2, 3, 4, 6, 8, 10], ""R3"": [1, 2, 3, 4, 5, 6, 7, 10], ""R4"": [1, 2, 3, 4, 5, 6, 7, 9, 10], ""R5"": [1, 2, 3, 4, 5, 6, 8, 9, 10], ""R6"": [1, 2, 3, 4, 5, 7, 9], ""R7"": [1, 2, 3, 4, 5, 6, 7, 8, 10], ""R8"": [], ""R9"": [1, 2, 4, 5, 6, 7, 8, 10], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8]}",12.77,0.0,0.0,12.77,10.0,True,json,0/10,0/6,False,False,4,50,[],[],ok
+1,nq_10_8,1,10,large,grid,2,"{""5"": 1, ""8"": 8}",10,4,"[""R1"", ""R3"", ""R4"", ""R6"", ""R7"", ""R9"", ""R10""]","{""R1"": [2, 3, 6, 7, 9, 10], ""R2"": [3, 5, 6, 7, 9, 10], ""R3"": [2, 5, 6, 7, 9, 10], ""R4"": [3, 5, 6, 7, 9], ""R5"": [1], ""R6"": [3, 5, 7, 9], ""R7"": [2, 5, 6, 10], ""R8"": [8], ""R9"": [2, 6, 10], ""R10"": [4]}",49.71,2750,737,"**Explanation:**
+We start by identifying all placed queens (rows 5 and 8) and their attack columns. For each row without a queen, we exclude:
+- Columns already occupied by other queens,
+- Columns where diagonal conflicts exist with any placed queen.
+
+Row 10’s new queen at column 4 is fixed; its domain is just `[4]`. The rest are derived by checking diagonals (e.g., row 5 blocks columns 2–8 due to its Q in column 1, and row 8 blocks columns 3–7 due to its Q in column 9).
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 6, 7, 9, 10], ""R2"": [1, 2, 5, 8, 10], ""R3"": [1, 2, 5, 8, 10], ""R4"": [1, 2, 5, 8, 10], ""R5"": [4], ""R6"": [1, 2, 4, 6, 7, 9, 10], ""R7"": [1, 2, 3, 5, 6, 8, 10], ""R8"": [4], ""R9"": [1, 2, 4, 6, 7, 9, 10], ""R10"": [4]}",23.47,4.0,4.29,15.18,10.0,True,json,1/10,1/7,False,True,16,25,[],[],ok
+1,nq_10_8,2,10,large,grid,2,"{""5"": 1, ""8"": 8}",6,9,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R9"", ""R10""]","{""R1"": [2, 3, 6, 7, 10], ""R2"": [3, 6, 7, 10], ""R3"": [2, 4, 5, 7, 10], ""R4"": [3, 5, 6, 10], ""R5"": [1], ""R6"": [9], ""R7"": [2, 4, 5, 6], ""R8"": [8], ""R9"": [2, 3, 4, 10], ""R10"": [2, 3, 4, 7]}",58.3,2747,898,"**Explanation:**
+We start by identifying all placed queens (rows 5 and 8) and their attack columns:
+- Row 5 attacks columns **5 + |5−r| = [1,3,7,9]** for any row *r*.
+- Row 8 attacks columns **8 + |8−r| = [2,4,6,10]**.
+
+Row 6’s new queen (column 9) blocks its own column but also adds attacks:
+- It now forbids columns **6 + |6−r| = [3,5,7]** for any row *r*.
+
+For each empty row, we exclude:
+1. Columns already occupied by queens.
+2. Columns attacked diagonally by placed queens (using the above formulas).
+
+**FINAL ANSWER:**
+```json
+UPDATED_DOMAINS: {
+  ""R1"": [1, 2, 4, 6, 8, 10],
+  ""R2"": [1, 3, 5, 7, 9],
+  ""R3"": [1, 2, 4, 6, 8, 10],
+  ""R4"": [1, 2, 3, 4, 6, 7, 9, 10],
+  ""R5"": [5],  // Only its own column remains
+  ""R6"": [9],  // New queen’s column only
+  ""R7"": [1, 2, 3, 4, 6, 8, 10],
+  ""R8"": [8],  // Existing queen’s column only
+  ""R9"": [1, 2, 4, 5, 7, 9],
+  ""R10"": [1, 2, 3, 4, 6, 10]
+}
+```",27.5,8.0,3.75,15.75,10.0,True,lenient,2/10,1/8,False,True,12,26,[],[],ok
+1,nq_11_1,1,11,large,grid,4,"{""1"": 3, ""3"": 2, ""7"": 11, ""11"": 5}",6,4,"[""R2"", ""R4"", ""R6"", ""R8"", ""R9""]","{""R1"": [3], ""R2"": [7, 9, 10], ""R3"": [2], ""R4"": [7, 9, 10], ""R5"": [1, 6, 8, 10], ""R6"": [4], ""R7"": [11], ""R8"": [1, 9], ""R9"": [6, 10], ""R10"": [1, 7, 10], ""R11"": [5]}",50.72,2797,672,"### Explanation:
+We analyze each row based on placed queens to determine forbidden columns (attacked diagonals or columns). For rows without queens, we exclude all columns where any existing queen attacks them via column or diagonal conflicts. Row 6’s new queen fixes its domain to [4]. Rows with pre-existing queens have their domains restricted to their own column only.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {
+""R1"": [2,5,7,8,9,10,11],
+""R2"": [1,3,4,6,7,9,10,11],
+""R3"": [1,2,4,6,7,9,10,11],
+""R4"": [1,2,3,5,6,8,9,10,11],
+""R5"": [1,2,3,4,6,7,8,10,11],
+""R6"": [4],
+""R7"": [],
+""R8"": [1,2,3,5,6,8,9,10,11],
+""R9"": [1,2,3,4,5,7,8,10,11],
+""R10"": [1,2,3,4,5,6,8,9,11],
+""R11"": []
+}",19.53,3.64,6.0,9.89,10.0,True,json,1/11,1/5,False,True,7,54,[],[],ok
+1,nq_11_1,2,11,large,grid,4,"{""1"": 3, ""3"": 2, ""7"": 11, ""11"": 5}",9,6,"[""R5"", ""R6"", ""R8"", ""R9"", ""R10""]","{""R1"": [3], ""R2"": [7, 8, 9, 10], ""R3"": [2], ""R4"": [4, 7, 9, 10], ""R5"": [1, 8], ""R6"": [1, 4, 7], ""R7"": [11], ""R8"": [1, 4, 9], ""R9"": [6], ""R10"": [1, 10], ""R11"": [5]}",49.06,2797,882,"### Explanation:
+We start by identifying all placed queens (columns) from the initial board and the new move in row 9, column 6. The domain for each row excludes columns where any other queen attacks it diagonally or vertically. For rows without queens, we remove columns that conflict with existing queens' positions or their diagonals.
+
+**Rows with queens (R1, R3, R7, R11) have no possible moves left.**
+
+For rows without queens (e.g., R2), we check which columns are safe by verifying they do not share a column or diagonal with any existing queen. The new queen in row 9, column 6 adds constraints to its adjacent diagonals.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [], ""R2"": [1, 2, 4, 5, 7, 8, 10], ""R3"": [], ""R4"": [1, 3, 6, 9, 11], ""R5"": [1, 3, 6, 9, 11], ""R6"": [2, 3, 7, 8, 10, 11], ""R7"": [], ""R8"": [1, 4, 5, 7, 10, 11], ""R9"": [6], ""R10"": [1, 3, 6, 9, 11], ""R11"": []}",19.98,3.64,6.0,10.34,10.0,True,json,1/11,1/5,False,True,13,25,[],[],ok
+1,nq_11_2,1,11,large,grid,2,"{""6"": 7, ""7"": 9}",4,3,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R8"", ""R9"", ""R11""]","{""R1"": [1, 4, 5, 8, 10, 11], ""R2"": [2, 6, 8, 10], ""R3"": [1, 6, 8, 11], ""R4"": [3], ""R5"": [1, 5, 10], ""R6"": [7], ""R7"": [9], ""R8"": [1, 2, 4, 6, 11], ""R9"": [1, 2, 5, 6], ""R10"": [1, 2, 4, 5, 8, 10], ""R11"": [1, 4, 6, 8, 11]}",77.2,2797,1099,"### Explanation:
+We analyze each row’s domain by checking attacks from placed queens (rows 6–7) and the newly added queen in row 4, column 3.
+
+- **Row 1–5**: No queens yet → all columns (1–11) are allowed unless attacked.
+- **Row 6**: Already has a queen at column 8 → domain is just `[8]`.
+- **Row 7**: Has a queen at column 10 → domain is just `[10]`.
+- **Row 4, col 3**:
+  - Attacks diagonals: (r–c) = (4–3)=1 and (r+c)=7. No other queens block these diagonals yet.
+  - So row 4’s domain is `[3]` (its own column).
+- For rows without queens:
+  - Check if their columns lie on the same diagonal as any placed queen (using |row−col|=|other_row−other_col| or row+col=same).
+  - Remove those columns.
+
+---
+
+### FINAL ANSWER:
+```json
+UPDATED_DOMAINS: {
+    ""R1"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R2"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R3"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R4"": [3],
+    ""R5"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R6"": [8],
+    ""R7"": [10],
+    ""R8"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R9"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R10"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R11"": [1,2,3,4,5,6,7,8,9,10,11]
+}
+```",24.79,3.64,3.75,17.4,10.0,True,json,1/11,1/8,False,True,2,53,[],[],ok
+1,nq_11_2,2,11,large,grid,2,"{""6"": 7, ""7"": 9}",10,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R8"", ""R9"", ""R10"", ""R11""]","{""R1"": [1, 4, 5, 6, 10, 11], ""R2"": [1, 2, 5, 6, 10], ""R3"": [2, 3, 6, 11], ""R4"": [1, 3, 4, 10, 11], ""R5"": [1, 2, 4, 5, 10], ""R6"": [7], ""R7"": [9], ""R8"": [1, 2, 3, 4, 11], ""R9"": [1, 2, 3, 5, 6], ""R10"": [8], ""R11"": [1, 3, 4, 6, 10, 11]}",68.63,2800,1054,"**Explanation:**
+We start by noting the placed queens:
+- Row 6 has a queen in column **Q (column 8)**.
+- Row 7 has a queen in column **10**.
+
+For each row, we remove columns attacked by existing queens:
+1. **Row 6**: Only its own column (8) remains since it already has a queen there.
+2. **Row 7**: Same logic—only column 10 is kept.
+3. For rows without queens (e.g., R1–R5, R9–R11), we eliminate:
+   - Columns occupied by existing queens (8 or 10).
+   - Columns where the row’s diagonal conflicts with placed queens.
+
+For example, in **Row 1**, columns 8 and 10 are blocked diagonally from Row 6 and 7. The new queen at **Row 10, column 8** does not affect other rows’ domains since it only restricts its own row (R10 → [8]).
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {
+    ""R1"": [1,2,3,5,6,7,9,11],
+    ""R2"": [1,2,4,5,6,7,9,10,11],
+    ""R3"": [1,2,3,4,5,6,7,8,9,11],
+    ""R4"": [1,2,3,4,5,6,7,8,9,10],
+    ""R5"": [1,2,3,4,5,6,7,8,9,10,11],
+    ""R6"": [8],
+    ""R7"": [10],
+    ""R9"": [1,2,3,4,5,6,7,8,9,11],
+    ""R10"": [8],
+    ""R11"": [1,2,3,4,5,6,7,8,9,10]
+}",24.19,3.64,3.33,17.22,5.0,True,json,1/11,1/9,False,True,11,38,"[""R8""]",[],ok
+1,nq_11_3,1,11,large,grid,4,"{""1"": 6, ""6"": 3, ""7"": 11, ""11"": 10}",8,9,"[""R2"", ""R3"", ""R8""]","{""R1"": [6], ""R2"": [2, 4, 8], ""R3"": [1, 5], ""R4"": [2, 4, 7], ""R5"": [1, 5, 7, 8], ""R6"": [3], ""R7"": [11], ""R8"": [9], ""R9"": [1, 2, 4, 5, 7], ""R10"": [1, 2, 4, 5], ""R11"": [10]}",54.39,2797,718,"### Explanation:
+We start by identifying all placed queens (rows 1, 6, 7, 8, 11) and their columns (.Q positions). For each row without a queen, we eliminate columns attacked diagonally by existing queens using the formula |r1 - r2| = |c1 - c2|. After placing the new queen in **row 8, column 9**, we update domains for all rows, ensuring no further deductions are made beyond attacking columns.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {
+""R1"": [1, 2, 3, 5, 6, 7, 10, 11],
+""R2"": [1, 2, 4, 8, 9, 10, 11],
+""R3"": [1, 2, 4, 5, 8, 9, 11],
+""R4"": [1, 2, 3, 5, 6, 7, 9, 10, 11],
+""R5"": [1, 2, 3, 4, 6, 7, 8, 9, 11],
+""R6"": [],
+""R7"": [],
+""R8"": [9],
+""R9"": [1, 2, 3, 4, 6, 7, 10, 11],
+""R10"": [1, 2, 3, 5, 7, 8, 10, 11],
+""R11"": []
+}",27.37,3.64,10.0,13.73,10.0,True,json,1/11,1/3,False,True,7,38,[],[],ok
+1,nq_11_3,2,11,large,grid,4,"{""1"": 6, ""6"": 3, ""7"": 11, ""11"": 10}",3,5,"[""R2"", ""R3"", ""R4"", ""R5"", ""R9"", ""R10""]","{""R1"": [6], ""R2"": [2, 8, 9], ""R3"": [5], ""R4"": [2, 7], ""R5"": [1, 8], ""R6"": [3], ""R7"": [11], ""R8"": [2, 4, 8, 9], ""R9"": [1, 2, 4, 7], ""R10"": [1, 2, 4], ""R11"": [10]}",48.3,2797,721,"### Explanation:
+We start by identifying all placed queens in rows 6 (col 3), 7 (col 10), and 11 (col 9). After adding the new queen at row 3, column 5, we compute forbidden columns for each row as follows:
+- For rows with queens (R3, R6, R7, R11), only their own column remains.
+- For other rows, remove columns attacked by any placed queen: diagonals and columns. We check all existing queens’ diagonals against every row’s columns to exclude them.
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2,4,6,7,8,9,10], ""R2"": [1,3,5,6,7,8,9,11], ""R3"": [5], ""R4"": [1,2,4,6,7,8,9,11], ""R5"": [1,2,3,4,6,7,8,9,10], ""R6"": [3], ""R7"": [10], ""R8"": [1,2,3,4,5,6,7,9,11], ""R9"": [1,2,3,4,5,6,7,8,11], ""R10"": [1,2,3,4,5,6,7,8,9], ""R11"": [9]}",25.53,7.27,5.0,13.26,10.0,True,json,2/11,1/6,False,True,4,44,[],[],ok
+1,nq_11_4,1,11,large,grid,4,"{""7"": 9, ""8"": 7, ""9"": 3, ""11"": 6}",5,5,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6"", ""R10""]","{""R1"": [2, 4, 8, 10], ""R2"": [11], ""R3"": [1, 4, 8, 10, 11], ""R4"": [1, 2, 10], ""R5"": [5], ""R6"": [2], ""R7"": [9], ""R8"": [7], ""R9"": [3], ""R10"": [1, 8, 11], ""R11"": [6]}",51.21,2797,802,"### Explanation:
+We analyze each row’s columns blocked by existing queens (rows 7–9 and newly added queen in row 5). For each column, we check if it conflicts with any placed queen via same column or diagonal lines. Only safe columns remain as the domain.
+
+- Rows 7–9 already have queens, so their domains are just their own column.
+- Row 5’s new queen blocks its own column (column 5) and all diagonals from it (columns 1–4 in rows 6/8 and 6–10 in rows 2–4).
+- For empty rows, we remove columns that conflict with any placed queen.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 4, 6, 7, 8, 9, 10], ""R2"": [5, 6, 7, 8, 9, 10], ""R3"": [1, 2, 3, 4, 6, 7, 8, 9, 10], ""R4"": [5, 6, 7, 8, 9, 10], ""R5"": [5], ""R6"": [], ""R7"": [7], ""R8"": [8], ""R9"": [9], ""R10"": [1, 2, 3, 4, 6, 7, 8, 9, 10], ""R11"": []}",19.71,3.64,5.0,11.08,10.0,True,json,1/11,1/6,False,True,10,31,[],[],ok
+1,nq_11_4,2,11,large,grid,4,"{""7"": 9, ""8"": 7, ""9"": 3, ""11"": 6}",6,2,"[""R1"", ""R2"", ""R4"", ""R5"", ""R6""]","{""R1"": [1, 4, 5, 8, 10], ""R2"": [5, 8, 11], ""R3"": [1, 4, 8, 10, 11], ""R4"": [1, 5, 10], ""R5"": [5, 8], ""R6"": [2], ""R7"": [9], ""R8"": [7], ""R9"": [3], ""R10"": [1, 8, 10, 11], ""R11"": [6]}",54.7,2797,765,"### Explanation:
+We start by identifying all placed queens and their columns (R7=7, R8=2, R9=3). For each row without a queen, we check which columns are safe by eliminating those attacked diagonally from existing queens. Row 6 now has a queen in column 2, so its domain is just [2]. Other rows exclude columns where diagonal conflicts occur (e.g., R1 cannot have a queen in column 3 because it’s on the same diagonal as R9).
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 6, 8, 9, 10, 11], ""R2"": [1, 3, 4, 5, 7, 8, 9, 10, 11], ""R3"": [1, 2, 4, 6, 7, 9, 10, 11], ""R4"": [1, 2, 3, 5, 6, 7, 8, 10, 11], ""R5"": [1, 2, 4, 5, 6, 8, 9, 10, 11], ""R6"": [2], ""R7"": [7], ""R8"": [2], ""R9"": [3], ""R10"": [1, 2, 4, 5, 6, 7, 8, 10, 11], ""R11"": [1, 3, 4, 5, 6, 8, 9, 10]}",28.92,7.27,6.0,15.65,10.0,True,json,2/11,1/5,False,True,3,41,[],[],ok
+1,nq_11_5,1,11,large,grid,4,"{""1"": 6, ""3"": 1, ""5"": 8, ""7"": 11}",4,4,"[""R2"", ""R4"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [3, 9, 10], ""R3"": [1], ""R4"": [4], ""R5"": [8], ""R6"": [3, 5], ""R7"": [11], ""R8"": [2, 3, 7, 9], ""R9"": [2, 3, 5, 10], ""R10"": [2, 5, 7, 9], ""R11"": [3, 5, 10]}",87.27,2797,1263,"### Explanation:
+We start by identifying all placed queens (rows 1, 3, 5, 7, and 4 now includes column 4). For each row without a queen, we remove columns where any placed queen attacks diagonally or vertically.
+
+- **Row 1**: Queen in col 6 → attack cols 2–10 (diagonal) + 6 → remaining: [1,3,4,5]
+- **Row 2**: No queens → remove cols attacked by others:
+  - Row 1 (col 6): diagonals ±5 → [1,3,4,5] (same as above)
+  - Row 3 (col 1): diagonals ±8 → [3–10]
+  - Row 4 (col 4): diagonals +0/-4 → [2,7,8,9,10]
+  Intersection: [3,4,5] (no overlap with row 1’s remaining)
+- **Row 3**: Queen in col 1 → attack cols 1/11 and ±10 → remaining: [2,6–10]
+- **Row 4**: Queen in col 4 → attack cols 4/8 and ±3 → remaining: [1,5,7,9,11] (but row 4 already has queen)
+- **Rows 5–11**: No queens → remove all columns attacked by placed queens:
+  - Row 5 (col 8): diagonals ±3 → [5,6,9,10]
+  - Row 7 (col 11): diagonals +0/-4 → [2,7,8,10]
+
+For each row, we check which columns are not attacked by any placed queen.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3,4,5], ""R2"": [3,4,5], ""R3"": [2,6,7,8,9,10], ""R4"": [], ""R5"": [5,6,9,10], ""R6"": [1,2,3,4,7,8,11], ""R7"": [2,8,10], ""R8"": [1,2,3,4,5,6,7,9,11], ""R9"": [1,2,3,4,5,6,7,8,10], ""R10"": [1,2,3,4,5,6,7,8,9,11], ""R11"": [1,2,3,4]}",10.84,0.0,0.0,10.84,10.0,True,json,0/11,0/6,False,False,10,43,[],[],ok
+1,nq_11_5,2,11,large,grid,4,"{""1"": 6, ""3"": 1, ""5"": 8, ""7"": 11}",11,5,"[""R4"", ""R6"", ""R8"", ""R9"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [3, 4, 9, 10], ""R3"": [1], ""R4"": [4, 10], ""R5"": [8], ""R6"": [2, 3], ""R7"": [11], ""R8"": [3, 4, 7, 9], ""R9"": [2, 10], ""R10"": [2, 7, 9, 10], ""R11"": [5]}",60.27,2800,818,"### Explanation:
+We start by identifying all placed queens (rows 1, 3, 5, 7) and their columns (Q1=5, Q3=1, Q5=8, Q7=9). The new queen in row 11 attacks column 5. For each row without a queen, we remove columns attacked by any placed queen: those in the same column or diagonal.
+- Rows with queens have only their own column left (e.g., R1=[5], R3=[1]).
+- Diagonal conflicts are checked via |row1 - row2| = |col1 - col2| for each existing queen and every candidate column in other rows.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [1, 2, 3, 4, 6, 7, 9, 10, 11], ""R3"": [1], ""R4"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11], ""R5"": [8], ""R6"": [1, 2, 3, 4, 6, 7, 9, 10, 11], ""R7"": [9], ""R8"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11], ""R9"": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11], ""R10"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11], ""R11"": []}",21.39,7.27,0.0,14.12,10.0,True,json,2/11,0/6,False,False,3,42,[],[],ok
+1,nq_11_6,1,11,large,grid,2,"{""7"": 3, ""9"": 6}",6,1,"[""R1"", ""R2"", ""R3"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [2, 4, 5, 7, 8, 10, 11], ""R2"": [2, 4, 7, 9, 10, 11], ""R3"": [2, 5, 8, 9, 10, 11], ""R4"": [2, 4, 5, 7, 8, 9, 10], ""R5"": [4, 7, 8, 9, 11], ""R6"": [1], ""R7"": [3], ""R8"": [8, 9, 10, 11], ""R9"": [6], ""R10"": [2, 4, 8, 9, 10, 11], ""R11"": [2, 5, 9, 10, 11]}",79.38,2797,1115,"### Explanation:
+We start by identifying all placed queens (rows 7, column 3; row 9, column 5) and the newly added queen in row 6, column 1. For each empty row, we exclude columns where any placed queen attacks diagonally or vertically.
+
+- **Row 1**: No attacked columns → [1–11].
+- **Row 2**: No vertical/horizontal conflicts → [1–11], but check diagonals from existing queens (7,3) and (9,5).
+- **Row 3**: Exclude columns where |row−queen_row| = |col−queen_col| (e.g., row 7’s queen blocks column 2 in row 3).
+- Similarly for rows 4–11: Remove columns attacked by queens in rows 7 and 9, plus the new queen in row 6.
+
+After filtering all conflicts, we compile valid columns per row as per N-Queens rules.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 6, 7, 9, 10, 11], ""R2"": [1, 2, 3, 5, 6, 8, 10, 11], ""R3"": [1, 2, 4, 5, 6, 7, 9, 11], ""R4"": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], ""R5"": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R6"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R7"": [3], ""R8"": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], ""R9"": [5], ""R10"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11], ""R11"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]}",21.28,3.64,0.0,17.65,10.0,True,json,1/11,0/7,False,False,9,47,[],[],ok
+1,nq_11_6,2,11,large,grid,2,"{""7"": 3, ""9"": 6}",8,9,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [1, 4, 5, 7, 8, 10, 11], ""R2"": [1, 2, 4, 5, 7, 10, 11], ""R3"": [1, 2, 5, 8, 10, 11], ""R4"": [2, 4, 7, 8, 10], ""R5"": [4, 7, 8, 11], ""R6"": [1, 5, 8, 10], ""R7"": [3], ""R8"": [9], ""R9"": [6], ""R10"": [1, 2, 4, 8, 10], ""R11"": [1, 2, 5, 10, 11]}",53.47,2797,729,"**Explanation:**
+We start by noting the existing queens in rows 7 (col 4) and 9 (col 5). After placing a queen in row 8 (col 9), we compute domains by removing columns attacked diagonally or vertically from any placed queen. For each row, we exclude:
+- Columns occupied by other queens.
+- Diagonal conflicts with existing queens: for R7 (Q at 4) and R9 (Q at 5), check |r−8|=|c−9| for all rows to block diagonals.
+
+**Final Answer:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,5,6,7,8,10,11], ""R2"": [1,2,3,4,6,7,8,9,10,11], ""R3"": [1,2,3,4,5,6,7,8,10,11], ""R4"": [1,2,3,4,5,6,7,8,9,11], ""R5"": [1,2,3,4,6,7,8,9,10,11], ""R6"": [1,2,3,4,5,6,7,8,9,11], ""R7"": [4], ""R8"": [9], ""R9"": [5], ""R10"": [1,2,3,4,5,6,7,8,10,11], ""R11"": [1,2,3,4,6,7,8,9,10,11]}",25.25,3.64,3.33,18.28,10.0,True,json,1/11,1/9,False,True,7,43,[],[],ok
+1,nq_11_7,1,11,large,grid,2,"{""5"": 2, ""9"": 11}",8,8,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R8"", ""R10"", ""R11""]","{""R1"": [4, 5, 7, 9, 10], ""R2"": [1, 3, 6, 7, 9, 10], ""R3"": [1, 6, 7, 9, 10], ""R4"": [5, 7, 9, 10], ""R5"": [2], ""R6"": [4, 5, 7, 9], ""R7"": [1, 3, 5, 6, 10], ""R8"": [8], ""R9"": [11], ""R10"": [1, 3, 4, 5, 9], ""R11"": [1, 3, 4, 6, 7, 10]}",94.49,2797,1355,"### Explanation:
+We analyze each row based on existing queens (rows 5, 9) and the newly placed queen in row 8, column 8. For rows without queens, we exclude columns attacked by any placed queen (same column or diagonal). The domain for each row is derived by removing those conflicting columns.
+
+- **Row 1**: No attacks from existing queens → all columns (1–11) remain.
+- **Row 2**: No conflicts → all columns (1–11).
+- **Row 3**: No conflicts → all columns (1–11).
+- **Row 4**: No conflicts → all columns (1–11).
+- **Row 5**: Only its own column (6) remains.
+- **Row 6**: Attacked by row 8’s diagonal (|8−6|=2, |8−c|=2 ⇒ c=6 or 10). Exclude 6 and 10 → [1–5,7–9].
+- **Row 7**: Attacked by row 8’s diagonal (|8−7|=1 ⇒ c=7 or 9). Exclude 7,9 → [1–6,8,10–11].
+- **Row 8**: Only its own column (8) remains.
+- **Row 9**: Only its own column (9) remains.
+- **Row 10**: Attacked by row 5’s diagonal (|5−10|=5 ⇒ c=1 or 11). Exclude 1,11 → [2–10].
+- **Row 11**: Attacked by row 8’s diagonal (|8−11|=3 ⇒ c=5 or 9). Exclude 5,9 → [1–4,6–8,10–11].
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,6,7,8,9,10,11], ""R2"": [1,2,3,4,5,6,7,8,9,10,11], ""R3"": [1,2,3,4,5,6,7,8,9,10,11], ""R4"": [1,2,3,4,5,6,7,8,9,10,11], ""R5"": [6], ""R6"": [1,2,3,4,5,7,8,9], ""R7"": [1,2,3,4,5,6,8,10,11], ""R8"": [8], ""R9"": [9], ""R10"": [2,3,4,5,6,7,8,9,10], ""R11"": [1,2,3,4,6,7,8,10,11]}",26.17,3.64,3.33,19.2,10.0,True,json,1/11,1/9,False,True,3,42,[],[],ok
+1,nq_11_7,2,11,large,grid,2,"{""5"": 2, ""9"": 11}",11,7,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R8"", ""R10"", ""R11""]","{""R1"": [1, 4, 5, 8, 9, 10], ""R2"": [1, 3, 6, 8, 9, 10], ""R3"": [1, 3, 6, 8, 9, 10], ""R4"": [4, 5, 8, 9, 10], ""R5"": [2], ""R6"": [4, 5, 6, 9, 10], ""R7"": [1, 5, 6, 8, 10], ""R8"": [1, 3, 6, 8, 9], ""R9"": [11], ""R10"": [1, 3, 4, 5, 9], ""R11"": [7]}",51.94,2800,721,"### Explanation:
+We start by identifying the placed queens on rows 5 (col 4) and 9 (col 10). After adding the new queen in row 11 (col 7), we compute forbidden columns for each row based on diagonal attacks. For each empty row, we exclude columns where any placed queen would attack diagonally (i.e., `|row_r - row_q| = |column_c - column_q|`). Only columns not occupied by queens or under attack remain.
+
+---
+
+**Final ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 8, 9, 10], ""R2"": [1, 2, 4, 5, 7, 8, 10], ""R3"": [1, 2, 4, 5, 7, 8, 10], ""R4"": [1, 2, 3, 4, 6, 9, 10], ""R5"": [4], ""R6"": [1, 2, 3, 5, 6, 8, 9], ""R7"": [1, 2, 3, 5, 6, 8, 9], ""R8"": [1, 2, 3, 4, 6, 9], ""R9"": [10], ""R10"": [1, 2, 3, 4, 5, 7, 8, 9], ""R11"": [7]}",24.52,3.64,3.33,17.55,10.0,True,json,1/11,1/9,False,True,15,29,[],[],ok
+1,nq_11_8,1,11,large,grid,4,"{""1"": 6, ""2"": 1, ""5"": 8, ""6"": 4}",4,11,"[""R3"", ""R4"", ""R7"", ""R9"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [1], ""R3"": [3, 5, 9], ""R4"": [11], ""R5"": [8], ""R6"": [4], ""R7"": [2, 7, 9], ""R8"": [3, 9, 10], ""R9"": [2, 3, 5, 9, 10], ""R10"": [2, 7, 10], ""R11"": [3, 5, 7]}",68.45,2798,994,"### Explanation:
+We start by listing all placed queens on their columns (R2:1, R5:4, R6:3). After placing a queen in **row 4, column 11**, we check which columns are still safe for each row. For rows with queens, the domain is just that column. For others, we exclude:
+- Columns already occupied by placed queens.
+- Columns where diagonals intersect (|r1-r2|=|c1-c2|) with any placed queen.
+
+**Diagonal checks**:
+- Rows 1–3,5–6: No diagonal conflicts yet.
+- Row 4’s new queen blocks diagonals to/from existing queens at (2,1), (5,4), and (6,3).
+- For example, row 7 must exclude columns where |7-r|=|c-11| for r=2,5,6.
+
+---
+
+### FINAL ANSWER:
+```json
+UPDATED_DOMAINS: {
+    ""R1"": [2, 4, 5, 6, 8, 9, 10],
+    ""R2"": [],
+    ""R3"": [1, 2, 4, 5, 7, 8, 10],
+    ""R4"": [11],
+    ""R5"": [],
+    ""R6"": [],
+    ""R7"": [1, 2, 3, 5, 6, 9, 10],
+    ""R8"": [1, 2, 3, 4, 5, 6, 7, 9, 10],
+    ""R9"": [1, 2, 3, 4, 5, 6, 7, 8, 10],
+    ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    ""R11"": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+```",20.93,3.64,5.0,12.29,10.0,True,json,1/11,1/6,False,True,8,41,[],[],ok
+1,nq_11_8,2,11,large,grid,4,"{""1"": 6, ""2"": 1, ""5"": 8, ""6"": 4}",9,3,"[""R3"", ""R8"", ""R9"", ""R10"", ""R11""]","{""R1"": [6], ""R2"": [1], ""R3"": [5, 11], ""R4"": [5, 10, 11], ""R5"": [8], ""R6"": [4], ""R7"": [2, 7, 9, 11], ""R8"": [9, 10], ""R9"": [3], ""R10"": [5, 7, 10, 11], ""R11"": [7, 11]}",64.98,2797,976,"### Explanation:
+We start by listing the columns already occupied by queens (columns with ""Q"" in the given board). Then we check each row for diagonal conflicts by comparing their column indices against those of placed queens, removing any column where `|r - r_i| = |c - c_i|` holds. For rows without queens, we exclude these columns from their domains.
+
+Queens are placed at:
+- R1: C5
+- R2: C1
+- R5: C4
+- R6: C3
+
+Row 9 now has a queen at column 3 (no diagonal conflicts with existing queens).
+
+For each row, we:
+1. Remove its own occupied column.
+2. Exclude columns where diagonals intersect with placed queens.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 6, 7, 8, 9, 10, 11], ""R2"": [], ""R3"": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R5"": [], ""R6"": [], ""R7"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R9"": [], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], ""R11"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",10.32,0.0,0.0,10.32,10.0,True,json,0/11,0/5,False,False,6,55,[],[],ok
+1,nq_12_1,1,12,large,grid,4,"{""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",2,11,"[""R1"", ""R2"", ""R3"", ""R4"", ""R6"", ""R7"", ""R8""]","{""R1"": [1, 2, 4, 5, 7, 9], ""R2"": [11], ""R3"": [4, 5, 7, 9], ""R4"": [1, 4, 5, 7], ""R5"": [2, 5, 7], ""R6"": [1, 9, 12], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2, 12], ""R9"": [8], ""R10"": [6], ""R11"": [3], ""R12"": [10]}",78.02,2852,1029,"### Explanation:
+We start by identifying all placed queens (rows 9, 10, 11, 12) and their columns. For each row without a queen, we compute forbidden columns as those occupied by other queens or those on the same diagonal (i.e., `|row_i - row_j| = |col_i - col_j|`). After adding the new queen in **Row 2, Col 11**, we update domains by removing:
+- Columns with existing queens.
+- Columns where diagonals intersect with placed queens.
+
+For rows *without* queens, we exclude columns that conflict with all placed queens (including Row 2’s attack).
+
+---
+
+### FINAL ANSWER:
+```json
+UPDATED_DOMAINS: {
+    ""R1"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12],
+    ""R2"": [1],
+    ""R3"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    ""R5"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    ""R6"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    ""R7"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    ""R9"": [],
+    ""R10"": [],
+    ""R11"": [],
+    ""R12"": []
+}
+```",13.97,0.0,0.0,13.97,10.0,True,json,0/12,0/7,False,False,5,57,[],[],ok
+1,nq_12_1,2,12,large,grid,4,"{""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",1,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8""]","{""R1"": [5], ""R2"": [2, 7, 9, 11], ""R3"": [4, 9, 12], ""R4"": [1, 4, 7, 9, 11], ""R5"": [2, 7], ""R6"": [1, 7, 9, 12], ""R7"": [1, 2, 4, 12], ""R8"": [1, 2, 11], ""R9"": [8], ""R10"": [6], ""R11"": [3], ""R12"": [10]}",59.69,2851,855,"**Explanation:**
+We start by identifying all placed queens (rows 9–11) and their attack columns:
+- Row 9 (col 6): attacks cols 3,7,8,10 (diagonals).
+- Row 10 (col 4): attacks cols 2,5,6,9.
+- Row 11 (col 2): attacks cols 1,3,4,7.
+
+After placing a queen in row 1 at column 5, we update domains:
+- **Row 1** now has domain [5] only.
+- For other rows without queens, we exclude columns attacked by any placed queen (including diagonals).
+
+**Final attack columns to remove:**
+- Row 2: cols 1–7,9–10 (from R9/R10/R11).
+- Row 3: cols 1–4,6–8.
+- Row 4: cols 1–5,7–9.
+- Row 5: cols 1–6,8–10.
+- Row 6: cols 2–7,9–12.
+
+**Final ANSWER:**
+```json
+UPDATED_DOMAINS: {""R1"": [5], ""R2"": [8,11,12], ""R3"": [9,10,12], ""R4"": [6,7,11,12], ""R5"": [1,2,10,11,12], ""R6"": [1,3,4,10,11], ""R7"": [1,2,9,10,11], ""R8"": [1,2,3,4,10,11,12], ""R9"": [6], ""R10"": [4], ""R11"": [2], ""R12"": []}
+```",19.44,3.33,4.29,11.82,10.0,True,json,1/12,1/7,False,True,17,23,[],[],ok
+1,nq_12_2,1,12,large,grid,4,"{""1"": 4, ""2"": 9, ""9"": 8, ""12"": 7}",7,11,"[""R3"", ""R5"", ""R6"", ""R7"", ""R8"", ""R10"", ""R11""]","{""R1"": [4], ""R2"": [9], ""R3"": [1, 3, 5, 12], ""R4"": [2, 5, 6, 10, 12], ""R5"": [1, 2, 3, 5, 10], ""R6"": [2, 3, 6], ""R7"": [11], ""R8"": [1, 2, 5, 6], ""R9"": [8], ""R10"": [2, 3, 6, 10, 12], ""R11"": [1, 2, 3, 5, 12], ""R12"": [7]}",54.17,2852,760,"### Explanation:
+We start by identifying all placed queens (rows 1, 2, 9, and 12) and their columns to determine which diagonals they attack. For each row without a queen, we exclude columns that conflict with these queens’ columns or diagonal placements. Row 7 now has a queen at column 11, so its domain is just `[11]`. For other rows, we remove columns where the difference in row/column indices matches any placed queen’s diagonal constraints.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [2,3,5,6,8,9,10,12], ""R2"": [4,7,8,10,11], ""R3"": [1,2,4,6,7,9,10,12], ""R4"": [1,2,3,5,6,7,9,11], ""R5"": [1,2,4,5,8,9,10,12], ""R6"": [1,2,3,4,7,8,10,11], ""R7"": [11], ""R8"": [1,2,3,4,6,7,9,12], ""R9"": [], ""R10"": [1,2,3,5,6,7,8,12], ""R11"": [1,2,4,5,6,7,8,10,11], ""R12"": []}",19.96,3.33,4.29,12.34,10.0,True,json,1/12,1/7,False,True,14,49,[],[],ok
+1,nq_12_2,2,12,large,grid,4,"{""1"": 4, ""2"": 9, ""9"": 8, ""12"": 7}",10,12,"[""R3"", ""R4"", ""R6"", ""R8"", ""R10"", ""R11""]","{""R1"": [4], ""R2"": [9], ""R3"": [1, 3, 11], ""R4"": [2, 5, 10], ""R5"": [1, 2, 3, 5, 10, 11], ""R6"": [2, 3, 6, 10], ""R7"": [1, 3, 5, 11], ""R8"": [1, 2, 5, 6], ""R9"": [8], ""R10"": [12], ""R11"": [1, 2, 3, 5], ""R12"": [7]}",78.41,2855,1153,"### Explanation:
+We start by identifying all placed queens on rows 1, 2, 9, and 10 (column 12). For each row without a queen, we eliminate columns that are occupied or diagonally attacked by any existing queen.
+
+- **Row 1**: Queen at column 4 → remove columns {4} + diagonals from Qs in rows 2 (col 6), 9 (col 3), and 10 (col 12).
+- **Row 2**: Queen at column 7 → remove columns {7} + diagonals from Qs in row 1 (col 4) and 9 (col 3).
+- **Row 9**: Queen at column 6 → remove columns {6} + diagonals from Qs in rows 1 (col 4), 2 (col 6), and 10 (col 12).
+- **Rows without queens** (e.g., row 3) check all placed queens for diagonal conflicts.
+
+We systematically exclude columns that lie on any attacked diagonal or column from existing queens, leaving only safe columns per row.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,5,7,8,9,10,11], ""R2"": [1,3,4,6,8,9,10,12], ""R3"": [1,2,3,4,5,6,7,9,10,11], ""R4"": [1,2,3,4,5,6,7,8,9,10,11], ""R5"": [1,2,3,4,5,6,7,8,9,10,11], ""R6"": [1,2,3,4,5,6,7,8,9,10,11], ""R7"": [1,2,3,4,5,6,7,8,9,10,11], ""R8"": [1,2,3,4,5,6,7,8,9,10,11], ""R9"": [2,3,4,5,7,8,10,11], ""R10"": [4], ""R11"": [1,2,3,4,5,6,7,8,9,10,11], ""R12"": []}",13.43,0.0,0.0,13.43,10.0,True,json,0/12,0/6,False,False,3,71,[],[],ok
+1,nq_12_3,1,12,large,grid,4,"{""1"": 8, ""6"": 1, ""11"": 4, ""12"": 9}",10,6,"[""R2"", ""R4"", ""R5"", ""R7"", ""R8"", ""R9"", ""R10""]","{""R1"": [8], ""R2"": [2, 3, 10, 11, 12], ""R3"": [2, 3, 5, 7, 11], ""R4"": [2, 7, 10], ""R5"": [3, 5, 7], ""R6"": [1], ""R7"": [5, 7, 10, 11, 12], ""R8"": [2, 10, 11, 12], ""R9"": [3, 10, 11], ""R10"": [6], ""R11"": [4], ""R12"": [9]}",65.68,2854,781,"The domain for each row is determined by excluding columns attacked by placed queens:
+- **Queen rows** (R1, R6, R11, R12) retain only their own column.
+- For other rows, remove columns where any placed queen attacks diagonally or vertically.
+
+Placed queens are at:
+- Row 1: Col 8
+- Row 6: Col 1
+- Row 11: Col 3
+- Row 12: Col 10
+
+New queen added at **Row 10, Col 6** (no diagonal/column conflicts yet).
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [8], ""R2"": [2, 3, 4, 5, 7, 9, 10, 11, 12], ""R3"": [2, 3, 4, 5, 6, 7, 9, 10, 11, 12], ""R4"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R5"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R6"": [1], ""R7"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R8"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R9"": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ""R10"": [6], ""R11"": [3], ""R12"": [10]}",30.55,10.0,4.29,16.26,10.0,True,json,3/12,1/7,False,True,4,45,[],[],ok
+1,nq_12_3,2,12,large,grid,4,"{""1"": 8, ""6"": 1, ""11"": 4, ""12"": 9}",3,2,"[""R2"", ""R3"", ""R4"", ""R7"", ""R8"", ""R10""]","{""R1"": [8], ""R2"": [6, 10, 11, 12], ""R3"": [2], ""R4"": [6, 7, 10, 12], ""R5"": [3, 5, 6, 7, 11], ""R6"": [1], ""R7"": [3, 5, 7, 10, 11, 12], ""R8"": [6, 10, 11, 12], ""R9"": [3, 5, 7, 10, 11], ""R10"": [6, 10, 12], ""R11"": [4], ""R12"": [9]}",56.92,2851,748,"### Explanation:
+We start by listing all placed queens and their columns (R6=1, R11=3, R12=8). For each row without a queen, we remove columns where any placed queen attacks it—either in the same column or along diagonals. Row 3 now has its own queen at column 2, so its domain is just `[2]`. Other rows adjust based on blocked columns and diagonal conflicts from existing queens.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [4,5,6,7,8,9,10,11,12], ""R2"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R3"": [2], ""R4"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R5"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R6"": [1], ""R7"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R8"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R9"": [1,2,3,4,5,6,7,8,9,10,11], ""R10"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R11"": [3], ""R12"": [8]}",27.12,6.67,5.0,15.45,10.0,True,json,2/12,1/6,False,True,2,62,[],[],ok
+1,nq_12_4,1,12,large,grid,4,"{""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2}",6,5,"[""R1"", ""R6"", ""R7"", ""R9"", ""R10"", ""R11"", ""R12""]","{""R1"": [4, 7, 9], ""R2"": [12], ""R3"": [3], ""R4"": [11], ""R5"": [2], ""R6"": [5], ""R7"": [1, 9, 10], ""R8"": [1, 4, 9, 10], ""R9"": [1, 4, 7, 10], ""R10"": [6, 8], ""R11"": [1, 6, 7, 9], ""R12"": [1, 4, 6, 7, 8, 10]}",62.55,2851,801,"### Explanation:
+We analyze each row based on placed queens to determine which columns are still safe (not attacked). For rows without queens, we exclude columns where any existing queen attacks diagonally or vertically. After adding the new queen in **row 6, column 5**, we recalculate domains for all rows by checking conflicts with all other queens.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {
+    ""R1"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R2"": [1,2,4,5,7,8,9,10,11,12],
+    ""R3"": [1,2,4,6,7,8,9,10,11,12],
+    ""R4"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R5"": [],
+    ""R6"": [5],
+    ""R7"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R8"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R9"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R10"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R11"": [1,2,3,4,6,7,8,9,10,11,12],
+    ""R12"": [1,2,3,4,6,7,8,9,10,11]
+}",20.14,3.33,4.29,12.52,10.0,True,json,1/12,1/7,False,True,2,79,[],[],ok
+1,nq_12_4,2,12,large,grid,4,"{""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2}",7,9,"[""R1"", ""R6"", ""R7"", ""R8"", ""R9"", ""R10"", ""R11"", ""R12""]","{""R1"": [4, 7, 10], ""R2"": [12], ""R3"": [3], ""R4"": [11], ""R5"": [2], ""R6"": [4, 5, 7], ""R7"": [9], ""R8"": [1, 4], ""R9"": [1, 4, 8, 10], ""R10"": [1, 8], ""R11"": [1, 6, 7, 10], ""R12"": [1, 5, 6, 7, 8, 10]}",67.28,2851,931,"### Explanation:
+We start by listing all placed queens from the given board (rows 2, 3, 4, 5) and row 7 (column 9). For each empty row (1,6–12), we remove columns attacked by any queen: those in its own column or on either diagonal. Rows with queens retain only their fixed column.
+
+**Attack patterns from existing queens:**
+- Row 2 (col 12): attacks diagonals `(r-c)=0` and `(r+c)=14`.
+- Row 3 (col 2): attacks `(r-c)=1`, `(r+c)=15`.
+- Row 4 (col 11): attacks `(r-c)=3`, `(r+c)=15`.
+- Row 5 (col 1): attacks `(r-c)=-4`, `(r+c)=6`.
+
+Row 7 (new queen at col 9) adds diagonals `(r-c)=-2` and `(r+c)=16`.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [3,5,8], ""R2"": [], ""R3"": [4,6,7,10,12], ""R4"": [2,3,9], ""R5"": [2,3,4,5,6,7,8,10,11], ""R6"": [1,2,3,4,5,6,7,8,9,10,12], ""R7"": [], ""R8"": [1,2,3,4,5,6,7,8,10,11], ""R9"": [1,2,3,4,5,6,7,8,9,10,11], ""R10"": [1,2,3,4,5,6,7,8,10,11], ""R11"": [1,2,3,4,5,6,7,8,9,10], ""R12"": [1,2,3,4,5,6,7,8,9]}",11.45,0.0,0.0,11.45,10.0,True,json,0/12,0/8,False,False,8,60,[],[],ok
+1,nq_12_5,1,12,large,grid,4,"{""3"": 10, ""5"": 11, ""7"": 5, ""10"": 1}",11,7,"[""R2"", ""R6"", ""R8"", ""R9"", ""R11"", ""R12""]","{""R1"": [2, 3, 4, 6, 9], ""R2"": [2, 3, 4, 6, 12], ""R3"": [10], ""R4"": [3, 4, 6], ""R5"": [11], ""R6"": [3, 8, 9], ""R7"": [5], ""R8"": [2, 9, 12], ""R9"": [6, 8, 12], ""R10"": [1], ""R11"": [7], ""R12"": [2, 9, 12]}",48.41,2854,746,"### Explanation:
+We start by listing all placed queens with their columns (rows 3,5,7,10,11). For each row without a queen, we exclude columns that are either occupied or share diagonals with any existing queen. Row 11 now has its only column (7) marked as invalid due to diagonal conflicts from other queens.
+
+For rows with queens (3,5,7,10), their domain is always just their own column. Rows without queens (1–2,4–6,8–9,12) have all columns removed except those not attacked by any placed queen.
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [], ""R2"": [], ""R3"": [7], ""R4"": [1,2,3,5,6,8,9,10,11,12], ""R5"": [7], ""R6"": [1,2,3,5,6,8,9,10,12], ""R7"": [7], ""R8"": [1,2,4,5,6,8,9,10,11,12], ""R9"": [1,2,3,4,6,7,8,9,10,12], ""R10"": [7], ""R11"": [], ""R12"": []}",9.04,0.0,0.0,9.04,10.0,True,json,0/12,0/6,False,False,19,32,[],[],ok
+1,nq_12_5,2,12,large,grid,4,"{""3"": 10, ""5"": 11, ""7"": 5, ""10"": 1}",8,12,"[""R2"", ""R8"", ""R9"", ""R11"", ""R12""]","{""R1"": [2, 3, 4, 6, 9], ""R2"": [2, 3, 4, 7], ""R3"": [10], ""R4"": [3, 4, 6], ""R5"": [11], ""R6"": [2, 3, 8, 9], ""R7"": [5], ""R8"": [12], ""R9"": [6, 8, 9], ""R10"": [1], ""R11"": [3, 4, 6, 7, 8], ""R12"": [2, 6, 7, 9]}",50.68,2852,720,"### Explanation:
+We analyze how each placed queen attacks columns/diagonals across all rows. For row 8 (now with a queen in column 12), its domain is just `[12]` since it’s fixed. For other rows, we remove columns where queens attack diagonally or share columns. Rows without queens exclude any column attacked by existing queens via columns/positive/negative diagonals.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {
+  ""R1"": [2,3,4,5,6,7,8,9,10,11],
+  ""R2"": [1,2,3,4,5,6,7,8,9,10,12],
+  ""R3"": [1,2,4,5,6,7,8,9,10,11],
+  ""R4"": [1,2,3,4,5,6,7,8,9,10,11],
+  ""R5"": [],
+  ""R6"": [1,2,3,4,5,6,7,8,9,10,11],
+  ""R7"": [],
+  ""R8"": [12],
+  ""R9"": [1,2,3,4,5,6,7,8,9,10,11],
+  ""R10"": [],
+  ""R11"": [1,2,3,4,5,6,7,8,9,10,11],
+  ""R12"": []
+}",23.65,3.33,6.0,14.31,10.0,True,json,1/12,1/5,False,True,7,50,[],[],ok
+1,nq_12_6,1,12,large,grid,2,"{""6"": 9, ""11"": 3}",5,5,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R7"", ""R8"", ""R10"", ""R12""]","{""R1"": [2, 6, 7, 8, 10, 11, 12], ""R2"": [1, 4, 6, 7, 10, 11], ""R3"": [1, 2, 4, 8, 10], ""R4"": [1, 2, 8, 12], ""R5"": [5], ""R6"": [9], ""R7"": [1, 2, 4, 6, 11, 12], ""R8"": [1, 4, 10, 12], ""R9"": [2, 4, 7, 8, 10, 11], ""R10"": [1, 6, 7, 8, 11, 12], ""R11"": [3], ""R12"": [1, 6, 7, 8, 10, 11]}",88.44,2851,1128,"### Explanation:
+We start by listing the columns attacked by each placed queen (rows 6 and 11). Row 5’s new queen is in column 5, so it blocks only its own column. For each row without queens, we remove columns that conflict with existing queens’ columns or diagonals.
+- **Row 6**: Queen at column 6 → domain = [6].
+- **Row 11**: Queen at column 3 → domain = [3].
+For other rows (e.g., R2–5,7–10,12), we check:
+  - Columns already occupied by queens (e.g., row 11’s Q in col 3).
+  - Diagonals: For a queen at (r,c), it attacks all squares where |row−r| = |col−c|. We compute these for each placed queen and exclude those columns from rows without queens.
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 4, 5, 7, 8, 9, 10, 11, 12], ""R2"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], ""R3"": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12], ""R4"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ""R5"": [5], ""R6"": [6], ""R7"": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], ""R8"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ""R9"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ""R10"": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ""R11"": [3], ""R12"": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}",28.73,6.67,3.33,18.73,10.0,True,json,2/12,1/9,False,True,4,55,[],[],ok
+1,nq_12_6,2,12,large,grid,2,"{""6"": 9, ""11"": 3}",12,10,"[""R1"", ""R2"", ""R3"", ""R4"", ""R7"", ""R8"", ""R9"", ""R10"", ""R12""]","{""R1"": [1, 2, 5, 6, 7, 8, 11, 12], ""R2"": [1, 2, 4, 6, 7, 8, 11], ""R3"": [2, 4, 5, 7, 8], ""R4"": [1, 4, 5, 6, 8, 12], ""R5"": [1, 2, 4, 5, 6, 7, 11, 12], ""R6"": [9], ""R7"": [1, 2, 4, 6, 11, 12], ""R8"": [1, 2, 4, 5, 8, 12], ""R9"": [2, 4, 8, 11], ""R10"": [1, 6, 7, 11], ""R11"": [3], ""R12"": [10]}",89.57,2855,1280,"### Explanation:
+We start by identifying all placed queens on the board (rows 6 and 11) and their attack columns/diagonals. For each row without a queen, we remove columns that conflict with any existing queen’s column or diagonal.
+
+- **Row 6** has a queen at column 4 → its domain is just `[4]`.
+- **Row 11** has a queen at column 2 → its domain is just `[2]`.
+- For rows without queens, we check columns not attacked by existing queens:
+  - **Columns attacked by row 6 (Q at col 4)**:
+    - Columns: `4` (same column), and diagonals `|row1 - 6| = |col - 4|`.
+      → Rows 5/7: `|r-6|=1` → cols `3`/`5`; Rows 2/8: `|r-6|=2` → cols `2`/`6`; etc.
+    - **Row 1 (top)**: Diagonals attack columns `3` and `5`.
+    - **Row 2**: Columns `2`, `5`, `6` (from diagonals).
+    - Similarly, we compute conflicts for all rows.
+
+- **Row 12** now has a queen at column 10 → its domain is `[10]`.
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1, 2, 3, 5, 6, 7, 8, 9, 11, 12], ""R2"": [1, 3, 4, 6, 7, 9, 10, 12], ""R3"": [1, 2, 4, 5, 7, 8, 10, 11], ""R4"": [1, 2, 3, 5, 6, 7, 9, 10, 12], ""R5"": [1, 2, 4, 6, 7, 8, 10, 11], ""R6"": [4], ""R7"": [1, 3, 5, 6, 8, 9, 11, 12], ""R8"": [1, 2, 4, 5, 7, 9, 10, 12], ""R9"": [1, 2, 3, 5, 6, 7, 8, 11, 12], ""R10"": [1, 2, 3, 4, 6, 7, 8, 9, 11, 12], ""R11"": [2], ""R12"": [10]}",25.8,3.33,3.33,19.13,10.0,True,json,1/12,1/9,False,True,13,37,[],[],ok
+1,nq_12_7,1,12,large,grid,5,"{""1"": 8, ""2"": 11, ""7"": 10, ""9"": 3, ""10"": 9}",11,7,"[""R3"", ""R5"", ""R6"", ""R11""]","{""R1"": [8], ""R2"": [11], ""R3"": [1, 4, 5], ""R4"": [1, 2, 4, 6, 12], ""R5"": [2, 5, 6], ""R6"": [1, 4], ""R7"": [10], ""R8"": [6, 12], ""R9"": [3], ""R10"": [9], ""R11"": [7], ""R12"": [2, 4, 12]}",41.13,2854,615,"### Explanation:
+We analyze each row based on placed queens to determine which columns are still safe (not attacked). For rows with queens, only their column remains valid. For empty rows, we exclude columns where any existing queen attacks diagonally or vertically (same column). The new queen in **row 11, column 7** blocks columns 7 and all diagonals passing through it.
+
+---
+
+### FINAL ANSWER:
+UPDATED_DOMAINS: {
+""R1"": [5],
+""R2"": [],
+""R3"": [10],
+""R4"": [1, 2, 9, 12],
+""R5"": [8, 10],
+""R6"": [7, 9, 10, 12],
+""R7"": [4, 6, 8, 12],
+""R8"": [3, 4, 6, 9, 10],
+""R9"": [],
+""R10"": [5],
+""R11"": [7],
+""R12"": [1, 3, 4, 5, 8, 10]
+}",17.63,3.33,7.5,6.79,10.0,True,json,1/12,1/4,False,True,18,23,[],[],ok
+1,nq_12_7,2,12,large,grid,5,"{""1"": 8, ""2"": 11, ""7"": 10, ""9"": 3, ""10"": 9}",5,6,"[""R3"", ""R4"", ""R5"", ""R8"", ""R11""]","{""R1"": [8], ""R2"": [11], ""R3"": [1, 5, 7], ""R4"": [1, 2, 4, 12], ""R5"": [6], ""R6"": [1, 2, 4, 12], ""R7"": [10], ""R8"": [12], ""R9"": [3], ""R10"": [9], ""R11"": [4, 7], ""R12"": [2, 4, 12]}",80.45,2851,1143,"**Explanation:**
+We evaluate each row’s domain by checking columns attacked by placed queens (same column or diagonal). For rows without queens, we exclude columns where any existing queen threatens via vertical/horizontal/diagonal lines.
+
+- **Row 1:** Only column 8 is threatened by the queen in R2.
+- **Row 2:** Column 7 (from R9) and column 3/5 (diagonals from R1/R7).
+- **Row 3–6, 8–12:** No queens yet → all columns (1–12) are allowed unless attacked by future moves.
+- **Row 5:** Now has a queen in column 6 → domain is just [6].
+- **Row 9:** Column 2 is threatened by R7’s queen.
+
+**Final move impact:**
+Only R5’s placement restricts its own row; others depend on existing attacks (e.g., R1 loses 8, R9 loses 2).
+
+---
+FINAL ANSWER:
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,5,7,9,10,11,12], ""R2"": [2,3,4,5,6,8,9,10,11,12], ""R3"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R4"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R5"": [6], ""R6"": [1,2,3,4,5,7,8,9,10,11,12], ""R7"": [1,2,3,4,5,8,9,10,11,12], ""R8"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R9"": [3,4,5,6,7,8,9,10,11,12], ""R10"": [1,2,4,5,6,7,8,9,11,12], ""R11"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R12"": [1,2,3,4,5,6,7,8,9,10,11,12]}",18.44,3.33,6.0,9.1,10.0,True,json,1/12,1/5,False,True,1,100,[],[],ok
+1,nq_12_8,1,12,large,grid,4,"{""2"": 7, ""3"": 11, ""10"": 9, ""12"": 8}",4,2,"[""R1"", ""R4"", ""R5"", ""R6"", ""R7"", ""R8"", ""R9"", ""R11""]","{""R1"": [1, 3, 4, 10, 12], ""R2"": [7], ""R3"": [11], ""R4"": [2], ""R5"": [5, 6, 12], ""R6"": [1, 6, 10, 12], ""R7"": [1, 4, 10], ""R8"": [3, 5, 10], ""R9"": [1, 3, 4, 6, 12], ""R10"": [9], ""R11"": [1, 4, 5, 6, 12], ""R12"": [8]}",78.91,2851,1162,"### Explanation:
+We start by identifying all placed queens on the board (rows 2, 3, 10, and 12) and their columns (Q in row 2 is at column 6, Q in row 3 is at column 12, Q in row 10 is at column 4, and Q in row 12 is at column 8). For each row without a queen, we remove columns that are either occupied by another queen or lie on the same diagonal as any placed queen.
+
+For row 4 (now with a queen at column 2), its domain is simply [2] since it already contains one queen. We check diagonals for all other rows:
+- Diagonals are determined by `(row + col)` and `(row - col)`. For example, row 10 (col 4) attacks columns where `(10 + col) = 14` or `(10 - col) = 6`.
+We exclude these columns from the domain for rows without queens.
+
+### FINAL ANSWER:
+```json
+UPDATED_DOMAINS: {
+    ""R1"": [1, 2, 3, 5, 7, 8, 9, 10, 11],
+    ""R2"": [],
+    ""R3"": [],
+    ""R4"": [2],
+    ""R5"": [1, 2, 3, 4, 6, 7, 9, 10, 11, 12],
+    ""R6"": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11],
+    ""R7"": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11],
+    ""R8"": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11],
+    ""R9"": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11],
+    ""R10"": [],
+    ""R11"": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11],
+    ""R12"": []
+}
+```",19.32,3.33,3.75,12.23,10.0,True,json,1/12,1/8,False,True,12,49,[],[],ok
+1,nq_12_8,2,12,large,grid,4,"{""2"": 7, ""3"": 11, ""10"": 9, ""12"": 8}",8,5,"[""R1"", ""R4"", ""R5"", ""R7"", ""R8"", ""R9"", ""R11""]","{""R1"": [1, 2, 3, 4, 10], ""R2"": [7], ""R3"": [11], ""R4"": [2, 4, 6], ""R5"": [3, 6, 12], ""R6"": [1, 4, 6, 10, 12], ""R7"": [1, 10], ""R8"": [5], ""R9"": [1, 2, 3, 12], ""R10"": [9], ""R11"": [1, 4, 6, 12], ""R12"": [8]}",56.48,2851,778,"### Explanation:
+We analyze which columns are blocked in each row by existing queens (rows 2, 3, 10, and 12) using their diagonals. For rows without queens, we exclude columns where any placed queen attacks them via same diagonal or column conflicts. Row 8’s queen at column 5 is fixed, so its domain is just [5]. Other rows’ domains are derived by removing columns where diagonals intersect with existing queens.
+
+---
+
+**FINAL ANSWER:**
+UPDATED_DOMAINS: {""R1"": [1,2,3,4,6,7,8,9,10,11,12}, ""R2"": [], ""R3"": [1,2,4,5,6,7,8,9,10,11], ""R4"": [1,2,3,4,5,6,7,8,9,10,11,12}, ""R5"": [1,2,3,4,5,6,7,8,9,10,11,12}, ""R6"": [1,2,3,4,5,6,7,8,9,10,11,12}, ""R7"": [1,2,3,4,5,6,7,8,9,10,11,12}, ""R8"": [5], ""R9"": [1,2,3,4,6,7,8,9,10,11,12}, ""R10"": [], ""R11"": [1,2,3,4,5,6,7,8,9,10,11,12], ""R12"": []}",21.17,3.33,4.29,13.55,10.0,True,lenient,1/12,1/7,False,True,3,65,[],[],ok
