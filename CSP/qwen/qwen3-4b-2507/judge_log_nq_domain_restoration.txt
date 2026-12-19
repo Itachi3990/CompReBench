@@ -1,0 +1,3923 @@
+================================================================================
+N-QUEENS DOMAIN RESTORATION JUDGE — DETAILED LOG
+================================================================================
+
+================================================================================
+[1] INSTANCE: nq_04_1 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+REMOVAL: queen of row 2 (column 1)   scope (empty rows): ['R1', 'R3']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R1': [3, 4], 'R3': [4]}
+  expected NEW: {'R1': [1, 3, 4], 'R3': [4]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R1": [1], "R3": [1]}
+  LLM      NEW: {"R1": [1, 2, 3, 4], "R3": [1, 2, 4]}
+  LLM  CLEARED: [3]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[2] INSTANCE: nq_04_1 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . Q
+ROW 4: . Q . .
+REMOVAL: queen of row 3 (column 4)   scope (empty rows): ['R1', 'R2']
+  rows that get nothing back: none
+  expected OLD: {'R1': [1, 3], 'R2': [1]}
+  expected NEW: {'R1': [1, 3, 4], 'R2': [1, 3]}
+  expected CLEARED: [4]
+  LLM      OLD: {"R1": [4], "R2": [4], "R4": [4]}
+  LLM      NEW: {"R1": [], "R2": [], "R4": []}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 12.00  [missing [], extra ['R4']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[3] INSTANCE: nq_04_2 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+REMOVAL: queen of row 4 (column 2)   scope (empty rows): ['R1', 'R3']
+  rows that get nothing back: ['R1']
+  expected OLD: {'R1': [3, 4], 'R3': [4]}
+  expected NEW: {'R1': [3, 4], 'R3': [3, 4]}
+  expected CLEARED: [2, 4]
+  LLM      OLD: {"R1": [1, 3], "R3": [1, 3]}
+  LLM      NEW: {"R1": [1, 3], "R3": [1, 2, 3]}
+  LLM  CLEARED: [1, 3]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[4] INSTANCE: nq_04_2 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . Q
+ROW 4: . . . .
+REMOVAL: queen of row 3 (column 4)   scope (empty rows): ['R1', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3], 'R4': [2]}
+  expected NEW: {'R1': [3, 4], 'R4': [2, 4]}
+  expected CLEARED: [3, 4]
+  LLM      OLD: {"R1": [2, 3], "R4": [1, 2, 3]}
+  LLM      NEW: {"R1": [1, 2, 3], "R4": [1, 3]}
+  LLM  CLEARED: [1, 2]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[5] INSTANCE: nq_04_3 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: . . . .
+ROW 4: . . Q .
+REMOVAL: queen of row 4 (column 3)   scope (empty rows): ['R1', 'R3']
+  rows that get nothing back: ['R1']
+  expected OLD: {'R1': [1, 2], 'R3': [1]}
+  expected NEW: {'R1': [1, 2], 'R3': [1, 2]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R1": [1, 2, 3], "R3": [1, 2, 4]}
+  LLM      NEW: {"R1": [1, 2, 4], "R3": [1, 2, 4]}
+  LLM  CLEARED: [1, 2, 4]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[6] INSTANCE: nq_04_3 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: Q . . .
+ROW 4: . . . .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R1', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2], 'R4': [3]}
+  expected NEW: {'R1': [1, 2], 'R4': [1, 3]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R1": [1, 2, 3, 4], "R2": [1, 2, 3, 4], "R4": [1, 2, 3, 4]}
+  LLM      NEW: {"R1": [2, 3, 4], "R2": [2, 3, 4], "R4": [2, 3, 4]}
+  LLM  CLEARED: [2, 3, 4]
+  Scope    (15): 12.00  [missing [], extra ['R2']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[7] INSTANCE: nq_04_4 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . Q .
+REMOVAL: queen of row 1 (column 2)   scope (empty rows): ['R2', 'R3']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R2': [4], 'R3': [1]}
+  expected NEW: {'R2': [2, 4], 'R3': [1]}
+  expected CLEARED: [1, 2, 4]
+  LLM      OLD: {"R2": [3], "R3": [4], "R4": []}
+  LLM      NEW: {"R2": [1, 3], "R3": [1, 4], "R4": []}
+  LLM  CLEARED: [1, 4]
+  Scope    (15): 12.00  [missing [], extra ['R4']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[8] INSTANCE: nq_04_4 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . Q .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R1', 'R2']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2, 4], 'R2': [4]}
+  expected NEW: {'R1': [1, 2, 4], 'R2': [2, 4]}
+  expected CLEARED: [1]
+  LLM      OLD: {"R1": [2, 3, 4], "R2": [2, 3, 4]}
+  LLM      NEW: {"R1": [3, 4], "R2": [3, 4]}
+  LLM  CLEARED: [2, 3, 4]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[9] INSTANCE: nq_04_5 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 7.50 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R2', 'R4']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [4], 'R4': [3, 4]}
+  expected NEW: {'R2': [4], 'R4': [1, 3, 4]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R1": [2, 3], "R4": [2, 3]}
+  LLM      NEW: {"R1": [2, 3], "R4": [2, 3]}
+  LLM  CLEARED: [2, 3]
+  Scope    (15): 7.50  [missing ['R2'], extra ['R1']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[10] INSTANCE: nq_04_5 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 25.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . Q
+ROW 3: . . . .
+ROW 4: . . . .
+REMOVAL: queen of row 2 (column 4)   scope (empty rows): ['R3', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R3': [1], 'R4': [1, 3]}
+  expected NEW: {'R3': [1, 3], 'R4': [1, 3, 4]}
+  expected CLEARED: [4]
+  LLM      OLD: {"R3": [1, 2, 3], "R4": [1, 2, 3]}
+  LLM      NEW: {"R3": [1, 2, 4], "R4": [1, 2, 4]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 10.00  [F1 0.5]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[11] INSTANCE: nq_04_6 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+REMOVAL: queen of row 4 (column 2)   scope (empty rows): ['R2', 'R3']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [1], 'R3': [4]}
+  expected NEW: {'R2': [1], 'R3': [2, 4]}
+  expected CLEARED: [1, 2, 4]
+  LLM      OLD: {"R1": [1, 4], "R2": [1, 3], "R3": [1, 3]}
+  LLM      NEW: {"R1": [1, 4], "R2": [1, 4], "R3": [1, 4]}
+  LLM  CLEARED: [1, 3]
+  Scope    (15): 12.00  [missing [], extra ['R1']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[12] INSTANCE: nq_04_6 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 0.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . . . .
+REMOVAL: queen of row 2 (column 1)   scope (empty rows): ['R3', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R3': [4], 'R4': [2, 4]}
+  expected NEW: {'R3': [2, 4], 'R4': [1, 2, 4]}
+  expected CLEARED: [1]
+  LLM      OLD: {}
+  LLM      NEW: {}
+  LLM  CLEARED: [1, 2, 4]
+  Scope    (15): 0.00  [missing ['R3', 'R4'], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[13] INSTANCE: nq_04_7 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q .
+ROW 2: . . . .
+ROW 3: . . . Q
+ROW 4: . . . .
+REMOVAL: queen of row 1 (column 3)   scope (empty rows): ['R2', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R2': [1], 'R4': [1, 2]}
+  expected NEW: {'R2': [1, 2], 'R4': [1, 2]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R2": [1, 4], "R3": [1, 4], "R4": [1, 4]}
+  LLM      NEW: {"R2": [1, 4], "R3": [1, 4], "R4": [1, 4]}
+  LLM  CLEARED: []
+  Scope    (15): 12.00  [missing [], extra ['R3']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[14] INSTANCE: nq_04_7 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 28.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . Q
+ROW 4: . . . .
+REMOVAL: queen of row 2 (column 1)   scope (empty rows): ['R1', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3], 'R4': [2]}
+  expected NEW: {'R1': [1, 3], 'R4': [1, 2]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R1": [2, 3, 4], "R3": [2, 3, 4], "R4": [2, 3, 4]}
+  LLM      NEW: {"R1": [1, 2, 3, 4], "R3": [1, 2, 3, 4], "R4": [1, 2, 3, 4]}
+  LLM  CLEARED: [2, 3, 4]
+  Scope    (15): 12.00  [missing [], extra ['R3']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 16.00  [F1 0.8]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[15] INSTANCE: nq_04_8 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+REMOVAL: queen of row 1 (column 2)   scope (empty rows): ['R2', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R2': [4], 'R4': [3, 4]}
+  expected NEW: {'R2': [3, 4], 'R4': [3, 4]}
+  expected CLEARED: [2, 4]
+  LLM      OLD: {"R2": [1, 3], "R3": [], "R4": []}
+  LLM      NEW: {"R2": [1, 4], "R3": [], "R4": []}
+  LLM  CLEARED: [1, 3]
+  Scope    (15): 12.00  [missing [], extra ['R3']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[16] INSTANCE: nq_04_8 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: Q . . .
+ROW 4: . . . .
+REMOVAL: queen of row 2 (column 4)   scope (empty rows): ['R1', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2], 'R4': [3]}
+  expected NEW: {'R1': [2, 4], 'R4': [3, 4]}
+  expected CLEARED: [3, 4]
+  LLM      OLD: {"R1": [1, 2, 3], "R3": [1, 2, 4], "R4": [1, 2, 3]}
+  LLM      NEW: {"R1": [1, 2, 3], "R3": [1, 2, 4], "R4": [1, 2, 3]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 12.00  [missing [], extra ['R3']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[17] INSTANCE: nq_05_1 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . Q .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+REMOVAL: queen of row 1 (column 4)   scope (empty rows): ['R2', 'R3', 'R5']
+  rows that get nothing back: ['R3', 'R5']
+  expected OLD: {'R2': [2], 'R3': [1, 5], 'R5': [1, 5]}
+  expected NEW: {'R2': [2, 4], 'R3': [1, 5], 'R5': [1, 5]}
+  expected CLEARED: [1, 2, 4, 5]
+  LLM      OLD: {"R2": [1, 2, 3, 5], "R3": [1, 2, 3, 5], "R4": [1, 2, 5], "R5": [1, 2, 3, 5]}
+  LLM      NEW: {"R2": [1, 2, 3, 5], "R3": [1, 2, 3, 5], "R4": [1, 2, 3, 5], "R5": [1, 2, 3, 5]}
+  LLM  CLEARED: []
+  Scope    (15): 12.86  [missing [], extra ['R4']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[18] INSTANCE: nq_05_1 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . Q . . .
+ROW 3: . . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+REMOVAL: queen of row 2 (column 2)   scope (empty rows): ['R1', 'R3', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R1': [4, 5], 'R3': [5], 'R5': [1]}
+  expected NEW: {'R1': [1, 2, 4, 5], 'R3': [1, 5], 'R5': [1, 5]}
+  expected CLEARED: [2, 4]
+  LLM      OLD: {"R1": [1, 3, 4, 5], "R3": [1, 3], "R5": [1, 3, 4, 5]}
+  LLM      NEW: {"R1": [1, 3, 4, 5], "R3": [1, 3, 4, 5], "R5": [1, 3, 4, 5]}
+  LLM  CLEARED: [1, 3, 4, 5]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[19] INSTANCE: nq_05_2 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . Q . .
+ROW 3: Q . . . .
+ROW 4: . . . . .
+ROW 5: . Q . . .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R1', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R1': [5], 'R4': [4]}
+  expected NEW: {'R1': [1, 5], 'R4': [4]}
+  expected CLEARED: [1, 5]
+  LLM      OLD: {"R1": [2, 3, 4, 5], "R4": [2, 3, 4, 5], "R5": [3, 4, 5]}
+  LLM      NEW: {"R1": [2, 3, 4, 5], "R4": [2, 3, 4, 5], "R5": [3, 4, 5]}
+  LLM  CLEARED: [2, 3, 4, 5]
+  Scope    (15): 12.00  [missing [], extra ['R5']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[20] INSTANCE: nq_05_2 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 23.33 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . Q .
+ROW 5: . Q . . .
+REMOVAL: queen of row 4 (column 4)   scope (empty rows): ['R1', 'R2', 'R3']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3, 5], 'R2': [1, 3], 'R3': [1]}
+  expected NEW: {'R1': [1, 3, 4, 5], 'R2': [1, 3, 4], 'R3': [1, 3, 5]}
+  expected CLEARED: [4, 5]
+  LLM      OLD: {"R1": [1, 3], "R2": [1, 3], "R3": [1, 3]}
+  LLM      NEW: {"R1": [1, 3], "R2": [1, 3]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 8.33  [1/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[21] INSTANCE: nq_05_3 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . Q .
+ROW 5: Q . . . .
+REMOVAL: queen of row 5 (column 1)   scope (empty rows): ['R1', 'R2']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R1': [3], 'R2': [5]}
+  expected NEW: {'R1': [3, 5], 'R2': [5]}
+  expected CLEARED: [1]
+  LLM      OLD: {"R1": [2, 3, 4, 5], "R2": [2, 3, 4, 5], "R4": [2, 3, 4, 5]}
+  LLM      NEW: {"R1": [2, 3, 4, 5], "R2": [2, 3, 4, 5], "R4": [3, 4, 5]}
+  LLM  CLEARED: [2, 3, 4, 5]
+  Scope    (15): 12.00  [missing [], extra ['R4']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[22] INSTANCE: nq_05_3 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+REMOVAL: queen of row 4 (column 4)   scope (empty rows): ['R1', 'R2', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3, 5], 'R2': [5], 'R5': [1]}
+  expected NEW: {'R1': [1, 3, 5], 'R2': [4, 5], 'R5': [1, 3, 5]}
+  expected CLEARED: [4, 5]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5], "R2": [1, 2, 3, 4, 5], "R5": [1, 2, 3, 4, 5]}
+  LLM      NEW: {"R1": [1, 2, 3, 5], "R2": [1, 2, 3, 5], "R5": [1, 2, 3, 4, 5]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[23] INSTANCE: nq_05_4 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q
+ROW 2: . Q . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . Q . .
+REMOVAL: queen of row 2 (column 2)   scope (empty rows): ['R3', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R3': [4], 'R4': [1]}
+  expected NEW: {'R3': [2, 4], 'R4': [1]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R3": [1, 3, 4, 5], "R4": [1, 3, 5], "R5": [1, 4, 5]}
+  LLM      NEW: {"R3": [1, 3, 4, 5], "R4": [1, 3, 4, 5], "R5": [1, 4, 5]}
+  LLM  CLEARED: [1, 3, 4, 5]
+  Scope    (15): 12.00  [missing [], extra ['R5']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[24] INSTANCE: nq_05_4 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: Q . . . .
+ROW 5: . . Q . .
+REMOVAL: queen of row 4 (column 1)   scope (empty rows): ['R2', 'R3']
+  rows that get nothing back: none
+  expected OLD: {'R2': [2], 'R3': [4]}
+  expected NEW: {'R2': [1, 2], 'R3': [2, 4]}
+  expected CLEARED: [1]
+  LLM      OLD: {"R1": [1, 2, 3, 4], "R2": [1, 2, 3, 4, 5], "R3": [1, 2, 3, 4, 5], "R5": [1, 2, 4, 5]}
+  LLM      NEW: {"R1": [1, 2, 3, 4], "R2": [2, 3, 4, 5], "R3": [2, 3, 4, 5], "R5": [1, 2, 4, 5]}
+  LLM  CLEARED: [2, 3, 4, 5]
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R5']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[25] INSTANCE: nq_05_5 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . .
+ROW 2: . . . . Q
+ROW 3: . . . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+REMOVAL: queen of row 2 (column 5)   scope (empty rows): ['R3', 'R5']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R3': [2], 'R5': [1]}
+  expected NEW: {'R3': [2], 'R5': [1, 2]}
+  expected CLEARED: [1, 5]
+  LLM      OLD: {"R1": [1, 2, 4, 5], "R3": [1, 2, 3, 4, 5], "R4": [1, 2, 3, 5], "R5": [1, 2, 3, 4]}
+  LLM      NEW: {"R1": [1, 2, 4, 5], "R3": [1, 2, 3, 4], "R4": [1, 2, 3, 5], "R5": [1, 2, 3, 4]}
+  LLM  CLEARED: []
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R4']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[26] INSTANCE: nq_05_5 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 22.50 / 100   (ok)
+================================================================================
+ROW 1: . . Q . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+REMOVAL: queen of row 3 (column 2)   scope (empty rows): ['R2', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R2': [5], 'R5': [1]}
+  expected NEW: {'R2': [1, 5], 'R5': [1, 2]}
+  expected CLEARED: [2]
+  LLM      OLD: {"R1": [1, 4], "R2": [1, 5], "R4": [1, 5], "R5": [1, 4]}
+  LLM      NEW: {"R1": [1, 4], "R2": [1, 5], "R4": [1, 5], "R5": [1, 4]}
+  LLM  CLEARED: [3]
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R4']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 12.50  [1/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[27] INSTANCE: nq_05_6 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . Q .
+ROW 4: . . . . .
+ROW 5: . . . . Q
+REMOVAL: queen of row 5 (column 5)   scope (empty rows): ['R1', 'R2', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R1': [3], 'R2': [1], 'R4': [1, 2]}
+  expected NEW: {'R1': [1, 3, 5], 'R2': [1, 2], 'R4': [1, 2]}
+  expected CLEARED: [1, 3, 5]
+  LLM      OLD: {"R1": [1, 2, 3, 4], "R2": [1, 2, 3, 4], "R4": [1, 2, 3, 4]}
+  LLM      NEW: {"R1": [1, 2, 3, 4], "R2": [1, 2, 3, 4], "R4": [1, 2, 3, 4]}
+  LLM  CLEARED: [1, 2, 3, 4]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[28] INSTANCE: nq_05_6 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: Q . . . .
+ROW 3: . . . Q .
+ROW 4: . . . . .
+ROW 5: . . . . .
+REMOVAL: queen of row 2 (column 1)   scope (empty rows): ['R1', 'R4', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3, 5], 'R4': [2], 'R5': [3, 5]}
+  expected NEW: {'R1': [1, 3, 5], 'R4': [1, 2], 'R5': [1, 3, 5]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R1": [2, 3, 4, 5], "R4": [2, 3, 4, 5], "R5": [2, 3, 4, 5]}
+  LLM      NEW: {"R1": [2, 3, 4, 5], "R4": [2, 3, 4, 5], "R5": [2, 3, 4, 5]}
+  LLM  CLEARED: [2, 3, 4, 5]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[29] INSTANCE: nq_05_7 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . Q . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . Q .
+REMOVAL: queen of row 1 (column 2)   scope (empty rows): ['R2', 'R3', 'R4']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R2': [5], 'R3': [1, 3, 5], 'R4': [1]}
+  expected NEW: {'R2': [2, 3, 5], 'R3': [1, 3, 5], 'R4': [1, 2]}
+  expected CLEARED: [1, 2, 3, 5]
+  LLM      OLD: {"R2": [1, 3, 4, 5], "R3": [1, 3, 4, 5], "R4": [1, 3], "R5": []}
+  LLM      NEW: {"R2": [1, 3, 4, 5], "R3": [1, 3, 4, 5], "R4": [1, 3, 4, 5], "R5": [1, 3, 4, 5]}
+  LLM  CLEARED: [1, 3, 4, 5]
+  Scope    (15): 12.86  [missing [], extra ['R5']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[30] INSTANCE: nq_05_7 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . Q
+ROW 3: . . . . .
+ROW 4: Q . . . .
+ROW 5: . . . Q .
+REMOVAL: queen of row 2 (column 5)   scope (empty rows): ['R1', 'R3']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2, 3], 'R3': [3]}
+  expected NEW: {'R1': [2, 3, 5], 'R3': [3, 5]}
+  expected CLEARED: [2, 5]
+  LLM      OLD: {"R1": [2, 3, 4], "R3": [2, 3, 4], "R5": [1, 2, 3]}
+  LLM      NEW: {"R1": [2, 3, 4], "R3": [2, 3, 4], "R5": [1, 2, 3]}
+  LLM  CLEARED: [1, 2, 3, 4]
+  Scope    (15): 12.00  [missing [], extra ['R5']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[31] INSTANCE: nq_05_8 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 40.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . Q .
+ROW 3: Q . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+REMOVAL: queen of row 4 (column 3)   scope (empty rows): ['R1', 'R5']
+  rows that get nothing back: ['R1']
+  expected OLD: {'R1': [2], 'R5': [5]}
+  expected NEW: {'R1': [2], 'R5': [2, 5]}
+  expected CLEARED: [3, 5]
+  LLM      OLD: {"R1": [2], "R5": [1]}
+  LLM      NEW: {"R1": [2], "R5": [1]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 12.50  [1/2 exactly right]
+  New      (25): 12.50  [1/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[32] INSTANCE: nq_05_8 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 17.33 / 100   (ok)
+================================================================================
+ROW 1: . Q . . .
+ROW 2: . . . . .
+ROW 3: Q . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+REMOVAL: queen of row 4 (column 3)   scope (empty rows): ['R2', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R2': [4], 'R5': [5]}
+  expected NEW: {'R2': [4, 5], 'R5': [4, 5]}
+  expected CLEARED: [3, 4]
+  LLM      OLD: {"R1": [2], "R2": [], "R5": []}
+  LLM      NEW: {"R1": [2, 3, 4, 5], "R2": [1, 2, 3, 4, 5], "R5": [1, 2, 3, 4, 5]}
+  LLM  CLEARED: [1, 2, 4, 5]
+  Scope    (15): 12.00  [missing [], extra ['R1']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 5.33  [F1 0.2667]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[33] INSTANCE: nq_06_1 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 8.57 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . Q . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . Q
+ROW 5: . . . . . .
+ROW 6: . Q . . . .
+REMOVAL: queen of row 2 (column 3)   scope (empty rows): ['R3', 'R5']
+  rows that get nothing back: ['R5']
+  expected OLD: {'R3': [1], 'R5': [4]}
+  expected NEW: {'R3': [1, 4], 'R5': [4]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R1": [1, 2, 4, 5], "R3": [1, 2, 4, 5], "R4": [1, 2, 4, 5], "R5": [1, 2, 6], "R6": [1, 2, 4, 5]}
+  LLM      NEW: {"R1": [1, 2, 4, 5], "R3": [1, 2, 4, 5], "R4": [1, 2, 4, 5], "R5": [1, 2, 6], "R6": [1, 2, 4, 5]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 8.57  [missing [], extra ['R1', 'R4', 'R6']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[34] INSTANCE: nq_06_1 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 8.57 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . Q
+ROW 5: . . . Q . .
+ROW 6: . Q . . . .
+REMOVAL: queen of row 1 (column 5)   scope (empty rows): ['R2', 'R3']
+  rows that get nothing back: none
+  expected OLD: {'R2': [3], 'R3': [1]}
+  expected NEW: {'R2': [3, 5], 'R3': [1, 3]}
+  expected CLEARED: [1, 5]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 6], "R3": [1, 2, 3, 4, 6], "R4": [1, 2, 3, 4, 6], "R5": [1, 2, 3, 6], "R6": [1, 2, 3, 4, 6]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 6], "R3": [1, 2, 3, 4, 6], "R4": [1, 2, 3, 4, 6], "R5": [1, 2, 3, 6], "R6": [1, 2, 3, 4, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 6]
+  Scope    (15): 8.57  [missing [], extra ['R4', 'R5', 'R6']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[35] INSTANCE: nq_06_2 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . .
+ROW 2: Q . . . . .
+ROW 3: . . . . Q .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . Q . . .
+REMOVAL: queen of row 2 (column 1)   scope (empty rows): ['R4', 'R5']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R4': [2], 'R5': [6]}
+  expected NEW: {'R4': [2], 'R5': [1, 6]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R4": [1, 2, 3, 5, 6], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 4, 5, 6]}
+  LLM      NEW: {"R4": [2, 3, 5, 6], "R5": [1, 2, 3, 4, 5, 6], "R6": [2, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 12.00  [missing [], extra ['R6']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[36] INSTANCE: nq_06_2 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . .
+ROW 2: . . . . . .
+ROW 3: . . . . Q .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . Q . . .
+REMOVAL: queen of row 3 (column 5)   scope (empty rows): ['R2', 'R4', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R2': [1, 2], 'R4': [2], 'R5': [1, 6]}
+  expected NEW: {'R2': [1, 2, 6], 'R4': [2, 6], 'R5': [1, 5, 6]}
+  expected CLEARED: [1, 5]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6], "R4": [1, 2, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 4, 5, 6]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6], "R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 3, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 12.86  [missing [], extra ['R6']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[37] INSTANCE: nq_06_3 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . Q . . .
+ROW 6: . . . . Q .
+REMOVAL: queen of row 5 (column 3)   scope (empty rows): ['R3', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R3': [6], 'R4': [1]}
+  expected NEW: {'R3': [1, 6], 'R4': [1]}
+  expected CLEARED: [3]
+  LLM      OLD: {"R3": [1, 2, 4, 5], "R4": [1, 2, 4, 6]}
+  LLM      NEW: {"R3": [1, 2, 4, 5], "R4": [1, 2, 4, 5]}
+  LLM  CLEARED: [1, 2, 4]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[38] INSTANCE: nq_06_3 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . Q
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . Q .
+REMOVAL: queen of row 6 (column 5)   scope (empty rows): ['R4', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R4': [1], 'R5': [3]}
+  expected NEW: {'R4': [1, 3], 'R5': [3, 5]}
+  expected CLEARED: [1, 5]
+  LLM      OLD: {"R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6]}
+  LLM      NEW: {"R4": [1, 2, 3, 4, 6], "R5": [1, 2, 3, 4, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[39] INSTANCE: nq_06_4 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.25 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . .
+ROW 2: . . . . . Q
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+REMOVAL: queen of row 1 (column 3)   scope (empty rows): ['R4', 'R5', 'R6']
+  rows that get nothing back: ['R4', 'R5']
+  expected OLD: {'R4': [5], 'R5': [1, 5], 'R6': [1, 4]}
+  expected NEW: {'R4': [5], 'R5': [1, 5], 'R6': [1, 3, 4]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R2": [1, 4], "R3": [1, 5], "R4": [1, 2, 4], "R5": [1, 2], "R6": [1, 2]}
+  LLM      NEW: {"R2": [1, 4], "R3": [1, 5], "R4": [1, 2, 4], "R5": [1, 2], "R6": [1, 2]}
+  LLM  CLEARED: [1, 2]
+  Scope    (15): 11.25  [missing [], extra ['R2', 'R3']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[40] INSTANCE: nq_06_4 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 0.00 / 100   (could not parse response)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . Q . . . .
+ROW 4: . . . . Q .
+ROW 5: Q . . . . .
+ROW 6: . . . . . .
+REMOVAL: queen of row 5 (column 1)   scope (empty rows): ['R1', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3], 'R6': [4]}
+  expected NEW: {'R1': [1, 3], 'R6': [1, 4]}
+  expected CLEARED: [1]
+  LLM      OLD: None
+  LLM      NEW: None
+  LLM  CLEARED: None
+  Scope    (15): 0.00  [missing ['R1', 'R6'], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 0.00
+
+================================================================================
+[41] INSTANCE: nq_06_5 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . Q . . . .
+ROW 4: . . . . Q .
+ROW 5: . . . . . .
+ROW 6: . . . Q . .
+REMOVAL: queen of row 3 (column 2)   scope (empty rows): ['R1', 'R5']
+  rows that get nothing back: ['R1']
+  expected OLD: {'R1': [1, 3], 'R5': [1]}
+  expected NEW: {'R1': [1, 3], 'R5': [1, 2]}
+  expected CLEARED: [2, 3]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5], "R5": [1, 2, 3, 6]}
+  LLM      NEW: {"R1": [1, 3, 4, 5], "R5": [1, 3, 4, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[42] INSTANCE: nq_06_5 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . Q
+ROW 3: . . . . . .
+ROW 4: . . . . Q .
+ROW 5: Q . . . . .
+ROW 6: . . . Q . .
+REMOVAL: queen of row 5 (column 1)   scope (empty rows): ['R1', 'R3']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3], 'R3': [2]}
+  expected NEW: {'R1': [1, 3], 'R3': [2, 3]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6], "R3": [2, 3]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6], "R3": [2, 3, 4, 5, 6]}
+  LLM  CLEARED: [2, 3, 4, 5, 6]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[43] INSTANCE: nq_06_6 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . . . . .
+ROW 3: Q . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . Q . .
+ROW 6: . Q . . . .
+REMOVAL: queen of row 5 (column 4)   scope (empty rows): ['R2', 'R4']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [3], 'R4': [6]}
+  expected NEW: {'R2': [3], 'R4': [3, 6]}
+  expected CLEARED: [4, 6]
+  LLM      OLD: {"R1": [2, 3, 4, 5], "R2": [1, 2, 3, 6], "R4": [1, 2, 3, 5]}
+  LLM      NEW: {"R1": [2, 3, 5], "R2": [1, 2, 3, 6], "R4": [1, 2, 3, 5]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 12.00  [missing [], extra ['R1']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[44] INSTANCE: nq_06_6 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 17.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . Q . .
+ROW 6: . Q . . . .
+REMOVAL: queen of row 5 (column 4)   scope (empty rows): ['R2', 'R3', 'R4']
+  rows that get nothing back: none
+  expected OLD: {'R2': [3], 'R3': [1], 'R4': [1, 6]}
+  expected NEW: {'R2': [1, 3], 'R3': [1, 4, 6], 'R4': [1, 3, 6]}
+  expected CLEARED: [4, 6]
+  LLM      OLD: {"R2": [1, 2, 3, 5, 6], "R3": [1, 2, 3], "R4": [1, 2, 3], "R6": [1, 2, 3, 5, 6]}
+  LLM      NEW: {"R2": [1, 2, 3, 5, 6], "R3": [1, 2, 3, 5, 6], "R4": [1, 2, 3, 5, 6], "R6": [1, 2, 3, 5, 6]}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 12.86  [missing [], extra ['R6']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 5.00  [F1 0.25]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[45] INSTANCE: nq_06_7 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.25 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . .
+ROW 2: . . . . . Q
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+REMOVAL: queen of row 1 (column 3)   scope (empty rows): ['R4', 'R5', 'R6']
+  rows that get nothing back: ['R4', 'R5']
+  expected OLD: {'R4': [5], 'R5': [1, 5], 'R6': [1, 4]}
+  expected NEW: {'R4': [5], 'R5': [1, 5], 'R6': [1, 3, 4]}
+  expected CLEARED: [1, 3]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5], "R3": [1, 3, 4, 5, 6], "R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 3, 4, 5, 6]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5], "R3": [1, 3, 4, 5, 6], "R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 3, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 4, 5, 6]
+  Scope    (15): 11.25  [missing [], extra ['R2', 'R3']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[46] INSTANCE: nq_06_7 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 13.33 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . .
+ROW 2: . . . . . .
+ROW 3: . Q . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+REMOVAL: queen of row 1 (column 3)   scope (empty rows): ['R2', 'R4', 'R5', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R2': [5, 6], 'R4': [4, 5], 'R5': [1, 5, 6], 'R6': [1, 4, 6]}
+  expected NEW: {'R2': [4, 5, 6], 'R4': [4, 5, 6], 'R5': [1, 3, 5, 6], 'R6': [1, 3, 4, 6]}
+  expected CLEARED: [1, 3, 5, 6]
+  LLM      OLD: {"R2": [1, 2, 4, 5, 6], "R3": [1, 4, 5, 6], "R4": [1, 2, 4, 5, 6], "R5": [1, 2, 4, 5, 6], "R6": [1, 2, 4, 5, 6]}
+  LLM      NEW: {"R2": [1, 2, 4, 5, 6], "R3": [1, 4, 5, 6], "R4": [1, 2, 4, 5, 6], "R5": [1, 2, 4, 5, 6], "R6": [1, 2, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 4, 5, 6]
+  Scope    (15): 13.33  [missing [], extra ['R3']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[47] INSTANCE: nq_06_8 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 8.57 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . Q
+ROW 4: . . . . . .
+ROW 5: . . Q . . .
+ROW 6: . . . . . .
+REMOVAL: queen of row 3 (column 6)   scope (empty rows): ['R4', 'R6']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R4': [1], 'R6': [1, 5]}
+  expected NEW: {'R4': [1], 'R6': [1, 5, 6]}
+  expected CLEARED: [6]
+  LLM      OLD: {"R1": [2], "R2": [4], "R4": [3], "R5": [], "R6": []}
+  LLM      NEW: {"R1": [2], "R2": [4], "R4": [3], "R5": [], "R6": []}
+  LLM  CLEARED: [1, 2, 3]
+  Scope    (15): 8.57  [missing [], extra ['R1', 'R2', 'R5']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[48] INSTANCE: nq_06_8 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . Q . .
+ROW 3: . . . . . Q
+ROW 4: . . . . . .
+ROW 5: . . Q . . .
+ROW 6: . . . . . .
+REMOVAL: queen of row 3 (column 6)   scope (empty rows): ['R1', 'R4', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [1, 2], 'R4': [1], 'R6': [1, 5]}
+  expected NEW: {'R1': [1, 2, 6], 'R4': [1, 5], 'R6': [1, 5, 6]}
+  expected CLEARED: [2, 6]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5], "R4": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 3, 4, 5]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5], "R4": [1, 2, 3, 4, 5], "R6": [1, 2, 3, 4, 5]}
+  LLM  CLEARED: [1, 2, 3, 4, 5]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[49] INSTANCE: nq_07_1 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . . . . . . .
+ROW 3: . Q . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . Q .
+ROW 6: . . . . . . .
+ROW 7: . . Q . . . .
+REMOVAL: queen of row 5 (column 6)   scope (empty rows): ['R2', 'R6']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [7], 'R6': [1]}
+  expected NEW: {'R2': [7], 'R6': [1, 7]}
+  expected CLEARED: [6, 7]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 7], "R6": [1, 2, 4, 5, 7]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 7], "R6": [1, 2, 4, 5, 7]}
+  LLM  CLEARED: [1, 2, 3, 4, 5]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[50] INSTANCE: nq_07_1 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . . . . . . Q
+ROW 3: . Q . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: Q . . . . . .
+ROW 7: . . Q . . . .
+REMOVAL: queen of row 2 (column 7)   scope (empty rows): ['R4', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R4': [4], 'R5': [6]}
+  expected NEW: {'R4': [4, 7], 'R5': [6, 7]}
+  expected CLEARED: [7]
+  LLM      OLD: {"R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6]}
+  LLM      NEW: {"R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[51] INSTANCE: nq_07_2 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . Q
+ROW 4: Q . . . . . .
+ROW 5: . . Q . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+REMOVAL: queen of row 5 (column 3)   scope (empty rows): ['R2', 'R6', 'R7']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [2, 4], 'R6': [5], 'R7': [2]}
+  expected NEW: {'R2': [2, 4], 'R6': [2, 5], 'R7': [2, 5]}
+  expected CLEARED: [3, 4]
+  LLM      OLD: {"R2": [1, 2, 4, 5, 6, 7], "R6": [1, 2, 6, 7], "R1": [1, 2, 3, 4, 5, 6], "R3": [1, 2, 4, 5, 6, 7], "R4": [], "R7": [1, 2, 4, 5, 6]}
+  LLM      NEW: {"R2": [1, 2, 4, 5, 6, 7], "R6": [1, 2, 4, 5, 6, 7], "R1": [1, 2, 3, 4, 5, 6], "R3": [1, 2, 4, 5, 6, 7], "R4": [], "R7": [1, 2, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 4, 5, 6]
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R3', 'R4']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[52] INSTANCE: nq_07_2 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q .
+ROW 2: . . . Q . . .
+ROW 3: . . . . . . Q
+ROW 4: Q . . . . . .
+ROW 5: . . Q . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+REMOVAL: queen of row 5 (column 3)   scope (empty rows): ['R6', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R6': [5], 'R7': [2]}
+  expected NEW: {'R6': [2, 5], 'R7': [2, 5]}
+  expected CLEARED: [3]
+  LLM      OLD: {"R6": [1, 2, 4, 5, 6, 7]}
+  LLM      NEW: {"R6": [1, 2, 4, 5, 6, 7]}
+  LLM  CLEARED: [1, 2, 4, 5, 6, 7]
+  Scope    (15): 10.00  [missing ['R7'], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[53] INSTANCE: nq_07_3 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 0.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . Q
+ROW 4: . . . Q . . .
+ROW 5: Q . . . . . .
+ROW 6: . . Q . . . .
+ROW 7: . . . . . Q .
+REMOVAL: queen of row 7 (column 6)   scope (empty rows): ['R1', 'R2']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R1': [2], 'R2': [5]}
+  expected NEW: {'R1': [2, 6], 'R2': [5]}
+  expected CLEARED: [5, 6]
+  LLM      OLD: {}
+  LLM      NEW: {"R3": [6], "R4": [2, 6], "R5": [4], "R6": [7], "R7": [1, 2, 4, 6, 7]}
+  LLM  CLEARED: None
+  Scope    (15): 0.00  [missing ['R1', 'R2'], extra ['R3', 'R4', 'R5', 'R6']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 6.67
+
+================================================================================
+[54] INSTANCE: nq_07_3 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: . . Q . . . .
+ROW 7: . . . . . Q .
+REMOVAL: queen of row 7 (column 6)   scope (empty rows): ['R1', 'R2', 'R3', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2, 5], 'R2': [5], 'R3': [1, 7], 'R5': [1, 7]}
+  expected NEW: {'R1': [2, 5, 6], 'R2': [1, 5], 'R3': [1, 2, 7], 'R5': [1, 6, 7]}
+  expected CLEARED: [5, 6]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 6, 7], "R2": [1, 2, 3, 4, 5, 6, 7], "R3": [1, 2, 3, 4, 5, 6, 7], "R5": [1, 2, 3, 4, 5, 6, 7]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 7], "R2": [1, 2, 3, 4, 5, 7], "R3": [1, 2, 3, 4, 5, 6, 7], "R5": [1, 2, 3, 4, 5, 6, 7]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[55] INSTANCE: nq_07_4 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . Q . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . Q
+ROW 5: . Q . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+REMOVAL: queen of row 2 (column 3)   scope (empty rows): ['R1', 'R3', 'R6', 'R7']
+  rows that get nothing back: ['R6']
+  expected OLD: {'R1': [1, 5], 'R3': [1, 5], 'R6': [4, 6], 'R7': [1, 5, 6]}
+  expected NEW: {'R1': [1, 3, 5], 'R3': [1, 3, 5], 'R6': [4, 6], 'R7': [1, 3, 5, 6]}
+  expected CLEARED: [1, 3, 4, 6]
+  LLM      OLD: {"R1": [3], "R3": [3], "R6": [3]}
+  LLM      NEW: {"R1": [], "R3": [], "R6": []}
+  LLM  CLEARED: [1, 2, 4, 5, 6, 7]
+  Scope    (15): 12.86  [missing ['R7'], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[56] INSTANCE: nq_07_4 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 13.64 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . Q . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+REMOVAL: queen of row 1 (column 1)   scope (empty rows): ['R2', 'R3', 'R4', 'R6', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R2': [3, 4, 6, 7], 'R3': [5, 6, 7], 'R4': [5, 6, 7], 'R6': [4, 5, 7], 'R7': [3, 5, 6]}
+  expected NEW: {'R2': [1, 3, 4, 6, 7], 'R3': [1, 3, 5, 6, 7], 'R4': [4, 5, 6, 7], 'R6': [4, 5, 6, 7], 'R7': [1, 3, 5, 6, 7]}
+  expected CLEARED: [1, 3, 4, 5, 7]
+  LLM      OLD: {"R2": [2, 3, 4, 5, 6, 7], "R3": [2, 3, 4, 5, 6, 7], "R4": [2, 3, 4, 5, 6, 7], "R5": [3, 4, 5, 6, 7], "R6": [2, 3, 4, 5, 6, 7], "R7": [2, 3, 4, 5, 6, 7]}
+  LLM      NEW: {"R2": [3, 4, 5, 6, 7], "R3": [3, 4, 5, 6, 7], "R4": [3, 4, 5, 6, 7], "R5": [3, 4, 5, 6, 7], "R6": [3, 4, 5, 6, 7], "R7": [3, 4, 5, 6, 7]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7]
+  Scope    (15): 13.64  [missing [], extra ['R5']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[57] INSTANCE: nq_07_5 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . Q .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . Q
+ROW 5: . . . Q . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . Q . .
+REMOVAL: queen of row 2 (column 6)   scope (empty rows): ['R1', 'R3', 'R6']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R1': [1, 2, 3], 'R3': [3], 'R6': [1]}
+  expected NEW: {'R1': [1, 2, 3, 6], 'R3': [3], 'R6': [1, 2]}
+  expected CLEARED: [2, 3, 6]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 7], "R3": [1, 2, 4, 5, 6, 7], "R6": [1, 2, 3, 4, 5, 6, 7]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 7], "R3": [1, 2, 4, 5, 6, 7], "R6": [1, 2, 3, 4, 5, 6, 7]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[58] INSTANCE: nq_07_5 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 7.50 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . Q .
+ROW 3: . . Q . . . .
+ROW 4: . . . . . . Q
+ROW 5: . . . Q . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . Q . .
+REMOVAL: queen of row 2 (column 6)   scope (empty rows): ['R1', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2], 'R6': [1]}
+  expected NEW: {'R1': [2, 6], 'R6': [1, 2]}
+  expected CLEARED: [6]
+  LLM      OLD: {"R6": [1, 2, 3, 4, 5], "R7": [1, 2, 3, 4]}
+  LLM      NEW: {"R6": [1, 2, 3, 4], "R7": [1, 2, 3]}
+  LLM  CLEARED: [1, 2, 3, 4, 5]
+  Scope    (15): 7.50  [missing ['R1'], extra ['R7']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[59] INSTANCE: nq_07_6 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . Q
+ROW 3: . Q . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . Q . . . .
+ROW 6: Q . . . . . .
+ROW 7: . . . Q . . .
+REMOVAL: queen of row 6 (column 1)   scope (empty rows): ['R1', 'R4']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R1': [5], 'R4': [6]}
+  expected NEW: {'R1': [1, 5], 'R4': [6]}
+  expected CLEARED: [1, 6]
+  LLM      OLD: {"R1": [1], "R4": [1], "R7": [1]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7], "R4": [2, 3, 4, 5, 6, 7], "R7": [2, 3, 4, 5, 6, 7]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7]
+  Scope    (15): 12.00  [missing [], extra ['R7']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[60] INSTANCE: nq_07_6 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 8.57 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . Q . . . . .
+ROW 4: . . . . . Q .
+ROW 5: . . Q . . . .
+ROW 6: Q . . . . . .
+ROW 7: . . . Q . . .
+REMOVAL: queen of row 6 (column 1)   scope (empty rows): ['R1', 'R2']
+  rows that get nothing back: none
+  expected OLD: {'R1': [5], 'R2': [7]}
+  expected NEW: {'R1': [1, 5], 'R2': [5, 7]}
+  expected CLEARED: [1, 7]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6], "R2": [1, 2, 3, 5, 6], "R4": [2, 3, 4, 5], "R5": [2, 3, 4, 5], "R7": [2, 3, 4, 5]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6], "R2": [2, 3, 4, 5, 6], "R4": [2, 3, 4, 5], "R5": [2, 3, 4, 5], "R7": [2, 3, 4, 5]}
+  LLM  CLEARED: [2, 3, 4, 5, 6]
+  Scope    (15): 8.57  [missing [], extra ['R4', 'R5', 'R7']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[61] INSTANCE: nq_07_7 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . Q . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . Q .
+ROW 6: . . . . . . .
+ROW 7: . . Q . . . .
+REMOVAL: queen of row 3 (column 2)   scope (empty rows): ['R1', 'R2', 'R6']
+  rows that get nothing back: ['R1', 'R6']
+  expected OLD: {'R1': [5], 'R2': [5, 7], 'R6': [1]}
+  expected NEW: {'R1': [5], 'R2': [1, 5, 7], 'R6': [1]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R1": [2], "R2": [2], "R6": [2]}
+  LLM      NEW: {"R1": [], "R2": [], "R6": []}
+  LLM  CLEARED: [1, 3, 4, 5, 7]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[62] INSTANCE: nq_07_7 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . . . . . . Q
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: Q . . . . . .
+ROW 7: . . Q . . . .
+REMOVAL: queen of row 2 (column 7)   scope (empty rows): ['R3', 'R5']
+  rows that get nothing back: none
+  expected OLD: {'R3': [2], 'R5': [6]}
+  expected NEW: {'R3': [2, 6], 'R5': [6, 7]}
+  expected CLEARED: [7]
+  LLM      OLD: {"R1": [7], "R3": [7], "R4": [7], "R5": [7]}
+  LLM      NEW: {"R1": [], "R3": [1, 2, 3, 4, 5, 6], "R4": [1, 2, 3, 4, 5, 6], "R5": [1, 2, 3, 4, 5, 6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6]
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R4']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 2.00  [F1 0.1]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[63] INSTANCE: nq_07_8 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . Q
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . Q .
+ROW 6: Q . . . . . .
+ROW 7: . . . . . . .
+REMOVAL: queen of row 4 (column 4)   scope (empty rows): ['R1', 'R3', 'R7']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R1': [3, 5], 'R3': [2], 'R7': [3, 5]}
+  expected NEW: {'R1': [3, 4, 5], 'R3': [2, 3, 5], 'R7': [3, 5]}
+  expected CLEARED: [2, 4]
+  LLM      OLD: {"R1": [2, 3, 5], "R3": [2, 3, 5], "R5": [1, 2]}
+  LLM      NEW: {"R1": [1, 2, 3, 5], "R3": [1, 2, 3, 5], "R5": [1, 2, 3, 4, 5]}
+  LLM  CLEARED: [1, 2, 3, 5]
+  Scope    (15): 10.00  [missing ['R7'], extra ['R5']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[64] INSTANCE: nq_07_8 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . Q .
+ROW 6: Q . . . . . .
+ROW 7: . . . . . . .
+REMOVAL: queen of row 4 (column 4)   scope (empty rows): ['R1', 'R2', 'R3', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3, 5], 'R2': [7], 'R3': [2, 7], 'R7': [3, 5]}
+  expected NEW: {'R1': [3, 4, 5, 7], 'R2': [2, 4, 7], 'R3': [2, 3, 5, 7], 'R7': [3, 5, 7]}
+  expected CLEARED: [2, 4]
+  LLM      OLD: {"R1": [1, 2, 3, 5, 6, 7], "R2": [1, 2, 3, 5, 6, 7], "R3": [1, 2, 3, 5, 6, 7]}
+  LLM      NEW: {"R1": [1, 2, 3, 5, 6, 7], "R2": [1, 2, 5, 6, 7], "R3": [1, 2, 3, 5, 6, 7]}
+  LLM  CLEARED: [1, 2, 3, 5, 6, 7]
+  Scope    (15): 12.86  [missing ['R7'], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[65] INSTANCE: nq_08_1 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q
+ROW 2: . . . Q . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . Q . . .
+REMOVAL: queen of row 2 (column 4)   scope (empty rows): ['R3', 'R4', 'R5', 'R6', 'R7']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R3': [1, 2, 7], 'R4': [3, 7], 'R5': [3, 6], 'R6': [1, 2, 6], 'R7': [1, 3, 7]}
+  expected NEW: {'R3': [1, 2, 3, 4, 7], 'R4': [2, 3, 4, 6, 7], 'R5': [1, 3, 6, 7], 'R6': [1, 2, 4, 6], 'R7': [1, 3, 7]}
+  expected CLEARED: [1, 2, 3, 4, 6]
+  LLM      OLD: {"R3": [1, 2, 3, 5, 6, 7], "R4": [1, 2, 3, 5, 6, 7], "R5": [1, 2, 3, 5, 6, 7], "R6": [1, 2, 3, 5, 6, 7], "R7": [1, 2, 3, 5, 6, 7]}
+  LLM      NEW: {"R3": [1, 2, 3, 5, 6, 7], "R4": [1, 2, 3, 5, 6, 7], "R5": [1, 2, 3, 5, 6, 7], "R6": [1, 2, 3, 5, 6, 7], "R7": [1, 2, 3, 5, 6, 7]}
+  LLM  CLEARED: [1, 2, 3, 5, 6, 7]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[66] INSTANCE: nq_08_1 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q
+ROW 2: . . . . . . . .
+ROW 3: Q . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . Q . . .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R2', 'R4', 'R5', 'R6', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R2': [3, 4, 6], 'R4': [3, 4, 6, 7], 'R5': [6, 7], 'R6': [2, 6], 'R7': [3, 7]}
+  expected NEW: {'R2': [1, 2, 3, 4, 6], 'R4': [2, 3, 4, 6, 7], 'R5': [1, 3, 6, 7], 'R6': [1, 2, 4, 6], 'R7': [1, 3, 7]}
+  expected CLEARED: [1, 2, 3, 4, 7]
+  LLM      OLD: {"R2": [2, 3, 4, 5, 6, 7, 8], "R4": [2, 3, 4, 5, 6, 7, 8], "R5": [2, 3, 4, 5, 6, 7, 8], "R6": [2, 3, 4, 5, 6, 7, 8], "R7": [2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R2": [3, 4, 5, 6, 7, 8], "R4": [2, 3, 4, 5, 6, 7, 8], "R5": [2, 3, 4, 5, 6, 7, 8], "R6": [2, 3, 4, 5, 6, 7, 8], "R7": [2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[67] INSTANCE: nq_08_2 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . Q . . .
+ROW 4: . . . . . . . Q
+ROW 5: . . . . . . . .
+ROW 6: . . . Q . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 6 (column 4)   scope (empty rows): ['R1', 'R5', 'R7', 'R8']
+  rows that get nothing back: ['R5']
+  expected OLD: {'R1': [1, 2], 'R5': [1, 2, 6], 'R7': [6], 'R8': [3]}
+  expected NEW: {'R1': [1, 2, 4], 'R5': [1, 2, 6], 'R7': [3, 4, 6], 'R8': [2, 3, 6]}
+  expected CLEARED: [1, 4]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 6, 7, 8], "R5": [1, 2, 3, 4, 5, 6, 7, 8], "R7": [1, 2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 6, 7, 8], "R5": [1, 2, 3, 4, 5, 6, 7, 8], "R7": [1, 2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 12.86  [missing ['R8'], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[68] INSTANCE: nq_08_2 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . Q
+ROW 5: Q . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . Q . .
+ROW 8: . . Q . . . . .
+REMOVAL: queen of row 5 (column 1)   scope (empty rows): ['R1', 'R3', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2, 4], 'R3': [4, 5], 'R6': [4]}
+  expected NEW: {'R1': [1, 2, 4], 'R3': [1, 4, 5], 'R6': [2, 4]}
+  expected CLEARED: [1, 2, 5]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8], "R3": [2, 3, 4, 5, 6, 7, 8], "R6": [2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 8], "R3": [2, 3, 4, 5, 6, 7, 8], "R6": [2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[69] INSTANCE: nq_08_3 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . Q . . . . .
+ROW 4: . . . . . Q . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . Q . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . Q . . . .
+REMOVAL: queen of row 8 (column 4)   scope (empty rows): ['R1', 'R5', 'R7']
+  rows that get nothing back: ['R5', 'R7']
+  expected OLD: {'R1': [2], 'R5': [2, 8], 'R7': [1, 8]}
+  expected NEW: {'R1': [2, 4], 'R5': [2, 8], 'R7': [1, 8]}
+  expected CLEARED: [4]
+  LLM      OLD: {"R1": [1, 2, 3, 5, 6, 7, 8], "R5": [1, 2, 3, 4, 5, 6, 7, 8], "R7": [1, 2, 3, 5, 6, 7, 8]}
+  LLM      NEW: {"R1": [1, 2, 3, 5, 6, 7, 8], "R5": [1, 2, 3, 4, 5, 6, 7, 8], "R7": [1, 2, 3, 5, 6, 7, 8]}
+  LLM  CLEARED: [1, 2, 3, 5, 6, 7, 8]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[70] INSTANCE: nq_08_3 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . Q . . . . .
+ROW 4: . . . . . Q . .
+ROW 5: . . . . . . . Q
+ROW 6: . . . . . . . .
+ROW 7: Q . . . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 7 (column 1)   scope (empty rows): ['R1', 'R2', 'R6', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2], 'R2': [7], 'R6': [5], 'R8': [4, 7]}
+  expected NEW: {'R1': [2, 7], 'R2': [1, 7], 'R6': [1, 2, 5], 'R8': [1, 4, 7]}
+  expected CLEARED: [1, 2, 4, 5]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8], "R2": [2, 3, 4, 5, 6, 7, 8], "R4": [2, 3, 4, 5, 6, 7, 8], "R5": [1, 2, 3, 4, 5, 6, 7], "R6": [2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 8], "R2": [2, 3, 4, 5, 6, 7, 8], "R4": [2, 3, 4, 5, 6, 7, 8], "R5": [1, 2, 3, 4, 5, 6, 7], "R6": [2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 10.00  [missing ['R8'], extra ['R4', 'R5']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[71] INSTANCE: nq_08_4 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . Q .
+ROW 3: Q . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . Q . .
+ROW 7: . . . Q . . . .
+ROW 8: . Q . . . . . .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R4', 'R5']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R4': [3], 'R5': [8]}
+  expected NEW: {'R4': [3], 'R5': [3, 8]}
+  expected CLEARED: [1]
+  LLM      OLD: {"R4": [2, 3, 4, 5, 6, 7, 8], "R5": [1, 2, 3, 5, 6, 7, 8], "R6": [2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R4": [2, 3, 4, 5, 6, 7, 8], "R5": [2, 3, 4, 5, 6, 7, 8], "R6": [2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 12.00  [missing [], extra ['R6']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[72] INSTANCE: nq_08_4 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . Q .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . Q
+ROW 6: . . . . . . . .
+ROW 7: . . . Q . . . .
+ROW 8: . Q . . . . . .
+REMOVAL: queen of row 8 (column 2)   scope (empty rows): ['R3', 'R4', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R3': [1], 'R4': [3], 'R6': [1, 6]}
+  expected NEW: {'R3': [1, 2], 'R4': [3, 6], 'R6': [1, 2, 6]}
+  expected CLEARED: [2, 6]
+  LLM      OLD: {"R1": [2], "R3": [2], "R4": [2], "R5": [2], "R6": [2], "R7": [2]}
+  LLM      NEW: {"R1": [], "R3": [], "R4": [], "R5": [], "R6": [], "R7": []}
+  LLM  CLEARED: [1, 3, 4, 5, 6, 7]
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R5', 'R7']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[73] INSTANCE: nq_08_5 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 9.90 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: Q . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . Q . . . .
+ROW 5: . Q . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . Q . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 4 (column 4)   scope (empty rows): ['R3', 'R6', 'R8']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R3': [6, 8], 'R6': [7, 8], 'R8': [6]}
+  expected NEW: {'R3': [6, 8], 'R6': [6, 7, 8], 'R8': [6, 8]}
+  expected CLEARED: [4, 7]
+  LLM      OLD: {"R3": [4], "R5": [4], "R6": [4], "R7": [4]}
+  LLM      NEW: {"R3": [1, 2, 3, 5, 6, 7, 8], "R5": [1, 2, 3, 5, 6, 7, 8], "R6": [1, 2, 3, 5, 6, 7, 8], "R7": [1, 2, 3, 5, 6, 7, 8]}
+  LLM  CLEARED: [1, 2, 3, 5, 6, 7, 8]
+  Scope    (15): 8.57  [missing ['R8'], extra ['R5', 'R7']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 1.33  [F1 0.0667]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[74] INSTANCE: nq_08_5 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.50 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . Q . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . Q . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 4 (column 4)   scope (empty rows): ['R2', 'R3', 'R5', 'R6', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R2': [1, 7], 'R3': [1, 2, 6, 8], 'R5': [2, 6, 7, 8], 'R6': [1, 7, 8], 'R8': [1, 6, 7]}
+  expected NEW: {'R2': [1, 2, 7], 'R3': [1, 2, 4, 6, 8], 'R5': [2, 4, 6, 7, 8], 'R6': [1, 6, 7, 8], 'R8': [1, 6, 7, 8]}
+  expected CLEARED: [1, 4, 7]
+  LLM      OLD: {"R1": [2, 3, 5, 6, 7, 8], "R2": [1, 2, 3, 5, 6, 7, 8], "R3": [2, 3, 5, 6, 7, 8], "R5": [1, 2, 3, 5, 6, 7, 8], "R6": [1, 2, 3, 5, 6, 7, 8], "R7": [1, 2, 5, 6, 7, 8], "R8": [1, 2, 5, 6, 7, 8]}
+  LLM      NEW: {"R1": [2, 3, 5, 6, 7, 8], "R2": [2, 3, 5, 6, 7, 8], "R3": [2, 3, 5, 6, 7, 8], "R5": [1, 2, 3, 5, 6, 7, 8], "R6": [1, 2, 3, 5, 6, 7, 8], "R7": [1, 2, 5, 6, 7, 8], "R8": [1, 2, 5, 6, 7, 8]}
+  LLM  CLEARED: [1, 2, 3, 5, 6, 7, 8]
+  Scope    (15): 12.50  [missing [], extra ['R1', 'R7']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[75] INSTANCE: nq_08_6 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 8.57 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . Q . . . . . .
+ROW 3: . . . Q . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . Q
+ROW 6: . . Q . . . . .
+ROW 7: Q . . . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 7 (column 1)   scope (empty rows): ['R1', 'R4', 'R8']
+  rows that get nothing back: ['R4', 'R8']
+  expected OLD: {'R1': [5], 'R4': [6], 'R8': [6, 7]}
+  expected NEW: {'R1': [5, 7], 'R4': [6], 'R8': [6, 7]}
+  expected CLEARED: [1, 5]
+  LLM      OLD: {"R1": [4], "R4": [5], "R5": [], "R6": [2]}
+  LLM      NEW: {"R1": [4], "R4": [5], "R5": [3], "R6": [2]}
+  LLM  CLEARED: [2, 3, 4, 5]
+  Scope    (15): 8.57  [missing ['R8'], extra ['R5', 'R6']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[76] INSTANCE: nq_08_6 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . Q . . . .
+ROW 4: . . . . . Q . .
+ROW 5: . . . . . . . Q
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . Q .
+REMOVAL: queen of row 8 (column 7)   scope (empty rows): ['R1', 'R2', 'R6', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R1': [1, 5], 'R2': [2], 'R6': [2, 3], 'R7': [1, 2, 5]}
+  expected NEW: {'R1': [1, 5, 7], 'R2': [1, 2, 7], 'R6': [2, 3, 5], 'R7': [1, 2, 5, 7]}
+  expected CLEARED: [1, 3, 7]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 6, 7, 8], "R2": [1, 2, 3, 4, 5, 6, 7, 8], "R6": [1, 2, 3, 4, 5, 6, 7, 8], "R7": [1, 2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 6, 8], "R2": [1, 2, 3, 4, 5, 6, 8], "R6": [1, 2, 3, 4, 5, 6, 8], "R7": [1, 2, 3, 4, 5, 6, 8]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[77] INSTANCE: nq_08_7 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 9.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: Q . . . . . . .
+ROW 3: . . . . . . . Q
+ROW 4: . . . . . . . .
+ROW 5: . . Q . . . . .
+ROW 6: . . . . . . Q .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 3 (column 8)   scope (empty rows): ['R4', 'R7', 'R8']
+  rows that get nothing back: ['R4']
+  expected OLD: {'R4': [6], 'R7': [2], 'R8': [2, 4]}
+  expected NEW: {'R4': [6], 'R7': [2, 4], 'R8': [2, 4, 8]}
+  expected CLEARED: [6, 8]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7], "R2": [2, 3, 4, 5, 6, 7], "R4": [1, 2, 3, 4, 5, 6, 7], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 3, 4, 5, 6], "R7": [1, 2, 3, 4, 5, 6, 7], "R8": [1, 2, 3, 4, 5, 6, 7]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7], "R2": [2, 3, 4, 5, 6, 7], "R4": [1, 2, 3, 4, 5, 6, 7], "R5": [1, 2, 3, 4, 5, 6], "R6": [1, 2, 3, 4, 5, 6], "R7": [1, 2, 3, 4, 5, 6, 7], "R8": [1, 2, 3, 4, 5, 6, 7]}
+  LLM  CLEARED: []
+  Scope    (15): 9.00  [missing [], extra ['R1', 'R2', 'R5', 'R6']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[78] INSTANCE: nq_08_7 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.91 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . .
+ROW 2: Q . . . . . . .
+ROW 3: . . . . . . . Q
+ROW 4: . . . . . . . .
+ROW 5: . . Q . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+REMOVAL: queen of row 3 (column 8)   scope (empty rows): ['R4', 'R6', 'R7', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R4': [6], 'R6': [6, 7], 'R7': [2, 7], 'R8': [2, 4]}
+  expected NEW: {'R4': [6, 7], 'R6': [6, 7, 8], 'R7': [2, 4, 7, 8], 'R8': [2, 4, 8]}
+  expected CLEARED: [4, 6, 8]
+  LLM      OLD: {"R1": [2, 3, 4, 6, 7], "R2": [2, 3, 4, 5, 6, 7], "R4": [1, 2, 3, 4, 5, 6, 7], "R5": [1, 2, 4, 5, 6, 7], "R6": [1, 2, 3, 4, 5, 6, 7], "R7": [1, 2, 3, 4, 5, 6, 7], "R8": [1, 2, 3, 4, 5, 6, 7]}
+  LLM      NEW: {"R1": [2, 3, 4, 6, 7], "R2": [2, 3, 4, 5, 6, 7], "R4": [1, 2, 3, 4, 5, 6, 7], "R5": [1, 2, 4, 5, 6, 7], "R6": [1, 2, 3, 4, 5, 6, 7], "R7": [1, 2, 3, 4, 5, 6, 7], "R8": [1, 2, 3, 4, 5, 6, 7]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7]
+  Scope    (15): 10.91  [missing [], extra ['R1', 'R2', 'R5']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[79] INSTANCE: nq_08_8 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . Q . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . Q . . .
+ROW 6: Q . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . Q . .
+REMOVAL: queen of row 6 (column 1)   scope (empty rows): ['R1', 'R2', 'R4', 'R7']
+  rows that get nothing back: ['R1', 'R2', 'R4']
+  expected OLD: {'R1': [3, 7, 8], 'R2': [4, 7], 'R4': [7, 8], 'R7': [4, 8]}
+  expected NEW: {'R1': [3, 7, 8], 'R2': [4, 7], 'R4': [7, 8], 'R7': [1, 4, 8]}
+  expected CLEARED: [1, 3, 7]
+  LLM      OLD: {"R1": [1], "R2": [1], "R4": [1], "R7": [1]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 8], "R2": [2, 3, 4, 5, 6, 7, 8], "R4": [2, 3, 4, 5, 6, 7, 8], "R7": [2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[80] INSTANCE: nq_08_8 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . Q .
+ROW 3: . Q . . . . . .
+ROW 4: . . . . . . . Q
+ROW 5: . . . . Q . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . Q . . . .
+ROW 8: . . . . . Q . .
+REMOVAL: queen of row 2 (column 7)   scope (empty rows): ['R1', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [3], 'R6': [1]}
+  expected NEW: {'R1': [3, 7], 'R6': [1, 7]}
+  expected CLEARED: [7]
+  LLM      OLD: {"R6": [1, 2, 3, 4, 5, 6, 7, 8]}
+  LLM      NEW: {"R6": [1, 2, 3, 4, 5, 6, 8], "R4": [1, 2, 3, 4, 5, 6, 8], "R5": [1, 2, 3, 4, 5, 6, 8]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 6.00  [missing ['R1'], extra ['R4', 'R5']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[81] INSTANCE: nq_09_1 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . Q . . .
+ROW 3: . . . . . . . . Q
+ROW 4: . . . . . . . . .
+ROW 5: Q . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . Q .
+REMOVAL: queen of row 3 (column 9)   scope (empty rows): ['R4', 'R7', 'R8']
+  rows that get nothing back: ['R7', 'R8']
+  expected OLD: {'R4': [5, 7], 'R7': [2, 7], 'R8': [5]}
+  expected NEW: {'R4': [5, 7, 9], 'R7': [2, 7], 'R8': [5]}
+  expected CLEARED: [9]
+  LLM      OLD: {"R4": [9], "R7": [9], "R8": [9]}
+  LLM      NEW: {"R4": [], "R7": [], "R8": []}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[82] INSTANCE: nq_09_1 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . Q . . .
+ROW 3: . . . . . . . . Q
+ROW 4: . . . . . . Q . .
+ROW 5: Q . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . Q . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+REMOVAL: queen of row 3 (column 9)   scope (empty rows): ['R8', 'R9']
+  rows that get nothing back: none
+  expected OLD: {'R8': [5, 8], 'R9': [8]}
+  expected NEW: {'R8': [5, 8, 9], 'R9': [8, 9]}
+  expected CLEARED: [9]
+  LLM      OLD: {"R8": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R8": [1, 2, 3, 4, 5, 6, 7, 8]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 10.00  [missing ['R9'], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[83] INSTANCE: nq_09_2 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.91 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . Q .
+ROW 4: . Q . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+REMOVAL: queen of row 4 (column 2)   scope (empty rows): ['R2', 'R6', 'R7', 'R8', 'R9']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [1, 5], 'R6': [1, 6, 7], 'R7': [1, 6], 'R8': [1, 4, 5, 7], 'R9': [1, 4, 6]}
+  expected NEW: {'R2': [1, 5], 'R6': [1, 2, 4, 6, 7], 'R7': [1, 2, 5, 6], 'R8': [1, 2, 4, 5, 7], 'R9': [1, 4, 6, 7]}
+  expected CLEARED: [1, 2, 4, 5]
+  LLM      OLD: {"R1": [1, 3, 5, 6, 7, 8, 9], "R2": [1, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R1": [1, 3, 5, 6, 7, 8, 9], "R2": [1, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [1, 3, 5, 6, 7, 8, 9]
+  Scope    (15): 10.91  [missing ['R9'], extra ['R1', 'R5']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[84] INSTANCE: nq_09_2 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . Q . . . .
+ROW 3: . . . . . . . Q .
+ROW 4: . Q . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . Q . . .
+REMOVAL: queen of row 4 (column 2)   scope (empty rows): ['R6', 'R7', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R6': [7], 'R7': [1], 'R8': [1, 4]}
+  expected NEW: {'R6': [2, 4, 7], 'R7': [1, 2], 'R8': [1, 2, 4]}
+  expected CLEARED: [2, 4]
+  LLM      OLD: {"R6": [1, 3, 5, 7, 9], "R7": [1, 3, 4, 6, 8, 9], "R8": [1, 2, 3, 5, 6, 7, 9]}
+  LLM      NEW: {"R6": [1, 3, 5, 7, 9], "R7": [1, 3, 4, 6, 8, 9], "R8": [1, 2, 3, 5, 6, 7, 9]}
+  LLM  CLEARED: [1, 3, 5, 7, 9]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[85] INSTANCE: nq_09_3 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . Q . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . Q . . . . .
+ROW 8: . . . . . . Q . .
+ROW 9: . . . . . . . . Q
+REMOVAL: queen of row 4 (column 6)   scope (empty rows): ['R1', 'R2', 'R3', 'R5', 'R6']
+  rows that get nothing back: ['R5']
+  expected OLD: {'R1': [2, 5, 8], 'R2': [3, 5], 'R3': [1], 'R5': [1, 3, 8], 'R6': [1, 2]}
+  expected NEW: {'R1': [2, 3, 5, 6, 8], 'R2': [3, 5, 6, 8], 'R3': [1, 5, 6], 'R5': [1, 3, 8], 'R6': [1, 2, 8]}
+  expected CLEARED: [2, 5, 6, 8]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 7, 8, 9], "R2": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 7, 8, 9], "R2": [1, 2, 4, 5, 6, 7, 8, 9], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 7, 8, 9]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[86] INSTANCE: nq_09_3 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . Q .
+ROW 6: . . . . . . . . .
+ROW 7: . . . Q . . . . .
+ROW 8: . . . . . . Q . .
+ROW 9: . . . . . . . . Q
+REMOVAL: queen of row 5 (column 8)   scope (empty rows): ['R1', 'R2', 'R3', 'R4', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2, 3, 5, 6], 'R2': [3, 6], 'R3': [1, 5], 'R4': [2, 5, 6], 'R6': [1, 2]}
+  expected NEW: {'R1': [2, 3, 5, 6, 8], 'R2': [3, 5, 6, 8], 'R3': [1, 5, 6], 'R4': [2, 5, 6, 8], 'R6': [1, 2, 8]}
+  expected CLEARED: [1, 3, 8]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 9], "R2": [2, 3, 4, 5, 6, 7, 9], "R3": [2, 3, 4, 5, 6, 7, 9], "R4": [2, 3, 4, 5, 6, 7, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 9]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 9], "R2": [2, 3, 4, 5, 6, 7, 9], "R3": [2, 3, 4, 5, 6, 7, 9], "R4": [2, 3, 4, 5, 6, 7, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[87] INSTANCE: nq_09_4 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . Q . . .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . . . Q . .
+ROW 5: . . . . Q . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . Q .
+REMOVAL: queen of row 3 (column 1)   scope (empty rows): ['R1', 'R6', 'R7', 'R8']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R1': [2], 'R6': [3], 'R7': [2, 9], 'R8': [4]}
+  expected NEW: {'R1': [2, 3], 'R6': [1, 3], 'R7': [2, 9], 'R8': [1, 4]}
+  expected CLEARED: [1, 4, 9]
+  LLM      OLD: {"R6": [2, 4, 5, 7, 8, 9], "R7": [2, 3, 4, 5, 6, 7, 8, 9], "R8": [2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R6": [4, 5, 7, 8, 9], "R7": [3, 4, 5, 6, 7, 8, 9], "R8": [3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 12.86  [missing ['R1'], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[88] INSTANCE: nq_09_4 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.54 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . Q . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . Q . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . Q .
+REMOVAL: queen of row 2 (column 6)   scope (empty rows): ['R1', 'R3', 'R5', 'R6', 'R7', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R1': [1, 2, 3, 9], 'R3': [1, 3, 4, 9], 'R5': [1, 2, 5], 'R6': [1, 3, 4], 'R7': [2, 3, 5, 9], 'R8': [1, 2, 4, 5]}
+  expected NEW: {'R1': [1, 2, 3, 5, 6, 9], 'R3': [1, 3, 4, 5, 9], 'R5': [1, 2, 3, 5, 9], 'R6': [1, 2, 3, 4, 6], 'R7': [1, 2, 3, 5, 9], 'R8': [1, 2, 4, 5, 6]}
+  expected CLEARED: [2, 3, 4, 6]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 7, 8, 9], "R3": [1, 2, 3, 4, 5, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 7, 8, 9]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 7, 8, 9], "R3": [1, 2, 3, 4, 5, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 7, 8, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 7, 8, 9]
+  Scope    (15): 11.54  [missing ['R6'], extra ['R4', 'R9']]
+  Old      (25): 0.00  [0/6 exactly right]
+  New      (25): 0.00  [0/6 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[89] INSTANCE: nq_09_5 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . .
+ROW 2: . . . . . . . Q .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . Q . . . .
+ROW 5: . . . . . . Q . .
+ROW 6: . Q . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+REMOVAL: queen of row 6 (column 2)   scope (empty rows): ['R7', 'R8', 'R9']
+  rows that get nothing back: ['R7', 'R8']
+  expected OLD: {'R7': [6], 'R8': [3], 'R9': [6, 9]}
+  expected NEW: {'R7': [6], 'R8': [3], 'R9': [2, 6, 9]}
+  expected CLEARED: [2]
+  LLM      OLD: {"R1": [4], "R4": [5], "R5": [7], "R7": [], "R8": [], "R9": []}
+  LLM      NEW: {"R1": [4], "R4": [5], "R5": [7], "R7": [3, 6], "R8": [3, 6], "R9": [3, 6]}
+  LLM  CLEARED: [1, 3, 4, 5, 7, 8, 9]
+  Scope    (15): 10.00  [missing [], extra ['R1', 'R4', 'R5']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[90] INSTANCE: nq_09_5 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 14.33 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . .
+ROW 2: . . . . . . . Q .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . Q . . . .
+ROW 5: . . . . . . Q . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+REMOVAL: queen of row 4 (column 5)   scope (empty rows): ['R6', 'R7', 'R8', 'R9']
+  rows that get nothing back: none
+  expected OLD: {'R6': [2], 'R7': [6], 'R8': [3], 'R9': [2, 6, 9]}
+  expected NEW: {'R6': [2, 3, 5], 'R7': [2, 6], 'R8': [3, 5, 9], 'R9': [2, 5, 6, 9]}
+  expected CLEARED: [3, 5, 9]
+  LLM      OLD: {"R1": [4], "R2": [8], "R3": [], "R5": [6], "R6": [], "R7": [], "R8": []}
+  LLM      NEW: {"R1": [4, 5], "R2": [5, 8], "R3": [5], "R5": [5, 6], "R6": [5], "R7": [5], "R8": [5]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9]
+  Scope    (15): 8.18  [missing ['R9'], extra ['R1', 'R2', 'R3', 'R5']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 6.15  [F1 0.3077]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[91] INSTANCE: nq_09_6 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 9.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . .
+ROW 2: . . . . . . . . .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . Q . . . . . .
+ROW 7: . . . . . Q . . .
+ROW 8: . . . . . . . . Q
+ROW 9: . Q . . . . . . .
+REMOVAL: queen of row 7 (column 6)   scope (empty rows): ['R2', 'R4', 'R5']
+  rows that get nothing back: ['R2']
+  expected OLD: {'R2': [4, 5], 'R4': [8], 'R5': [5]}
+  expected NEW: {'R2': [4, 5], 'R4': [6, 8], 'R5': [5, 8]}
+  expected CLEARED: [6]
+  LLM      OLD: {"R1": [4], "R2": [], "R4": [3], "R5": [3], "R6": [4], "R8": [7], "R9": [2]}
+  LLM      NEW: {"R1": [4], "R2": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R4": [3], "R5": [3], "R6": [4], "R8": [7], "R9": [2]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 9.00  [missing [], extra ['R1', 'R6', 'R8', 'R9']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[92] INSTANCE: nq_09_6 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . Q . . . . .
+ROW 3: Q . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . Q . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . Q
+ROW 9: . Q . . . . . . .
+REMOVAL: queen of row 8 (column 9)   scope (empty rows): ['R1', 'R4', 'R5', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R1': [6, 7], 'R4': [8], 'R5': [5, 8], 'R7': [6, 7]}
+  expected NEW: {'R1': [6, 7, 9], 'R4': [8, 9], 'R5': [5, 8, 9], 'R7': [6, 7, 8]}
+  expected CLEARED: [7, 8, 9]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 6, 7, 8], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[93] INSTANCE: nq_09_7 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . .
+ROW 2: . Q . . . . . . .
+ROW 3: . . . . . Q . . .
+ROW 4: . . . . . . . . Q
+ROW 5: . . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . Q . . . . . .
+ROW 9: . . . . . . . . .
+REMOVAL: queen of row 1 (column 5)   scope (empty rows): ['R5', 'R7', 'R9']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R5': [7], 'R7': [1, 8], 'R9': [8]}
+  expected NEW: {'R5': [1, 7], 'R7': [1, 8], 'R9': [5, 8]}
+  expected CLEARED: [5, 7]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 6, 7, 8, 9], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 6, 7, 8, 9], "R3": [1, 2, 3, 4, 6, 7, 8, 9], "R4": [1, 2, 3, 4, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9]
+  Scope    (15): 6.00  [missing ['R5'], extra ['R2', 'R3', 'R4', 'R6', 'R8']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[94] INSTANCE: nq_09_7 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 18.58 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . .
+ROW 2: . Q . . . . . . .
+ROW 3: . . . . . Q . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: Q . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+REMOVAL: queen of row 1 (column 5)   scope (empty rows): ['R4', 'R5', 'R8', 'R9']
+  rows that get nothing back: none
+  expected OLD: {'R4': [3, 9], 'R5': [7], 'R8': [3, 7, 9], 'R9': [8]}
+  expected NEW: {'R4': [3, 8, 9], 'R5': [7, 9], 'R8': [3, 5, 7, 9], 'R9': [5, 8]}
+  expected CLEARED: [5]
+  LLM      OLD: {"R2": [3], "R3": [6], "R4": [], "R6": [4], "R8": [7], "R9": [8]}
+  LLM      NEW: {"R2": [3], "R3": [6], "R4": [1, 2, 3, 4, 6, 7, 8, 9], "R6": [4], "R8": [7], "R9": [8]}
+  LLM  CLEARED: [1, 2, 3, 5]
+  Scope    (15): 9.00  [missing ['R5'], extra ['R2', 'R3', 'R6']]
+  Old      (25): 6.25  [1/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 3.33  [F1 0.1667]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[95] INSTANCE: nq_09_8 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q .
+ROW 2: . . . . Q . . . .
+ROW 3: . Q . . . . . . .
+ROW 4: . . . . . . . . Q
+ROW 5: Q . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . Q . . . . . .
+ROW 9: . . . . . Q . . .
+REMOVAL: queen of row 5 (column 1)   scope (empty rows): ['R6', 'R7']
+  rows that get nothing back: ['R6']
+  expected OLD: {'R6': [4], 'R7': [7]}
+  expected NEW: {'R6': [4], 'R7': [1, 7]}
+  expected CLEARED: [1, 7]
+  LLM      OLD: {"R6": [2, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 2, 3, 5, 6, 7, 8, 9], "R8": [1, 2, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R6": [2, 3, 4, 5, 6, 7, 8, 9], "R7": [2, 3, 5, 6, 7, 8, 9], "R8": [2, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 12.00  [missing [], extra ['R8']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[96] INSTANCE: nq_09_8 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q .
+ROW 2: . . . . Q . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . Q
+ROW 5: Q . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . Q . . . . . .
+ROW 9: . . . . . Q . . .
+REMOVAL: queen of row 5 (column 1)   scope (empty rows): ['R3', 'R6', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R3': [2, 7], 'R6': [4], 'R7': [7]}
+  expected NEW: {'R3': [1, 2, 7], 'R6': [2, 4], 'R7': [1, 7]}
+  expected CLEARED: [1, 7]
+  LLM      OLD: {"R3": [2, 3, 4, 5, 6, 7, 8, 9], "R6": [2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R3": [2, 3, 4, 5, 6, 7, 8, 9], "R6": [2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 12.00  [missing ['R7'], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[97] INSTANCE: nq_10_1 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . Q . . . . .
+ROW 3: . . Q . . . . . . .
+ROW 4: . . . . . . . Q . .
+ROW 5: . . . . . . . . . .
+ROW 6: . Q . . . . . . . .
+ROW 7: . . . . . . . . Q .
+ROW 8: . . . . . . . . . .
+ROW 9: Q . . . . . . . . .
+ROW 10: . . . . . . Q . . .
+REMOVAL: queen of row 4 (column 8)   scope (empty rows): ['R1', 'R5', 'R8']
+  rows that get nothing back: ['R5', 'R8']
+  expected OLD: {'R1': [10], 'R5': [4, 6, 10], 'R8': [6]}
+  expected NEW: {'R1': [8, 10], 'R5': [4, 6, 10], 'R8': [6]}
+  expected CLEARED: [8, 10]
+  LLM      OLD: {"R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R5": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R8": [1, 2, 3, 4, 5, 6, 7, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 9, 10]
+  Scope    (15): 12.00  [missing ['R1'], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[98] INSTANCE: nq_10_1 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q
+ROW 2: . . . . Q . . . . .
+ROW 3: . . Q . . . . . . .
+ROW 4: . . . . . . . Q . .
+ROW 5: . . . Q . . . . . .
+ROW 6: . Q . . . . . . . .
+ROW 7: . . . . . . . . Q .
+ROW 8: . . . . . . . . . .
+ROW 9: Q . . . . . . . . .
+ROW 10: . . . . . . . . . .
+REMOVAL: queen of row 2 (column 5)   scope (empty rows): ['R8', 'R10']
+  rows that get nothing back: none
+  expected OLD: {'R8': [6], 'R10': [7]}
+  expected NEW: {'R8': [5, 6], 'R10': [5, 7]}
+  expected CLEARED: [5]
+  LLM      OLD: {"R8": [6, 7, 8, 9, 10], "R10": [1, 2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R8": [6, 7, 8, 9, 10], "R10": [1, 2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9, 10]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[99] INSTANCE: nq_10_2 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.67 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: Q . . . . . . . . .
+ROW 4: . . . . . . . . . Q
+ROW 5: . . . . . . Q . . .
+ROW 6: . . . . Q . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . Q . . . . . . . .
+ROW 9: . . . . . . . . Q .
+ROW 10: . . Q . . . . . . .
+REMOVAL: queen of row 5 (column 7)   scope (empty rows): ['R2', 'R7']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R2': [6], 'R7': [8]}
+  expected NEW: {'R2': [6, 7], 'R7': [8]}
+  expected CLEARED: [7]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R1": [], "R4": [], "R6": [], "R8": [], "R9": []}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R1": [], "R4": [], "R6": [], "R8": [], "R9": []}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 8, 9, 10]
+  Scope    (15): 6.67  [missing [], extra ['R1', 'R4', 'R6', 'R8', 'R9']]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[100] INSTANCE: nq_10_2 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 13.64 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . Q
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . Q . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . Q .
+ROW 10: . . Q . . . . . . .
+REMOVAL: queen of row 6 (column 5)   scope (empty rows): ['R2', 'R3', 'R5', 'R7', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R2': [6, 7], 'R3': [1, 7], 'R5': [1, 2, 7], 'R7': [1, 2, 8], 'R8': [2]}
+  expected NEW: {'R2': [1, 6, 7], 'R3': [1, 5, 7, 8], 'R5': [1, 2, 6, 7], 'R7': [1, 2, 5, 8], 'R8': [2, 7]}
+  expected CLEARED: [1, 2, 5]
+  LLM      OLD: {"R1": [2, 3, 4, 6, 7, 8, 9, 10], "R2": [2, 3, 4, 6, 7, 8, 9, 10], "R3": [2, 3, 4, 6, 7, 8, 9, 10], "R5": [2, 3, 4, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 6, 7, 8, 9, 10], "R8": [2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R1": [2, 3, 4, 6, 7, 8, 9, 10], "R2": [2, 3, 4, 6, 7, 8, 9, 10], "R3": [2, 3, 4, 6, 7, 8, 9, 10], "R5": [2, 3, 4, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 6, 7, 8, 9, 10], "R8": [2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Scope    (15): 13.64  [missing [], extra ['R1']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[101] INSTANCE: nq_10_3 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q
+ROW 2: . . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: Q . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . Q .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . Q . .
+ROW 9: . . . . Q . . . . .
+ROW 10: . . Q . . . . . . .
+REMOVAL: queen of row 8 (column 8)   scope (empty rows): ['R2', 'R5', 'R7']
+  rows that get nothing back: ['R5', 'R7']
+  expected OLD: {'R2': [6, 7], 'R5': [7], 'R7': [2]}
+  expected NEW: {'R2': [2, 6, 7, 8], 'R5': [7], 'R7': [2]}
+  expected CLEARED: [2, 8]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 9, 10]
+  Scope    (15): 12.86  [missing [], extra ['R10']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[102] INSTANCE: nq_10_3 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q
+ROW 2: . . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . Q . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . Q . . . . .
+ROW 10: . . Q . . . . . . .
+REMOVAL: queen of row 5 (column 7)   scope (empty rows): ['R2', 'R4', 'R6', 'R7', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R2': [1, 2, 6, 8], 'R4': [1, 2], 'R6': [9], 'R7': [1, 2], 'R8': [2, 8]}
+  expected NEW: {'R2': [1, 2, 6, 7, 8], 'R4': [1, 2, 6, 8], 'R6': [6, 9], 'R7': [1, 2, 9], 'R8': [2, 7, 8]}
+  expected CLEARED: [7]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R4": [1, 2, 3, 4, 6, 7, 8, 9, 10], "R6": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R8": [1, 2, 3, 4, 5, 6, 8, 9, 10]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R4": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R6": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 8, 9, 10], "R8": [1, 2, 3, 4, 5, 6, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 8, 9, 10]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[103] INSTANCE: nq_10_4 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 13.64 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . Q . .
+ROW 3: . . . . . Q . . . .
+ROW 4: Q . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . Q . . . . . .
+ROW 10: . . . . . . . . . Q
+REMOVAL: queen of row 4 (column 1)   scope (empty rows): ['R1', 'R5', 'R6', 'R7', 'R8']
+  rows that get nothing back: ['R1', 'R6', 'R8']
+  expected OLD: {'R1': [2, 3, 5], 'R5': [3, 7, 9], 'R6': [2, 5], 'R7': [5, 9], 'R8': [7, 9]}
+  expected NEW: {'R1': [2, 3, 5], 'R5': [1, 2, 3, 7, 9], 'R6': [2, 5], 'R7': [1, 5, 9], 'R8': [7, 9]}
+  expected CLEARED: [1, 2, 3]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R5": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R6": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R8": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R9": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R1": [3, 4, 5, 6, 7, 8, 9, 10], "R5": [3, 4, 5, 6, 7, 8, 9, 10], "R6": [3, 4, 5, 6, 7, 8, 9, 10], "R7": [3, 4, 5, 6, 7, 8, 9, 10], "R8": [3, 4, 5, 6, 7, 8, 9, 10], "R9": [3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Scope    (15): 13.64  [missing [], extra ['R9']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[104] INSTANCE: nq_10_4 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.50 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . Q . .
+ROW 3: . . . . . . . . . .
+ROW 4: Q . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . Q . . .
+ROW 9: . . . Q . . . . . .
+ROW 10: . . . . . . . . . .
+REMOVAL: queen of row 4 (column 1)   scope (empty rows): ['R1', 'R3', 'R5', 'R6', 'R7', 'R10']
+  rows that get nothing back: none
+  expected OLD: {'R1': [2, 3, 5, 6, 10], 'R3': [3, 5, 6], 'R5': [3, 6, 9], 'R6': [2, 6, 10], 'R7': [5, 9, 10], 'R10': [2, 6, 10]}
+  expected NEW: {'R1': [1, 2, 3, 5, 6, 10], 'R3': [1, 3, 5, 6], 'R5': [1, 2, 3, 6, 9], 'R6': [2, 3, 6, 10], 'R7': [1, 5, 9, 10], 'R10': [1, 2, 6, 10]}
+  expected CLEARED: [1, 2, 5]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R3": [1, 2, 3, 5, 6, 7, 8, 9, 10], "R5": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R6": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R9": [4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R3": [2, 3, 5, 6, 7, 8, 9, 10], "R5": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R6": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R9": [5, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Scope    (15): 12.50  [missing ['R10'], extra ['R9']]
+  Old      (25): 0.00  [0/6 exactly right]
+  New      (25): 0.00  [0/6 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[105] INSTANCE: nq_10_5 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . Q . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . Q
+ROW 6: . . . . Q . . . . .
+ROW 7: . . . . . . . . Q .
+ROW 8: . . . . . Q . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . Q . . . . . . .
+REMOVAL: queen of row 7 (column 9)   scope (empty rows): ['R1', 'R3', 'R4', 'R9']
+  rows that get nothing back: ['R4', 'R9']
+  expected OLD: {'R1': [4, 7, 8], 'R3': [4, 7], 'R4': [1, 8], 'R9': [1]}
+  expected NEW: {'R1': [4, 7, 8, 9], 'R3': [4, 7, 9], 'R4': [1, 8], 'R9': [1]}
+  expected CLEARED: [1, 9]
+  LLM      OLD: {"R1": [4], "R3": [], "R4": [], "R8": [], "R9": [], "R10": []}
+  LLM      NEW: {"R1": [4], "R3": [5], "R4": [5], "R8": [2], "R9": [2], "R10": [5]}
+  LLM  CLEARED: [6]
+  Scope    (15): 12.00  [missing [], extra ['R10', 'R8']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[106] INSTANCE: nq_10_5 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 30.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . Q . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . Q
+ROW 6: . . . . Q . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . Q . . . .
+ROW 9: Q . . . . . . . . .
+ROW 10: . . Q . . . . . . .
+REMOVAL: queen of row 9 (column 1)   scope (empty rows): ['R1', 'R3', 'R4', 'R7']
+  rows that get nothing back: none
+  expected OLD: {'R1': [4, 7, 8], 'R3': [4, 9], 'R4': [8], 'R7': [9]}
+  expected NEW: {'R1': [4, 7, 8, 9], 'R3': [4, 7, 9], 'R4': [1, 8], 'R7': [1, 9]}
+  expected CLEARED: [1]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R3": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R4": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R3": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R4": [2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 15.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[107] INSTANCE: nq_10_6 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . . .
+ROW 2: . . . . . Q . . . .
+ROW 3: . . . . . . . Q . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . Q . . .
+ROW 6: . . . . . . . . Q .
+ROW 7: . Q . . . . . . . .
+ROW 8: . . . . Q . . . . .
+ROW 9: . . . . . . . . . Q
+ROW 10: . . . . . . . . . .
+REMOVAL: queen of row 9 (column 10)   scope (empty rows): ['R4', 'R10']
+  rows that get nothing back: ['R10']
+  expected OLD: {'R4': [3], 'R10': [4]}
+  expected NEW: {'R4': [3, 10], 'R10': [4]}
+  expected CLEARED: [10]
+  LLM      OLD: {"R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R4": [1, 2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 10.00  [missing ['R10'], extra []]
+  Old      (25): 0.00  [0/2 exactly right]
+  New      (25): 0.00  [0/2 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[108] INSTANCE: nq_10_6 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . Q . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . Q .
+ROW 7: . Q . . . . . . . .
+ROW 8: . . . . Q . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+REMOVAL: queen of row 3 (column 8)   scope (empty rows): ['R2', 'R4', 'R5', 'R9', 'R10']
+  rows that get nothing back: none
+  expected OLD: {'R2': [3, 4, 6, 10], 'R4': [3, 6, 10], 'R5': [3, 7], 'R9': [3, 7, 10], 'R10': [4, 6]}
+  expected NEW: {'R2': [3, 4, 6, 8, 10], 'R4': [3, 6, 8, 10], 'R5': [3, 6, 7], 'R9': [3, 7, 8, 10], 'R10': [4, 6, 8]}
+  expected CLEARED: [4, 7, 8]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R4": [1, 2, 4, 5, 6, 7, 8, 9, 10], "R5": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R8": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R4": [1, 2, 4, 5, 6, 7, 8, 9, 10], "R5": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R8": [1, 2, 3, 4, 5, 6, 7, 9, 10], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 9, 10]
+  Scope    (15): 10.00  [missing ['R10'], extra ['R6', 'R7', 'R8']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[109] INSTANCE: nq_10_7 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . Q
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . Q . . . . .
+ROW 6: . . . . . . . Q . .
+ROW 7: . Q . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . Q . . .
+ROW 10: Q . . . . . . . . .
+REMOVAL: queen of row 3 (column 10)   scope (empty rows): ['R2', 'R4', 'R8']
+  rows that get nothing back: ['R8']
+  expected OLD: {'R2': [6], 'R4': [3], 'R8': [9]}
+  expected NEW: {'R2': [6, 10], 'R4': [3, 9], 'R8': [9]}
+  expected CLEARED: [9, 10]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 10.00  [missing [], extra ['R5', 'R6', 'R9']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[110] INSTANCE: nq_10_7 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 14.72 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . Q . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . Q . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . Q . . .
+ROW 10: . . . . . . . . . .
+REMOVAL: queen of row 4 (column 3)   scope (empty rows): ['R2', 'R3', 'R5', 'R7', 'R8', 'R10']
+  rows that get nothing back: none
+  expected OLD: {'R2': [2, 6, 9, 10], 'R3': [9, 10], 'R5': [1, 5, 6, 10], 'R7': [1, 2], 'R8': [1, 2, 5, 9], 'R10': [1, 2, 5, 10]}
+  expected NEW: {'R2': [1, 2, 6, 9, 10], 'R3': [3, 9, 10], 'R5': [1, 2, 5, 6, 10], 'R7': [1, 2, 3, 6], 'R8': [1, 2, 3, 5, 9], 'R10': [1, 2, 3, 5, 9, 10]}
+  expected CLEARED: [3, 5, 9]
+  LLM      OLD: {"R1": [5], "R2": [], "R5": [3], "R7": [6], "R8": [4], "R10": [9]}
+  LLM      NEW: {"R1": [5], "R2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "R5": [3], "R7": [6], "R8": [4], "R10": [9]}
+  LLM  CLEARED: [1, 2, 4, 5, 6, 7, 8, 10]
+  Scope    (15): 12.50  [missing ['R3'], extra ['R1']]
+  Old      (25): 0.00  [0/6 exactly right]
+  New      (25): 0.00  [0/6 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 2.22  [F1 0.1111]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[111] INSTANCE: nq_10_8 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . Q
+ROW 4: . . . . . . . . . .
+ROW 5: Q . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . Q . . . . .
+ROW 8: . . . . . . . Q . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . Q . . . . . .
+REMOVAL: queen of row 7 (column 5)   scope (empty rows): ['R1', 'R2', 'R4', 'R6', 'R9']
+  rows that get nothing back: ['R1', 'R9']
+  expected OLD: {'R1': [2, 3, 6, 7, 9], 'R2': [3, 6, 7], 'R4': [3, 6, 7], 'R6': [3, 9], 'R9': [2, 6]}
+  expected NEW: {'R1': [2, 3, 6, 7, 9], 'R2': [3, 5, 6, 7], 'R4': [3, 5, 6, 7], 'R6': [3, 5, 9], 'R9': [2, 6]}
+  expected CLEARED: [2, 5]
+  LLM      OLD: {"R1": [2, 3, 4, 6, 7, 8, 9, 10], "R2": [2, 3, 5, 6, 7, 8, 9, 10], "R4": [2, 3, 4, 6, 7, 8, 9, 10], "R6": [2, 3, 4, 6, 7, 8, 9, 10], "R9": [2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R1": [2, 3, 4, 6, 7, 8, 9, 10], "R2": [2, 3, 5, 6, 7, 8, 9, 10], "R4": [2, 3, 4, 6, 7, 8, 9, 10], "R6": [2, 3, 4, 6, 7, 8, 9, 10], "R9": [2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9, 10]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[112] INSTANCE: nq_10_8 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.23 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . Q
+ROW 4: . . . . . . . . . .
+ROW 5: Q . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . Q . . . . .
+ROW 8: . . . . . . . Q . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+REMOVAL: queen of row 7 (column 5)   scope (empty rows): ['R2', 'R4', 'R6', 'R9', 'R10']
+  rows that get nothing back: none
+  expected OLD: {'R2': [3], 'R4': [3, 6], 'R6': [3, 9], 'R9': [2, 6], 'R10': [4, 9]}
+  expected NEW: {'R2': [3, 5], 'R4': [3, 5, 6], 'R6': [3, 4, 5, 9], 'R9': [2, 3, 6], 'R10': [2, 4, 5, 9]}
+  expected CLEARED: [2, 4, 5]
+  LLM      OLD: {"R2": [5], "R4": [5], "R6": [5], "R9": [5]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 6, 7, 8, 9, 10], "R4": [1, 2, 4, 6, 7, 8, 9, 10], "R6": [1, 2, 3, 4, 6, 7, 8, 9, 10], "R9": [1, 2, 3, 4, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9, 10]
+  Scope    (15): 13.33  [missing ['R10'], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 1.90  [F1 0.0952]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[113] INSTANCE: nq_11_1 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.92 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . Q . . . . . . . . .
+ROW 4: . . . . . . . . . Q .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . Q . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . Q . .
+ROW 9: . . . . . Q . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+REMOVAL: queen of row 4 (column 10)   scope (empty rows): ['R2', 'R5', 'R10']
+  rows that get nothing back: ['R5']
+  expected OLD: {'R2': [7], 'R5': [1, 8], 'R10': [1]}
+  expected NEW: {'R2': [7, 10], 'R5': [1, 8], 'R10': [1, 10]}
+  expected CLEARED: [7, 10]
+  LLM      OLD: {"R1": [2, 3, 5, 6, 7, 8, 9, 11], "R2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R3": [1, 2, 4, 5, 6, 7, 8, 9, 11], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R6": [1, 2, 3, 4, 6, 7, 8, 9, 11], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]}
+  LLM      NEW: {"R1": [2, 3, 5, 6, 7, 8, 9, 11], "R2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R3": [1, 2, 4, 5, 6, 7, 8, 9, 11], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R6": [1, 2, 3, 4, 6, 7, 8, 9, 11], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
+  Scope    (15): 6.92  [missing [], extra ['R1', 'R11', 'R3', 'R6', 'R7', 'R8', 'R9']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[114] INSTANCE: nq_11_1 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: Q . . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+REMOVAL: queen of row 10 (column 1)   scope (empty rows): ['R2', 'R4', 'R5', 'R6', 'R8', 'R9']
+  rows that get nothing back: none
+  expected OLD: {'R2': [7, 8, 10], 'R4': [4, 9, 10], 'R5': [8, 10], 'R6': [4, 6, 7, 9], 'R8': [4, 6, 9], 'R9': [4, 6, 10]}
+  expected NEW: {'R2': [7, 8, 9, 10], 'R4': [4, 7, 9, 10], 'R5': [1, 6, 8, 10], 'R6': [1, 4, 6, 7, 9], 'R8': [1, 4, 6, 9], 'R9': [1, 4, 6, 10]}
+  expected CLEARED: [1, 7, 10]
+  LLM      OLD: {"R2": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R5": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R2": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R5": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/6 exactly right]
+  New      (25): 0.00  [0/6 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[115] INSTANCE: nq_11_2 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 9.23 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . Q . . . . . . . . .
+ROW 3: . . . . . . . . . . Q
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . Q .
+ROW 6: . . . . . . Q . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . .
+ROW 9: Q . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . Q . . . . .
+REMOVAL: queen of row 5 (column 10)   scope (empty rows): ['R1', 'R4', 'R8', 'R10']
+  rows that get nothing back: ['R4', 'R8', 'R10']
+  expected OLD: {'R1': [4, 5, 8], 'R4': [3, 8], 'R8': [4], 'R10': [8]}
+  expected NEW: {'R1': [4, 5, 8, 10], 'R4': [3, 8], 'R8': [4], 'R10': [8]}
+  expected CLEARED: [3, 4, 10]
+  LLM      OLD: {"R1": [2, 3, 4, 5, 6, 7, 8, 9, 11], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]}
+  LLM      NEW: {"R1": [2, 3, 4, 5, 6, 7, 8, 9], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Scope    (15): 9.23  [missing [], extra ['R11', 'R3', 'R6', 'R7', 'R9']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[116] INSTANCE: nq_11_2 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.71 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . Q . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . Q .
+ROW 6: . . . . . . Q . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . Q . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+REMOVAL: queen of row 5 (column 10)   scope (empty rows): ['R1', 'R3', 'R4', 'R9', 'R10', 'R11']
+  rows that get nothing back: none
+  expected OLD: {'R1': [5, 8], 'R3': [6, 11], 'R4': [1, 3], 'R9': [1, 8], 'R10': [1, 8], 'R11': [3, 6, 8]}
+  expected NEW: {'R1': [5, 6, 8, 10], 'R3': [6, 8, 11], 'R4': [1, 3, 10, 11], 'R9': [1, 6, 8], 'R10': [1, 5, 8], 'R11': [3, 6, 8, 10]}
+  expected CLEARED: [3, 10]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 10.71  [missing ['R11'], extra ['R6', 'R7', 'R8']]
+  Old      (25): 0.00  [0/6 exactly right]
+  New      (25): 0.00  [0/6 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[117] INSTANCE: nq_11_3 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . Q . . .
+ROW 3: . . . . Q . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . . . . . . . Q .
+REMOVAL: queen of row 10 (column 2)   scope (empty rows): ['R4', 'R5', 'R8', 'R9']
+  rows that get nothing back: ['R5']
+  expected OLD: {'R4': [7], 'R5': [1], 'R8': [9], 'R9': [4, 7]}
+  expected NEW: {'R4': [2, 7], 'R5': [1], 'R8': [4, 9], 'R9': [2, 4, 7]}
+  expected CLEARED: [1, 2, 4]
+  LLM      OLD: {"R4": [3], "R5": [], "R8": [6], "R9": []}
+  LLM      NEW: {"R4": [3], "R5": [], "R8": [6], "R9": []}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[118] INSTANCE: nq_11_3 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . Q . . . . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . . . . . . . Q .
+REMOVAL: queen of row 10 (column 2)   scope (empty rows): ['R2', 'R3', 'R4', 'R5', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R2': [8, 9], 'R3': [1, 5], 'R4': [7], 'R5': [1, 5], 'R8': [8, 9]}
+  expected NEW: {'R2': [2, 8, 9], 'R3': [1, 5, 9], 'R4': [2, 7], 'R5': [1, 5, 7], 'R8': [2, 8, 9]}
+  expected CLEARED: [1, 2]
+  LLM      OLD: {"R2": [1, 3, 5, 7, 9, 11], "R3": [1, 3, 5, 7, 9, 11], "R4": [1, 3, 5, 7, 9, 11], "R5": [1, 3, 5, 7, 9, 11], "R8": [1, 3, 5, 7, 9, 11]}
+  LLM      NEW: {"R2": [1, 3, 5, 7, 9, 11], "R3": [1, 3, 5, 7, 9, 11], "R4": [1, 3, 5, 7, 9, 11], "R5": [1, 3, 5, 7, 9, 11], "R8": [1, 3, 5, 7, 9, 11]}
+  LLM  CLEARED: [1, 3, 4, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[119] INSTANCE: nq_11_4 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 9.23 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . Q
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . Q .
+ROW 5: . . . . Q . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . Q . . . .
+ROW 9: . . Q . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . Q . . . . .
+REMOVAL: queen of row 2 (column 11)   scope (empty rows): ['R1', 'R3', 'R6', 'R10']
+  rows that get nothing back: ['R1', 'R3', 'R6']
+  expected OLD: {'R1': [2, 4, 8], 'R3': [1, 4, 8], 'R6': [2], 'R10': [1, 8]}
+  expected NEW: {'R1': [2, 4, 8], 'R3': [1, 4, 8], 'R6': [2], 'R10': [1, 8, 11]}
+  expected CLEARED: [11]
+  LLM      OLD: {"R1": [6], "R3": [6], "R4": [5], "R5": [7], "R6": [6], "R7": [8], "R8": [5], "R9": [8], "R10": [6]}
+  LLM      NEW: {"R1": [6], "R3": [6], "R4": [5], "R5": [7], "R6": [6], "R7": [8], "R8": [5], "R9": [8], "R10": [6]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  Scope    (15): 9.23  [missing [], extra ['R4', 'R5', 'R7', 'R8', 'R9']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[120] INSTANCE: nq_11_4 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . Q
+ROW 3: . . . Q . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . Q . .
+ROW 8: . . . . . . Q . . . .
+ROW 9: . . Q . . . . . . . .
+ROW 10: Q . . . . . . . . . .
+ROW 11: . . . . . Q . . . . .
+REMOVAL: queen of row 3 (column 4)   scope (empty rows): ['R1', 'R4', 'R5', 'R6']
+  rows that get nothing back: none
+  expected OLD: {'R1': [5, 8], 'R4': [2, 10], 'R5': [5], 'R6': [2]}
+  expected NEW: {'R1': [2, 4, 5, 8], 'R4': [2, 4, 5, 10], 'R5': [2, 5], 'R6': [2, 4]}
+  expected CLEARED: [4]
+  LLM      OLD: {"R1": [5, 6, 7, 8, 9, 10, 11], "R4": [2, 3, 5, 6, 7, 8, 9, 10, 11], "R5": [2, 3, 5, 6, 7, 8, 9, 10, 11], "R6": [2, 3, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 4, 5, 6, 7, 9, 10, 11], "R9": [1, 2, 4, 5, 6, 7, 8, 10, 11], "R10": [], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  LLM      NEW: {"R1": [5, 6, 7, 8, 9, 10, 11], "R4": [2, 3, 5, 6, 7, 8, 9, 10, 11], "R5": [2, 3, 5, 6, 7, 8, 9, 10, 11], "R6": [2, 3, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 4, 5, 6, 7, 9, 10, 11], "R9": [1, 2, 4, 5, 6, 7, 8, 10, 11], "R10": [], "R11": [1, 2, 3, 5, 6, 7, 8, 9, 10]}
+  LLM  CLEARED: [1, 2, 3, 5, 6, 7, 8, 9, 10]
+  Scope    (15): 10.00  [missing [], extra ['R10', 'R11', 'R8', 'R9']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[121] INSTANCE: nq_11_5 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.45 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: Q . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . Q .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+REMOVAL: queen of row 6 (column 3)   scope (empty rows): ['R2', 'R4', 'R8', 'R10', 'R11']
+  rows that get nothing back: ['R2', 'R4']
+  expected OLD: {'R2': [4, 9], 'R4': [4], 'R8': [2, 4, 7], 'R10': [2, 4, 5], 'R11': [4, 5]}
+  expected NEW: {'R2': [4, 9], 'R4': [4], 'R8': [2, 3, 4, 7], 'R10': [2, 4, 5, 7], 'R11': [3, 4, 5]}
+  expected CLEARED: [2, 3, 5]
+  LLM      OLD: {"R1": [5], "R2": [], "R4": [3], "R5": [7], "R7": [8], "R8": [], "R9": [5], "R10": []}
+  LLM      NEW: {"R1": [5], "R2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [3], "R5": [7], "R7": [8], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [5], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 9.23  [missing ['R11'], extra ['R1', 'R5', 'R7', 'R9']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 2.22  [F1 0.1111]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[122] INSTANCE: nq_11_5 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 13.33 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: Q . . . . . . . . . .
+ROW 4: . . . Q . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+REMOVAL: queen of row 6 (column 3)   scope (empty rows): ['R2', 'R8', 'R9', 'R10', 'R11']
+  rows that get nothing back: none
+  expected OLD: {'R2': [9, 10], 'R8': [2, 7, 9], 'R9': [2, 5, 10], 'R10': [2, 5, 9], 'R11': [5, 10]}
+  expected NEW: {'R2': [3, 9, 10], 'R8': [2, 3, 7, 9], 'R9': [2, 3, 5, 10], 'R10': [2, 5, 7, 9], 'R11': [3, 5, 10]}
+  expected CLEARED: [3, 5]
+  LLM      OLD: {"R2": [1, 2, 4, 5, 7, 8, 9, 10, 11], "R8": [1, 2, 6, 7, 8, 9, 10, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11], "R10": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R2": [1, 2, 4, 5, 7, 8, 9, 10, 11], "R8": [1, 2, 6, 7, 8, 9, 10, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11], "R10": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 13.33  [missing ['R11'], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[123] INSTANCE: nq_11_6 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 13.33 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . Q . . . .
+ROW 3: . . . . . . . . . . Q
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . Q . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . Q . . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+REMOVAL: queen of row 10 (column 2)   scope (empty rows): ['R1', 'R4', 'R6', 'R8']
+  rows that get nothing back: ['R6', 'R8']
+  expected OLD: {'R1': [1, 10], 'R4': [4], 'R6': [1], 'R8': [9, 10]}
+  expected NEW: {'R1': [1, 2, 10], 'R4': [2, 4], 'R6': [1], 'R8': [9, 10]}
+  expected CLEARED: [1, 2, 9, 10]
+  LLM      OLD: {"R1": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R1": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: []
+  Scope    (15): 13.33  [missing [], extra ['R11']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[124] INSTANCE: nq_11_6 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 23.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . Q . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: Q . . . . . . . . . .
+ROW 7: . . Q . . . . . . . .
+ROW 8: . . . . . . . . Q . .
+ROW 9: . . . . . Q . . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+REMOVAL: queen of row 10 (column 2)   scope (empty rows): ['R1', 'R2', 'R3']
+  rows that get nothing back: none
+  expected OLD: {'R1': [10], 'R2': [7], 'R3': [11]}
+  expected NEW: {'R1': [10, 11], 'R2': [7, 10], 'R3': [2, 11]}
+  expected CLEARED: [2]
+  LLM      OLD: {"R1": [1, 3, 4, 5, 6, 7, 8, 9], "R2": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R3": [3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R1": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R2": [3, 4, 5, 6, 7, 8, 9, 10, 11], "R3": [3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 8.00  [F1 0.4]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[125] INSTANCE: nq_11_7 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.25 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . Q . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . Q .
+ROW 5: . Q . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . Q
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+REMOVAL: queen of row 2 (column 3)   scope (empty rows): ['R1', 'R3', 'R6', 'R7', 'R8', 'R10', 'R11']
+  rows that get nothing back: ['R11']
+  expected OLD: {'R1': [1, 5, 8, 9], 'R3': [1, 6, 7, 8], 'R6': [4, 5, 6, 9], 'R7': [1, 5, 6], 'R8': [1, 4, 7, 8], 'R10': [1, 5, 6, 8, 9], 'R11': [1, 4, 5, 6, 7]}
+  expected NEW: {'R1': [1, 4, 5, 8, 9], 'R3': [1, 3, 6, 7, 8], 'R6': [4, 5, 6, 7, 9], 'R7': [1, 3, 5, 6, 8], 'R8': [1, 3, 4, 7, 8, 9], 'R10': [1, 3, 5, 6, 8, 9], 'R11': [1, 4, 5, 6, 7]}
+  expected CLEARED: [1, 3, 6, 7, 9]
+  LLM      OLD: {"R1": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R3": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R5": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R7": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R10": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R1": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R3": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R4": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R5": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R7": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11], "R10": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: []
+  Scope    (15): 11.25  [missing ['R11'], extra ['R4', 'R5', 'R9']]
+  Old      (25): 0.00  [0/7 exactly right]
+  New      (25): 0.00  [0/7 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[126] INSTANCE: nq_11_7 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 14.41 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . Q . . . . . . . .
+ROW 3: . . . . . Q . . . . .
+ROW 4: . . . . . . . . . Q .
+ROW 5: . Q . . . . . . . . .
+ROW 6: . . . Q . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . Q
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+REMOVAL: queen of row 3 (column 6)   scope (empty rows): ['R1', 'R7', 'R8', 'R10', 'R11']
+  rows that get nothing back: none
+  expected OLD: {'R1': [1, 5], 'R7': [1], 'R8': [7, 8], 'R10': [1, 5, 9], 'R11': [1, 5, 7]}
+  expected NEW: {'R1': [1, 5, 8], 'R7': [1, 6], 'R8': [1, 7, 8], 'R10': [1, 5, 6, 9], 'R11': [1, 5, 6, 7]}
+  expected CLEARED: [6, 8]
+  LLM      OLD: {"R1": [7], "R4": [6], "R5": [2], "R6": [3], "R7": [], "R8": [], "R9": [10], "R10": [], "R11": []}
+  LLM      NEW: {"R1": [7, 8], "R4": [6, 7], "R5": [2, 3], "R6": [3, 4], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R9": [10, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]
+  Scope    (15): 10.71  [missing [], extra ['R4', 'R5', 'R6', 'R9']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 3.70  [F1 0.1852]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[127] INSTANCE: nq_11_8 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: Q . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . Q . . . . . . .
+ROW 7: . Q . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . Q . . . . . . . .
+ROW 10: . . . . . . . . . Q .
+ROW 11: . . . . . . Q . . . .
+REMOVAL: queen of row 7 (column 2)   scope (empty rows): ['R3', 'R4', 'R8']
+  rows that get nothing back: ['R3', 'R8']
+  expected OLD: {'R3': [5, 11], 'R4': [11], 'R8': [9]}
+  expected NEW: {'R3': [5, 11], 'R4': [5, 11], 'R8': [9]}
+  expected CLEARED: [2, 9]
+  LLM      OLD: {"R3": [1, 2, 4, 5, 6, 8, 9, 10, 11], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R3": [1, 4, 5, 6, 8, 9, 10, 11], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[128] INSTANCE: nq_11_8 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: Q . . . . . . . . . .
+ROW 3: . . . . Q . . . . . .
+ROW 4: . . . . . . . . . . Q
+ROW 5: . . . . . . . Q . . .
+ROW 6: . . . Q . . . . . . .
+ROW 7: . Q . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . Q . . . .
+REMOVAL: queen of row 7 (column 2)   scope (empty rows): ['R8', 'R9', 'R10']
+  rows that get nothing back: none
+  expected OLD: {'R8': [9], 'R9': [3, 10], 'R10': [10]}
+  expected NEW: {'R8': [3, 9], 'R9': [2, 3, 10], 'R10': [2, 10]}
+  expected CLEARED: [2]
+  LLM      OLD: {"R8": [1, 3, 4, 5, 6, 8, 9, 10, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R8": [1, 3, 4, 5, 6, 8, 9, 10, 11], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [1, 3, 4, 5, 6, 8, 9, 10, 11]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[129] INSTANCE: nq_12_1 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.91 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . Q .
+ROW 3: . . . Q . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . Q
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . Q . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . Q . .
+REMOVAL: queen of row 2 (column 11)   scope (empty rows): ['R1', 'R4', 'R5', 'R6', 'R8']
+  rows that get nothing back: ['R5', 'R6']
+  expected OLD: {'R1': [1, 5, 7, 9], 'R4': [1, 7], 'R5': [5, 7], 'R6': [9], 'R8': [1, 2]}
+  expected NEW: {'R1': [1, 5, 7, 9, 11], 'R4': [1, 7, 11], 'R5': [5, 7], 'R6': [9], 'R8': [1, 2, 5]}
+  expected CLEARED: [2, 9, 11]
+  LLM      OLD: {"R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R12": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+  LLM      NEW: {"R4": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "R12": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+  Scope    (15): 10.91  [missing ['R1'], extra ['R10', 'R12']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[130] INSTANCE: nq_12_1 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.25 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . Q . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . Q . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . Q . .
+REMOVAL: queen of row 1 (column 5)   scope (empty rows): ['R2', 'R3', 'R4', 'R5', 'R7', 'R8']
+  rows that get nothing back: none
+  expected OLD: {'R2': [2, 7, 11], 'R3': [4], 'R4': [1, 4], 'R5': [2, 7], 'R7': [1, 2, 4, 12], 'R8': [1, 2]}
+  expected NEW: {'R2': [2, 4, 7, 11], 'R3': [4, 5, 7], 'R4': [1, 4, 5], 'R5': [2, 5, 7], 'R7': [1, 2, 4, 11, 12], 'R8': [1, 2, 5, 12]}
+  expected CLEARED: [1, 2, 5, 7, 11, 12]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R3": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R4": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R5": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R7": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R8": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R9": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R10": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R11": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R12": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R3": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R4": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R5": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R7": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R8": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R9": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R10": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R11": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R12": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]
+  Scope    (15): 11.25  [missing [], extra ['R10', 'R11', 'R12', 'R9']]
+  Old      (25): 0.00  [0/6 exactly right]
+  New      (25): 0.00  [0/6 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[131] INSTANCE: nq_12_2 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . . . .
+ROW 2: . . . . . . . . Q . . .
+ROW 3: . . Q . . . . . . . . .
+ROW 4: . . . . Q . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . Q . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: Q . . . . . . . . . . .
+ROW 12: . . . . . . Q . . . . .
+REMOVAL: queen of row 6 (column 2)   scope (empty rows): ['R5', 'R7', 'R8', 'R10']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R5': [10, 11], 'R7': [11], 'R8': [6, 10, 12], 'R10': [12]}
+  expected NEW: {'R5': [2, 10, 11], 'R7': [11], 'R8': [2, 6, 10, 12], 'R10': [6, 12]}
+  expected CLEARED: [2, 10, 12]
+  LLM      OLD: {"R5": [3], "R7": [4], "R8": [1], "R10": [2]}
+  LLM      NEW: {"R5": [3, 6], "R7": [4, 9], "R8": [1, 6], "R10": [2, 5]}
+  LLM  CLEARED: [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[132] INSTANCE: nq_12_2 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.92 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . . . .
+ROW 2: . . . . . . . . Q . . .
+ROW 3: . . Q . . . . . . . . .
+ROW 4: . . . . Q . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . Q . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . Q . . . . .
+REMOVAL: queen of row 6 (column 2)   scope (empty rows): ['R5', 'R7', 'R8', 'R10', 'R11']
+  rows that get nothing back: none
+  expected OLD: {'R5': [10, 11], 'R7': [11], 'R8': [6, 10, 12], 'R10': [12], 'R11': [1]}
+  expected NEW: {'R5': [2, 10, 11], 'R7': [1, 11], 'R8': [2, 6, 10, 12], 'R10': [2, 6, 12], 'R11': [1, 2]}
+  expected CLEARED: [2, 10, 12]
+  LLM      OLD: {"R1": [5], "R2": [9], "R3": [4], "R4": [6], "R7": [3, 8], "R9": [5], "R10": [3], "R11": [4]}
+  LLM      NEW: {"R1": [5], "R2": [9], "R3": [4], "R4": [6], "R7": [3, 8], "R9": [5], "R10": [3], "R11": [4]}
+  LLM  CLEARED: []
+  Scope    (15): 6.92  [missing ['R5', 'R8'], extra ['R1', 'R2', 'R3', 'R4', 'R9']]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[133] INSTANCE: nq_12_3 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 14.35 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: Q . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . Q . . . . . .
+ROW 11: . . . Q . . . . . . . .
+ROW 12: . . . . . . . . Q . . .
+REMOVAL: queen of row 10 (column 6)   scope (empty rows): ['R2', 'R3', 'R4', 'R5', 'R7', 'R8', 'R9']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R2': [2, 3, 10, 11, 12], 'R3': [2, 3, 5, 7, 11], 'R4': [2, 7, 10], 'R5': [3, 5, 7], 'R7': [5, 7, 10, 11, 12], 'R8': [2, 10, 11, 12], 'R9': [3, 10, 11]}
+  expected NEW: {'R2': [2, 3, 6, 10, 11, 12], 'R3': [2, 3, 5, 7, 11], 'R4': [2, 6, 7, 10, 12], 'R5': [3, 5, 6, 7, 11], 'R7': [3, 5, 6, 7, 10, 11, 12], 'R8': [2, 6, 10, 11, 12], 'R9': [3, 5, 7, 10, 11]}
+  expected CLEARED: [2, 6, 10, 12]
+  LLM      OLD: {"R1": [2], "R2": [], "R3": [], "R4": [], "R5": [], "R7": [], "R8": [], "R9": [], "R11": [], "R12": []}
+  LLM      NEW: {"R1": [2, 3], "R2": [3], "R3": [3], "R4": [3], "R5": [3], "R7": [3], "R8": [3], "R9": [3], "R11": [3], "R12": [3]}
+  LLM  CLEARED: [6]
+  Scope    (15): 12.35  [missing [], extra ['R1', 'R11', 'R12']]
+  Old      (25): 0.00  [0/7 exactly right]
+  New      (25): 0.00  [0/7 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 2.00  [F1 0.1]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[135] INSTANCE: nq_12_4 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . . Q
+ROW 3: . . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . Q .
+ROW 5: . Q . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . Q . .
+ROW 10: . . . . . . . Q . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+REMOVAL: queen of row 1 (column 7)   scope (empty rows): ['R6', 'R7', 'R8', 'R11', 'R12']
+  rows that get nothing back: ['R6', 'R8', 'R11', 'R12']
+  expected OLD: {'R6': [5], 'R7': [6, 9], 'R8': [1, 4], 'R11': [1, 5, 6], 'R12': [1, 4, 5]}
+  expected NEW: {'R6': [5], 'R7': [1, 6, 9], 'R8': [1, 4], 'R11': [1, 5, 6], 'R12': [1, 4, 5]}
+  expected CLEARED: [4, 7, 9]
+  LLM      OLD: {"R6": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R7": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R8": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R11": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R12": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12]}
+  LLM      NEW: {"R6": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R7": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R8": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R11": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "R12": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/5 exactly right]
+  New      (25): 0.00  [0/5 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[136] INSTANCE: nq_12_4 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 16.48 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . Q
+ROW 3: . . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . Q .
+ROW 5: . Q . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . Q . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+REMOVAL: queen of row 7 (column 9)   scope (empty rows): ['R1', 'R6', 'R8', 'R9', 'R10', 'R11', 'R12']
+  rows that get nothing back: none
+  expected OLD: {'R1': [4, 7, 10], 'R6': [4, 5, 7], 'R8': [1, 4], 'R9': [1, 4, 8, 10], 'R10': [1, 8], 'R11': [1, 6, 7, 10], 'R12': [1, 5, 6, 7, 8, 10]}
+  expected NEW: {'R1': [4, 7, 9, 10], 'R6': [4, 5, 7, 10], 'R8': [1, 4, 9, 10], 'R9': [1, 4, 7, 8, 10], 'R10': [1, 6, 8, 9], 'R11': [1, 5, 6, 7, 9, 10], 'R12': [1, 4, 5, 6, 7, 8, 10]}
+  expected CLEARED: [1, 5, 6, 9, 10]
+  LLM      OLD: {"R1": [9], "R6": [9], "R8": [9], "R9": [9], "R10": [9], "R11": [9]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]
+  Scope    (15): 13.85  [missing ['R12'], extra []]
+  Old      (25): 0.00  [0/7 exactly right]
+  New      (25): 0.00  [0/7 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 2.63  [F1 0.1316]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[137] INSTANCE: nq_12_5 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 12.86 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . Q . .
+ROW 4: . . . Q . . . . . . . .
+ROW 5: . . . . . . . . . . Q .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . Q . . . . . . .
+ROW 8: . . . . . . . . . . . Q
+ROW 9: . . . . . . . Q . . . .
+ROW 10: Q . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+REMOVAL: queen of row 8 (column 12)   scope (empty rows): ['R2', 'R6', 'R11', 'R12']
+  rows that get nothing back: ['R6', 'R12']
+  expected OLD: {'R2': [3], 'R6': [3, 9], 'R11': [3, 7], 'R12': [2, 7, 9]}
+  expected NEW: {'R2': [3, 12], 'R6': [3, 9], 'R11': [3, 7, 12], 'R12': [2, 7, 9]}
+  expected CLEARED: [2, 12]
+  LLM      OLD: {"R2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM      NEW: {"R2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R6": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+  LLM  CLEARED: [12]
+  Scope    (15): 12.86  [missing ['R12'], extra []]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[138] INSTANCE: nq_12_5 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.92 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . Q . . . . . . . . .
+ROW 3: . . . . . . . . . Q . .
+ROW 4: . . . Q . . . . . . . .
+ROW 5: . . . . . . . . . . Q .
+ROW 6: . . . . . . . . Q . . .
+ROW 7: . . . . Q . . . . . . .
+ROW 8: . . . . . . . . . . . Q
+ROW 9: . . . . . . . . . . . .
+ROW 10: Q . . . . . . . . . . .
+ROW 11: . . . . . . Q . . . . .
+ROW 12: . . . . . . . . . . . .
+REMOVAL: queen of row 6 (column 9)   scope (empty rows): ['R1', 'R9', 'R12']
+  rows that get nothing back: none
+  expected OLD: {'R1': [6], 'R9': [8], 'R12': [2]}
+  expected NEW: {'R1': [6, 9], 'R9': [6, 8], 'R12': [2, 9]}
+  expected CLEARED: [8, 9]
+  LLM      OLD: {"R1": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R10": [], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R12": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]}
+  LLM      NEW: {"R1": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R3": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R4": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R5": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R7": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R8": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R10": [], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], "R12": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]
+  Scope    (15): 6.92  [missing [], extra ['R10', 'R11', 'R3', 'R4', 'R5', 'R7', 'R8']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[139] INSTANCE: nq_12_6 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . Q .
+ROW 3: . . . . . . . . . . . .
+ROW 4: Q . . . . . . . . . . .
+ROW 5: . . . . Q . . . . . . .
+ROW 6: . . . . . . . . Q . . .
+ROW 7: . Q . . . . . . . . . .
+ROW 8: . . . . . . . . . . . Q
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . Q . .
+REMOVAL: queen of row 12 (column 10)   scope (empty rows): ['R3', 'R9', 'R10']
+  rows that get nothing back: ['R3']
+  expected OLD: {'R3': [4, 8], 'R9': [8], 'R10': [6]}
+  expected NEW: {'R3': [4, 8], 'R9': [8, 10], 'R10': [6, 8]}
+  expected CLEARED: [6, 10]
+  LLM      OLD: {"R3": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]}
+  LLM      NEW: {"R3": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[140] INSTANCE: nq_12_6 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.23 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . Q . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . Q . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+REMOVAL: queen of row 9 (column 8)   scope (empty rows): ['R2', 'R3', 'R4', 'R5', 'R7', 'R8', 'R10', 'R12']
+  rows that get nothing back: none
+  expected OLD: {'R2': [2, 4, 10, 11], 'R3': [1, 4, 10], 'R4': [1, 2, 5, 6, 12], 'R5': [1, 2, 5, 6], 'R7': [2, 4, 5, 11, 12], 'R8': [1, 2, 4, 5, 10, 12], 'R10': [1, 6, 10, 11, 12], 'R12': [1, 6, 10, 12]}
+  expected NEW: {'R2': [1, 2, 4, 10, 11], 'R3': [1, 2, 4, 8, 10], 'R4': [1, 2, 5, 6, 8, 12], 'R5': [1, 2, 4, 5, 6, 12], 'R7': [2, 4, 5, 6, 11, 12], 'R8': [1, 2, 4, 5, 8, 10, 12], 'R10': [1, 6, 8, 10, 11, 12], 'R12': [1, 5, 6, 8, 10, 11, 12]}
+  expected CLEARED: [2, 4, 8, 10, 11]
+  LLM      OLD: {"R1": [4], "R2": [], "R3": [], "R4": [], "R5": [], "R7": [], "R8": [], "R10": [], "R11": [], "R12": []}
+  LLM      NEW: {"R1": [4], "R2": [6], "R3": [6], "R4": [6], "R5": [6], "R7": [6], "R8": [6], "R10": [6], "R11": [6], "R12": [6]}
+  LLM  CLEARED: [1, 3, 4, 5, 6, 7, 9, 10, 11, 12]
+  Scope    (15): 13.33  [missing [], extra ['R1', 'R11']]
+  Old      (25): 0.00  [0/8 exactly right]
+  New      (25): 0.00  [0/8 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 1.90  [F1 0.0952]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[141] INSTANCE: nq_12_7 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 7.50 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . Q .
+ROW 3: . . . . . . . . . . . .
+ROW 4: Q . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . Q . . . . . . . .
+ROW 7: . . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . . Q
+ROW 9: . . Q . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+REMOVAL: queen of row 4 (column 1)   scope (empty rows): ['R3', 'R5', 'R11', 'R12']
+  rows that get nothing back: ['R3', 'R11', 'R12']
+  expected OLD: {'R3': [5], 'R5': [6], 'R11': [7], 'R12': [2]}
+  expected NEW: {'R3': [5], 'R5': [1, 2, 6], 'R11': [7], 'R12': [2]}
+  expected CLEARED: [1]
+  LLM      OLD: {"R3": [1], "R5": [], "R6": [1, 2, 3], "R7": [1], "R8": [1], "R9": [1], "R10": [1], "R11": []}
+  LLM      NEW: {"R3": [], "R5": [], "R6": [2, 3], "R7": [], "R8": [], "R9": [], "R10": [], "R11": []}
+  LLM  CLEARED: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  Scope    (15): 7.50  [missing ['R12'], extra ['R10', 'R6', 'R7', 'R8', 'R9']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[142] INSTANCE: nq_12_7 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 11.08 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . Q .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . Q . . . . . . . .
+ROW 7: . . . . . . . . . Q . .
+ROW 8: . . . . . . . . . . . Q
+ROW 9: . . Q . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . Q . . . . . . . . . .
+REMOVAL: queen of row 6 (column 4)   scope (empty rows): ['R3', 'R4', 'R5', 'R11']
+  rows that get nothing back: none
+  expected OLD: {'R3': [5], 'R4': [1], 'R5': [1, 6], 'R11': [7]}
+  expected NEW: {'R3': [1, 4, 5], 'R4': [1, 4, 6], 'R5': [1, 5, 6], 'R11': [4, 7]}
+  expected CLEARED: [1, 4]
+  LLM      OLD: {"R1": [5, 7], "R2": [8, 9], "R3": [4, 6], "R4": [4, 6], "R5": [4, 6], "R7": [4, 6], "R8": [4, 6], "R9": [1, 2], "R10": [4, 6], "R11": [4, 6], "R12": [2]}
+  LLM      NEW: {"R1": [5, 7], "R2": [8, 9], "R3": [5, 6], "R4": [5, 6], "R5": [5, 6], "R7": [5, 6], "R8": [5, 6], "R9": [1, 2], "R10": [5, 6], "R11": [5, 6], "R12": [2]}
+  LLM  CLEARED: [1, 3, 5]
+  Scope    (15): 8.00  [missing [], extra ['R1', 'R10', 'R12', 'R2', 'R7', 'R8', 'R9']]
+  Old      (25): 0.00  [0/4 exactly right]
+  New      (25): 0.00  [0/4 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 3.08  [F1 0.1538]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[143] INSTANCE: nq_12_8 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 10.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . Q . . . . .
+ROW 3: . . . . . . . . . . Q .
+ROW 4: . Q . . . . . . . . . .
+ROW 5: . . . . . Q . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . Q . . . . . . .
+ROW 9: Q . . . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . Q . . . . . . . .
+ROW 12: . . . . . . . Q . . . .
+REMOVAL: queen of row 5 (column 6)   scope (empty rows): ['R1', 'R6', 'R7']
+  rows that get nothing back: ['R7']
+  expected OLD: {'R1': [3], 'R6': [10, 12], 'R7': [10]}
+  expected NEW: {'R1': [3, 10], 'R6': [6, 10, 12], 'R7': [10]}
+  expected CLEARED: [6, 12]
+  LLM      OLD: {"R6": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "R7": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+  LLM      NEW: {"R6": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "R7": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R10": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
+  Scope    (15): 10.00  [missing ['R1'], extra ['R10']]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[144] INSTANCE: nq_12_8 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 15.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . . . . .
+ROW 2: . . . . . . Q . . . . .
+ROW 3: . . . . . . . . . . Q .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . Q . . . . . .
+ROW 6: . . . . . . . . . . . Q
+ROW 7: . . . . . . . . . Q . .
+ROW 8: . . . . Q . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . Q . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . Q . . . .
+REMOVAL: queen of row 8 (column 5)   scope (empty rows): ['R4', 'R9', 'R11']
+  rows that get nothing back: none
+  expected OLD: {'R4': [2, 4], 'R9': [1], 'R11': [1, 4]}
+  expected NEW: {'R4': [1, 2, 4], 'R9': [1, 4], 'R11': [1, 2, 4, 5]}
+  expected CLEARED: [2, 5]
+  LLM      OLD: {"R4": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+  LLM      NEW: {"R4": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "R9": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "R11": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+  LLM  CLEARED: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]
+  Scope    (15): 15.00  [missing [], extra []]
+  Old      (25): 0.00  [0/3 exactly right]
+  New      (25): 0.00  [0/3 exactly right]
+  Cleared  (15): 0.00
+  Restored (20): 0.00  [F1 0.0]
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+FINAL STATISTICS
+================================================================================
+Total rows        : 144
+Judged            : 143
+Unjudged (errors) : 1
+Unparseable       : 1
+Average score     : 12.98 / 100
+Perfect (100/100) : 0  (0.0%)
+===============================================================================================
+BREAKDOWN BY BOARD SIZE
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Exact          Avg Restored   Avg New       
+-----------------------------------------------------------------------------------------------
+4x4                16       13.72       0/16        0/16 (0%)      1.62           0.00          
+5x5                16       16.05       0/16        0/16 (0%)      0.33           1.56          
+6x6                16       11.95       0/16        0/16 (0%)      0.31           0.00          
+7x7                16       11.53       0/16        0/16 (0%)      0.12           0.00          
+8x8                16       11.98       0/16        0/16 (0%)      0.08           0.00          
+9x9                16       12.64       0/16        0/16 (0%)      0.59           0.00          
+10x10              16       13.64       0/16        0/16 (0%)      0.26           0.00          
+11x11              16       12.99       0/16        0/16 (0%)      0.87           0.00          
+12x12              15       12.23       0/15        0/15 (0%)      0.64           0.00          
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY SIZE TIER (small 4-6, medium 7-9, large 10-12)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Exact          Avg Restored   Avg New       
+-----------------------------------------------------------------------------------------------
+small              48       13.91       0/48        0/48 (0%)      0.76           0.52          
+medium             48       12.05       0/48        0/48 (0%)      0.27           0.00          
+large              47       12.97       0/47        0/47 (0%)      0.59           0.00          
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY VARIANT (does some empty row get no column back?)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Exact          Avg Restored   Avg New       
+-----------------------------------------------------------------------------------------------
+some_blocked       72       12.26       0/72        0/72 (0%)      0.08           0.17          
+none_blocked       71       13.70       0/71        0/71 (0%)      1.00           0.18          
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY BAND OF THE REMOVED ROW
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Exact          Avg Restored   Avg New       
+-----------------------------------------------------------------------------------------------
+top                56       12.28       0/56        0/56 (0%)      0.67           0.00          
+middle             54       13.46       0/54        0/54 (0%)      0.42           0.46          
+bottom             33       13.36       0/33        0/33 (0%)      0.51           0.00          
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY NUMBER OF EMPTY ROWS ASKED
+===============================================================================================
+Group              Judged   Avg Total   Perfect     Exact          Avg Restored   Avg New       
+-----------------------------------------------------------------------------------------------
+1-3                89       12.72       0/89        0/89 (0%)      0.54           0.28          
+4-6                50       13.32       0/50        0/50 (0%)      0.45           0.00          
+7-10               4        14.33       0/4         0/4 (0%)       1.63           0.00          
+===============================================================================================
+
+UNJUDGED ROWS (inference error / empty response):
+  nq_12_3 item #2 [grid] attempt 1: ERROR: 400 Client Error: Bad Request for url: http://127.0.0
