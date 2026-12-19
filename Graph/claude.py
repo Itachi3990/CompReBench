@@ -78,6 +78,8 @@ LIMIT_PER_PART = None             # None = every prompt; a number = only the fir
 TIMEOUT_SECONDS = 900             # per call
 RETRIES = 3                       # extra attempts after a failed call (with growing waits)
 RUN_JUDGES = True                 # write the CSVs and summaries with the scripts' own scoring
+MAX_OUTPUT_TOKENS = None          # None = Claude Code's own per-model default (haiku's is 32,000);
+                                  # a number sets CLAUDE_CODE_MAX_OUTPUT_TOKENS for every call
 
 SYSTEM_PROMPT = ("You are a helpful assistant. Answer the user's question from your own knowledge and "
                  "reasoning. You have no tools: do not try to run code, search, or open files. Follow the "
@@ -102,6 +104,8 @@ _args = parse_args()
 MODEL, EFFORT = MODELS[_args.model], _args.effort
 RUN_DIR = os.path.join(HERE, "Runs", f"{MODEL}-{EFFORT}")
 CHILD_ENV = dict(os.environ, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
+if MAX_OUTPUT_TOKENS:
+    CHILD_ENV["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(MAX_OUTPUT_TOKENS)
 RESPONSES_FILE = os.path.join(RUN_DIR, "responses.jsonl")
 
 _write_lock = threading.Lock()
