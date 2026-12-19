@@ -1,0 +1,737 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Placement,Queens,LCV Row,Expected MRV Row,MRV Remaining,MRV Tie Break,Expected LCV Order,LCV Counts,LCV Informative,Part Order,Example Values,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),MRV Score (50),LCV Score (50),"Format Check (0-10, not scored)",LLM MRV Row,MRV Correct,LLM LCV Order,LCV Exact,LCV Pairs In Order,LCV Row Columns,LCV Row Position,Parsed,Judge Note
+1,nq_04_1,1,4,small,grid,"{""4"": 2}",1,2,3,1,none,"[1, 3]","{""1"": 1, ""3"": 3}",True,lcv_first,"{""mrv"": 1, ""lcv"": [2, 1, 4]}",8.63,2485,277,"The remaining columns are [1, 3, 4] in row 1, [1, 3] in row 2, and [4] in row 3. In row 2, column 1 would attack one remaining square in the other empty rows, while column 3 would attack three. Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 3]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[1, 3]",True,1/1,2,top,True,ok
+1,nq_04_1,2,4,small,grid,"{""2"": 4}",1,3,1,2,row_number,"[1, 2]","{""1"": 2, ""2"": 3}",True,mrv_first,"{""mrv"": 2, ""lcv"": [2, 4, 1]}",7.75,2485,248,"The remaining columns are [1, 2] in row 1, [1, 2] in row 3, and [1, 3] in row 4. All three rows tie for MRV, so row 1 wins. For row 3, columns 1 and 2 would attack 2 and 3 remaining columns, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [1, 2]",100.0,50.0,50.0,10.0,1,True,"[1, 2]",True,1/1,2,middle,True,ok
+1,nq_04_2,1,4,small,grid,"{""4"": 2}",1,2,3,1,none,"[1, 3]","{""1"": 1, ""3"": 3}",True,mrv_first,"{""mrv"": 4, ""lcv"": [3, 4, 1]}",8.24,2485,256,"The remaining columns are row 1: {1, 3, 4}, row 2: {1, 3}, and row 3: {4}. Row 3 has the fewest remaining columns. For row 2, column 1 attacks 1 remaining column in the other empty rows, while column 3 attacks 3.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [1, 3]",100.0,50.0,50.0,10.0,3,True,"[1, 3]",True,1/1,2,top,True,ok
+1,nq_04_2,2,4,small,grid,"{""3"": 4}",1,2,1,2,row_number,"[1, 2]","{""1"": 2, ""2"": 3}",True,lcv_first,"{""mrv"": 4, ""lcv"": [2, 3]}",7.91,2482,305,"The remaining columns are [1, 3] in row 1, [1, 2] in row 2, and [1, 2] in row 4. The row 2 candidates 1 and 2 would attack 2 and 3 remaining squares, respectively, in the other empty rows. All empty rows have two remaining columns, so the MRV tie goes to row 1.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 2]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[1, 2]",True,1/1,2,top,True,ok
+1,nq_04_3,1,4,small,grid,"{""4"": 2}",1,1,3,1,none,"[1, 3, 4]","{""1"": 1, ""3"": 1, ""4"": 2}",True,lcv_first,"{""mrv"": 2, ""lcv"": [3, 1, 2]}",9.38,2485,246,"The remaining columns are [1, 3, 4] for row 1, [1, 3] for row 2, and [4] for row 3. The LCV totals for row 1 columns 1, 3, and 4 are 1, 1, and 2, respectively. Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 3, 4]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[1, 3, 4]",True,3/3,3,top,True,ok
+1,nq_04_3,2,4,small,grid,"{""3"": 1}",1,4,1,2,row_number,"[3, 4]","{""3"": 1, ""4"": 2}",True,mrv_first,"{""mrv"": 3, ""lcv"": [1, 3]}",8.53,2482,229,"Rows 1, 2, and 4 each have two remaining columns, so the tie for MRV goes to row 1. For row 4, column 3 attacks one remaining column in the other empty rows, while column 4 attacks two.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [3, 4]",100.0,50.0,50.0,10.0,1,True,"[3, 4]",True,1/1,2,bottom,True,ok
+1,nq_04_4,1,4,small,grid,"{""4"": 2}",1,1,3,1,none,"[1, 3, 4]","{""1"": 1, ""3"": 1, ""4"": 2}",True,mrv_first,"{""mrv"": 2, ""lcv"": [2, 3, 1]}",11.31,2485,222,"The remaining columns are row 1: {1, 3, 4}, row 2: {1, 3}, and row 3: {4}, so row 3 has the fewest. The LCV totals for row 1 columns 1, 3, and 4 are 1, 1, and 2, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [1, 3, 4]",100.0,50.0,50.0,10.0,3,True,"[1, 3, 4]",True,3/3,3,top,True,ok
+1,nq_04_4,2,4,small,grid,"{""2"": 1}",1,3,1,2,row_number,"[4, 3]","{""3"": 3, ""4"": 2}",True,lcv_first,"{""mrv"": 4, ""lcv"": [2, 3, 1]}",9.19,2485,307,"The remaining columns are [3, 4] in row 1, [3, 4] in row 3, and [2, 4] in row 4. The row 3 candidates in columns 3 and 4 would attack 3 and 2 of the other rows’ remaining squares, respectively. All empty rows have two remaining columns, so row 1 wins the MRV tie.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 3]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[4, 3]",True,1/1,2,middle,True,ok
+1,nq_04_5,1,4,small,grid,"{""1"": 3}",1,4,2,1,none,"[2, 4, 1]","{""1"": 2, ""2"": 1, ""4"": 1}",True,lcv_first,"{""mrv"": 3, ""lcv"": [2, 1]}",9.76,2482,244,"The remaining columns are row 2: {1}, row 3: {2, 4}, and row 4: {1, 2, 4}. The LCV attack totals for row 4 columns 1, 2, and 4 are 2, 1, and 1, respectively. Row 2 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 4, 1]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[2, 4, 1]",True,3/3,3,bottom,True,ok
+1,nq_04_5,2,4,small,grid,"{""3"": 1}",1,2,1,2,row_number,"[4, 3]","{""3"": 3, ""4"": 2}",True,mrv_first,"{""mrv"": 3, ""lcv"": [4, 1, 3]}",8.52,2485,233,"Rows 1, 2, and 4 each have two remaining columns, so the tie goes to row 1. In row 2, column 3 would attack three remaining squares in the other empty rows, while column 4 would attack two.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [4, 3]",100.0,50.0,50.0,10.0,1,True,"[4, 3]",True,1/1,2,top,True,ok
+1,nq_04_6,1,4,small,grid,"{""1"": 2}",1,3,2,1,none,"[1, 3]","{""1"": 1, ""3"": 3}",True,mrv_first,"{""mrv"": 1, ""lcv"": [3, 2, 4]}",8.05,2485,264,"The remaining columns are row 2: {4}, row 3: {1, 3}, and row 4: {1, 3, 4}. Row 2 has the fewest remaining columns. For row 3, columns 1 and 3 would attack 1 and 3 remaining columns, respectively, in the other empty rows.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [1, 3]",100.0,50.0,50.0,10.0,2,True,"[1, 3]",True,1/1,2,middle,True,ok
+1,nq_04_6,2,4,small,grid,"{""2"": 4}",1,4,1,2,row_number,"[3, 1]","{""1"": 3, ""3"": 1}",True,lcv_first,"{""mrv"": 2, ""lcv"": [1, 4, 3]}",8.26,2485,331,"Rows 1 and 3 each have remaining columns 1 and 2; row 4 has remaining columns 1 and 3. In row 4, column 1 would attack 3 remaining squares in the other empty rows, while column 3 would attack 1. All three empty rows have two remaining columns, so MRV selects row 1 by the tie-break rule.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 1]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[3, 1]",True,1/1,2,bottom,True,ok
+1,nq_04_7,1,4,small,grid,"{""4"": 3}",1,1,3,1,none,"[2, 4, 1]","{""1"": 2, ""2"": 1, ""4"": 1}",True,lcv_first,"{""mrv"": 4, ""lcv"": [1, 3, 2]}",8.01,2485,245,"The remaining columns are 1, 2, and 4 in row 1; 2 and 4 in row 2; and 1 in row 3. For row 1 columns 1, 2, and 4, the LCV totals are 2, 1, and 1, respectively. Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 4, 1]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[2, 4, 1]",True,3/3,3,top,True,ok
+1,nq_04_7,2,4,small,grid,"{""2"": 1}",1,3,1,2,row_number,"[4, 3]","{""3"": 3, ""4"": 2}",True,mrv_first,"{""mrv"": 2, ""lcv"": [3, 4, 2]}",7.48,2485,271,"The remaining columns are [3, 4] for row 1, [3, 4] for row 3, and [2, 4] for row 4, so MRV selects row 1 by the tie-break. For row 3, column 3 attacks three remaining squares in the other empty rows, while column 4 attacks two.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [4, 3]",100.0,50.0,50.0,10.0,1,True,"[4, 3]",True,1/1,2,middle,True,ok
+1,nq_04_8,1,4,small,grid,"{""1"": 2}",1,4,2,1,none,"[1, 3, 4]","{""1"": 1, ""3"": 1, ""4"": 2}",True,mrv_first,"{""mrv"": 3, ""lcv"": [4, 2, 1]}",10.17,2485,258,"The remaining columns are row 2: {4}, row 3: {1, 3}, and row 4: {1, 3, 4}, so row 2 has the fewest. The row 4 columns 1, 3, and 4 would attack 1, 1, and 2 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [1, 3, 4]",100.0,50.0,50.0,10.0,2,True,"[1, 3, 4]",True,3/3,3,bottom,True,ok
+1,nq_04_8,2,4,small,grid,"{""3"": 1}",1,2,1,2,row_number,"[4, 3]","{""3"": 3, ""4"": 2}",True,lcv_first,"{""mrv"": 4, ""lcv"": [2, 1, 4]}",9.19,2485,315,"The remaining columns are [2, 4] in row 1 and [3, 4] in rows 2 and 4. A hypothetical queen in row 2, column 3 would attack 3 of those columns in the other empty rows; in column 4, it would attack 2. All empty rows have two remaining columns, so the MRV tie goes to row 1.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 3]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[4, 3]",True,1/1,2,top,True,ok
+1,nq_05_1,1,5,small,grid,"{""5"": 2}",1,1,4,2,none,"[4, 1, 5, 3]","{""1"": 4, ""3"": 5, ""4"": 3, ""5"": 4}",True,lcv_first,"{""mrv"": 3, ""lcv"": [3, 2, 4]}",9.97,2510,257,"The remaining columns in rows 1–4 are {1, 3, 4, 5}, {1, 3, 4}, {1, 3, 5}, and {4, 5}, respectively. The LCV totals for row 1 columns 1, 3, 4, and 5 are 4, 5, 3, and 4. Row 4 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 1, 5, 3]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[4, 1, 5, 3]",True,6/6,4+,top,True,ok
+1,nq_05_1,2,5,small,grid,"{""1"": 3}",1,5,2,2,row_number,"[1, 5, 2, 4]","{""1"": 3, ""2"": 5, ""4"": 5, ""5"": 3}",True,mrv_first,"{""mrv"": 1, ""lcv"": [5, 1]}",9.43,2507,272,"The remaining columns are: row 2: {1, 5}; row 3: {2, 4}; rows 4 and 5: {1, 2, 4, 5}. Rows 2 and 3 tie for the fewest, so row 2 wins the tie. The row 5 columns 1, 2, 4, and 5 have LCV totals of 3, 5, 5, and 3, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [1, 5, 2, 4]",100.0,50.0,50.0,10.0,2,True,"[1, 5, 2, 4]",True,6/6,4+,bottom,True,ok
+1,nq_05_2,1,5,small,grid,"{""3"": 4, ""5"": 3}",2,2,4,1,none,"[2, 1]","{""1"": 2, ""2"": 1}",True,mrv_first,"{""mrv"": 5, ""lcv"": [1, 2]}",10.37,2507,264,"The remaining columns are row 1: {1, 5}, row 2: {1, 2}, and row 4: {1}. Row 4 therefore has the fewest remaining columns. For row 2, column 1 attacks 2 remaining squares in the other empty rows, while column 2 attacks 1.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [2, 1]",100.0,50.0,50.0,10.0,4,True,"[2, 1]",True,1/1,2,top,True,ok
+1,nq_05_2,2,5,small,grid,"{""2"": 2}",1,3,1,2,row_number,"[5, 4]","{""4"": 4, ""5"": 3}",True,lcv_first,"{""mrv"": 5, ""lcv"": [3, 2, 4]}",10.28,2510,317,"The remaining columns are row 1: {4, 5}, row 3: {4, 5}, row 4: {1, 3, 5}, and row 5: {1, 3, 4}. In row 3, column 4 would attack 4 remaining squares in other empty rows, while column 5 would attack 3. Rows 1 and 3 tie for the fewest remaining columns, so row 1 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [5, 4]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[5, 4]",True,1/1,2,middle,True,ok
+1,nq_05_3,1,5,small,grid,"{""1"": 2, ""4"": 3}",2,5,2,1,none,"[5, 1]","{""1"": 2, ""5"": 1}",True,lcv_first,"{""mrv"": 1, ""lcv"": [3, 2, 4]}",9.81,2510,268,"The remaining columns are row 2: {4}, row 3: {1, 5}, and row 5: {1, 5}. A queen at row 5, column 1 would attack two of those columns in the other empty rows; column 5 would attack one. Row 2 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [5, 1]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[5, 1]",True,1/1,2,bottom,True,ok
+1,nq_05_3,2,5,small,grid,"{""3"": 2}",1,1,2,2,row_number,"[3, 1, 5]","{""1"": 3, ""3"": 2, ""5"": 5}",True,mrv_first,"{""mrv"": 4, ""lcv"": [2, 1]}",9.0,2507,266,"The remaining columns are row 1: {1, 3, 5}, row 2: {4, 5}, row 4: {4, 5}, and row 5: {1, 3, 5}. Rows 2 and 4 tie for the fewest, so row 2 wins. The LCV totals for row 1 columns 1, 3, and 5 are 3, 2, and 5, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [3, 1, 5]",100.0,50.0,50.0,10.0,2,True,"[3, 1, 5]",True,3/3,3,top,True,ok
+1,nq_05_4,1,5,small,grid,"{""5"": 4}",1,3,4,2,none,"[5, 1, 3]","{""1"": 5, ""3"": 6, ""5"": 3}",True,mrv_first,"{""mrv"": 5, ""lcv"": [5, 1]}",8.73,2507,295,"The remaining columns are row 1: {1, 2, 3, 5}; row 2: {2, 3, 5}; row 3: {1, 3, 5}; and row 4: {1, 2}. Row 4 has the fewest remaining columns. For row 3, columns 1, 3, and 5 attack 5, 6, and 3 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [5, 1, 3]",100.0,50.0,50.0,10.0,4,True,"[5, 1, 3]",True,3/3,3,middle,True,ok
+1,nq_05_4,2,5,small,grid,"{""3"": 4}",1,5,2,2,row_number,"[3, 5, 1]","{""1"": 5, ""3"": 2, ""5"": 3}",True,lcv_first,"{""mrv"": 3, ""lcv"": [1, 2]}",10.37,2507,314,"The remaining columns are [1, 3, 5] in rows 1 and 5, and [1, 2] in rows 2 and 4. For row 5, columns 1, 3, and 5 would attack 5, 2, and 3 remaining squares in the other empty rows, respectively. Rows 2 and 4 tie for the fewest remaining columns, so row 2 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 5, 1]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[3, 5, 1]",True,3/3,3,bottom,True,ok
+1,nq_05_5,1,5,small,grid,"{""5"": 2}",1,1,4,2,none,"[4, 1, 5, 3]","{""1"": 4, ""3"": 5, ""4"": 3, ""5"": 4}",True,lcv_first,"{""mrv"": 2, ""lcv"": [1, 3]}",9.97,2507,199,"The remaining-column counts for rows 1–4 are 4, 3, 3, and 2. The LCV attack totals for row 1 columns 1, 3, 4, and 5 are 4, 5, 3, and 4, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 1, 5, 3]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[4, 1, 5, 3]",True,6/6,4+,top,True,ok
+1,nq_05_5,2,5,small,grid,"{""1"": 3}",1,4,2,2,row_number,"[2, 4, 1, 5]","{""1"": 4, ""2"": 3, ""4"": 3, ""5"": 4}",True,mrv_first,"{""mrv"": 5, ""lcv"": [4, 3, 1]}",10.01,2510,325,"The remaining columns are [1, 5] for row 2, [2, 4] for row 3, and [1, 2, 4, 5] for rows 4 and 5. Rows 2 and 3 tie for the fewest, so row 2 wins the MRV tie-break. For row 4, columns 1, 2, 4, and 5 attack 4, 3, 3, and 4 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [2, 4, 1, 5]",100.0,50.0,50.0,10.0,2,True,"[2, 4, 1, 5]",True,6/6,4+,middle,True,ok
+1,nq_05_6,1,5,small,grid,"{""1"": 2}",1,5,2,2,none,"[4, 1, 5, 3]","{""1"": 4, ""3"": 5, ""4"": 3, ""5"": 4}",True,mrv_first,"{""mrv"": 3, ""lcv"": [3, 2, 5]}",18.88,2510,257,"The remaining columns for rows 2–5 are {4, 5}, {1, 3, 5}, {1, 3, 4}, and {1, 3, 4, 5}, respectively, so row 2 has the fewest. The row 5 columns 1, 3, 4, and 5 have LCV totals of 4, 5, 3, and 4, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [4, 1, 5, 3]",100.0,50.0,50.0,10.0,2,True,"[4, 1, 5, 3]",True,6/6,4+,bottom,True,ok
+1,nq_05_6,2,5,small,grid,"{""1"": 1, ""3"": 2}",2,2,4,1,row_number,"[4, 5]","{""4"": 0, ""5"": 1}",True,lcv_first,"{""mrv"": 5, ""lcv"": [1, 2]}",13.53,2507,317,"Row 2 has remaining columns 4 and 5; rows 4 and 5 have only columns 5 and 3, respectively. A queen at row 2, column 4 would attack none of those remaining squares, while one at column 5 would attack one. Rows 4 and 5 tie for fewest remaining columns, so row 4 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 5]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[4, 5]",True,1/1,2,top,True,ok
+1,nq_05_7,1,5,small,grid,"{""1"": 5, ""4"": 4}",2,3,5,1,none,"[1, 2]","{""1"": 1, ""2"": 3}",True,lcv_first,"{""mrv"": 4, ""lcv"": [4, 3]}",16.21,2507,269,"The remaining columns are row 2: {1, 3}, row 3: {1, 2}, and row 5: {2}. For row 3, column 1 would attack one remaining column in the other empty rows, while column 2 would attack three. Row 5 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 2]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[1, 2]",True,1/1,2,middle,True,ok
+1,nq_05_7,2,5,small,grid,"{""2"": 3, ""4"": 4}",2,5,1,1,row_number,"[2, 1]","{""1"": 2, ""2"": 0}",True,mrv_first,"{""mrv"": 2, ""lcv"": [4, 1, 2]}",16.33,2510,265,"The remaining columns are row 1: {5}, row 3: {1}, and row 5: {1, 2}. Rows 1 and 3 tie for MRV, so row 1 wins the tie. For row 5, column 1 attacks two remaining columns in the other empty rows, while column 2 attacks none.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [2, 1]",100.0,50.0,50.0,10.0,1,True,"[2, 1]",True,1/1,2,bottom,True,ok
+1,nq_05_8,1,5,small,grid,"{""5"": 4}",1,2,4,2,none,"[5, 3, 2]","{""2"": 6, ""3"": 4, ""5"": 2}",True,mrv_first,"{""mrv"": 1, ""lcv"": [1, 3, 4]}",12.25,2510,302,"The remaining columns are: row 1, {1, 2, 3, 5}; row 2, {2, 3, 5}; row 3, {1, 3, 5}; and row 4, {1, 2}. Row 4 has the fewest remaining columns. For row 2, columns 2, 3, and 5 would attack 6, 4, and 2 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [5, 3, 2]",100.0,50.0,50.0,10.0,4,True,"[5, 3, 2]",True,3/3,3,top,True,ok
+1,nq_05_8,2,5,small,grid,"{""4"": 5}",1,3,1,3,row_number,"[2, 1, 3]","{""1"": 6, ""2"": 4, ""3"": 6}",True,lcv_first,"{""mrv"": 5, ""lcv"": [1, 3, 5]}",13.66,2510,336,"The remaining columns are [1, 3, 4] in row 1, [1, 2, 4] in row 2, and [1, 2, 3] in both rows 3 and 5. For row 3, columns 1, 2, and 3 would attack 6, 4, and 6 remaining squares in the other empty rows, respectively. All empty rows have three remaining columns, so the MRV tie goes to row 1.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 1, 3]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[2, 1, 3]",True,3/3,3,middle,True,ok
+1,nq_06_1,1,6,small,grid,"{""1"": 3, ""2"": 1}",2,6,3,2,none,"[2, 4, 6]","{""2"": 3, ""4"": 4, ""6"": 4}",True,lcv_first,"{""mrv"": 2, ""lcv"": [1, 5, 2]}",14.67,2539,261,"The remaining columns are row 3: {4, 6}, row 4: {2, 4, 5}, row 5: {2, 5, 6}, and row 6: {2, 4, 6}. The LCV totals for row 6 columns 2, 4, and 6 are 2, 4, and 4, respectively. Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 4, 6]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[2, 4, 6]",True,3/3,3,bottom,True,ok
+1,nq_06_1,2,6,small,grid,"{""5"": 3}",1,1,3,3,row_number,"[5, 1, 2, 4, 6]","{""1"": 5, ""2"": 5, ""4"": 6, ""5"": 4, ""6"": 6}",True,mrv_first,"{""mrv"": 5, ""lcv"": [5, 1]}",18.26,2536,266,"The remaining-column counts are 5, 4, 3, 3, and 3 for empty rows 1, 2, 3, 4, and 6, respectively, so row 3 wins the MRV tie. For row 1, columns 1, 2, 4, 5, and 6 have LCV totals of 5, 5, 6, 4, and 6, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [5, 1, 2, 4, 6]",100.0,50.0,50.0,10.0,3,True,"[5, 1, 2, 4, 6]",True,10/10,4+,top,True,ok
+1,nq_06_2,1,6,small,grid,"{""1"": 2}",1,4,2,3,none,"[1, 3, 6, 4]","{""1"": 4, ""3"": 7, ""4"": 9, ""6"": 7}",True,mrv_first,"{""mrv"": 6, ""lcv"": [5, 1, 2]}",16.28,2539,239,"The empty rows have 3, 4, 4, 4, and 5 remaining columns, respectively. For row 4, columns 1, 3, 4, and 6 would attack 4, 7, 9, and 7 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [1, 3, 6, 4]",100.0,50.0,50.0,10.0,2,True,"[1, 3, 6, 4]",True,6/6,4+,middle,True,ok
+1,nq_06_2,2,6,small,grid,"{""2"": 1}",1,6,1,4,row_number,"[2, 3, 4, 6]","{""2"": 5, ""3"": 6, ""4"": 7, ""6"": 7}",True,lcv_first,"{""mrv"": 3, ""lcv"": [6, 5, 1]}",14.48,2539,241,"Each empty row has four remaining columns, so the MRV tie goes to row 1. For row 6, columns 2, 3, 4, and 6 would attack 5, 6, 7, and 7 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 3, 4, 6]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[2, 3, 4, 6]",True,6/6,4+,bottom,True,ok
+1,nq_06_3,1,6,small,grid,"{""1"": 2, ""3"": 3, ""4"": 1}",3,2,5,1,none,"[6, 5]","{""5"": 1, ""6"": 0}",True,lcv_first,"{""mrv"": 6, ""lcv"": [3, 6, 4]}",13.16,2539,285,"The remaining columns are 5 and 6 in row 2, 4 in row 5, and 4 and 5 in row 6. A hypothetical queen in row 2, column 6 would attack none of the other remaining columns; one in column 5 would attack one. Row 5 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 5]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[6, 5]",True,1/1,2,top,True,ok
+1,nq_06_3,2,6,small,grid,"{""3"": 3, ""6"": 4}",2,4,1,2,row_number,"[1, 5]","{""1"": 2, ""5"": 3}",True,mrv_first,"{""mrv"": 2, ""lcv"": [2, 4, 3]}",16.64,2539,306,"The remaining columns are row 1: {2, 6}, row 2: {1, 5, 6}, row 4: {1, 5}, and row 5: {2, 6}. Rows 1, 4, and 5 tie for the fewest, so row 1 wins the tie-break. In row 4, column 1 would attack 2 remaining columns in other empty rows, while column 5 would attack 3.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [1, 5]",100.0,50.0,50.0,10.0,1,True,"[1, 5]",True,1/1,2,middle,True,ok
+1,nq_06_4,1,6,small,grid,"{""1"": 4, ""2"": 6, ""5"": 5}",3,6,3,1,none,"[3, 1]","{""1"": 2, ""3"": 1}",True,mrv_first,"{""mrv"": 4, ""lcv"": [1, 5, 3]}",16.06,2539,240,"The remaining columns are row 3: {1}, row 4: {2, 3}, and row 6: {1, 3}. Row 3 has the fewest. For row 6, column 1 attacks two remaining squares in the other empty rows, while column 3 attacks one.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [3, 1]",100.0,50.0,50.0,10.0,3,True,"[3, 1]",True,1/1,2,bottom,True,ok
+1,nq_06_4,2,6,small,grid,"{""3"": 4}",1,2,1,3,row_number,"[1, 6, 2]","{""1"": 4, ""2"": 6, ""6"": 5}",True,lcv_first,"{""mrv"": 3, ""lcv"": [2, 6]}",15.2,2536,240,"The remaining-column counts are 3 for rows 1, 2, 4, and 5, and 4 for row 6, so the MRV tie goes to row 1. For row 2, columns 1, 2, and 6 would attack 4, 7, and 5 remaining squares respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 6, 2]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[1, 6, 2]",True,3/3,3,top,True,ok
+1,nq_06_5,1,6,small,grid,"{""1"": 4, ""2"": 2}",2,4,3,1,none,"[6, 3, 5]","{""3"": 4, ""5"": 4, ""6"": 2}",True,lcv_first,"{""mrv"": 6, ""lcv"": [6, 5, 3]}",19.17,2539,325,"The remaining columns are row 3: {3, 5}; row 4: {2, 5, 6}; row 5: {2, 3, 5, 6}; and row 6: {2, 3, 6}.
+Each remaining column in row 4 would attack 4 remaining squares across the other empty rows, so the LCV tie is ordered by column number.
+Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 5, 6]
+MRV_ROW: 3",60.0,50.0,10.0,10.0,3,True,"[2, 5, 6]",False,0/3,3,middle,True,ok
+1,nq_06_5,2,6,small,grid,"{""4"": 2}",1,5,3,3,row_number,"[5, 4, 6]","{""4"": 6, ""5"": 5, ""6"": 7}",True,mrv_first,"{""mrv"": 6, ""lcv"": [6, 1, 5]}",12.98,2539,257,"The empty rows have 4, 4, 3, 3, and 4 remaining columns, respectively, so row 3 wins the MRV tie. For row 5, columns 4, 5, and 6 would attack 6, 5, and 7 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [5, 4, 6]",100.0,50.0,50.0,10.0,3,True,"[5, 4, 6]",True,3/3,3,bottom,True,ok
+1,nq_06_6,1,6,small,grid,"{""6"": 2}",1,1,5,3,none,"[1, 5, 3, 6, 4]","{""1"": 5, ""3"": 6, ""4"": 7, ""5"": 5, ""6"": 6}",True,mrv_first,"{""mrv"": 3, ""lcv"": [4, 2]}",14.99,2536,238,"The empty rows 1–5 have 5, 4, 4, 4, and 3 remaining columns, respectively. For row 1, columns 1, 3, 4, 5, and 6 would attack 5, 6, 7, 5, and 6 remaining squares in the other empty rows.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [1, 5, 3, 6, 4]",100.0,50.0,50.0,10.0,5,True,"[1, 5, 3, 6, 4]",True,10/10,4+,top,True,ok
+1,nq_06_6,2,6,small,grid,"{""1"": 3}",1,4,2,3,row_number,"[1, 2, 4, 5]","{""1"": 5, ""2"": 5, ""4"": 7, ""5"": 7}",True,lcv_first,"{""mrv"": 1, ""lcv"": [1, 6]}",13.06,2536,311,"The numbers of remaining columns in rows 2 through 6 are 3, 3, 4, 5, and 5, respectively. For row 4, columns 1, 2, 4, and 5 would attack 5, 5, 7, and 7 remaining columns in other empty rows, respectively. Applying the tie-breakers gives the order and row below.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 2, 4, 5]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[1, 2, 4, 5]",True,6/6,4+,middle,True,ok
+1,nq_06_7,1,6,small,grid,"{""1"": 5}",1,5,2,3,none,"[6, 3, 2, 4]","{""2"": 8, ""3"": 7, ""4"": 8, ""6"": 5}",True,lcv_first,"{""mrv"": 6, ""lcv"": [1, 4]}",13.91,2536,251,"The empty rows 2 through 6 have 3, 4, 4, 4, and 5 remaining columns, respectively. For row 5, columns 2, 3, 4, and 6 would attack 8, 7, 8, and 5 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 3, 2, 4]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[6, 3, 2, 4]",True,6/6,4+,bottom,True,ok
+1,nq_06_7,2,6,small,grid,"{""3"": 3, ""4"": 1}",2,2,1,2,row_number,"[5, 6]","{""5"": 2, ""6"": 3}",True,mrv_first,"{""mrv"": 4, ""lcv"": [6, 4]}",16.31,2536,303,"The remaining columns are: row 1: {2, 6}; row 2: {5, 6}; row 5: {4, 6}; and row 6: {2, 4, 5}. Rows 1, 2, and 5 tie for the fewest, so row 1 wins the tie. A queen at row 2, column 5 would attack 2 remaining squares in other empty rows; column 6 would attack 3.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [5, 6]",100.0,50.0,50.0,10.0,1,True,"[5, 6]",True,1/1,2,top,True,ok
+1,nq_06_8,1,6,small,grid,"{""4"": 4, ""6"": 5}",2,3,2,1,none,"[6, 1]","{""1"": 2, ""6"": 1}",True,mrv_first,"{""mrv"": 5, ""lcv"": [6, 5]}",14.63,2536,285,"The remaining columns are: row 1: {2, 3, 6}; row 2: {3}; row 3: {1, 6}; row 5: {1, 2}. Row 2 therefore has the fewest remaining columns. For row 3, column 1 would attack 2 remaining squares in other empty rows, while column 6 would attack 1.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [6, 1]",100.0,50.0,50.0,10.0,2,True,"[6, 1]",True,1/1,2,middle,True,ok
+1,nq_06_8,2,6,small,grid,"{""3"": 1, ""4"": 6}",2,5,2,2,row_number,"[4, 2]","{""2"": 4, ""4"": 3}",True,lcv_first,"{""mrv"": 3, ""lcv"": [2, 4]}",16.88,2536,335,"The remaining columns are: row 1, {2, 4, 5}; row 2, {3, 5}; row 5, {2, 4}; and row 6, {2, 3, 5}. In row 5, column 2 would attack 5 remaining squares in other empty rows, while column 4 would attack 3. Rows 2 and 5 have the fewest remaining columns, so the row-number tie-break selects row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 2]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[4, 2]",True,1/1,2,bottom,True,ok
+1,nq_07_1,1,7,medium,grid,"{""2"": 7, ""7"": 5}",2,3,6,2,none,"[3, 2, 4]","{""2"": 6, ""3"": 5, ""4"": 7}",True,lcv_first,"{""mrv"": 1, ""lcv"": [6, 3]}",17.96,2569,191,"The remaining columns in row 3 are 2, 3, and 4. Their LCV totals are 6, 5, and 7, respectively. Row 6 has the fewest remaining columns: 1 and 2.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 2, 4]
+MRV_ROW: 6",100.0,50.0,50.0,10.0,6,True,"[3, 2, 4]",True,3/3,3,top,True,ok
+1,nq_07_1,2,7,medium,grid,"{""1"": 3, ""6"": 2}",2,5,2,3,row_number,"[5, 6, 4]","{""4"": 7, ""5"": 5, ""6"": 6}",True,mrv_first,"{""mrv"": 1, ""lcv"": [5, 4]}",19.4,2569,330,"The remaining columns are: row 2 [1, 5, 7], row 3 [4, 6, 7], row 4 [1, 5, 7], row 5 [4, 5, 6], and row 7 [4, 5, 6, 7]. Rows 2–5 tie for the fewest, so row 2 wins the tie. For row 5, columns 4, 5, and 6 would attack 7, 5, and 6 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [5, 6, 4]",100.0,50.0,50.0,10.0,2,True,"[5, 6, 4]",True,3/3,3,middle,True,ok
+1,nq_07_2,1,7,medium,grid,"{""1"": 2, ""3"": 7, ""5"": 3}",3,6,4,1,none,"[6, 1, 5]","{""1"": 2, ""5"": 3, ""6"": 1}",True,mrv_first,"{""mrv"": 1, ""lcv"": [3, 1]}",20.64,2569,275,"The remaining columns are row 2: {4, 5}, row 4: {1}, row 6: {1, 5, 6}, and row 7: {4, 6}. Row 4 therefore has the fewest. For row 6, columns 1, 5, and 6 attack 2, 3, and 1 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [6, 1, 5]",100.0,50.0,50.0,10.0,4,True,"[6, 1, 5]",True,3/3,3,bottom,True,ok
+1,nq_07_2,2,7,medium,grid,"{""5"": 5, ""6"": 1}",2,2,3,2,row_number,"[6, 7, 3, 4]","{""3"": 4, ""4"": 4, ""6"": 3, ""7"": 3}",True,lcv_first,"{""mrv"": 1, ""lcv"": [2, 3]}",20.18,2569,292,"The remaining-column counts for empty rows 1, 2, 3, 4, and 7 are 4, 4, 2, 2, and 2, respectively. Thus, row 3 wins the MRV tie. For row 2, columns 3, 4, 6, and 7 would attack 4, 4, 3, and 3 remaining squares in other empty rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 7, 3, 4]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[6, 7, 3, 4]",True,6/6,4+,top,True,ok
+1,nq_07_3,1,7,medium,grid,"{""1"": 5, ""2"": 2}",2,5,3,2,none,"[7, 3, 4, 6]","{""3"": 5, ""4"": 7, ""6"": 7, ""7"": 3}",True,lcv_first,"{""mrv"": 4, ""lcv"": [6, 3, 5]}",19.1,2572,281,"The remaining columns in rows 3–7 are [4, 6], [4, 6, 7], [2, 3, 6, 7], [2, 3, 4, 6, 7], and [2, 3, 4, 7], respectively.
+For row 5 columns 2, 3, 6, and 7, the attack totals are 5, 5, 7, and 5.
+Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 3, 7, 6]
+MRV_ROW: 3",72.0,50.0,22.0,10.0,3,True,"[2, 3, 7, 6]",False,2/6,4+,middle,True,ok
+1,nq_07_3,2,7,medium,grid,"{""1"": 4, ""2"": 7}",2,7,3,3,row_number,"[6, 1, 3, 5]","{""1"": 6, ""3"": 7, ""5"": 7, ""6"": 5}",True,mrv_first,"{""mrv"": 5, ""lcv"": [5, 2, 7]}",17.86,2572,312,"The remaining columns in rows 3–7 are, respectively, {1, 3, 5}, {2, 3, 6}, {1, 2, 3, 5, 6}, {1, 2, 5, 6}, and {1, 3, 5, 6}. Rows 3 and 4 tie for the fewest, so row 3 wins the tie. For row 7 columns 1, 3, 5, and 6, the LCV totals are 6, 7, 7, and 5, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [6, 1, 3, 5]",100.0,50.0,50.0,10.0,3,True,"[6, 1, 3, 5]",True,6/6,4+,bottom,True,ok
+1,nq_07_4,1,7,medium,grid,"{""1"": 4, ""2"": 6, ""4"": 5}",3,3,6,1,none,"[1, 3]","{""1"": 2, ""3"": 3}",True,mrv_first,"{""mrv"": 2, ""lcv"": [2, 6]}",14.52,2569,257,"The remaining columns are: row 3 {1, 3}, row 5 {1, 2, 7}, row 6 {1}, and row 7 {3, 7}. Row 6 has the fewest. For row 3, columns 1 and 3 would attack 2 and 3 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 6
+LCV_ORDER: [1, 3]",100.0,50.0,50.0,10.0,6,True,"[1, 3]",True,1/1,2,top,True,ok
+1,nq_07_4,2,7,medium,grid,"{""1"": 3, ""3"": 2, ""7"": 5}",3,5,2,2,row_number,"[1, 6]","{""1"": 1, ""6"": 3}",True,lcv_first,"{""mrv"": 3, ""lcv"": [7, 1, 2]}",14.29,2572,318,"The remaining columns are: row 2 → {6, 7}, row 4 → {4, 7}, row 5 → {1, 6}, and row 6 → {1, 7}. In row 5, column 1 would attack 1 remaining column in the other empty rows, while column 6 would attack 3. All empty rows have two remaining columns, so the MRV tie goes to row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 6]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[1, 6]",True,1/1,2,middle,True,ok
+1,nq_07_5,1,7,medium,grid,"{""3"": 4, ""5"": 7, ""6"": 3}",3,7,4,1,none,"[6, 1]","{""1"": 3, ""6"": 2}",True,lcv_first,"{""mrv"": 1, ""lcv"": [5, 4, 6]}",16.33,2572,281,"The remaining columns are row 1: {1, 5}, row 2: {1, 2, 6}, row 4: {2}, and row 7: {1, 6}. A queen at row 7, column 1 would attack 3 of those other remaining squares; at column 6, it would attack 2. Row 4 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 1]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[6, 1]",True,1/1,2,bottom,True,ok
+1,nq_07_5,2,7,medium,grid,"{""2"": 1, ""4"": 4}",2,1,3,2,row_number,"[5, 3, 6]","{""3"": 3, ""5"": 2, ""6"": 3}",True,mrv_first,"{""mrv"": 6, ""lcv"": [5, 1, 6]}",14.51,2572,315,"The remaining columns are: row 1 {3, 5, 6}, row 3 {6, 7}, row 5 {2, 6, 7}, row 6 {3, 7}, and row 7 {2, 3, 5}. Rows 3 and 6 have the fewest, so row 3 wins the tie. For row 1, columns 3, 5, and 6 attack 3, 2, and 3 remaining squares respectively in the other empty rows.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [5, 3, 6]",100.0,50.0,50.0,10.0,3,True,"[5, 3, 6]",True,3/3,3,top,True,ok
+1,nq_07_6,1,7,medium,grid,"{""1"": 5, ""3"": 4, ""6"": 2}",3,4,5,1,none,"[1, 6, 7]","{""1"": 1, ""6"": 2, ""7"": 3}",True,mrv_first,"{""mrv"": 7, ""lcv"": [6, 7]}",15.99,2569,286,"The remaining columns are: row 2, {1, 7}; row 4, {1, 7}; row 5, {7}; and row 7, {6, 7}. Row 5 therefore has the fewest remaining columns. For row 4, columns 1 and 7 would attack 1 and 3 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [1, 7]",73.33,50.0,23.33,10.0,5,True,"[1, 7]",False,1/3,3,middle,True,ok
+1,nq_07_6,2,7,medium,grid,"{""4"": 2, ""6"": 3}",2,7,2,3,row_number,"[6, 1, 7]","{""1"": 5, ""6"": 4, ""7"": 5}",True,lcv_first,"{""mrv"": 5, ""lcv"": [1, 2, 4]}",18.26,2572,365,"The remaining columns are row 1: {1, 4, 6, 7}; row 2: {1, 5, 6}; row 3: {4, 5, 7}; row 5: {5, 6, 7}; and row 7: {1, 6, 7}. The row 7 candidates 1, 6, and 7 would attack 5, 4, and 4 remaining squares in the other empty rows, respectively. Rows 2, 3, 5, and 7 tie for the fewest remaining columns, so row 2 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 7, 1]
+MRV_ROW: 2",90.0,50.0,40.0,10.0,2,True,"[6, 7, 1]",False,2/3,3,bottom,True,ok
+1,nq_07_7,1,7,medium,grid,"{""5"": 6, ""6"": 4}",2,2,4,2,none,"[5, 7, 1, 2]","{""1"": 5, ""2"": 6, ""5"": 3, ""7"": 3}",True,lcv_first,"{""mrv"": 6, ""lcv"": [3, 4]}",18.05,2569,292,"The remaining columns in rows 1, 2, 3, 4, and 7 are [1, 3, 5, 7], [1, 2, 5, 7], [2, 3, 5], [1, 3], and [1, 2, 7], respectively. The LCV attack totals for row 2 columns 1, 2, 5, and 7 are 5, 6, 3, and 3. Row 4 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [5, 7, 1, 2]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[5, 7, 1, 2]",True,6/6,4+,top,True,ok
+1,nq_07_7,2,7,medium,grid,"{""2"": 2, ""4"": 1}",2,5,1,3,row_number,"[3, 4, 7, 6]","{""3"": 5, ""4"": 5, ""6"": 6, ""7"": 5}",True,mrv_first,"{""mrv"": 2, ""lcv"": [4, 7, 6]}",18.86,2572,315,"The remaining columns for rows 1, 3, 5, 6, and 7 have counts 3, 4, 4, 3, and 3, respectively. The MRV tie is therefore resolved in favor of row 1. For row 5, columns 3, 4, 6, and 7 would attack 5, 5, 6, and 5 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [3, 4, 7, 6]",100.0,50.0,50.0,10.0,1,True,"[3, 4, 7, 6]",True,6/6,4+,middle,True,ok
+1,nq_07_8,1,7,medium,grid,"{""2"": 4, ""4"": 5}",2,7,5,2,none,"[3, 6, 7, 1]","{""1"": 6, ""3"": 3, ""6"": 3, ""7"": 4}",True,mrv_first,"{""mrv"": 6, ""lcv"": [7, 2]}",16.67,2569,314,"The remaining columns in rows 1, 3, 5, 6, and 7 are respectively {1, 6, 7}, {1, 2, 7}, {2, 3}, {1, 2, 6}, and {1, 3, 6, 7}. Row 5 has the fewest. For row 7, columns 1, 3, 6, and 7 would attack 6, 3, 3, and 4 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [3, 6, 7, 1]",100.0,50.0,50.0,10.0,5,True,"[3, 6, 7, 1]",True,6/6,4+,bottom,True,ok
+1,nq_07_8,2,7,medium,grid,"{""1"": 2, ""4"": 6}",2,3,2,2,row_number,"[3, 1]","{""1"": 5, ""3"": 4}",True,lcv_first,"{""mrv"": 1, ""lcv"": [4, 6, 7]}",15.5,2572,334,"The remaining columns are: row 2 {5, 7}, row 3 {1, 3}, row 5 {1, 3, 4}, row 6 {1, 3, 5}, and row 7 {1, 4, 5, 7}. In row 3, column 1 would attack 5 remaining columns in other empty rows, while column 3 would attack 4. Rows 2 and 3 have the fewest remaining columns, so the tie goes to row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 1]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[3, 1]",True,1/1,2,top,True,ok
+1,nq_08_1,1,8,medium,grid,"{""1"": 8, ""2"": 3, ""3"": 1, ""5"": 7}",4,6,4,1,none,"[2, 5]","{""2"": 2, ""5"": 3}",True,lcv_first,"{""mrv"": 7, ""lcv"": [3, 2, 7]}",22.44,2609,270,"The remaining columns are row 4: {4}, row 6: {2, 5}, row 7: {4, 6}, and row 8: {2, 5}. In row 6, columns 2 and 5 would attack 2 and 3 remaining columns in other empty rows, respectively. Row 4 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 5]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[2, 5]",True,1/1,2,middle,True,ok
+1,nq_08_1,2,8,medium,grid,"{""1"": 7, ""3"": 1, ""7"": 3}",3,8,2,2,row_number,"[8, 5]","{""5"": 5, ""8"": 4}",True,mrv_first,"{""mrv"": 3, ""lcv"": [4, 5]}",19.4,2606,281,"The remaining columns are row 2: {4, 5}, row 4: {5, 8}, row 5: {2, 4, 6, 8}, row 6: {5, 6, 8}, and row 8: {5, 8}. Rows 2, 4, and 8 tie for the fewest, so row 2 wins the tie. The LCV totals for row 8 are 5 for column 5 and 4 for column 8.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [8, 5]",100.0,50.0,50.0,10.0,2,True,"[8, 5]",True,1/1,2,bottom,True,ok
+1,nq_08_2,1,8,medium,grid,"{""1"": 6, ""4"": 2}",2,2,3,2,none,"[1, 3, 8]","{""1"": 5, ""3"": 5, ""8"": 7}",True,mrv_first,"{""mrv"": 7, ""lcv"": [7, 6]}",21.49,2606,264,"Rows 3, 5, 6, 7, and 8 have 2, 4, 4, 5, and 6 remaining columns; row 2 has 3. Thus row 3 has the fewest. For row 2, columns 1, 3, and 8 would attack 5, 5, and 7 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [1, 3, 8]",100.0,50.0,50.0,10.0,3,True,"[1, 3, 8]",True,3/3,3,top,True,ok
+1,nq_08_2,2,8,medium,grid,"{""1"": 1, ""5"": 3, ""7"": 2}",3,4,2,3,row_number,"[6, 8, 7]","{""6"": 4, ""7"": 6, ""8"": 5}",True,lcv_first,"{""mrv"": 6, ""lcv"": [4, 5, 6]}",16.75,2609,227,"Each empty row has three remaining columns, so the MRV tie goes to row 2. For row 4, columns 6, 7, and 8 attack 4, 5, and 5 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 7, 8]
+MRV_ROW: 2",90.0,50.0,40.0,10.0,2,True,"[6, 7, 8]",False,2/3,3,middle,True,ok
+1,nq_08_3,1,8,medium,grid,"{""2"": 6, ""4"": 3, ""6"": 4}",3,7,3,1,none,"[2, 7, 8]","{""2"": 3, ""7"": 3, ""8"": 5}",True,lcv_first,"{""mrv"": 2, ""lcv"": [4, 1, 8]}",13.3,2609,313,"The remaining columns in empty rows 1, 3, 5, 7, and 8 are [1, 2, 8], [1, 8], [1, 7, 8], [2, 7, 8], and [1, 5, 8], respectively.
+For row 7, columns 2, 7, and 8 would attack 3, 3, and 5 remaining squares in the other empty rows.
+Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 7, 8]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[2, 7, 8]",True,3/3,3,bottom,True,ok
+1,nq_08_3,2,8,medium,grid,"{""6"": 2, ""7"": 7}",2,2,5,3,row_number,"[1, 8, 4, 3, 5]","{""1"": 5, ""3"": 8, ""4"": 6, ""5"": 9, ""8"": 5}",True,mrv_first,"{""mrv"": 1, ""lcv"": [7, 1]}",19.27,2606,215,"Rows 5 and 8 each have three remaining columns, so the tie goes to row 5. For row 2, the totals for columns 1, 3, 4, 5, and 8 are 5, 8, 6, 9, and 5, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [1, 8, 4, 3, 5]",100.0,50.0,50.0,10.0,5,True,"[1, 8, 4, 3, 5]",True,10/10,4+,top,True,ok
+1,nq_08_4,1,8,medium,grid,"{""2"": 2, ""3"": 8}",2,5,1,3,none,"[7, 1, 3, 4]","{""1"": 7, ""3"": 8, ""4"": 9, ""7"": 6}",True,mrv_first,"{""mrv"": 6, ""lcv"": [3, 2]}",18.12,2606,246,"The empty rows have 3, 4, 4, 4, 4, and 5 remaining columns, respectively, so row 1 is the MRV choice. Row 5 has remaining columns 1, 3, 4, and 7; their LCV totals are 7, 8, 9, and 6, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [7, 1, 3, 4]",100.0,50.0,50.0,10.0,1,True,"[7, 1, 3, 4]",True,6/6,4+,middle,True,ok
+1,nq_08_4,2,8,medium,grid,"{""1"": 1, ""2"": 8}",2,7,3,4,row_number,"[2, 5, 4, 6]","{""2"": 9, ""4"": 10, ""5"": 9, ""6"": 10}",True,lcv_first,"{""mrv"": 1, ""lcv"": [2, 5]}",15.4,2606,260,"The remaining-column counts for rows 3 through 8 are 4, 4, 5, 4, 4, and 5. Row 3 wins the MRV tie. For row 7, columns 2 and 5 each attack 9 remaining squares in other empty rows; columns 4 and 6 each attack 10.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 5, 4, 6]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[2, 5, 4, 6]",True,6/6,4+,bottom,True,ok
+1,nq_08_5,1,8,medium,grid,"{""3"": 8, ""4"": 5, ""5"": 2, ""6"": 4}",4,2,8,1,none,"[6, 1]","{""1"": 4, ""6"": 3}",True,lcv_first,"{""mrv"": 7, ""lcv"": [5, 7]}",22.72,2606,285,"The remaining columns are row 1: {1, 3, 7}, row 2: {1, 6}, row 7: {1, 6, 7}, and row 8: {7}. A queen in row 2, column 1 would attack 4 of those columns in the other empty rows; column 6 would attack 3. Row 8 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 1]
+MRV_ROW: 8",100.0,50.0,50.0,10.0,8,True,"[6, 1]",True,1/1,2,top,True,ok
+1,nq_08_5,2,8,medium,grid,"{""2"": 5, ""3"": 3, ""8"": 2}",3,6,1,2,row_number,"[8, 7]","{""7"": 5, ""8"": 4}",True,mrv_first,"{""mrv"": 2, ""lcv"": [2, 7]}",20.14,2606,314,"The remaining columns are: row 1 [7, 8], row 4 [1, 8], row 5 [4, 6, 7], row 6 [7, 8], and row 7 [4, 6, 8]. Rows 1, 4, and 6 tie for the fewest, so row 1 wins the tie-break. In row 6, column 7 attacks 5 remaining squares in the other empty rows, while column 8 attacks 4.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [8, 7]",100.0,50.0,50.0,10.0,1,True,"[8, 7]",True,1/1,2,middle,True,ok
+1,nq_08_6,1,8,medium,grid,"{""1"": 2, ""4"": 4, ""5"": 7, ""6"": 1}",4,8,2,1,none,"[5, 6]","{""5"": 1, ""6"": 2}",True,mrv_first,"{""mrv"": 4, ""lcv"": [3, 7, 8]}",23.46,2609,255,"The remaining columns are: row 2, {8}; row 3, {6, 8}; row 7, {3, 6}; and row 8, {5, 6}. Row 2 has the fewest. For row 8, column 5 attacks one remaining square in the other empty rows, while column 6 attacks two.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [5, 6]",100.0,50.0,50.0,10.0,2,True,"[5, 6]",True,1/1,2,bottom,True,ok
+1,nq_08_6,2,8,medium,grid,"{""3"": 6, ""7"": 1, ""8"": 8}",3,1,2,2,row_number,"[5, 2, 3]","{""2"": 4, ""3"": 4, ""5"": 3}",True,lcv_first,"{""mrv"": 6, ""lcv"": [1, 4]}",19.14,2606,371,"The remaining columns in rows 1, 2, 4, 5, and 6 are respectively [2, 3, 5], [2, 3, 4, 8], [2, 8], [2, 5], and [4, 8]. Each candidate in row 1 attacks four remaining squares across the other empty rows, so the LCV tie is broken by column number. Rows 4, 5, and 6 each have two remaining columns, so the MRV tie goes to row 4.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 3, 5]
+MRV_ROW: 4",30.0,0.0,30.0,10.0,4,False,"[2, 3, 5]",False,1/3,3,top,True,ok
+1,nq_08_7,1,8,medium,grid,"{""6"": 2, ""7"": 8, ""8"": 5}",3,4,5,2,none,"[3, 7, 6]","{""3"": 5, ""6"": 6, ""7"": 5}",True,lcv_first,"{""mrv"": 7, ""lcv"": [2, 1]}",19.78,2606,314,"The remaining columns in rows 1–5 are respectively {1, 3, 4, 6}, {1, 4, 7}, {1, 3, 6, 7}, {3, 6, 7}, and {4, 7}. The row 4 candidates 3, 6, and 7 would attack 5, 6, and 5 remaining squares in the other empty rows, respectively. Row 5 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 7, 6]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[3, 7, 6]",True,3/3,3,middle,True,ok
+1,nq_08_7,2,8,medium,grid,"{""1"": 6, ""3"": 3, ""4"": 5}",3,8,2,2,row_number,"[7, 2, 4]","{""2"": 4, ""4"": 4, ""7"": 2}",True,mrv_first,"{""mrv"": 6, ""lcv"": [7, 4, 3]}",16.98,2609,341,"The remaining columns for empty rows 2, 5, 6, 7, and 8 are respectively [1, 8], [7, 8], [2, 4, 8], [1, 4], and [2, 4, 7]. Rows 2, 5, and 7 tie for the fewest, so row 2 wins the tie. For row 8, columns 2, 4, and 7 would attack 4, 4, and 2 remaining columns in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [7, 2, 4]",100.0,50.0,50.0,10.0,2,True,"[7, 2, 4]",True,3/3,3,bottom,True,ok
+1,nq_08_8,1,8,medium,grid,"{""2"": 6, ""4"": 2}",2,1,3,2,none,"[1, 3, 4, 8]","{""1"": 5, ""3"": 5, ""4"": 5, ""8"": 8}",True,mrv_first,"{""mrv"": 5, ""lcv"": [2, 6]}",16.23,2606,230,"The empty rows have 4, 2, 4, 5, 4, and 6 remaining columns, respectively, so row 3 has the fewest. The LCV totals for row 1 columns 1, 3, 4, and 8 are 5, 5, 5, and 8, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [1, 3, 4, 8]",100.0,50.0,50.0,10.0,3,True,"[1, 3, 4, 8]",True,6/6,4+,top,True,ok
+1,nq_08_8,2,8,medium,grid,"{""5"": 7, ""7"": 6}",2,6,2,4,row_number,"[2, 1, 3, 4]","{""1"": 7, ""2"": 5, ""3"": 7, ""4"": 7}",True,lcv_first,"{""mrv"": 3, ""lcv"": [7, 2]}",14.11,2606,231,"Row 6 has remaining columns 1, 2, 3, and 4. Their LCV totals are 7, 5, 7, and 7, respectively. Rows 2, 3, 4, 6, and 8 each have four remaining columns, so the MRV tie goes to row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 1, 3, 4]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[2, 1, 3, 4]",True,6/6,4+,middle,True,ok
+1,nq_09_1,1,9,medium,grid,"{""1"": 8, ""2"": 6, ""7"": 5}",3,9,5,2,none,"[1, 9, 2, 4]","{""1"": 4, ""2"": 5, ""4"": 5, ""9"": 4}",True,lcv_first,"{""mrv"": 6, ""lcv"": [4, 1]}",16.17,2647,272,"The remaining-column counts for empty rows 3, 4, 5, 6, 8, and 9 are 3, 4, 2, 3, 4, and 4, respectively. For row 9, columns 1, 2, 4, and 9 would attack 4, 5, 5, and 4 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 9, 2, 4]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[1, 9, 2, 4]",True,6/6,4+,bottom,True,ok
+1,nq_09_1,2,9,medium,grid,"{""1"": 3, ""3"": 4, ""5"": 9, ""6"": 2, ""9"": 7}",5,2,4,1,row_number,"[8, 1]","{""1"": 3, ""8"": 0}",True,mrv_first,"{""mrv"": 7, ""lcv"": [4, 7]}",14.32,2647,290,"The remaining columns are: row 2: {1, 8}; row 4: {1}; row 7: {6}; and row 8: {1, 5}. Rows 4 and 7 tie for the fewest, so row 4 wins the tie-break.
+
+For row 2, column 1 attacks 3 remaining columns in the other empty rows, while column 8 attacks 0.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [8, 1]",100.0,50.0,50.0,10.0,4,True,"[8, 1]",True,1/1,2,top,True,ok
+1,nq_09_2,1,9,medium,grid,"{""1"": 1, ""3"": 8, ""4"": 6, ""5"": 9, ""9"": 7}",5,6,7,1,none,"[2, 3]","{""2"": 2, ""3"": 3}",True,mrv_first,"{""mrv"": 1, ""lcv"": [2, 7, 6]}",15.22,2650,272,"The remaining columns are row 2: {3, 5}, row 6: {2, 3}, row 7: {2}, and row 8: {4, 5}. Row 7 has the fewest. In row 6, columns 2 and 3 each attack two remaining squares in the other empty rows, so the smaller column comes first.
+
+FINAL ANSWER:
+MRV_ROW: 7
+LCV_ORDER: [2, 3]",100.0,50.0,50.0,10.0,7,True,"[2, 3]",True,1/1,2,middle,True,ok
+1,nq_09_2,2,9,medium,grid,"{""2"": 7, ""4"": 8, ""7"": 6, ""8"": 2}",4,9,5,2,row_number,"[5, 9]","{""5"": 2, ""9"": 3}",True,lcv_first,"{""mrv"": 1, ""lcv"": [1, 6]}",19.54,2647,335,"The remaining columns are row 1: {1, 3, 4}, row 3: {1, 3, 4, 5}, row 5: {1, 3}, row 6: {1, 9}, and row 9: {5, 9}. In row 9, column 5 would attack 2 remaining squares in other empty rows, while column 9 would attack 3. Rows 5 and 6 have the fewest remaining columns, so the tie goes to row 5.
+
+FINAL ANSWER:
+LCV_ORDER: [5, 9]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[5, 9]",True,1/1,2,bottom,True,ok
+1,nq_09_3,1,9,medium,grid,"{""1"": 1, ""5"": 6, ""9"": 7}",3,2,7,2,none,"[4, 5, 8]","{""4"": 3, ""5"": 4, ""8"": 5}",True,lcv_first,"{""mrv"": 6, ""lcv"": [5, 6]}",22.24,2647,259,"The remaining-column counts for empty rows 2, 3, 4, 6, 7, and 8 are 3, 3, 3, 4, 2, and 3, respectively. For row 2, columns 4, 5, and 8 would attack 3, 4, and 5 remaining squares in other empty rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 5, 8]
+MRV_ROW: 7",100.0,50.0,50.0,10.0,7,True,"[4, 5, 8]",True,3/3,3,top,True,ok
+1,nq_09_3,2,9,medium,grid,"{""2"": 3, ""3"": 5, ""9"": 9}",3,4,1,2,row_number,"[7, 8, 2]","{""2"": 6, ""7"": 3, ""8"": 3}",True,mrv_first,"{""mrv"": 9, ""lcv"": [1, 3, 5]}",17.58,2650,241,"Rows 1 and 6 each have two remaining columns, so the row-number tie-break selects row 1. For row 4, columns 2, 7, and 8 constrain 6, 3, and 3 remaining squares in other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [7, 8, 2]",100.0,50.0,50.0,10.0,1,True,"[7, 8, 2]",True,3/3,3,middle,True,ok
+1,nq_09_4,1,9,medium,grid,"{""1"": 7, ""3"": 8, ""5"": 9, ""6"": 1}",4,7,9,2,none,"[6, 3, 5]","{""3"": 5, ""5"": 5, ""6"": 3}",True,mrv_first,"{""mrv"": 1, ""lcv"": [3, 4, 8]}",23.77,2650,261,"The remaining columns are row 2: {2, 3, 4}, row 4: {2, 5, 6}, row 7: {3, 5, 6}, row 8: {2, 4, 5}, and row 9: {3, 6}. Row 9 has the fewest. The LCV totals for row 7 columns 3, 5, and 6 are 5, 5, and 3, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 9
+LCV_ORDER: [6, 3, 5]",100.0,50.0,50.0,10.0,9,True,"[6, 3, 5]",True,3/3,3,bottom,True,ok
+1,nq_09_4,2,9,medium,grid,"{""4"": 5, ""5"": 3}",2,2,1,4,row_number,"[4, 1, 2, 9, 8]","{""1"": 7, ""2"": 8, ""4"": 6, ""8"": 9, ""9"": 8}",True,lcv_first,"{""mrv"": 9, ""lcv"": [7, 6]}",25.16,2647,241,"The row 2 columns have LCV totals of 7, 8, 6, 9, and 8 for columns 1, 2, 4, 8, and 9, respectively. The fewest remaining columns in any empty row is four; row 1 is the first row with four.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 1, 2, 9, 8]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[4, 1, 2, 9, 8]",True,10/10,4+,top,True,ok
+1,nq_09_5,1,9,medium,grid,"{""6"": 3, ""7"": 8}",2,4,8,3,none,"[9, 7, 2, 4, 6]","{""2"": 10, ""4"": 11, ""6"": 11, ""7"": 8, ""9"": 7}",True,lcv_first,"{""mrv"": 6, ""lcv"": [5, 8]}",21.35,2647,208,"The remaining columns in row 4 are 2, 4, 6, 7, and 9; their respective LCV totals are 10, 11, 11, 8, and 7. Row 8 has the fewest remaining columns, with 3.
+
+FINAL ANSWER:
+LCV_ORDER: [9, 7, 2, 4, 6]
+MRV_ROW: 8",100.0,50.0,50.0,10.0,8,True,"[9, 7, 2, 4, 6]",True,10/10,4+,middle,True,ok
+1,nq_09_5,2,9,medium,grid,"{""5"": 9, ""8"": 5}",2,7,6,4,row_number,"[8, 1, 2, 3]","{""1"": 9, ""2"": 10, ""3"": 10, ""8"": 7}",True,mrv_first,"{""mrv"": 3, ""lcv"": [4, 1]}",17.21,2647,246,"Rows 6 and 7 each have four remaining columns, so row 6 wins the MRV tie. For row 7, columns 1, 2, 3, and 8 constrain 9, 10, 10, and 7 remaining squares, respectively, across the other empty rows.
+
+FINAL ANSWER:
+MRV_ROW: 6
+LCV_ORDER: [8, 1, 2, 3]",100.0,50.0,50.0,10.0,6,True,"[8, 1, 2, 3]",True,6/6,4+,bottom,True,ok
+1,nq_09_6,1,9,medium,grid,"{""2"": 3, ""4"": 4, ""7"": 5, ""9"": 1}",4,1,8,1,none,"[6, 8]","{""6"": 3, ""8"": 4}",True,mrv_first,"{""mrv"": 5, ""lcv"": [7, 6]}",27.89,2647,295,"The remaining columns in empty rows 1, 3, 5, 6, and 8 are respectively [6, 8, 9], [6, 8], [2, 8, 9], [8, 9], and [7]. Row 8 has the fewest. For row 1, columns 6, 8, and 9 would attack 3, 4, and 2 remaining squares in other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 8
+LCV_ORDER: [9, 6, 8]",93.33,50.0,43.33,10.0,8,True,"[9, 6, 8]",False,1/1,2,top,True,ok
+1,nq_09_6,2,9,medium,grid,"{""1"": 5, ""6"": 6, ""7"": 4}",3,5,3,2,row_number,"[8, 3]","{""3"": 4, ""8"": 3}",True,lcv_first,"{""mrv"": 7, ""lcv"": [5, 3]}",16.33,2647,291,"The remaining-column counts for empty rows 2, 3, 4, 5, 8, and 9 are 4, 2, 2, 2, 4, and 3, respectively. Row 5 has columns 3 and 8 available; their LCV totals are 4 and 3, respectively. Row 3 wins the MRV tie because it has the smallest row number.
+
+FINAL ANSWER:
+LCV_ORDER: [8, 3]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[8, 3]",True,1/1,2,middle,True,ok
+1,nq_09_7,1,9,medium,grid,"{""1"": 4, ""2"": 1, ""3"": 3, ""4"": 5}",4,8,7,1,none,"[2, 6]","{""2"": 3, ""6"": 4}",True,lcv_first,"{""mrv"": 2, ""lcv"": [5, 7]}",16.33,2647,284,"The remaining columns in rows 5 through 9 are [2, 7, 9], [2, 8], [9], [2, 6], and [2, 6, 7], respectively. In row 8, column 2 attacks 3 remaining squares in other empty rows, while column 6 attacks 4. Row 7 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 6]
+MRV_ROW: 7",100.0,50.0,50.0,10.0,7,True,"[2, 6]",True,1/1,2,bottom,True,ok
+1,nq_09_7,2,9,medium,grid,"{""1"": 1, ""4"": 7, ""6"": 4}",3,3,2,2,row_number,"[5, 9, 2]","{""2"": 5, ""5"": 4, ""9"": 4}",True,mrv_first,"{""mrv"": 7, ""lcv"": [6, 3]}",15.72,2647,290,"The remaining-column counts for empty rows 2, 3, 5, 7, 8, and 9 are 2, 3, 2, 4, 2, and 4, respectively. Row 2 wins the MRV tie because it has the smallest row number. For row 3, columns 2, 5, and 9 have LCV totals of 5, 4, and 4, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [5, 9, 2]",100.0,50.0,50.0,10.0,2,True,"[5, 9, 2]",True,3/3,3,top,True,ok
+1,nq_09_8,1,9,medium,grid,"{""1"": 3, ""3"": 9, ""4"": 2, ""8"": 8}",4,6,5,2,none,"[7, 1, 5]","{""1"": 5, ""5"": 7, ""7"": 4}",True,mrv_first,"{""mrv"": 9, ""lcv"": [2, 3]}",19.91,2647,300,"The remaining columns are: row 2 {1, 5, 6, 7}, row 5 {4, 6}, row 6 {1, 5, 7}, row 7 {1, 4, 6}, and row 9 {1, 4, 5, 6}. Row 5 has the fewest. For row 6, columns 1, 5, and 7 would attack 5, 7, and 4 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [7, 1, 5]",100.0,50.0,50.0,10.0,5,True,"[7, 1, 5]",True,3/3,3,middle,True,ok
+1,nq_09_8,2,9,medium,grid,"{""4"": 1, ""5"": 7, ""8"": 9}",3,7,1,3,row_number,"[3, 6, 2]","{""2"": 6, ""3"": 5, ""6"": 5}",True,lcv_first,"{""mrv"": 2, ""lcv"": [6, 5, 2]}",20.3,2650,323,"The remaining-column counts for empty rows 1, 2, 3, 6, 7, and 9 are 3, 4, 3, 3, 3, and 3, respectively. In row 7, columns 2, 3, and 6 would attack 6, 5, and 5 remaining squares in the other empty rows, respectively. The tie rules put column 3 before column 6 and select row 1.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 6, 2]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[3, 6, 2]",True,3/3,3,bottom,True,ok
+1,nq_10_1,1,10,large,grid,"{""6"": 1, ""7"": 3, ""8"": 5, ""10"": 8}",4,2,9,2,none,"[2, 4, 6, 7, 9, 10]","{""2"": 4, ""4"": 4, ""6"": 5, ""7"": 6, ""9"": 6, ""10"": 6}",True,lcv_first,"{""mrv"": 8, ""lcv"": [3, 10, 8]}",28.02,2703,299,"I checked each empty row against the four existing queens. The remaining-column counts are 4, 6, 3, 3, 5, and 2 for rows 1, 2, 3, 4, 5, and 9, respectively. For row 2, the LCV totals for columns 2, 4, 6, 7, 9, and 10 are 4, 4, 5, 6, 6, and 6.
+
+FINAL ANSWER:
+LCV_ORDER: [2, 4, 6, 7, 9, 10]
+MRV_ROW: 9",100.0,50.0,50.0,10.0,9,True,"[2, 4, 6, 7, 9, 10]",True,15/15,4+,top,True,ok
+1,nq_10_1,2,10,large,grid,"{""1"": 10, ""2"": 1, ""7"": 8}",3,5,4,4,row_number,"[2, 9, 7, 3, 5]","{""2"": 7, ""3"": 11, ""5"": 11, ""7"": 10, ""9"": 7}",True,mrv_first,"{""mrv"": 9, ""lcv"": [5, 3]}",21.76,2699,221,"Rows 4, 6, and 8 each have four remaining columns, so the tie goes to row 4. For row 5, columns 2, 3, 5, 7, and 9 have LCV totals of 7, 11, 11, 10, and 7, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [2, 9, 7, 3, 5]",100.0,50.0,50.0,10.0,4,True,"[2, 9, 7, 3, 5]",True,10/10,4+,middle,True,ok
+1,nq_10_2,1,10,large,grid,"{""3"": 1, ""7"": 3}",2,9,8,5,none,"[2, 4, 6, 8, 9, 10]","{""2"": 8, ""4"": 10, ""6"": 11, ""8"": 11, ""9"": 11, ""10"": 13}",True,mrv_first,"{""mrv"": 6, ""lcv"": [5, 10]}",27.51,2700,230,"Row 8 has the fewest remaining columns: 5. For row 9, the totals of remaining squares attacked are 8, 10, 12, 11, 11, and 13 for columns 2, 4, 6, 8, 9, and 10, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 8
+LCV_ORDER: [2, 4, 8, 9, 6, 10]",96.0,50.0,46.0,10.0,8,True,"[2, 4, 8, 9, 6, 10]",False,13/15,4+,bottom,True,ok
+1,nq_10_2,2,10,large,grid,"{""2"": 6, ""3"": 1, ""5"": 5, ""6"": 3, ""8"": 7, ""9"": 2}",6,4,1,1,row_number,"[9, 10]","{""9"": 1, ""10"": 2}",True,lcv_first,"{""mrv"": 3, ""lcv"": [3, 5]}",19.83,2699,312,"The remaining columns are row 1: [4], row 4: [9, 10], row 7: [9, 10], and row 10: [4]. For row 4, columns 9 and 10 would attack 1 and 2 remaining squares in the other empty rows, respectively. Rows 1 and 10 tie for the fewest remaining columns, so row 1 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [9, 10]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[9, 10]",True,1/1,2,top,True,ok
+1,nq_10_3,1,10,large,grid,"{""2"": 7, ""4"": 3, ""7"": 9, ""10"": 1}",4,5,3,1,none,"[8, 5]","{""5"": 6, ""8"": 4}",True,lcv_first,"{""mrv"": 1, ""lcv"": [7, 10, 5]}",18.45,2703,247,"After excluding squares attacked by the existing queens, row 5 has columns 5 and 8 available. Their LCV totals are 6 and 4, respectively. Row 3 has only one remaining column, the fewest of any empty row.
+
+FINAL ANSWER:
+LCV_ORDER: [8, 5]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[8, 5]",True,1/1,2,middle,True,ok
+1,nq_10_3,2,10,large,grid,"{""1"": 7, ""3"": 8, ""4"": 1, ""6"": 4, ""10"": 10}",5,9,2,1,row_number,"[3, 5]","{""3"": 0, ""5"": 2}",True,mrv_first,"{""mrv"": 4, ""lcv"": [6, 8]}",16.51,2699,306,"The remaining columns are: row 2: {5}; row 5: {9}; row 7: {2, 6, 9}; row 8: {9}; and row 9: {3, 5}. Rows 2, 5, and 8 tie for fewest, so row 2 wins by row number. For row 9, columns 3 and 5 would attack 0 and 2 remaining columns in other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [3, 5]",100.0,50.0,50.0,10.0,2,True,"[3, 5]",True,1/1,2,bottom,True,ok
+1,nq_10_4,1,10,large,grid,"{""3"": 4, ""4"": 10, ""5"": 7, ""7"": 1}",4,1,2,2,none,"[5, 9, 8]","{""5"": 3, ""8"": 5, ""9"": 4}",True,mrv_first,"{""mrv"": 6, ""lcv"": [9, 3]}",20.22,2699,236,"The empty rows have 3, 2, 3, 3, 4, and 5 remaining columns, respectively, so row 2 has the fewest. Row 1’s remaining columns are 5, 8, and 9; their LCV totals are 3, 5, and 4, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [5, 9, 8]",100.0,50.0,50.0,10.0,2,True,"[5, 9, 8]",True,3/3,3,top,True,ok
+1,nq_10_4,2,10,large,grid,"{""1"": 5, ""3"": 8, ""6"": 7}",3,5,2,3,row_number,"[3, 2, 4]","{""2"": 7, ""3"": 6, ""4"": 8}",True,lcv_first,"{""mrv"": 4, ""lcv"": [8, 1, 9]}",21.32,2702,213,"Row 5 has remaining columns 2, 3, and 4. Their LCV totals are 7, 6, and 8, respectively. Rows 2 and 5 each have three remaining columns, so the MRV tie goes to row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 2, 4]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[3, 2, 4]",True,3/3,3,middle,True,ok
+1,nq_10_5,1,10,large,grid,"{""2"": 9, ""3"": 3, ""5"": 7, ""10"": 5}",4,8,4,2,none,"[1, 6, 2]","{""1"": 3, ""2"": 5, ""6"": 4}",True,lcv_first,"{""mrv"": 3, ""lcv"": [2, 6]}",19.84,2699,344,"The remaining columns in empty rows 1, 4, 6, 7, 8, and 9 are respectively [2, 4, 6], [1, 10], [2, 4, 10], [1, 6, 10], [1, 2, 6], and [1, 8, 10]. For row 8, columns 1, 2, and 6 would attack 3, 5, and 4 remaining squares in the other empty rows, respectively. Row 4 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 6, 2]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[1, 6, 2]",True,3/3,3,bottom,True,ok
+1,nq_10_5,2,10,large,grid,"{""3"": 8, ""5"": 2, ""7"": 5, ""9"": 4}",4,1,4,2,row_number,"[1, 3, 7, 9]","{""1"": 3, ""3"": 3, ""7"": 3, ""9"": 4}",True,mrv_first,"{""mrv"": 3, ""lcv"": [9, 1]}",26.55,2699,342,"The remaining columns in empty rows 1, 2, 4, 6, 8, and 10 are respectively {1, 3, 7, 9, 10}, {1, 3, 6}, {6, 10}, {9, 10}, {1, 7, 9, 10}, and {6, 9, 10}. Rows 4 and 6 tie for the fewest, so row 4 wins. The LCV totals for row 1 columns 1, 3, 7, 9, and 10 are respectively 3, 3, 3, 4, and 4.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [1, 3, 7, 9, 10]",96.0,50.0,46.0,10.0,4,True,"[1, 3, 7, 9, 10]",False,6/6,4+,top,True,ok
+1,nq_10_6,1,10,large,grid,"{""4"": 4, ""6"": 1, ""9"": 3}",3,5,2,3,none,"[9, 10, 6, 8]","{""6"": 10, ""8"": 10, ""9"": 8, ""10"": 8}",True,mrv_first,"{""mrv"": 6, ""lcv"": [8, 10, 4]}",25.17,2703,224,"Row 2 has the fewest remaining columns: 7, 8, and 9. For row 5, columns 6, 8, 9, and 10 have LCV totals of 10, 10, 8, and 8, respectively. Ties are ordered by column number.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [9, 10, 6, 8]",100.0,50.0,50.0,10.0,2,True,"[9, 10, 6, 8]",True,6/6,4+,middle,True,ok
+1,nq_10_6,2,10,large,grid,"{""1"": 3, ""2"": 1, ""3"": 4, ""7"": 2}",4,10,6,3,row_number,"[7, 8, 6, 10]","{""6"": 7, ""7"": 4, ""8"": 6, ""10"": 7}",True,lcv_first,"{""mrv"": 9, ""lcv"": [4, 10]}",23.98,2705,330,"The remaining-column counts for rows 4, 5, 6, 8, 9, and 10 are 4, 4, 3, 3, 4, and 4, respectively. Rows 6 and 8 tie for the fewest, so row 6 wins the tie-break. For row 10, columns 6, 7, 8, and 10 would eliminate 7, 4, 6, and 7 options, respectively, across the other empty rows.
+
+FINAL ANSWER:
+LCV_ORDER: [7, 8, 6, 10]
+MRV_ROW: 6",100.0,50.0,50.0,10.0,6,True,"[7, 8, 6, 10]",True,6/6,4+,bottom,True,ok
+1,nq_10_7,1,10,large,grid,"{""2"": 1, ""3"": 9, ""5"": 2, ""7"": 8, ""8"": 10}",5,1,6,1,none,"[5, 4]","{""4"": 5, ""5"": 1}",True,lcv_first,"{""mrv"": 2, ""lcv"": [6, 5, 8]}",19.76,2702,308,"The remaining columns are: row 1: {4, 5}; row 4: {4, 7}; row 6: {4}; row 9: {4, 5, 7}; and row 10: {3, 4, 6}. Imagining a queen in row 1, column 4 attacks 5 of those remaining squares in other rows, while column 5 attacks 1. Row 6 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [5, 4]
+MRV_ROW: 6",100.0,50.0,50.0,10.0,6,True,"[5, 4]",True,1/1,2,top,True,ok
+1,nq_10_7,2,10,large,grid,"{""3"": 4, ""5"": 1, ""6"": 3, ""9"": 7}",4,7,1,2,row_number,"[6, 10]","{""6"": 4, ""10"": 5}",True,mrv_first,"{""mrv"": 6, ""lcv"": [8, 3, 10]}",21.18,2703,281,"The empty rows have 2, 5, 4, 2, 2, and 4 remaining columns, respectively, for rows 1, 2, 4, 7, 8, and 10. Row 1 wins the tie for fewest remaining columns. Row 7 has columns 6 and 10 available; their LCV totals are 4 and 5, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [6, 10]",100.0,50.0,50.0,10.0,1,True,"[6, 10]",True,1/1,2,middle,True,ok
+1,nq_10_8,1,10,large,grid,"{""1"": 2, ""4"": 4, ""6"": 8, ""8"": 7}",4,9,5,1,none,"[1, 3]","{""1"": 4, ""3"": 5}",True,mrv_first,"{""mrv"": 3, ""lcv"": [4, 8, 5]}",19.04,2702,234,"Row 5 has only one remaining column, so it is the MRV choice. For row 9, the remaining columns are 1 and 3; they would attack 4 and 5 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [1, 3]",100.0,50.0,50.0,10.0,5,True,"[1, 3]",True,1/1,2,bottom,True,ok
+1,nq_10_8,2,10,large,grid,"{""3"": 2, ""5"": 6, ""8"": 8, ""10"": 5}",4,2,4,2,row_number,"[4, 7, 10]","{""4"": 2, ""7"": 3, ""10"": 4}",True,lcv_first,"{""mrv"": 7, ""lcv"": [10, 4, 1]}",16.73,2703,259,"The remaining columns in row 2 are 4, 7, and 10. They would attack 2, 3, and 4 remaining squares in the other empty rows, respectively. Rows 4, 6, and 9 each have two remaining columns, so the tie goes to row 4.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 7, 10]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[4, 7, 10]",True,3/3,3,top,True,ok
+1,nq_11_1,1,11,large,grid,"{""2"": 8, ""3"": 5, ""5"": 1, ""8"": 7, ""11"": 3}",5,6,4,1,none,"[6, 10, 11]","{""6"": 4, ""10"": 5, ""11"": 6}",True,lcv_first,"{""mrv"": 3, ""lcv"": [6, 10, 7]}",15.05,2753,208,"The remaining columns in row 6 are 6, 10, and 11. Their LCV totals are 4, 5, and 6, respectively. Row 4 has only one remaining column, so it is the MRV choice.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 10, 11]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[6, 10, 11]",True,3/3,3,middle,True,ok
+1,nq_11_1,2,11,large,grid,"{""1"": 5, ""2"": 7, ""3"": 1, ""7"": 10, ""8"": 3, ""9"": 11}",6,11,4,1,row_number,"[4, 8, 2]","{""2"": 3, ""4"": 2, ""8"": 2}",True,mrv_first,"{""mrv"": 9, ""lcv"": [11, 2, 6]}",28.57,2758,343,"The remaining columns for empty rows 4, 5, 6, 10, and 11 are respectively {4}, {2}, {2, 6}, {2, 4, 6, 9}, and {2, 4, 8}. Rows 4 and 5 tie for the fewest, so row 4 wins the tie-break. For row 11, columns 2, 4, and 8 would attack 3, 1, and 2 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [4, 8, 2]",100.0,50.0,50.0,10.0,4,True,"[4, 8, 2]",True,3/3,3,bottom,True,ok
+1,nq_11_2,1,11,large,grid,"{""2"": 2, ""6"": 10, ""7"": 5, ""9"": 4, ""10"": 9}",5,4,8,1,none,"[1, 11, 6, 7]","{""1"": 2, ""6"": 3, ""7"": 5, ""11"": 2}",True,mrv_first,"{""mrv"": 3, ""lcv"": [7, 4]}",21.22,2749,248,"The empty rows have 3, 3, 4, 2, 1, and 2 remaining columns for rows 1, 3, 4, 5, 8, and 11, respectively.  
+The row 4 candidates are 1, 6, 7, and 11, with LCV totals of 2, 3, 5, and 2, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 8
+LCV_ORDER: [1, 11, 6, 7]",100.0,50.0,50.0,10.0,8,True,"[1, 11, 6, 7]",True,6/6,4+,top,True,ok
+1,nq_11_2,2,11,large,grid,"{""3"": 3, ""8"": 10, ""9"": 5, ""10"": 2}",4,6,4,4,row_number,"[1, 4, 11, 7, 9]","{""1"": 5, ""4"": 7, ""7"": 9, ""9"": 10, ""11"": 7}",True,lcv_first,"{""mrv"": 7, ""lcv"": [8, 9]}",20.49,2749,248,"The remaining columns in row 6 are 1, 4, 7, 9, and 11. Their LCV totals are 5, 7, 9, 10, and 7, respectively. Rows 4, 5, 7, and 11 each have four remaining columns, so the MRV tie goes to row 4.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 4, 11, 7, 9]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[1, 4, 11, 7, 9]",True,10/10,4+,middle,True,ok
+1,nq_11_3,1,11,large,grid,"{""2"": 5, ""3"": 2, ""5"": 10, ""7"": 4}",4,10,4,2,none,"[3, 11, 6, 8]","{""3"": 5, ""6"": 7, ""8"": 9, ""11"": 5}",True,lcv_first,"{""mrv"": 8, ""lcv"": [7, 11, 3]}",22.91,2758,244,"I counted unattacked columns in each empty row; row 4 has the fewest, with two. For row 10, columns 3, 6, 8, and 11 would eliminate 5, 7, 9, and 5 remaining options in other rows, respectively.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 11, 6, 8]
+MRV_ROW: 4",100.0,50.0,50.0,10.0,4,True,"[3, 11, 6, 8]",True,6/6,4+,bottom,True,ok
+1,nq_11_3,2,11,large,grid,"{""1"": 7, ""4"": 3, ""9"": 11, ""10"": 1, ""11"": 5}",5,3,2,2,row_number,"[10, 6]","{""6"": 6, ""10"": 4}",True,mrv_first,"{""mrv"": 1, ""lcv"": [6, 5]}",24.39,2749,336,"The remaining columns are: row 2 [2, 10], row 3 [6, 10], row 5 [8, 9, 10], row 6 [4, 6, 9], row 7 [2, 8, 10], and row 8 [4, 6, 9]. Rows 2 and 3 tie for the fewest, so row 2 wins the tie. In row 3, column 10 would attack 4 remaining squares in other empty rows, while column 6 would attack 6.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [10, 6]",100.0,50.0,50.0,10.0,2,True,"[10, 6]",True,1/1,2,top,True,ok
+1,nq_11_4,1,11,large,grid,"{""2"": 4, ""3"": 1, ""4"": 11, ""8"": 9, ""9"": 2, ""11"": 10}",6,6,10,1,none,"[3, 6]","{""3"": 1, ""6"": 4}",True,mrv_first,"{""mrv"": 8, ""lcv"": [4, 5, 3]}",18.84,2752,318,"The remaining columns are: row 1: {6, 7, 9}; row 5: {9}; row 6: {3, 7}; row 7: {3}; and row 10: {7}. Rows 5, 7, and 10 tie for fewest, so row 5 wins the tie-break. For row 6, columns 3 and 7 each attack two remaining squares in the other empty rows, so column 3 comes first.
+
+FINAL ANSWER:
+MRV_ROW: 5
+LCV_ORDER: [3, 7]",6.67,0.0,6.67,10.0,5,False,"[3, 7]",False,0/1,2,middle,True,ok
+1,nq_11_4,2,11,large,grid,"{""1"": 9, ""2"": 6, ""4"": 10, ""8"": 5, ""9"": 2, ""11"": 1}",6,10,5,1,row_number,"[8, 11]","{""8"": 1, ""11"": 3}",True,lcv_first,"{""mrv"": 9, ""lcv"": [1, 2]}",16.95,2754,328,"The remaining columns are row 3: {3, 4}, row 5: {4}, row 6: {11}, row 7: {8}, and row 10: {8, 11}. A queen at row 10, column 8 would attack 1 remaining square in the other empty rows; column 11 would attack 3. Rows 5, 6, and 7 tie for fewest remaining columns, so row 5 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [8, 11]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[8, 11]",True,1/1,2,bottom,True,ok
+1,nq_11_5,1,11,large,grid,"{""1"": 5, ""2"": 9, ""10"": 8, ""11"": 4}",4,3,8,2,none,"[11, 2, 6]","{""2"": 7, ""6"": 7, ""11"": 6}",True,lcv_first,"{""mrv"": 1, ""lcv"": [1, 11, 7]}",18.82,2753,187,"Row 3 has remaining columns 2, 6, and 11. Their LCV totals are 7, 7, and 6, respectively. Row 8 has the fewest remaining columns: 2 and 11.
+
+FINAL ANSWER:
+LCV_ORDER: [11, 2, 6]
+MRV_ROW: 8",100.0,50.0,50.0,10.0,8,True,"[11, 2, 6]",True,3/3,3,top,True,ok
+1,nq_11_5,2,11,large,grid,"{""3"": 8, ""5"": 4, ""6"": 9, ""9"": 7, ""10"": 2}",5,7,8,2,row_number,"[1, 3, 11]","{""1"": 3, ""3"": 3, ""11"": 5}",True,mrv_first,"{""mrv"": 3, ""lcv"": [6, 3]}",18.42,2749,289,"The remaining-column counts for empty rows 1, 2, 4, 7, 8, and 11 are 3, 3, 3, 3, 2, and 2, respectively. Row 8 wins the MRV tie. For row 7, columns 1, 3, and 11 would eliminate 3, 3, and 5 remaining columns in other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 8
+LCV_ORDER: [1, 3, 11]",100.0,50.0,50.0,10.0,8,True,"[1, 3, 11]",True,3/3,3,middle,True,ok
+1,nq_11_6,1,11,large,grid,"{""1"": 9, ""2"": 4, ""4"": 8, ""5"": 2, ""7"": 7}",5,11,9,1,none,"[5, 10, 6]","{""5"": 3, ""6"": 5, ""10"": 4}",True,mrv_first,"{""mrv"": 2, ""lcv"": [11, 9]}",27.81,2755,262,"The remaining-column counts are: row 3: 3, row 6: 2, row 8: 3, row 9: 1, row 10: 5, and row 11: 3.  
+For row 11, columns 5, 6, and 10 would attack 3, 5, and 4 remaining squares respectively in the other empty rows.
+
+FINAL ANSWER:
+MRV_ROW: 9
+LCV_ORDER: [5, 10, 6]",100.0,50.0,50.0,10.0,9,True,"[5, 10, 6]",True,3/3,3,bottom,True,ok
+1,nq_11_6,2,11,large,grid,"{""1"": 6, ""4"": 7, ""5"": 11, ""10"": 2, ""11"": 4}",5,3,2,2,row_number,"[1, 10, 3, 5]","{""1"": 2, ""3"": 4, ""5"": 5, ""10"": 3}",True,lcv_first,"{""mrv"": 1, ""lcv"": [10, 2, 5]}",20.63,2753,286,"The remaining-column counts for empty rows 2, 3, 6, 7, 8, and 9 are 2, 4, 2, 2, 3, and 4, respectively. The LCV totals for row 3 columns 1, 3, 5, and 10 are 2, 4, 5, and 3. Row 2 wins the MRV tie because it has the smallest row number.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 10, 3, 5]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[1, 10, 3, 5]",True,6/6,4+,top,True,ok
+1,nq_11_7,1,11,large,grid,"{""5"": 6, ""6"": 8}",2,7,9,5,none,"[10, 11, 2, 3, 1, 5]","{""1"": 12, ""2"": 10, ""3"": 10, ""5"": 16, ""10"": 8, ""11"": 9}",True,lcv_first,"{""mrv"": 8, ""lcv"": [1, 2, 6]}",21.1,2752,218,"The remaining columns in row 7 are 1, 2, 3, 5, 10, and 11. Their respective LCV totals are 11, 10, 10, 16, 9, and 10. Row 9 has the fewest remaining columns: 5.
+
+FINAL ANSWER:
+LCV_ORDER: [10, 2, 3, 11, 1, 5]
+MRV_ROW: 9",96.0,50.0,46.0,10.0,9,True,"[10, 2, 3, 11, 1, 5]",False,13/15,4+,middle,True,ok
+1,nq_11_7,2,11,large,grid,"{""1"": 8, ""2"": 10, ""3"": 5, ""4"": 7, ""9"": 6}",5,10,7,2,row_number,"[3, 9, 4, 11]","{""3"": 3, ""4"": 4, ""9"": 3, ""11"": 5}",True,mrv_first,"{""mrv"": 4, ""lcv"": [3, 11]}",28.04,2755,342,"The remaining columns are: row 5: {1, 9, 11}; row 6: {1, 4, 11}; row 7: {3, 11}; row 8: {2, 9}; row 10: {3, 4, 9, 11}; and row 11: {2, 3, 9, 11}. Rows 7 and 8 tie for the fewest, so row 7 wins the tie-break. The LCV totals for row 10 columns 3, 4, 9, and 11 are 3, 4, 3, and 5, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 7
+LCV_ORDER: [3, 9, 4, 11]",100.0,50.0,50.0,10.0,7,True,"[3, 9, 4, 11]",True,6/6,4+,bottom,True,ok
+1,nq_11_8,1,11,large,grid,"{""1"": 2, ""2"": 9, ""4"": 1, ""8"": 10, ""10"": 5, ""11"": 3}",6,3,7,1,none,"[7, 6]","{""6"": 4, ""7"": 2}",True,mrv_first,"{""mrv"": 9, ""lcv"": [7, 1, 10]}",32.94,2753,274,"The remaining columns are: row 3: {6, 7}; row 5: {4, 8, 11}; row 6: {4, 6, 11}; row 7: {6}; and row 9: {7, 8}. Row 7 has the fewest remaining columns. In row 3, columns 6 and 7 would attack 4 and 2 remaining squares, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 7
+LCV_ORDER: [7, 6]",100.0,50.0,50.0,10.0,7,True,"[7, 6]",True,1/1,2,top,True,ok
+1,nq_11_8,2,11,large,grid,"{""3"": 6, ""4"": 2, ""6"": 5, ""7"": 8, ""9"": 3}",5,5,2,1,row_number,"[9, 11]","{""9"": 1, ""11"": 3}",True,lcv_first,"{""mrv"": 10, ""lcv"": [4, 7, 5]}",18.68,2753,219,"Row 5 has two remaining columns: 9 and 11. Their LCV totals are 1 and 3, respectively. Rows 2 and 8 each have one remaining column, so the row-number tie-break selects row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [9, 11]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[9, 11]",True,1/1,2,middle,True,ok
+1,nq_12_1,1,12,large,grid,"{""1"": 10, ""2"": 8, ""3"": 11, ""7"": 2, ""11"": 4, ""12"": 12}",6,9,6,1,none,"[3, 7]","{""3"": 3, ""7"": 5}",True,lcv_first,"{""mrv"": 7, ""lcv"": [10, 1, 8]}",18.89,2807,333,"After excluding squares attacked by the existing queens, row 9 has columns 3 and 7 available. Imagining each queen separately, column 3 would attack 3 remaining squares in other empty rows, while column 7 would attack 5. Row 6 has only one remaining column, fewer than any other empty row.
+
+FINAL ANSWER:
+LCV_ORDER: [3, 7]
+MRV_ROW: 6",100.0,50.0,50.0,10.0,6,True,"[3, 7]",True,1/1,2,bottom,True,ok
+1,nq_12_1,2,12,large,grid,"{""4"": 10, ""5"": 8, ""6"": 1, ""7"": 5, ""9"": 2, ""11"": 11, ""12"": 4}",7,2,1,2,row_number,"[3, 6, 7]","{""3"": 2, ""6"": 2, ""7"": 3}",True,mrv_first,"{""mrv"": 3, ""lcv"": [8, 9, 7]}",15.23,2806,335,"The remaining columns are: row 1: {3, 9}; row 2: {3, 6, 7}; row 3: {7, 12}; row 8: {7, 9, 12}; and row 10: {7, 9}. Rows 1, 3, and 10 tie for the fewest, so row 1 wins the tie. For row 2, columns 3, 6, and 7 would attack 2, 2, and 3 remaining squares in the other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 1
+LCV_ORDER: [3, 6, 7]",100.0,50.0,50.0,10.0,1,True,"[3, 6, 7]",True,3/3,3,top,True,ok
+1,nq_12_2,1,12,large,grid,"{""2"": 4, ""5"": 8, ""8"": 2, ""10"": 11, ""12"": 3}",5,7,3,2,none,"[12, 5, 7]","{""5"": 8, ""7"": 8, ""12"": 3}",True,mrv_first,"{""mrv"": 5, ""lcv"": [11, 12, 10]}",25.58,2809,222,"Row 3 has two remaining columns, fewer than any other empty row. For row 7, columns 5, 7, and 12 would attack 7, 8, and 3 remaining squares in other empty rows, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [12, 5, 7]",100.0,50.0,50.0,10.0,3,True,"[12, 5, 7]",True,3/3,3,middle,True,ok
+1,nq_12_2,2,12,large,grid,"{""6"": 4, ""7"": 8, ""8"": 12, ""11"": 2}",4,10,5,3,row_number,"[6, 7, 9]","{""6"": 6, ""7"": 8, ""9"": 8}",True,lcv_first,"{""mrv"": 3, ""lcv"": [3, 6]}",24.71,2808,277,"The remaining columns in row 10 are 6, 7, and 9. Their respective totals of attacked remaining squares in other empty rows are 6, 8, and 8. Rows 5 and 9 each have the fewest remaining columns, with three, so the tie goes to row 5.
+
+FINAL ANSWER:
+LCV_ORDER: [6, 7, 9]
+MRV_ROW: 5",100.0,50.0,50.0,10.0,5,True,"[6, 7, 9]",True,3/3,3,bottom,True,ok
+1,nq_12_3,1,12,large,grid,"{""3"": 9, ""8"": 3, ""9"": 11, ""10"": 6, ""11"": 10, ""12"": 1}",6,1,6,1,none,"[4, 5, 8, 2]","{""2"": 5, ""4"": 3, ""5"": 4, ""8"": 4}",True,lcv_first,"{""mrv"": 4, ""lcv"": [1, 9]}",31.43,2803,293,"I found the remaining columns in each empty row, then counted how many would be attacked by each candidate in row 1. The totals for columns 2, 4, 5, and 8 are 5, 3, 4, and 4, respectively. Row 6 has the fewest remaining columns: only column 4.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 5, 8, 2]
+MRV_ROW: 6",100.0,50.0,50.0,10.0,6,True,"[4, 5, 8, 2]",True,6/6,4+,top,True,ok
+1,nq_12_3,2,12,large,grid,"{""3"": 8, ""6"": 10, ""7"": 1}",3,8,4,5,row_number,"[6, 4, 11, 7, 9, 5]","{""4"": 10, ""5"": 15, ""6"": 9, ""7"": 13, ""9"": 14, ""11"": 12}",True,mrv_first,"{""mrv"": 11, ""lcv"": [10, 2]}",26.18,2805,237,"Rows 4 and 5 each have five remaining columns, so the tie goes to row 4.
+For row 8, the attack totals for columns 4, 5, 6, 7, 9, and 11 are 10, 15, 9, 13, 14, and 12, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [6, 4, 11, 7, 9, 5]",100.0,50.0,50.0,10.0,4,True,"[6, 4, 11, 7, 9, 5]",True,15/15,4+,middle,True,ok
+1,nq_12_4,1,12,large,grid,"{""2"": 1, ""6"": 3, ""9"": 12}",3,12,7,5,none,"[7, 5, 2, 8, 4, 10, 6]","{""2"": 10, ""4"": 11, ""5"": 9, ""6"": 13, ""7"": 7, ""8"": 10, ""10"": 12}",True,mrv_first,"{""mrv"": 3, ""lcv"": [1, 11]}",260.85,2809,259,"I counted the unattacked columns in each empty row; row 7 has the fewest, with five. For row 12, the attack totals for columns 2, 4, 5, 6, 7, 8, and 10 are 10, 11, 9, 13, 7, 10, and 12, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 7
+LCV_ORDER: [7, 5, 2, 8, 4, 10, 6]",100.0,50.0,50.0,10.0,7,True,"[7, 5, 2, 8, 4, 10, 6]",True,21/21,4+,bottom,True,ok
+1,nq_12_4,2,12,large,grid,"{""3"": 9, ""5"": 2, ""6"": 4, ""7"": 11, ""9"": 10, ""11"": 3, ""12"": 1}",7,4,1,1,row_number,"[7, 12]","{""7"": 2, ""12"": 3}",True,lcv_first,"{""mrv"": 2, ""lcv"": [3, 6, 4]}",245.71,2806,329,"The remaining columns are: row 1: [8], row 2: [7], row 4: [7, 12], row 8: [7, 8], and row 10: [5, 6, 12]. In row 4, column 7 would attack 2 remaining squares in other empty rows, while column 12 would attack 3. Rows 1 and 2 tie for the fewest remaining columns, so row 1 wins the tie.
+
+FINAL ANSWER:
+LCV_ORDER: [7, 12]
+MRV_ROW: 1",100.0,50.0,50.0,10.0,1,True,"[7, 12]",True,1/1,2,top,True,ok
+1,nq_12_5,1,12,large,grid,"{""1"": 7, ""2"": 9, ""4"": 8, ""5"": 5, ""6"": 1, ""8"": 6, ""11"": 2}",7,7,3,1,none,"[10, 12]","{""10"": 2, ""12"": 4}",True,lcv_first,"{""mrv"": 6, ""lcv"": [4, 10]}",34.94,2804,330,"The empty rows have remaining columns: row 3, [12]; row 7, [10, 12]; row 9, [10, 11, 12]; row 10, [11, 12]; and row 12, [4, 11].
+A queen at row 7, column 10 would attack 2 of those other remaining squares, while one at column 12 would attack 4.
+Row 3 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [10, 12]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[10, 12]",True,1/1,2,middle,True,ok
+1,nq_12_5,2,12,large,grid,"{""1"": 4, ""2"": 7, ""8"": 5, ""10"": 10, ""12"": 2}",5,11,6,2,row_number,"[6, 12]","{""6"": 5, ""12"": 6}",True,mrv_first,"{""mrv"": 5, ""lcv"": [11, 3]}",21.8,2809,245,"The remaining-column counts show that rows 3 and 6 each have two choices, so the tie goes to row 3. For row 11, column 6 attacks 5 remaining squares in the other empty rows, while column 12 attacks 6.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [6, 12]",50.0,0.0,50.0,10.0,3,False,"[6, 12]",True,1/1,2,bottom,True,ok
+1,nq_12_6,1,12,large,grid,"{""5"": 9, ""6"": 11, ""7"": 4, ""8"": 1, ""9"": 10, ""10"": 8, ""11"": 5}",7,1,2,1,none,"[7, 12, 3]","{""3"": 5, ""7"": 0, ""12"": 2}",True,mrv_first,"{""mrv"": 6, ""lcv"": [6, 12]}",22.16,2804,283,"The remaining columns are: row 1: {3, 7, 12}; row 2: {2}; row 3: {2, 3, 12}; row 4: {3, 6}; and row 12: {3, 12}. Row 2 has the fewest remaining columns. For row 1, the LCV totals are 5 for column 3, 0 for column 7, and 2 for column 12.
+
+FINAL ANSWER:
+MRV_ROW: 2
+LCV_ORDER: [7, 12, 3]",100.0,50.0,50.0,10.0,2,True,"[7, 12, 3]",True,3/3,3,top,True,ok
+1,nq_12_6,2,12,large,grid,"{""3"": 9, ""4"": 4, ""6"": 5, ""9"": 11, ""11"": 7, ""12"": 2}",6,5,2,1,row_number,"[10, 12, 8]","{""8"": 5, ""10"": 4, ""12"": 4}",True,lcv_first,"{""mrv"": 8, ""lcv"": [4, 1]}",26.12,2803,226,"The remaining columns in row 5 are 8, 10, and 12. Their LCV totals are 5, 4, and 4, respectively. Rows 2, 8, and 10 each have one remaining column, so the MRV tie goes to row 2.
+
+FINAL ANSWER:
+LCV_ORDER: [10, 12, 8]
+MRV_ROW: 2",100.0,50.0,50.0,10.0,2,True,"[10, 12, 8]",True,3/3,3,middle,True,ok
+1,nq_12_7,1,12,large,grid,"{""1"": 9, ""2"": 3, ""4"": 2, ""6"": 10, ""7"": 6, ""8"": 11}",6,11,9,1,none,"[1, 4, 7]","{""1"": 2, ""4"": 4, ""7"": 4}",True,lcv_first,"{""mrv"": 12, ""lcv"": [12, 5]}",25.03,2810,357,"The empty rows have these remaining columns: row 3: {5, 8, 12}; row 5: {7, 12}; row 9: {5}; row 10: {1, 4, 5, 7, 12}; row 11: {1, 4, 7}; and row 12: {5, 8, 12}. For row 11, columns 1, 4, and 7 would attack 2, 4, and 4 remaining columns in other empty rows, respectively. Row 9 has the fewest remaining columns.
+
+FINAL ANSWER:
+LCV_ORDER: [1, 4, 7]
+MRV_ROW: 9",100.0,50.0,50.0,10.0,9,True,"[1, 4, 7]",True,3/3,3,bottom,True,ok
+1,nq_12_7,2,12,large,grid,"{""6"": 12, ""8"": 8}",2,4,7,7,row_number,"[11, 7, 1, 2, 6, 9, 5, 3]","{""1"": 16, ""2"": 16, ""3"": 19, ""5"": 17, ""6"": 16, ""7"": 15, ""9"": 16, ""11"": 13}",True,mrv_first,"{""mrv"": 11, ""lcv"": [3, 12]}",23.54,2805,238,"Row 4 has 7 remaining columns, tying for the fewest; it is the first such row. The LCV totals for columns 1, 2, 4, 5, 6, 8, and 9 are 14, 17, 17, 17, 15, 14, and 15, respectively.
+
+FINAL ANSWER:
+MRV_ROW: 4
+LCV_ORDER: [1, 8, 6, 9, 2, 4, 5]",18.57,0.0,18.57,10.0,4,False,"[1, 8, 6, 9, 2, 4, 5]",False,8/28,4+,top,True,ok
+1,nq_12_8,1,12,large,grid,"{""1"": 7, ""4"": 2, ""7"": 11, ""8"": 1, ""9"": 4}",5,6,3,2,none,"[6, 8, 9, 5]","{""5"": 8, ""6"": 6, ""8"": 6, ""9"": 7}",True,mrv_first,"{""mrv"": 1, ""lcv"": [6, 10, 3]}",22.36,2807,446,"The empty rows’ remaining columns are: row 2: {3, 5, 9, 10, 12}; row 3: {8, 12}; row 5: {5, 6, 10, 12}; row 6: {5, 6, 8, 9}; row 10: {6, 9, 10, 12}; row 11: {3, 5, 8, 10, 12}; row 12: {3, 8, 9, 12}.
+Row 3 has the fewest remaining columns.
+For row 6, the LCV totals are 8 for column 5, 6 for column 6, 6 for column 8, and 7 for column 9.
+The tie between columns 6 and 8 is broken by column number.
+
+FINAL ANSWER:
+MRV_ROW: 3
+LCV_ORDER: [6, 8, 9, 5]",100.0,50.0,50.0,10.0,3,True,"[6, 8, 9, 5]",True,6/6,4+,middle,True,ok
+1,nq_12_8,2,12,large,grid,"{""4"": 2, ""5"": 7, ""7"": 8, ""10"": 3}",4,12,3,2,row_number,"[4, 9, 6, 11, 12]","{""4"": 4, ""6"": 7, ""9"": 5, ""11"": 7, ""12"": 7}",True,lcv_first,"{""mrv"": 6, ""lcv"": [7, 1]}",21.61,2808,313,"After excluding squares attacked by the existing queens, row 12 has five remaining columns. Their LCV totals are 4 for column 4, 5 for column 9, and 7 each for columns 6, 11, and 12. Rows 3 and 8 each have two remaining columns, so the MRV tie goes to row 3.
+
+FINAL ANSWER:
+LCV_ORDER: [4, 9, 6, 11, 12]
+MRV_ROW: 3",100.0,50.0,50.0,10.0,3,True,"[4, 9, 6, 11, 12]",True,10/10,4+,bottom,True,ok

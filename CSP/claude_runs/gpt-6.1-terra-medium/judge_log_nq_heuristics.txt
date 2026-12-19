@@ -1,0 +1,2814 @@
+================================================================================
+N-QUEENS HEURISTICS (MRV / LCV) JUDGE — DETAILED LOG
+================================================================================
+
+================================================================================
+[1] INSTANCE: nq_04_1 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+  remaining columns: {"R1": [1, 3, 4], "R2": [1, 3], "R3": [4]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {1: 1, 3: 3}]
+      expected : [1, 3]
+      LLM      : [1, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[2] INSTANCE: nq_04_1 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [1, 2], "R3": [1, 2], "R4": [1, 3]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {1: 2, 2: 3}]
+      expected : [1, 2]
+      LLM      : [1, 2]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[3] INSTANCE: nq_04_2 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+  remaining columns: {"R1": [1, 3, 4], "R2": [1, 3], "R3": [4]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {1: 1, 3: 3}]
+      expected : [1, 3]
+      LLM      : [1, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[4] INSTANCE: nq_04_2 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . Q
+ROW 4: . . . .
+  remaining columns: {"R1": [1, 3], "R2": [1, 2], "R4": [1, 2]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {1: 2, 2: 3}]
+      expected : [1, 2]
+      LLM      : [1, 2]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[5] INSTANCE: nq_04_3 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+  remaining columns: {"R1": [1, 3, 4], "R2": [1, 3], "R3": [4]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 1, 3: 1, 4: 2}]
+      expected : [1, 3, 4]
+      LLM      : [1, 3, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[6] INSTANCE: nq_04_3 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [2, 4], "R2": [3, 4], "R4": [3, 4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {3: 1, 4: 2}]
+      expected : [3, 4]
+      LLM      : [3, 4]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[7] INSTANCE: nq_04_4 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . Q . .
+  remaining columns: {"R1": [1, 3, 4], "R2": [1, 3], "R3": [4]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 1, 3: 1, 4: 2}]
+      expected : [1, 3, 4]
+      LLM      : [1, 3, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[8] INSTANCE: nq_04_4 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [3, 4], "R3": [3, 4], "R4": [2, 4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {3: 3, 4: 2}]
+      expected : [4, 3]
+      LLM      : [4, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[9] INSTANCE: nq_04_5 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R2": [1], "R3": [2, 4], "R4": [1, 2, 4]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 4, totals {1: 2, 2: 1, 4: 1}]
+      expected : [2, 4, 1]
+      LLM      : [2, 4, 1]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[10] INSTANCE: nq_04_5 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [2, 4], "R2": [3, 4], "R4": [3, 4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {3: 3, 4: 2}]
+      expected : [4, 3]
+      LLM      : [4, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[11] INSTANCE: nq_04_6 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R2": [4], "R3": [1, 3], "R4": [1, 3, 4]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {1: 1, 3: 3}]
+      expected : [1, 3]
+      LLM      : [1, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[12] INSTANCE: nq_04_6 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . Q
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [1, 2], "R3": [1, 2], "R4": [1, 3]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {1: 3, 3: 1}]
+      expected : [3, 1]
+      LLM      : [3, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[13] INSTANCE: nq_04_7 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . Q .
+  remaining columns: {"R1": [1, 2, 4], "R2": [2, 4], "R3": [1]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 2, 2: 1, 4: 1}]
+      expected : [2, 4, 1]
+      LLM      : [2, 4, 1]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[14] INSTANCE: nq_04_7 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: Q . . .
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [3, 4], "R3": [3, 4], "R4": [2, 4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {3: 3, 4: 2}]
+      expected : [4, 3]
+      LLM      : [4, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[15] INSTANCE: nq_04_8 (4x4)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . .
+ROW 2: . . . .
+ROW 3: . . . .
+ROW 4: . . . .
+  remaining columns: {"R2": [4], "R3": [1, 3], "R4": [1, 3, 4]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 4, totals {1: 1, 3: 1, 4: 2}]
+      expected : [1, 3, 4]
+      LLM      : [1, 3, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[16] INSTANCE: nq_04_8 (4x4)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . .
+ROW 2: . . . .
+ROW 3: Q . . .
+ROW 4: . . . .
+  remaining columns: {"R1": [2, 4], "R2": [3, 4], "R4": [3, 4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {3: 3, 4: 2}]
+      expected : [4, 3]
+      LLM      : [4, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[17] INSTANCE: nq_05_1 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . Q . . .
+  remaining columns: {"R1": [1, 3, 4, 5], "R2": [1, 3, 4], "R3": [1, 3, 5], "R4": [4, 5]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 4, 3: 5, 4: 3, 5: 4}]
+      expected : [4, 1, 5, 3]
+      LLM      : [4, 1, 5, 3]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[18] INSTANCE: nq_05_1 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R2": [1, 5], "R3": [2, 4], "R4": [1, 2, 4, 5], "R5": [1, 2, 4, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {1: 3, 2: 5, 4: 5, 5: 3}]
+      expected : [1, 5, 2, 4]
+      LLM      : [1, 5, 2, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[19] INSTANCE: nq_05_2 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . Q .
+ROW 4: . . . . .
+ROW 5: . . Q . .
+  remaining columns: {"R1": [1, 5], "R2": [1, 2], "R4": [1]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {1: 2, 2: 1}]
+      expected : [2, 1]
+      LLM      : [2, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[20] INSTANCE: nq_05_2 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . Q . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R1": [4, 5], "R3": [4, 5], "R4": [1, 3, 5], "R5": [1, 3, 4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {4: 4, 5: 3}]
+      expected : [5, 4]
+      LLM      : [5, 4]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[21] INSTANCE: nq_05_3 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . Q . .
+ROW 5: . . . . .
+  remaining columns: {"R2": [4], "R3": [1, 5], "R5": [1, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 5, totals {1: 2, 5: 1}]
+      expected : [5, 1]
+      LLM      : [5, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[22] INSTANCE: nq_05_3 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R1": [1, 3, 5], "R2": [4, 5], "R4": [4, 5], "R5": [1, 3, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 1, totals {1: 3, 3: 2, 5: 5}]
+      expected : [3, 1, 5]
+      LLM      : [3, 1, 5]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[23] INSTANCE: nq_05_4 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . Q .
+  remaining columns: {"R1": [1, 2, 3, 5], "R2": [2, 3, 5], "R3": [1, 3, 5], "R4": [1, 2]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {1: 5, 3: 6, 5: 3}]
+      expected : [5, 1, 3]
+      LLM      : [5, 1, 3]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[24] INSTANCE: nq_05_4 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . Q .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R1": [1, 3, 5], "R2": [1, 2], "R4": [1, 2], "R5": [1, 3, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {1: 5, 3: 2, 5: 3}]
+      expected : [3, 5, 1]
+      LLM      : [3, 5, 1]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[25] INSTANCE: nq_05_5 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . Q . . .
+  remaining columns: {"R1": [1, 3, 4, 5], "R2": [1, 3, 4], "R3": [1, 3, 5], "R4": [4, 5]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 4, 3: 5, 4: 3, 5: 4}]
+      expected : [4, 1, 5, 3]
+      LLM      : [4, 1, 5, 3]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[26] INSTANCE: nq_05_5 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R2": [1, 5], "R3": [2, 4], "R4": [1, 2, 4, 5], "R5": [1, 2, 4, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {1: 4, 2: 3, 4: 3, 5: 4}]
+      expected : [2, 4, 1, 5]
+      LLM      : [2, 4, 1, 5]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[27] INSTANCE: nq_05_6 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R2": [4, 5], "R3": [1, 3, 5], "R4": [1, 3, 4], "R5": [1, 3, 4, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 5, totals {1: 4, 3: 5, 4: 3, 5: 4}]
+      expected : [4, 1, 5, 3]
+      LLM      : [4, 1, 5, 3]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[28] INSTANCE: nq_05_6 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . .
+ROW 2: . . . . .
+ROW 3: . Q . . .
+ROW 4: . . . . .
+ROW 5: . . . . .
+  remaining columns: {"R2": [4, 5], "R4": [5], "R5": [3]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {4: 0, 5: 1}]
+      expected : [4, 5]
+      LLM      : [4, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[29] INSTANCE: nq_05_7 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+  remaining columns: {"R2": [1, 3], "R3": [1, 2], "R5": [2]}
+  MRV (50): 50.00  [LLM=5  expected=5  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {1: 1, 2: 3}]
+      expected : [1, 2]
+      LLM      : [1, 2]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[30] INSTANCE: nq_05_7 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . Q . .
+ROW 3: . . . . .
+ROW 4: . . . Q .
+ROW 5: . . . . .
+  remaining columns: {"R1": [5], "R3": [1], "R5": [1, 2]}
+  MRV (50): 50.00  [LLM=1  expected=1  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {1: 2, 2: 0}]
+      expected : [2, 1]
+      LLM      : [2, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[31] INSTANCE: nq_05_8 (5x5)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . .
+ROW 5: . . . Q .
+  remaining columns: {"R1": [1, 2, 3, 5], "R2": [2, 3, 5], "R3": [1, 3, 5], "R4": [1, 2]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {2: 6, 3: 4, 5: 2}]
+      expected : [5, 3, 2]
+      LLM      : [5, 3, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[32] INSTANCE: nq_05_8 (5x5)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . .
+ROW 2: . . . . .
+ROW 3: . . . . .
+ROW 4: . . . . Q
+ROW 5: . . . . .
+  remaining columns: {"R1": [1, 3, 4], "R2": [1, 2, 4], "R3": [1, 2, 3], "R5": [1, 2, 3]}
+  MRV (50): 50.00  [LLM=1  expected=1  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {1: 6, 2: 4, 3: 6}]
+      expected : [2, 1, 3]
+      LLM      : [2, 1, 3]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[33] INSTANCE: nq_06_1 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . .
+ROW 2: Q . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R3": [4, 6], "R4": [2, 4, 5], "R5": [2, 5, 6], "R6": [2, 4, 6]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {2: 3, 4: 4, 6: 4}]
+      expected : [2, 4, 6]
+      LLM      : [2, 4, 6]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[34] INSTANCE: nq_06_1 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . Q . . .
+ROW 6: . . . . . .
+  remaining columns: {"R1": [1, 2, 4, 5, 6], "R2": [1, 2, 4, 5], "R3": [2, 4, 6], "R4": [1, 5, 6], "R6": [1, 5, 6]}
+  MRV (50): 50.00  [LLM=3  expected=3  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 1, totals {1: 5, 2: 5, 4: 6, 5: 4, 6: 6}]
+      expected : [5, 1, 2, 4, 6]
+      LLM      : [5, 1, 2, 4, 6]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[35] INSTANCE: nq_06_2 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R2": [4, 5, 6], "R3": [1, 3, 5, 6], "R4": [1, 3, 4, 6], "R5": [1, 3, 4, 5], "R6": [1, 3, 4, 5, 6]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 4, totals {1: 4, 3: 7, 4: 9, 6: 7}]
+      expected : [1, 3, 6, 4]
+      LLM      : [1, 3, 6, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[36] INSTANCE: nq_06_2 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: Q . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R1": [3, 4, 5, 6], "R3": [3, 4, 5, 6], "R4": [2, 4, 5, 6], "R5": [2, 3, 5, 6], "R6": [2, 3, 4, 6]}
+  MRV (50): 50.00  [LLM=1  expected=1  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 6, totals {2: 5, 3: 6, 4: 7, 6: 7}]
+      expected : [2, 3, 4, 6]
+      LLM      : [2, 3, 4, 6]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[37] INSTANCE: nq_06_3 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . .
+ROW 2: . . . . . .
+ROW 3: . . Q . . .
+ROW 4: Q . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R2": [5, 6], "R5": [4], "R6": [4, 5]}
+  MRV (50): 50.00  [LLM=5  expected=5  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {5: 1, 6: 0}]
+      expected : [6, 5]
+      LLM      : [6, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[38] INSTANCE: nq_06_3 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . Q . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . Q . .
+  remaining columns: {"R1": [2, 6], "R2": [1, 5, 6], "R4": [1, 5], "R5": [2, 6]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {1: 2, 5: 3}]
+      expected : [1, 5]
+      LLM      : [1, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[39] INSTANCE: nq_06_4 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . .
+ROW 2: . . . . . Q
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . Q .
+ROW 6: . . . . . .
+  remaining columns: {"R3": [1], "R4": [2, 3], "R6": [1, 3]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {1: 2, 3: 1}]
+      expected : [3, 1]
+      LLM      : [3, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[40] INSTANCE: nq_06_4 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . Q . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R1": [1, 3, 5], "R2": [1, 2, 6], "R4": [1, 2, 6], "R5": [1, 3, 5], "R6": [2, 3, 5, 6]}
+  MRV (50): 50.00  [LLM=1  expected=1  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {1: 4, 2: 6, 6: 5}]
+      expected : [1, 6, 2]
+      LLM      : [1, 6, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[41] INSTANCE: nq_06_5 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 60.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . .
+ROW 2: . Q . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R3": [5], "R4": [3, 5, 6], "R5": [1, 3, 6], "R6": [1, 3, 5]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 10.00  [row 4, totals {3: 4, 5: 4, 6: 2}]
+      expected : [6, 3, 5]
+      LLM      : [2, 5, 6]   (pairs in order 0/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[42] INSTANCE: nq_06_5 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . Q . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R1": [1, 3, 4, 6], "R2": [1, 3, 5, 6], "R3": [4, 5, 6], "R5": [4, 5, 6], "R6": [1, 3, 5, 6]}
+  MRV (50): 50.00  [LLM=3  expected=3  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {4: 6, 5: 5, 6: 7}]
+      expected : [5, 4, 6]
+      LLM      : [5, 4, 6]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[43] INSTANCE: nq_06_6 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . Q . . . .
+  remaining columns: {"R1": [1, 3, 4, 5, 6], "R2": [1, 3, 4, 5], "R3": [1, 3, 4, 6], "R4": [1, 3, 5, 6], "R5": [4, 5, 6]}
+  MRV (50): 50.00  [LLM=5  expected=5  (3 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 5, 3: 6, 4: 7, 5: 5, 6: 6}]
+      expected : [1, 5, 3, 6, 4]
+      LLM      : [1, 5, 3, 6, 4]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[44] INSTANCE: nq_06_6 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R2": [1, 5, 6], "R3": [2, 4, 6], "R4": [1, 2, 4, 5], "R5": [1, 2, 4, 5, 6], "R6": [1, 2, 4, 5, 6]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {1: 5, 2: 5, 4: 7, 5: 7}]
+      expected : [1, 2, 4, 5]
+      LLM      : [1, 2, 4, 5]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[45] INSTANCE: nq_06_7 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R2": [1, 2, 3], "R3": [1, 2, 4, 6], "R4": [1, 3, 4, 6], "R5": [2, 3, 4, 6], "R6": [1, 2, 3, 4, 6]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 5, totals {2: 8, 3: 7, 4: 8, 6: 5}]
+      expected : [6, 3, 2, 4]
+      LLM      : [6, 3, 2, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[46] INSTANCE: nq_06_7 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . Q . . .
+ROW 4: Q . . . . .
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R1": [2, 6], "R2": [5, 6], "R5": [4, 6], "R6": [2, 4, 5]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {5: 2, 6: 3}]
+      expected : [5, 6]
+      LLM      : [5, 6]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[47] INSTANCE: nq_06_8 (6x6)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: . . . . . .
+ROW 4: . . . Q . .
+ROW 5: . . . . . .
+ROW 6: . . . . Q .
+  remaining columns: {"R1": [2, 3, 6], "R2": [3], "R3": [1, 6], "R5": [1, 2]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {1: 2, 6: 1}]
+      expected : [6, 1]
+      LLM      : [6, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[48] INSTANCE: nq_06_8 (6x6)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . .
+ROW 2: . . . . . .
+ROW 3: Q . . . . .
+ROW 4: . . . . . Q
+ROW 5: . . . . . .
+ROW 6: . . . . . .
+  remaining columns: {"R1": [2, 4, 5], "R2": [3, 5], "R5": [2, 4], "R6": [2, 3, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {2: 4, 4: 3}]
+      expected : [4, 2]
+      LLM      : [4, 2]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[49] INSTANCE: nq_07_1 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . Q
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . Q . .
+  remaining columns: {"R1": [1, 2, 3, 4], "R3": [2, 3, 4], "R4": [1, 3, 4, 6], "R5": [1, 2, 6], "R6": [1, 2]}
+  MRV (50): 50.00  [LLM=6  expected=6  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {2: 6, 3: 5, 4: 7}]
+      expected : [3, 2, 4]
+      LLM      : [3, 2, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[50] INSTANCE: nq_07_1 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . Q . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R2": [1, 5, 7], "R3": [4, 6, 7], "R4": [1, 5, 7], "R5": [4, 5, 6], "R7": [4, 5, 6, 7]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {4: 7, 5: 5, 6: 6}]
+      expected : [5, 6, 4]
+      LLM      : [5, 6, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[51] INSTANCE: nq_07_2 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . Q
+ROW 4: . . . . . . .
+ROW 5: . . Q . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R2": [4, 5], "R4": [1], "R6": [1, 5, 6], "R7": [4, 6]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {1: 2, 5: 3, 6: 1}]
+      expected : [6, 1, 5]
+      LLM      : [6, 1, 5]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[52] INSTANCE: nq_07_2 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . Q . .
+ROW 6: Q . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [2, 3, 4, 7], "R2": [3, 4, 6, 7], "R3": [2, 6], "R4": [2, 7], "R7": [4, 6]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {3: 4, 4: 4, 6: 3, 7: 3}]
+      expected : [6, 7, 3, 4]
+      LLM      : [6, 7, 3, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[53] INSTANCE: nq_07_3 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 72.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . Q . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R3": [4, 6], "R4": [1, 3, 6, 7], "R5": [3, 4, 6, 7], "R6": [1, 3, 4, 7], "R7": [1, 3, 4, 6]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: none)]
+  LCV (50): 22.00  [row 5, totals {3: 5, 4: 7, 6: 7, 7: 3}]
+      expected : [7, 3, 4, 6]
+      LLM      : [2, 3, 7, 6]   (pairs in order 2/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[54] INSTANCE: nq_07_3 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . .
+ROW 2: . . . . . . Q
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R3": [1, 3, 5], "R4": [2, 3, 6], "R5": [1, 2, 3, 5, 6], "R6": [1, 2, 5, 6], "R7": [1, 3, 5, 6]}
+  MRV (50): 50.00  [LLM=3  expected=3  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 7, totals {1: 6, 3: 7, 5: 7, 6: 5}]
+      expected : [6, 1, 3, 5]
+      LLM      : [6, 1, 3, 5]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[55] INSTANCE: nq_07_4 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . .
+ROW 2: . . . . . Q .
+ROW 3: . . . . . . .
+ROW 4: . . . . Q . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R3": [1, 3], "R5": [1, 2, 7], "R6": [1], "R7": [3, 7]}
+  MRV (50): 50.00  [LLM=6  expected=6  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {1: 2, 3: 3}]
+      expected : [1, 3]
+      LLM      : [1, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[56] INSTANCE: nq_07_4 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . .
+ROW 2: . . . . . . .
+ROW 3: . Q . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . Q . .
+  remaining columns: {"R2": [6, 7], "R4": [4, 7], "R5": [1, 6], "R6": [1, 7]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {1: 1, 6: 3}]
+      expected : [1, 6]
+      LLM      : [1, 6]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[57] INSTANCE: nq_07_5 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . Q . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . Q
+ROW 6: . . Q . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [1, 5], "R2": [1, 2, 6], "R4": [2], "R7": [1, 6]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 7, totals {1: 3, 6: 2}]
+      expected : [6, 1]
+      LLM      : [6, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[58] INSTANCE: nq_07_5 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: Q . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . Q . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [3, 5, 6], "R3": [6, 7], "R5": [2, 6, 7], "R6": [3, 7], "R7": [2, 3, 5]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 1, totals {3: 3, 5: 2, 6: 3}]
+      expected : [5, 3, 6]
+      LLM      : [5, 3, 6]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[59] INSTANCE: nq_07_6 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 73.33 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . .
+ROW 2: . . . . . . .
+ROW 3: . . . Q . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . Q . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R2": [1, 7], "R4": [1, 6, 7], "R5": [7], "R7": [6, 7]}
+  MRV (50): 50.00  [LLM=5  expected=5  (1 remaining, tie decided by: none)]
+  LCV (50): 23.33  [row 4, totals {1: 1, 6: 2, 7: 3}]
+      expected : [1, 6, 7]
+      LLM      : [1, 7]   (pairs in order 1/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[60] INSTANCE: nq_07_6 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 90.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . Q . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . Q . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [1, 4, 6, 7], "R2": [1, 5, 6], "R3": [4, 5, 7], "R5": [5, 6, 7], "R7": [1, 6, 7]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: row_number)]
+  LCV (50): 40.00  [row 7, totals {1: 5, 6: 4, 7: 5}]
+      expected : [6, 1, 7]
+      LLM      : [6, 7, 1]   (pairs in order 2/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[61] INSTANCE: nq_07_7 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . . .
+ROW 5: . . . . . Q .
+ROW 6: . . . Q . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [1, 3, 5, 7], "R2": [1, 2, 5, 7], "R3": [2, 3, 5], "R4": [1, 3], "R7": [1, 2, 7]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {1: 5, 2: 6, 5: 3, 7: 3}]
+      expected : [5, 7, 1, 2]
+      LLM      : [5, 7, 1, 2]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[62] INSTANCE: nq_07_7 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . Q . . . . .
+ROW 3: . . . . . . .
+ROW 4: Q . . . . . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [5, 6, 7], "R3": [4, 5, 6, 7], "R5": [3, 4, 6, 7], "R6": [4, 5, 7], "R7": [3, 5, 6]}
+  MRV (50): 50.00  [LLM=1  expected=1  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {3: 5, 4: 5, 6: 6, 7: 5}]
+      expected : [3, 4, 7, 6]
+      LLM      : [3, 4, 7, 6]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[63] INSTANCE: nq_07_8 (7x7)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . .
+ROW 2: . . . Q . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . Q . .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R1": [1, 6, 7], "R3": [1, 2, 7], "R5": [2, 3], "R6": [1, 2, 6], "R7": [1, 3, 6, 7]}
+  MRV (50): 50.00  [LLM=5  expected=5  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 7, totals {1: 6, 3: 3, 6: 3, 7: 4}]
+      expected : [3, 6, 7, 1]
+      LLM      : [3, 6, 7, 1]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[64] INSTANCE: nq_07_8 (7x7)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . . .
+ROW 2: . . . . . . .
+ROW 3: . . . . . . .
+ROW 4: . . . . . Q .
+ROW 5: . . . . . . .
+ROW 6: . . . . . . .
+ROW 7: . . . . . . .
+  remaining columns: {"R2": [5, 7], "R3": [1, 3], "R5": [1, 3, 4], "R6": [1, 3, 5], "R7": [1, 4, 5, 7]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {1: 5, 3: 4}]
+      expected : [3, 1]
+      LLM      : [3, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[65] INSTANCE: nq_08_1 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q
+ROW 2: . . Q . . . . .
+ROW 3: Q . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . Q .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R4": [4], "R6": [2, 5], "R7": [4, 6], "R8": [2, 5]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {2: 2, 5: 3}]
+      expected : [2, 5]
+      LLM      : [2, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[66] INSTANCE: nq_08_1 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q .
+ROW 2: . . . . . . . .
+ROW 3: Q . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . Q . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R2": [4, 5], "R4": [5, 8], "R5": [2, 4, 6, 8], "R6": [5, 6, 8], "R8": [5, 8]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 8, totals {5: 5, 8: 4}]
+      expected : [8, 5]
+      LLM      : [8, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[67] INSTANCE: nq_08_2 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . Q . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R2": [1, 3, 8], "R3": [5, 7], "R5": [4, 5, 7, 8], "R6": [3, 5, 7, 8], "R7": [1, 3, 4, 7, 8], "R8": [1, 3, 4, 5, 7, 8]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {1: 5, 3: 5, 8: 7}]
+      expected : [1, 3, 8]
+      LLM      : [1, 3, 8]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[68] INSTANCE: nq_08_2 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 90.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . Q . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . Q . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R2": [4, 5, 8], "R3": [4, 7, 8], "R4": [6, 7, 8], "R6": [5, 7, 8], "R8": [4, 5, 7]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: row_number)]
+  LCV (50): 40.00  [row 4, totals {6: 4, 7: 6, 8: 5}]
+      expected : [6, 8, 7]
+      LLM      : [6, 7, 8]   (pairs in order 2/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[69] INSTANCE: nq_08_3 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . Q . .
+ROW 3: . . . . . . . .
+ROW 4: . . Q . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . Q . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R1": [1, 2, 8], "R3": [8], "R5": [1, 7, 8], "R7": [2, 7, 8], "R8": [1, 5, 8]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 7, totals {2: 3, 7: 3, 8: 5}]
+      expected : [2, 7, 8]
+      LLM      : [2, 7, 8]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[70] INSTANCE: nq_08_3 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . Q . . . . . .
+ROW 7: . . . . . . Q .
+ROW 8: . . . . . . . .
+  remaining columns: {"R1": [3, 4, 5, 6, 8], "R2": [1, 3, 4, 5, 8], "R3": [1, 4, 6, 8], "R4": [1, 3, 5, 6, 8], "R5": [4, 6, 8], "R8": [1, 3, 5]}
+  MRV (50): 50.00  [LLM=5  expected=5  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {1: 5, 3: 8, 4: 6, 5: 9, 8: 5}]
+      expected : [1, 8, 4, 3, 5]
+      LLM      : [1, 8, 4, 3, 5]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[71] INSTANCE: nq_08_4 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . Q . . . . . .
+ROW 3: . . . . . . . Q
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R1": [4, 5, 7], "R4": [1, 3, 5, 6], "R5": [1, 3, 4, 7], "R6": [1, 3, 4, 7], "R7": [1, 3, 5, 6], "R8": [1, 4, 5, 6, 7]}
+  MRV (50): 50.00  [LLM=1  expected=1  (3 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 5, totals {1: 7, 3: 8, 4: 9, 7: 6}]
+      expected : [7, 1, 3, 4]
+      LLM      : [7, 1, 3, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[72] INSTANCE: nq_08_4 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . .
+ROW 2: . . . . . . . Q
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R3": [2, 4, 5, 6], "R4": [2, 3, 5, 7], "R5": [2, 3, 4, 6, 7], "R6": [2, 3, 5, 7], "R7": [2, 4, 5, 6], "R8": [3, 4, 5, 6, 7]}
+  MRV (50): 50.00  [LLM=3  expected=3  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 7, totals {2: 9, 4: 10, 5: 9, 6: 10}]
+      expected : [2, 5, 4, 6]
+      LLM      : [2, 5, 4, 6]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[73] INSTANCE: nq_08_5 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . Q
+ROW 4: . . . . Q . . .
+ROW 5: . Q . . . . . .
+ROW 6: . . . Q . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R1": [1, 3, 7], "R2": [1, 6], "R7": [1, 6, 7], "R8": [7]}
+  MRV (50): 50.00  [LLM=8  expected=8  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {1: 4, 6: 3}]
+      expected : [6, 1]
+      LLM      : [6, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[74] INSTANCE: nq_08_5 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . Q . . .
+ROW 3: . . Q . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . Q . . . . . .
+  remaining columns: {"R1": [7, 8], "R4": [1, 8], "R5": [4, 6, 7], "R6": [7, 8], "R7": [4, 6, 8]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 6, totals {7: 5, 8: 4}]
+      expected : [8, 7]
+      LLM      : [8, 7]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[75] INSTANCE: nq_08_6 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . Q . . . .
+ROW 5: . . . . . . Q .
+ROW 6: Q . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R2": [8], "R3": [6, 8], "R7": [3, 6], "R8": [5, 6]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 8, totals {5: 1, 6: 2}]
+      expected : [5, 6]
+      LLM      : [5, 6]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[76] INSTANCE: nq_08_6 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 30.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . Q . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: Q . . . . . . .
+ROW 8: . . . . . . . Q
+  remaining columns: {"R1": [2, 3, 5], "R2": [3, 4], "R4": [2, 3], "R5": [2, 7], "R6": [4, 5, 7]}
+  MRV (50): 0.00  [LLM=4  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 30.00  [row 1, totals {2: 4, 3: 4, 5: 3}]
+      expected : [5, 2, 3]
+      LLM      : [2, 3, 5]   (pairs in order 1/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[77] INSTANCE: nq_08_7 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . Q . . . . . .
+ROW 7: . . . . . . . Q
+ROW 8: . . . . Q . . .
+  remaining columns: {"R1": [1, 3, 4, 6], "R2": [1, 4, 7], "R3": [1, 3, 6, 7], "R4": [3, 6, 7], "R5": [4, 7]}
+  MRV (50): 50.00  [LLM=5  expected=5  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 4, totals {3: 5, 6: 6, 7: 5}]
+      expected : [3, 7, 6]
+      LLM      : [3, 7, 6]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[78] INSTANCE: nq_08_7 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . .
+ROW 2: . . . . . . . .
+ROW 3: . . Q . . . . .
+ROW 4: . . . . Q . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R2": [1, 8], "R5": [7, 8], "R6": [2, 4, 8], "R7": [1, 4], "R8": [2, 4, 7]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 8, totals {2: 4, 4: 4, 7: 2}]
+      expected : [7, 2, 4]
+      LLM      : [7, 2, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[79] INSTANCE: nq_08_8 (8x8)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . Q . .
+ROW 3: . . . . . . . .
+ROW 4: . Q . . . . . .
+ROW 5: . . . . . . . .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . . . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R1": [1, 3, 4, 8], "R3": [4, 8], "R5": [4, 5, 7, 8], "R6": [1, 3, 5, 7, 8], "R7": [3, 4, 7, 8], "R8": [1, 3, 4, 5, 7, 8]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {1: 5, 3: 5, 4: 5, 8: 8}]
+      expected : [1, 3, 4, 8]
+      LLM      : [1, 3, 4, 8]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[80] INSTANCE: nq_08_8 (8x8)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . .
+ROW 2: . . . . . . . .
+ROW 3: . . . . . . . .
+ROW 4: . . . . . . . .
+ROW 5: . . . . . . Q .
+ROW 6: . . . . . . . .
+ROW 7: . . . . . Q . .
+ROW 8: . . . . . . . .
+  remaining columns: {"R1": [1, 2, 4, 5, 8], "R2": [2, 3, 5, 8], "R3": [1, 3, 4, 8], "R4": [1, 2, 4, 5], "R6": [1, 2, 3, 4], "R8": [1, 2, 3, 8]}
+  MRV (50): 50.00  [LLM=2  expected=2  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 6, totals {1: 7, 2: 5, 3: 7, 4: 7}]
+      expected : [2, 1, 3, 4]
+      LLM      : [2, 1, 3, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[81] INSTANCE: nq_09_1 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q .
+ROW 2: . . . . . Q . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . Q . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R3": [2, 3, 4], "R4": [1, 3, 7, 9], "R5": [1, 2], "R6": [1, 7, 9], "R8": [2, 3, 7, 9], "R9": [1, 2, 4, 9]}
+  MRV (50): 50.00  [LLM=5  expected=5  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 9, totals {1: 4, 2: 5, 4: 5, 9: 4}]
+      expected : [1, 9, 2, 4]
+      LLM      : [1, 9, 2, 4]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[82] INSTANCE: nq_09_1 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . Q . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . Q . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . Q . .
+  remaining columns: {"R2": [1, 8], "R4": [1], "R7": [6], "R8": [1, 5]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {1: 3, 8: 0}]
+      expected : [8, 1]
+      LLM      : [8, 1]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[83] INSTANCE: nq_09_2 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . Q .
+ROW 4: . . . . . Q . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . Q . .
+  remaining columns: {"R2": [3, 5], "R6": [2, 3], "R7": [2], "R8": [4, 5]}
+  MRV (50): 50.00  [LLM=7  expected=7  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {2: 2, 3: 3}]
+      expected : [2, 3]
+      LLM      : [2, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[84] INSTANCE: nq_09_2 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . Q . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . Q .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . Q . . .
+ROW 8: . Q . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R1": [1, 3, 4], "R3": [1, 3, 4, 5], "R5": [1, 3], "R6": [1, 9], "R9": [5, 9]}
+  MRV (50): 50.00  [LLM=5  expected=5  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 9, totals {5: 2, 9: 3}]
+      expected : [5, 9]
+      LLM      : [5, 9]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[85] INSTANCE: nq_09_3 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . Q . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . Q . .
+  remaining columns: {"R2": [4, 5, 8], "R3": [2, 5, 9], "R4": [3, 8, 9], "R6": [2, 3, 8, 9], "R7": [2, 3], "R8": [2, 4, 5]}
+  MRV (50): 50.00  [LLM=7  expected=7  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {4: 3, 5: 4, 8: 5}]
+      expected : [4, 5, 8]
+      LLM      : [4, 5, 8]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[86] INSTANCE: nq_09_3 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . Q . . . . . .
+ROW 3: . . . . Q . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . Q
+  remaining columns: {"R1": [6, 8], "R4": [2, 7, 8], "R5": [1, 2, 4, 8], "R6": [1, 4], "R7": [2, 4, 6], "R8": [1, 2, 4, 6, 7]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {2: 6, 7: 3, 8: 3}]
+      expected : [7, 8, 2]
+      LLM      : [7, 8, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[87] INSTANCE: nq_09_4 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . Q .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: Q . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R2": [2, 3, 4], "R4": [2, 5, 6], "R7": [3, 5, 6], "R8": [2, 4, 5], "R9": [3, 6]}
+  MRV (50): 50.00  [LLM=9  expected=9  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 7, totals {3: 5, 5: 5, 6: 3}]
+      expected : [6, 3, 5]
+      LLM      : [6, 3, 5]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[88] INSTANCE: nq_09_4 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . Q . . . .
+ROW 5: . . Q . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R1": [1, 4, 6, 9], "R2": [1, 2, 4, 8, 9], "R3": [2, 7, 8, 9], "R6": [1, 6, 8, 9], "R7": [4, 6, 7, 9], "R8": [2, 4, 7, 8], "R9": [1, 2, 4, 6, 8, 9]}
+  MRV (50): 50.00  [LLM=1  expected=1  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {1: 7, 2: 8, 4: 6, 8: 9, 9: 8}]
+      expected : [4, 1, 2, 9, 8]
+      LLM      : [4, 1, 2, 9, 8]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[89] INSTANCE: nq_09_5 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . Q . . . . . .
+ROW 7: . . . . . . . Q .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R1": [1, 4, 5, 6, 7, 9], "R2": [1, 2, 4, 5, 6, 9], "R3": [1, 2, 5, 7, 9], "R4": [2, 4, 6, 7, 9], "R5": [1, 5, 7, 9], "R8": [2, 4, 6], "R9": [1, 2, 4, 5, 7, 9]}
+  MRV (50): 50.00  [LLM=8  expected=8  (3 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 4, totals {2: 10, 4: 11, 6: 11, 7: 8, 9: 7}]
+      expected : [9, 7, 2, 4, 6]
+      LLM      : [9, 7, 2, 4, 6]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[90] INSTANCE: nq_09_5 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . Q
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . Q . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R1": [1, 2, 3, 4, 6, 7, 8], "R2": [1, 2, 3, 4, 7, 8], "R3": [1, 2, 3, 4, 6, 8], "R4": [2, 3, 4, 6, 7], "R6": [1, 2, 4, 6], "R7": [1, 2, 3, 8], "R9": [1, 2, 3, 7, 8]}
+  MRV (50): 50.00  [LLM=6  expected=6  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 7, totals {1: 9, 2: 10, 3: 10, 8: 7}]
+      expected : [8, 1, 2, 3]
+      LLM      : [8, 1, 2, 3]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[91] INSTANCE: nq_09_6 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 93.33 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . Q . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . Q . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . Q . . . .
+ROW 8: . . . . . . . . .
+ROW 9: Q . . . . . . . .
+  remaining columns: {"R1": [6, 8], "R3": [6, 8], "R5": [2, 8, 9], "R6": [8, 9], "R8": [7]}
+  MRV (50): 50.00  [LLM=8  expected=8  (1 remaining, tie decided by: none)]
+  LCV (50): 43.33  [row 1, totals {6: 3, 8: 4}]
+      expected : [6, 8]
+      LLM      : [9, 6, 8]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[92] INSTANCE: nq_09_6 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . Q . . .
+ROW 7: . . . Q . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R2": [1, 3, 7, 8], "R3": [1, 2], "R4": [3, 9], "R5": [3, 8], "R8": [1, 2, 7, 9], "R9": [1, 7, 8]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {3: 4, 8: 3}]
+      expected : [8, 3]
+      LLM      : [8, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[93] INSTANCE: nq_09_7 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . .
+ROW 2: Q . . . . . . . .
+ROW 3: . . Q . . . . . .
+ROW 4: . . . . Q . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R5": [2, 7, 9], "R6": [2, 8], "R7": [9], "R8": [2, 6], "R9": [2, 6, 7]}
+  MRV (50): 50.00  [LLM=7  expected=7  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 8, totals {2: 3, 6: 4}]
+      expected : [2, 6]
+      LLM      : [2, 6]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[94] INSTANCE: nq_09_7 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: Q . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: . . . . . . Q . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . Q . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R2": [3, 6], "R3": [2, 5, 9], "R5": [2, 9], "R7": [2, 6, 8, 9], "R8": [5, 9], "R9": [3, 5, 6, 8]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {2: 5, 5: 4, 9: 4}]
+      expected : [5, 9, 2]
+      LLM      : [5, 9, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[95] INSTANCE: nq_09_8 (9x9)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . Q
+ROW 4: . Q . . . . . . .
+ROW 5: . . . . . . . . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . Q .
+ROW 9: . . . . . . . . .
+  remaining columns: {"R2": [1, 5, 6, 7], "R5": [4, 6], "R6": [1, 5, 7], "R7": [1, 4, 6], "R9": [1, 4, 5, 6]}
+  MRV (50): 50.00  [LLM=5  expected=5  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {1: 5, 5: 7, 7: 4}]
+      expected : [7, 1, 5]
+      LLM      : [7, 1, 5]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[96] INSTANCE: nq_09_8 (9x9)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . .
+ROW 2: . . . . . . . . .
+ROW 3: . . . . . . . . .
+ROW 4: Q . . . . . . . .
+ROW 5: . . . . . . Q . .
+ROW 6: . . . . . . . . .
+ROW 7: . . . . . . . . .
+ROW 8: . . . . . . . . Q
+ROW 9: . . . . . . . . .
+  remaining columns: {"R1": [5, 6, 8], "R2": [2, 5, 6, 8], "R3": [3, 6, 8], "R6": [2, 4, 5], "R7": [2, 3, 6], "R9": [2, 4, 5]}
+  MRV (50): 50.00  [LLM=1  expected=1  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 7, totals {2: 6, 3: 5, 6: 5}]
+      expected : [3, 6, 2]
+      LLM      : [3, 6, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[97] INSTANCE: nq_10_1 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: Q . . . . . . . . .
+ROW 7: . . Q . . . . . . .
+ROW 8: . . . . Q . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . Q . .
+  remaining columns: {"R1": [2, 4, 7, 10], "R2": [2, 4, 6, 7, 9, 10], "R3": [2, 6, 9], "R4": [4, 7, 10], "R5": [4, 6, 7, 9, 10], "R9": [2, 10]}
+  MRV (50): 50.00  [LLM=9  expected=9  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 2, totals {2: 4, 4: 4, 6: 5, 7: 6, 9: 6, 10: 6}]
+      expected : [2, 4, 6, 7, 9, 10]
+      LLM      : [2, 4, 6, 7, 9, 10]   (pairs in order 15/15)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[98] INSTANCE: nq_10_1 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q
+ROW 2: Q . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . Q . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R3": [3, 5, 6, 7, 9], "R4": [2, 4, 6, 9], "R5": [2, 3, 5, 7, 9], "R6": [2, 3, 4, 6], "R8": [2, 4, 5, 6], "R9": [3, 4, 5, 7, 9], "R10": [2, 3, 4, 6, 7]}
+  MRV (50): 50.00  [LLM=4  expected=4  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {2: 7, 3: 11, 5: 11, 7: 10, 9: 7}]
+      expected : [2, 9, 7, 3, 5]
+      LLM      : [2, 9, 7, 3, 5]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[99] INSTANCE: nq_10_2 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 96.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: Q . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . Q . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [2, 4, 5, 6, 7, 8, 10], "R2": [4, 5, 6, 7, 9, 10], "R4": [4, 5, 7, 8, 9, 10], "R5": [2, 4, 6, 7, 8, 9, 10], "R6": [5, 6, 7, 8, 9, 10], "R8": [5, 7, 8, 9, 10], "R9": [2, 4, 6, 8, 9, 10], "R10": [2, 4, 5, 7, 9, 10]}
+  MRV (50): 50.00  [LLM=8  expected=8  (5 remaining, tie decided by: none)]
+  LCV (50): 46.00  [row 9, totals {2: 8, 4: 10, 6: 11, 8: 11, 9: 11, 10: 13}]
+      expected : [2, 4, 6, 8, 9, 10]
+      LLM      : [2, 4, 8, 9, 6, 10]   (pairs in order 13/15)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[100] INSTANCE: nq_10_2 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . Q . . . .
+ROW 3: Q . . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . Q . . . . .
+ROW 6: . . Q . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . Q . . .
+ROW 9: . Q . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [4], "R4": [9, 10], "R7": [9, 10], "R10": [4]}
+  MRV (50): 50.00  [LLM=1  expected=1  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {9: 1, 10: 2}]
+      expected : [9, 10]
+      LLM      : [9, 10]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[101] INSTANCE: nq_10_3 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . Q . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . Q . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . Q .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: Q . . . . . . . . .
+  remaining columns: {"R1": [2, 4, 5], "R3": [10], "R5": [5, 8], "R6": [2, 4, 6], "R8": [2, 4, 5, 6], "R9": [4, 5, 6, 10]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 5, totals {5: 6, 8: 4}]
+      expected : [8, 5]
+      LLM      : [8, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[102] INSTANCE: nq_10_3 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . Q . .
+ROW 4: Q . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . Q . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . Q
+  remaining columns: {"R2": [5], "R5": [9], "R7": [2, 6, 9], "R8": [9], "R9": [3, 5]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 9, totals {3: 0, 5: 2}]
+      expected : [3, 5]
+      LLM      : [3, 5]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[103] INSTANCE: nq_10_4 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: . . . . . . . . . Q
+ROW 5: . . . . . . Q . . .
+ROW 6: . . . . . . . . . .
+ROW 7: Q . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [5, 8, 9], "R2": [2, 9], "R6": [3, 5, 9], "R8": [3, 5, 8], "R9": [2, 6, 8, 9], "R10": [3, 5, 6, 8, 9]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {5: 3, 8: 5, 9: 4}]
+      expected : [5, 9, 8]
+      LLM      : [5, 9, 8]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[104] INSTANCE: nq_10_4 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . Q . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . Q . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R2": [1, 2, 10], "R4": [1, 3, 4, 6, 10], "R5": [2, 3, 4], "R7": [1, 2, 3, 9, 10], "R8": [1, 2, 4, 6, 10], "R9": [1, 3, 6, 9], "R10": [2, 4, 6, 9, 10]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {2: 7, 3: 6, 4: 8}]
+      expected : [3, 2, 4]
+      LLM      : [3, 2, 4]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[105] INSTANCE: nq_10_5 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . Q .
+ROW 3: . . Q . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . Q . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . Q . . . . .
+  remaining columns: {"R1": [2, 4, 6], "R4": [1, 10], "R6": [2, 4, 10], "R7": [1, 6, 10], "R8": [1, 2, 6], "R9": [1, 8, 10]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 8, totals {1: 3, 2: 5, 6: 4}]
+      expected : [1, 6, 2]
+      LLM      : [1, 6, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[106] INSTANCE: nq_10_5 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 96.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . Q . .
+ROW 4: . . . . . . . . . .
+ROW 5: . Q . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . Q . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . Q . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [1, 3, 7, 9], "R2": [1, 3, 6], "R4": [6, 10], "R6": [9, 10], "R8": [1, 7, 9, 10], "R10": [6, 9, 10]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: row_number)]
+  LCV (50): 46.00  [row 1, totals {1: 3, 3: 3, 7: 3, 9: 4}]
+      expected : [1, 3, 7, 9]
+      LLM      : [1, 3, 7, 9, 10]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[107] INSTANCE: nq_10_6 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . Q . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: Q . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . Q . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [2, 5, 8, 9, 10], "R2": [7, 8, 9], "R3": [2, 6, 7, 8, 10], "R5": [6, 8, 9, 10], "R7": [6, 8, 9, 10], "R8": [5, 6, 7, 9, 10], "R10": [6, 7, 8, 9]}
+  MRV (50): 50.00  [LLM=2  expected=2  (3 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 5, totals {6: 10, 8: 10, 9: 8, 10: 8}]
+      expected : [9, 10, 6, 8]
+      LLM      : [9, 10, 6, 8]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[108] INSTANCE: nq_10_6 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . Q . . . . . . .
+ROW 2: Q . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . Q . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R4": [7, 8, 9, 10], "R5": [5, 8, 9, 10], "R6": [6, 9, 10], "R8": [5, 6, 8], "R9": [5, 6, 7, 9], "R10": [6, 7, 8, 10]}
+  MRV (50): 50.00  [LLM=6  expected=6  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 10, totals {6: 7, 7: 4, 8: 6, 10: 7}]
+      expected : [7, 8, 6, 10]
+      LLM      : [7, 8, 6, 10]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[109] INSTANCE: nq_10_7 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: Q . . . . . . . . .
+ROW 3: . . . . . . . . Q .
+ROW 4: . . . . . . . . . .
+ROW 5: . Q . . . . . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . Q . .
+ROW 8: . . . . . . . . . Q
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [4, 5], "R4": [4, 7], "R6": [4], "R9": [4, 5, 7], "R10": [3, 4, 6]}
+  MRV (50): 50.00  [LLM=6  expected=6  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {4: 5, 5: 1}]
+      expected : [5, 4]
+      LLM      : [5, 4]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[110] INSTANCE: nq_10_7 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . Q . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: Q . . . . . . . . .
+ROW 6: . . Q . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . . . .
+ROW 9: . . . . . . Q . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R1": [9, 10], "R2": [2, 6, 8, 9, 10], "R4": [6, 8, 9, 10], "R7": [6, 10], "R8": [2, 10], "R10": [2, 5, 9, 10]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 7, totals {6: 4, 10: 5}]
+      expected : [6, 10]
+      LLM      : [6, 10]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[111] INSTANCE: nq_10_8 (10x10)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . . . . . . . . . .
+ROW 4: . . . Q . . . . . .
+ROW 5: . . . . . . . . . .
+ROW 6: . . . . . . . Q . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . Q . . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . . . . . . .
+  remaining columns: {"R2": [5, 9, 10], "R3": [1, 6, 9, 10], "R5": [1], "R7": [3, 5, 10], "R9": [1, 3], "R10": [1, 3, 6]}
+  MRV (50): 50.00  [LLM=5  expected=5  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 9, totals {1: 4, 3: 5}]
+      expected : [1, 3]
+      LLM      : [1, 3]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[112] INSTANCE: nq_10_8 (10x10)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . .
+ROW 2: . . . . . . . . . .
+ROW 3: . Q . . . . . . . .
+ROW 4: . . . . . . . . . .
+ROW 5: . . . . . Q . . . .
+ROW 6: . . . . . . . . . .
+ROW 7: . . . . . . . . . .
+ROW 8: . . . . . . . Q . .
+ROW 9: . . . . . . . . . .
+ROW 10: . . . . Q . . . . .
+  remaining columns: {"R1": [3, 7, 9], "R2": [4, 7, 10], "R4": [9, 10], "R6": [3, 4], "R7": [1, 3, 10], "R9": [1, 3]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {4: 2, 7: 3, 10: 4}]
+      expected : [4, 7, 10]
+      LLM      : [4, 7, 10]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[113] INSTANCE: nq_11_1 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . Q . . .
+ROW 3: . . . . Q . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: Q . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . Q . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . Q . . . . . . . .
+  remaining columns: {"R1": [2, 4, 6, 10, 11], "R4": [9], "R6": [6, 10, 11], "R7": [2, 4, 10, 11], "R9": [2, 4, 9, 10], "R10": [10, 11]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {6: 4, 10: 5, 11: 6}]
+      expected : [6, 10, 11]
+      LLM      : [6, 10, 11]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[114] INSTANCE: nq_11_1 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . . . .
+ROW 2: . . . . . . Q . . . .
+ROW 3: Q . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . Q .
+ROW 8: . . Q . . . . . . . .
+ROW 9: . . . . . . . . . . Q
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R4": [4], "R5": [2], "R6": [2, 6], "R10": [2, 4, 6, 9], "R11": [2, 4, 8]}
+  MRV (50): 50.00  [LLM=4  expected=4  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 11, totals {2: 3, 4: 2, 8: 2}]
+      expected : [4, 8, 2]
+      LLM      : [4, 8, 2]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[115] INSTANCE: nq_11_2 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . Q . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . Q .
+ROW 7: . . . . Q . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . Q . . . . . . .
+ROW 10: . . . . . . . . Q . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R1": [6, 7, 8], "R3": [6, 8, 11], "R4": [1, 6, 7, 11], "R5": [1, 6], "R8": [1], "R11": [3, 7]}
+  MRV (50): 50.00  [LLM=8  expected=8  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 4, totals {1: 2, 6: 3, 7: 5, 11: 2}]
+      expected : [1, 11, 6, 7]
+      LLM      : [1, 11, 6, 7]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[116] INSTANCE: nq_11_2 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . Q . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . Q .
+ROW 9: . . . . Q . . . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R1": [4, 6, 7, 8, 9], "R2": [1, 6, 7, 8, 9, 11], "R4": [1, 7, 9, 11], "R5": [4, 6, 8, 11], "R6": [1, 4, 7, 9, 11], "R7": [1, 4, 6, 8], "R11": [4, 6, 8, 9]}
+  MRV (50): 50.00  [LLM=4  expected=4  (4 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 6, totals {1: 5, 4: 7, 7: 9, 9: 10, 11: 7}]
+      expected : [1, 4, 11, 7, 9]
+      LLM      : [1, 4, 11, 7, 9]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[117] INSTANCE: nq_11_3 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . Q . . . . . .
+ROW 3: . Q . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . Q .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . Q . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R1": [1, 3, 7, 8, 9, 11], "R4": [6, 8], "R6": [6, 7, 8], "R8": [1, 6, 8, 9], "R9": [1, 3, 7, 9, 11], "R10": [3, 6, 8, 11], "R11": [1, 3, 6, 7, 9, 11]}
+  MRV (50): 50.00  [LLM=4  expected=4  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 10, totals {3: 5, 6: 7, 8: 9, 11: 5}]
+      expected : [3, 11, 6, 8]
+      LLM      : [3, 11, 6, 8]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[118] INSTANCE: nq_11_3 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . Q . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . Q
+ROW 10: Q . . . . . . . . . .
+ROW 11: . . . . Q . . . . . .
+  remaining columns: {"R2": [2, 10], "R3": [6, 10], "R5": [8, 9, 10], "R6": [4, 6, 9], "R7": [2, 8, 10], "R8": [4, 6, 9]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {6: 6, 10: 4}]
+      expected : [10, 6]
+      LLM      : [10, 6]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[119] INSTANCE: nq_11_4 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 6.67 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . Q . . . . . . .
+ROW 3: Q . . . . . . . . . .
+ROW 4: . . . . . . . . . . Q
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . Q . .
+ROW 9: . Q . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . Q .
+  remaining columns: {"R1": [6, 7], "R5": [5, 8], "R6": [3, 6], "R7": [3, 7], "R10": [6]}
+  MRV (50): 0.00  [LLM=5  expected=10  (1 remaining, tie decided by: none)]
+  LCV (50): 6.67  [row 6, totals {3: 1, 6: 4}]
+      expected : [3, 6]
+      LLM      : [3, 7]   (pairs in order 0/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[120] INSTANCE: nq_11_4 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . Q . .
+ROW 2: . . . . . Q . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . Q .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . Q . . . . . .
+ROW 9: . Q . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: Q . . . . . . . . . .
+  remaining columns: {"R3": [3, 4], "R5": [4], "R6": [11], "R7": [8], "R10": [8, 11]}
+  MRV (50): 50.00  [LLM=5  expected=5  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 10, totals {8: 1, 11: 3}]
+      expected : [8, 11]
+      LLM      : [8, 11]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[121] INSTANCE: nq_11_5 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . Q . . . . . .
+ROW 2: . . . . . . . . Q . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . Q . . .
+ROW 11: . . . Q . . . . . . .
+  remaining columns: {"R3": [2, 6, 11], "R4": [1, 3, 6, 10], "R5": [2, 7, 11], "R6": [1, 2, 3, 6, 7, 11], "R7": [1, 2, 3, 6, 7, 10], "R8": [2, 11], "R9": [1, 3, 10, 11]}
+  MRV (50): 50.00  [LLM=8  expected=8  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {2: 7, 6: 7, 11: 6}]
+      expected : [11, 2, 6]
+      LLM      : [11, 2, 6]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[122] INSTANCE: nq_11_5 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . Q . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . Q . . . . . . .
+ROW 6: . . . . . . . . Q . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . Q . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R1": [1, 3, 5], "R2": [3, 6, 11], "R4": [1, 6, 10], "R7": [1, 3, 11], "R8": [5, 10], "R11": [6, 11]}
+  MRV (50): 50.00  [LLM=8  expected=8  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 7, totals {1: 3, 3: 3, 11: 5}]
+      expected : [1, 3, 11]
+      LLM      : [1, 3, 11]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[123] INSTANCE: nq_11_6 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . Q . .
+ROW 2: . . . Q . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . Q . . .
+ROW 5: . Q . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . Q . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R3": [1, 6, 10], "R6": [5, 11], "R8": [1, 3, 11], "R9": [10], "R10": [1, 3, 5, 6, 11], "R11": [5, 6, 10]}
+  MRV (50): 50.00  [LLM=9  expected=9  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 11, totals {5: 3, 6: 5, 10: 4}]
+      expected : [5, 10, 6]
+      LLM      : [5, 10, 6]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[124] INSTANCE: nq_11_6 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . Q . . . .
+ROW 5: . . . . . . . . . . Q
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . Q . . . . . . . . .
+ROW 11: . . . Q . . . . . . .
+  remaining columns: {"R2": [1, 3], "R3": [1, 3, 5, 10], "R6": [3, 8], "R7": [1, 3], "R8": [5, 9, 10], "R9": [5, 8, 9, 10]}
+  MRV (50): 50.00  [LLM=2  expected=2  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 3, totals {1: 2, 3: 4, 5: 5, 10: 3}]
+      expected : [1, 10, 3, 5]
+      LLM      : [1, 10, 3, 5]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[125] INSTANCE: nq_11_7 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 96.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . . . . . . .
+ROW 4: . . . . . . . . . . .
+ROW 5: . . . . . Q . . . . .
+ROW 6: . . . . . . . Q . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R1": [1, 4, 5, 7, 9, 11], "R2": [1, 2, 5, 7, 10, 11], "R3": [1, 2, 3, 7, 9, 10], "R4": [1, 2, 3, 4, 9, 11], "R7": [1, 2, 3, 5, 10, 11], "R8": [1, 2, 4, 5, 7, 11], "R9": [1, 3, 4, 7, 9], "R10": [2, 3, 5, 7, 9, 10], "R11": [1, 2, 4, 5, 7, 9, 10, 11]}
+  MRV (50): 50.00  [LLM=9  expected=9  (5 remaining, tie decided by: none)]
+  LCV (50): 46.00  [row 7, totals {1: 12, 2: 10, 3: 10, 5: 16, 10: 8, 11: 9}]
+      expected : [10, 11, 2, 3, 1, 5]
+      LLM      : [10, 2, 3, 11, 1, 5]   (pairs in order 13/15)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[126] INSTANCE: nq_11_7 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . Q . . .
+ROW 2: . . . . . . . . . Q .
+ROW 3: . . . . Q . . . . . .
+ROW 4: . . . . . . Q . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . . . . Q . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R5": [1, 9, 11], "R6": [1, 4, 11], "R7": [3, 11], "R8": [2, 9], "R10": [3, 4, 9, 11], "R11": [2, 3, 9, 11]}
+  MRV (50): 50.00  [LLM=7  expected=7  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 10, totals {3: 3, 4: 4, 9: 3, 11: 5}]
+      expected : [3, 9, 4, 11]
+      LLM      : [3, 9, 4, 11]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[127] INSTANCE: nq_11_8 (11x11)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . Q . . . . . . . . .
+ROW 2: . . . . . . . . Q . .
+ROW 3: . . . . . . . . . . .
+ROW 4: Q . . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . . . . . . . .
+ROW 7: . . . . . . . . . . .
+ROW 8: . . . . . . . . . Q .
+ROW 9: . . . . . . . . . . .
+ROW 10: . . . . Q . . . . . .
+ROW 11: . . Q . . . . . . . .
+  remaining columns: {"R3": [6, 7], "R5": [4, 8, 11], "R6": [4, 6, 11], "R7": [6], "R9": [7, 8]}
+  MRV (50): 50.00  [LLM=7  expected=7  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 3, totals {6: 4, 7: 2}]
+      expected : [7, 6]
+      LLM      : [7, 6]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[128] INSTANCE: nq_11_8 (11x11)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . .
+ROW 2: . . . . . . . . . . .
+ROW 3: . . . . . Q . . . . .
+ROW 4: . Q . . . . . . . . .
+ROW 5: . . . . . . . . . . .
+ROW 6: . . . . Q . . . . . .
+ROW 7: . . . . . . . Q . . .
+ROW 8: . . . . . . . . . . .
+ROW 9: . . Q . . . . . . . .
+ROW 10: . . . . . . . . . . .
+ROW 11: . . . . . . . . . . .
+  remaining columns: {"R1": [1, 7, 9], "R2": [11], "R5": [9, 11], "R8": [10], "R10": [7, 10], "R11": [7, 11]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {9: 1, 11: 3}]
+      expected : [9, 11]
+      LLM      : [9, 11]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[129] INSTANCE: nq_12_1 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . Q . .
+ROW 2: . . . . . . . Q . . . .
+ROW 3: . . . . . . . . . . Q .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . Q . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . Q . . . . . . . .
+ROW 12: . . . . . . . . . . . Q
+  remaining columns: {"R4": [1, 3, 9], "R5": [1, 3, 7], "R6": [7], "R8": [5, 9], "R9": [3, 7], "R10": [6, 7, 9]}
+  MRV (50): 50.00  [LLM=6  expected=6  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 9, totals {3: 3, 7: 5}]
+      expected : [3, 7]
+      LLM      : [3, 7]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[130] INSTANCE: nq_12_1 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . Q . .
+ROW 5: . . . . . . . Q . . . .
+ROW 6: Q . . . . . . . . . . .
+ROW 7: . . . . Q . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . Q . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . Q .
+ROW 12: . . . Q . . . . . . . .
+  remaining columns: {"R1": [3, 9], "R2": [3, 6, 7], "R3": [7, 12], "R8": [7, 9, 12], "R10": [7, 9]}
+  MRV (50): 50.00  [LLM=1  expected=1  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 2, totals {3: 2, 6: 2, 7: 3}]
+      expected : [3, 6, 7]
+      LLM      : [3, 6, 7]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[131] INSTANCE: nq_12_2 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . Q . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . Q . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . Q . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . Q .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . Q . . . . . . . . .
+  remaining columns: {"R1": [1, 6, 7, 10], "R3": [1, 9], "R4": [1, 10, 12], "R6": [1, 5, 6, 10, 12], "R7": [5, 7, 12], "R9": [5, 7, 9], "R11": [1, 6, 7, 9]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 7, totals {5: 8, 7: 8, 12: 3}]
+      expected : [12, 5, 7]
+      LLM      : [12, 5, 7]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[132] INSTANCE: nq_12_2 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . Q . . . . . . . .
+ROW 7: . . . . . . . Q . . . .
+ROW 8: . . . . . . . . . . . Q
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . Q . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R1": [1, 3, 6, 7, 10, 11], "R2": [1, 5, 7, 9, 10], "R3": [3, 5, 6, 9, 11], "R4": [1, 3, 7, 10], "R5": [1, 7, 11], "R9": [3, 5, 9], "R10": [6, 7, 9], "R12": [5, 6, 7, 9, 11]}
+  MRV (50): 50.00  [LLM=5  expected=5  (3 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 10, totals {6: 6, 7: 8, 9: 8}]
+      expected : [6, 7, 9]
+      LLM      : [6, 7, 9]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[133] INSTANCE: nq_12_3 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . Q . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . Q . . . . . . . . .
+ROW 9: . . . . . . . . . . Q .
+ROW 10: . . . . . Q . . . . . .
+ROW 11: . . . . . . . . . Q . .
+ROW 12: Q . . . . . . . . . . .
+  remaining columns: {"R1": [2, 4, 5, 8], "R2": [2, 5, 7, 12], "R4": [2, 4, 5], "R5": [2, 5, 12], "R6": [4], "R7": [7, 8, 12]}
+  MRV (50): 50.00  [LLM=6  expected=6  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {2: 5, 4: 3, 5: 4, 8: 4}]
+      expected : [4, 5, 8, 2]
+      LLM      : [4, 5, 8, 2]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[134] INSTANCE: nq_12_3 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . Q . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . Q . .
+ROW 7: Q . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R1": [2, 3, 4, 9, 11, 12], "R2": [2, 3, 4, 5, 11, 12], "R4": [2, 3, 5, 6, 11], "R5": [2, 4, 5, 7, 12], "R8": [4, 5, 6, 7, 9, 11], "R9": [4, 5, 6, 9, 11, 12], "R10": [2, 3, 5, 7, 9, 11, 12], "R11": [2, 3, 4, 6, 7, 9, 11, 12], "R12": [2, 3, 5, 7, 9, 11, 12]}
+  MRV (50): 50.00  [LLM=4  expected=4  (5 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 8, totals {4: 10, 5: 15, 6: 9, 7: 13, 9: 14, 11: 12}]
+      expected : [6, 4, 11, 7, 9, 5]
+      LLM      : [6, 4, 11, 7, 9, 5]   (pairs in order 15/15)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[135] INSTANCE: nq_12_4 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: Q . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . Q . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . Q
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R1": [5, 6, 7, 9, 10, 11], "R3": [4, 5, 7, 8, 9, 10, 11], "R4": [2, 4, 6, 8, 9, 10, 11], "R5": [5, 6, 7, 9, 10, 11], "R7": [5, 7, 8, 9, 11], "R8": [2, 4, 6, 8, 9, 10], "R10": [2, 4, 5, 6, 8, 10], "R11": [2, 4, 5, 6, 7, 9, 11], "R12": [2, 4, 5, 6, 7, 8, 10]}
+  MRV (50): 50.00  [LLM=7  expected=7  (5 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 12, totals {2: 10, 4: 11, 5: 9, 6: 13, 7: 7, 8: 10, 10: 12}]
+      expected : [7, 5, 2, 8, 4, 10, 6]
+      LLM      : [7, 5, 2, 8, 4, 10, 6]   (pairs in order 21/21)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[136] INSTANCE: nq_12_4 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . Q . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . Q . . . . . . . . . .
+ROW 6: . . . Q . . . . . . . .
+ROW 7: . . . . . . . . . . Q .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . Q . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . Q . . . . . . . . .
+ROW 12: Q . . . . . . . . . . .
+  remaining columns: {"R1": [8], "R2": [7], "R4": [7, 12], "R8": [7, 8], "R10": [5, 6, 12]}
+  MRV (50): 50.00  [LLM=1  expected=1  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 4, totals {7: 2, 12: 3}]
+      expected : [7, 12]
+      LLM      : [7, 12]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[137] INSTANCE: nq_12_5 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . . . .
+ROW 2: . . . . . . . . Q . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . Q . . . .
+ROW 5: . . . . Q . . . . . . .
+ROW 6: Q . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . Q . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . Q . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R3": [12], "R7": [10, 12], "R9": [10, 11, 12], "R10": [11, 12], "R12": [4, 11]}
+  MRV (50): 50.00  [LLM=3  expected=3  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 7, totals {10: 2, 12: 4}]
+      expected : [10, 12]
+      LLM      : [10, 12]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[138] INSTANCE: nq_12_5 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 50.00 / 100   (ok)
+================================================================================
+ROW 1: . . . Q . . . . . . . .
+ROW 2: . . . . . . Q . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . Q . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . Q . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . Q . . . . . . . . . .
+  remaining columns: {"R3": [1, 9, 12], "R4": [3, 6, 8, 11, 12], "R5": [1, 3, 6, 11, 12], "R6": [1, 12], "R7": [1, 3, 8, 9, 11], "R9": [1, 3, 8], "R11": [6, 12]}
+  MRV (50): 0.00  [LLM=3  expected=6  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 11, totals {6: 5, 12: 6}]
+      expected : [6, 12]
+      LLM      : [6, 12]   (pairs in order 1/1)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[139] INSTANCE: nq_12_6 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . Q . . .
+ROW 6: . . . . . . . . . . Q .
+ROW 7: . . . Q . . . . . . . .
+ROW 8: Q . . . . . . . . . . .
+ROW 9: . . . . . . . . . Q . .
+ROW 10: . . . . . . . Q . . . .
+ROW 11: . . . . Q . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R1": [3, 7, 12], "R2": [2], "R3": [2, 3, 12], "R4": [3, 6], "R12": [3, 12]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 1, totals {3: 5, 7: 0, 12: 2}]
+      expected : [7, 12, 3]
+      LLM      : [7, 12, 3]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[140] INSTANCE: nq_12_6 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . Q . . .
+ROW 4: . . . Q . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . Q . . . . . . .
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . Q .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . Q . . . . .
+ROW 12: . Q . . . . . . . . . .
+  remaining columns: {"R1": [6, 8, 12], "R2": [3], "R5": [8, 10, 12], "R7": [8, 10, 12], "R8": [1], "R10": [3]}
+  MRV (50): 50.00  [LLM=2  expected=2  (1 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 5, totals {8: 5, 10: 4, 12: 4}]
+      expected : [10, 12, 8]
+      LLM      : [10, 12, 8]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[141] INSTANCE: nq_12_7 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . Q . . .
+ROW 2: . . Q . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . Q . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . Q . .
+ROW 7: . . . . . Q . . . . . .
+ROW 8: . . . . . . . . . . Q .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R3": [5, 8, 12], "R5": [7, 12], "R9": [5], "R10": [1, 4, 5, 7, 12], "R11": [1, 4, 7], "R12": [5, 8, 12]}
+  MRV (50): 50.00  [LLM=9  expected=9  (1 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 11, totals {1: 2, 4: 4, 7: 4}]
+      expected : [1, 4, 7]
+      LLM      : [1, 4, 7]   (pairs in order 3/3)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[142] INSTANCE: nq_12_7 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 18.57 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . . . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . Q
+ROW 7: . . . . . . . . . . . .
+ROW 8: . . . . . . . Q . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R1": [2, 3, 4, 5, 6, 9, 10, 11], "R2": [1, 3, 4, 5, 6, 7, 9, 10, 11], "R3": [1, 2, 4, 5, 6, 7, 10, 11], "R4": [1, 2, 3, 5, 6, 7, 9, 11], "R5": [1, 2, 3, 4, 6, 7, 9, 10], "R7": [1, 2, 3, 4, 5, 6, 10], "R9": [1, 2, 3, 4, 5, 6, 10, 11], "R10": [1, 2, 3, 4, 5, 7, 9, 11], "R11": [1, 2, 3, 4, 6, 9, 10], "R12": [1, 2, 3, 5, 7, 9, 10, 11]}
+  MRV (50): 0.00  [LLM=4  expected=7  (7 remaining, tie decided by: row_number)]
+  LCV (50): 18.57  [row 4, totals {1: 16, 2: 16, 3: 19, 5: 17, 6: 16, 7: 15, 9: 16, 11: 13}]
+      expected : [11, 7, 1, 2, 6, 9, 5, 3]
+      LLM      : [1, 8, 6, 9, 2, 4, 5]   (pairs in order 8/28)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[143] INSTANCE: nq_12_8 (12x12)   Item #1   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . Q . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . Q . . . . . . . . . .
+ROW 5: . . . . . . . . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . . . . Q .
+ROW 8: Q . . . . . . . . . . .
+ROW 9: . . . Q . . . . . . . .
+ROW 10: . . . . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R2": [3, 5, 9, 10, 12], "R3": [8, 12], "R5": [5, 6, 10, 12], "R6": [5, 6, 8, 9], "R10": [6, 9, 10, 12], "R11": [3, 5, 8, 10, 12], "R12": [3, 8, 9, 12]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: none)]
+  LCV (50): 50.00  [row 6, totals {5: 8, 6: 6, 8: 6, 9: 7}]
+      expected : [6, 8, 9, 5]
+      LLM      : [6, 8, 9, 5]   (pairs in order 6/6)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+[144] INSTANCE: nq_12_8 (12x12)   Item #2   Encoding: grid   Attempt: 1
+TOTAL SCORE: 100.00 / 100   (ok)
+================================================================================
+ROW 1: . . . . . . . . . . . .
+ROW 2: . . . . . . . . . . . .
+ROW 3: . . . . . . . . . . . .
+ROW 4: . Q . . . . . . . . . .
+ROW 5: . . . . . . Q . . . . .
+ROW 6: . . . . . . . . . . . .
+ROW 7: . . . . . . . Q . . . .
+ROW 8: . . . . . . . . . . . .
+ROW 9: . . . . . . . . . . . .
+ROW 10: . . Q . . . . . . . . .
+ROW 11: . . . . . . . . . . . .
+ROW 12: . . . . . . . . . . . .
+  remaining columns: {"R1": [1, 4, 6, 9, 10], "R2": [1, 5, 6, 9, 12], "R3": [6, 11], "R6": [1, 5, 10, 11, 12], "R8": [11, 12], "R9": [1, 5, 9, 12], "R11": [5, 6, 10, 11], "R12": [4, 6, 9, 11, 12]}
+  MRV (50): 50.00  [LLM=3  expected=3  (2 remaining, tie decided by: row_number)]
+  LCV (50): 50.00  [row 12, totals {4: 4, 6: 7, 9: 5, 11: 7, 12: 7}]
+      expected : [4, 9, 6, 11, 12]
+      LLM      : [4, 9, 6, 11, 12]   (pairs in order 10/10)
+  Format check (0-10, not scored): 10.00
+
+================================================================================
+FINAL STATISTICS
+================================================================================
+Total rows        : 144
+Judged            : 144
+Unjudged (errors) : 0
+Unparseable       : 0
+Average score     : 97.03 / 100
+Perfect (100/100) : 131  (91.0%)
+===============================================================================================
+BREAKDOWN BY BOARD SIZE
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+4x4                16       100.00      16/16       16/16 (100%)   16/16 (100%)   50.00         
+5x5                16       100.00      16/16       16/16 (100%)   16/16 (100%)   50.00         
+6x6                16       97.50       15/16       16/16 (100%)   15/16 (94%)    47.50         
+7x7                16       95.96       13/16       16/16 (100%)   13/16 (81%)    45.96         
+8x8                16       95.00       14/16       15/16 (94%)    14/16 (88%)    48.12         
+9x9                16       99.58       15/16       16/16 (100%)   15/16 (94%)    49.58         
+10x10              16       99.50       14/16       16/16 (100%)   14/16 (88%)    49.50         
+11x11              16       93.92       14/16       15/16 (94%)    14/16 (88%)    47.04         
+12x12              16       91.79       14/16       14/16 (88%)    15/16 (94%)    48.04         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY SIZE TIER (small 4-6, medium 7-9, large 10-12)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+small              48       99.17       47/48       48/48 (100%)   47/48 (98%)    49.17         
+medium             48       96.85       42/48       47/48 (98%)    42/48 (88%)    47.89         
+large              48       95.07       42/48       45/48 (94%)    43/48 (90%)    48.19         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY MRV TIE SITUATION (none = unique fewest; row_number = decided by the smallest row)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+none               72       97.19       65/72       71/72 (99%)    65/72 (90%)    47.88         
+row_number         72       96.87       66/72       69/72 (96%)    67/72 (93%)    48.95         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY LCV INFORMATIVENESS (False = all totals equal)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+True               144      97.03       131/144     140/144 (97%)  132/144 (92%)  48.42         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY TARGET DIFFICULTY (number of remaining columns of the LCV row)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+2                  53       97.17       50/53       51/53 (96%)    51/53 (96%)    49.06         
+3                  47       96.67       42/47       46/47 (98%)    42/47 (89%)    47.73         
+4+                 44       97.24       39/44       43/44 (98%)    39/44 (89%)    48.38         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY TARGET POSITION (third of the board the LCV row is in)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+top                51       96.82       47/51       49/51 (96%)    47/51 (92%)    48.78         
+middle             46       95.61       40/46       45/46 (98%)    40/46 (87%)    46.70         
+bottom             47       98.64       44/47       46/47 (98%)    45/47 (96%)    49.70         
+===============================================================================================
+===============================================================================================
+BREAKDOWN BY PART ORDER (which question came first in the prompt)
+===============================================================================================
+Group              Judged   Avg Total   Perfect     MRV Acc        LCV Exact      Avg LCV       
+-----------------------------------------------------------------------------------------------
+mrv_first          72       96.30       65/72       69/72 (96%)    66/72 (92%)    48.39         
+lcv_first          72       97.75       66/72       71/72 (99%)    66/72 (92%)    48.44         
+===============================================================================================

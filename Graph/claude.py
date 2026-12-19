@@ -69,7 +69,7 @@ for _stream in (sys.stdout, sys.stderr):          # Windows pipes default to cp1
 # SETTINGS
 # ============================================================================
 MODELS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5"}
-MODEL_CHOICE = "sonnet"           # "haiku" or "sonnet"  (--model on the command line wins)
+MODEL_CHOICE = "haiku"           # "haiku" or "sonnet"  (--model on the command line wins)
 EFFORT = "medium"                 # low, medium, high, xhigh, max   (--effort wins)
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
 PARTS = ("structure", "scenario")  # which prompt sets to send: either one or both
@@ -415,6 +415,8 @@ def main():
     try:
         send_all(records)
     except KeyboardInterrupt:
+        print("\nScoring the replies saved so far before exiting ...")
+        export_and_judge(records)               # partial run: still write the CSVs and summaries
         sys.exit(1)
     export_and_judge(records)
     print(f"\nResults: {RUN_DIR}")

@@ -1859,3 +1859,503 @@ EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
 FINAL ANSWER:
 DEAD_END: False
 EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_08,3,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V1"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Green"", ""V6"": ""Red"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V12"": ""Green"", ""V14"": ""Yellow"", ""V15"": ""Green"", ""V16"": ""Red"", ""V20"": ""Blue"", ""V23"": ""Yellow"", ""V24"": ""Blue"", ""V25"": ""Green"", ""V29"": ""Green"", ""V30"": ""Yellow"", ""V31"": ""Blue"", ""V32"": ""Yellow"", ""V34"": ""Yellow"", ""V39"": ""Blue"", ""V40"": ""Yellow"", ""V41"": ""Red"", ""V42"": ""Yellow"", ""V43"": ""Yellow"", ""V45"": ""Blue""}","[""V27"", ""Red""]",27,loose,wipeout,True,"[""V7""]",10.72,4132,229,"V7 has neighbors of all four colors: V27 is Red, V15 is Green, V24 is Blue, and V23 is Yellow. No other uncolored vertex has all four colors among its colored neighbors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7""]",100.0,50.0,50.0,10.0,True,True,"[""V7""]",[],[],True,ok
+1,gc_large_sparse_08,3,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V1"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Green"", ""V6"": ""Red"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V12"": ""Green"", ""V14"": ""Yellow"", ""V15"": ""Green"", ""V16"": ""Red"", ""V20"": ""Blue"", ""V23"": ""Yellow"", ""V24"": ""Blue"", ""V25"": ""Green"", ""V29"": ""Green"", ""V30"": ""Yellow"", ""V31"": ""Blue"", ""V32"": ""Yellow"", ""V34"": ""Yellow"", ""V39"": ""Blue"", ""V40"": ""Yellow"", ""V41"": ""Red"", ""V42"": ""Yellow"", ""V43"": ""Yellow"", ""V45"": ""Blue""}","[""V27"", ""Red""]",27,loose,wipeout,True,"[""V7""]",10.47,3324,215,"After V27 is colored Red, V7 has neighbors of all four colors: Red, Green, Blue, and Yellow. Every other uncolored vertex has at least one color available.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7""]",100.0,50.0,50.0,10.0,True,True,"[""V7""]",[],[],True,ok
+1,gc_large_sparse_08,4,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V2"": ""Green"", ""V6"": ""Yellow"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Blue"", ""V11"": ""Green"", ""V13"": ""Green"", ""V15"": ""Yellow"", ""V16"": ""Blue"", ""V18"": ""Red"", ""V23"": ""Blue"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Yellow"", ""V31"": ""Green"", ""V32"": ""Green"", ""V36"": ""Blue"", ""V37"": ""Yellow"", ""V38"": ""Green"", ""V42"": ""Yellow"", ""V44"": ""Red""}","[""V45"", ""Red""]",23,loose,open_completable,False,[],10.9,4149,192,"I checked the colors of the colored neighbors of each uncolored vertex after V45 becomes Red. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_08,4,large,sparse,45,68,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V2"": ""Green"", ""V6"": ""Yellow"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Blue"", ""V11"": ""Green"", ""V13"": ""Green"", ""V15"": ""Yellow"", ""V16"": ""Blue"", ""V18"": ""Red"", ""V23"": ""Blue"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Yellow"", ""V31"": ""Green"", ""V32"": ""Green"", ""V36"": ""Blue"", ""V37"": ""Yellow"", ""V38"": ""Green"", ""V42"": ""Yellow"", ""V44"": ""Red""}","[""V45"", ""Red""]",23,loose,open_completable,False,[],11.03,3341,192,"I checked the colors of the colored neighbors of each uncolored vertex after V45 becomes Red. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_09,1,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",weighted,board,"{""V1"": ""Red"", ""V2"": ""Green"", ""V4"": ""Red"", ""V5"": ""Blue"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V10"": ""Blue"", ""V11"": ""Red"", ""V13"": ""Blue"", ""V14"": ""Green"", ""V15"": ""Red"", ""V16"": ""Green"", ""V19"": ""Red"", ""V20"": ""Green"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V24"": ""Blue"", ""V25"": ""Red"", ""V26"": ""Blue"", ""V27"": ""Green"", ""V28"": ""Green"", ""V29"": ""Red"", ""V30"": ""Green"", ""V31"": ""Green"", ""V34"": ""Blue"", ""V35"": ""Green"", ""V36"": ""Blue"", ""V37"": ""Red"", ""V40"": ""Blue"", ""V43"": ""Green"", ""V47"": ""Blue""}",null,31,tight,wipeout,True,"[""V6"", ""V9"", ""V12"", ""V17"", ""V18"", ""V21"", ""V33""]",10.47,4248,238,"I checked the colored neighbors of each uncolored vertex. A vertex has an empty domain when those neighbors include Red, Green, and Blue.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V6"", ""V9"", ""V12"", ""V17"", ""V18"", ""V21"", ""V33""]",100.0,50.0,50.0,10.0,True,True,"[""V6"", ""V9"", ""V12"", ""V17"", ""V18"", ""V21"", ""V33""]",[],[],True,ok
+1,gc_large_sparse_09,1,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",unweighted,board,"{""V1"": ""Red"", ""V2"": ""Green"", ""V4"": ""Red"", ""V5"": ""Blue"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V10"": ""Blue"", ""V11"": ""Red"", ""V13"": ""Blue"", ""V14"": ""Green"", ""V15"": ""Red"", ""V16"": ""Green"", ""V19"": ""Red"", ""V20"": ""Green"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V24"": ""Blue"", ""V25"": ""Red"", ""V26"": ""Blue"", ""V27"": ""Green"", ""V28"": ""Green"", ""V29"": ""Red"", ""V30"": ""Green"", ""V31"": ""Green"", ""V34"": ""Blue"", ""V35"": ""Green"", ""V36"": ""Blue"", ""V37"": ""Red"", ""V40"": ""Blue"", ""V43"": ""Green"", ""V47"": ""Blue""}",null,31,tight,wipeout,True,"[""V6"", ""V9"", ""V12"", ""V17"", ""V18"", ""V21"", ""V33""]",10.47,3314,253,"I checked the colors of each uncolored vertex’s already-colored neighbors. A vertex has an empty domain if those neighbors include red, green, and blue.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V6"", ""V9"", ""V12"", ""V17"", ""V18"", ""V21"", ""V33""]",100.0,50.0,50.0,10.0,True,True,"[""V6"", ""V9"", ""V12"", ""V17"", ""V18"", ""V21"", ""V33""]",[],[],True,ok
+1,gc_large_sparse_09,2,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",weighted,board,"{""V1"": ""Green"", ""V14"": ""Blue"", ""V16"": ""Green"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Blue"", ""V24"": ""Red"", ""V29"": ""Green"", ""V30"": ""Blue"", ""V35"": ""Red"", ""V40"": ""Red""}",null,11,tight,open_completable,False,[],9.88,4344,157,"I checked the colored neighbors of each uncolored vertex. None has neighbors using all three colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_09,2,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",unweighted,board,"{""V1"": ""Green"", ""V14"": ""Blue"", ""V16"": ""Green"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Blue"", ""V24"": ""Red"", ""V29"": ""Green"", ""V30"": ""Blue"", ""V35"": ""Red"", ""V40"": ""Red""}",null,11,tight,open_completable,False,[],10.38,3410,157,"I checked the colored neighbors of each uncolored vertex. None has neighbors using all three colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_09,3,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",weighted,move,"{""V3"": ""Green"", ""V4"": ""Blue"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V14"": ""Red"", ""V15"": ""Red"", ""V18"": ""Green"", ""V21"": ""Red"", ""V22"": ""Green"", ""V23"": ""Red"", ""V24"": ""Red"", ""V29"": ""Red"", ""V34"": ""Blue"", ""V36"": ""Red"", ""V37"": ""Blue"", ""V38"": ""Green"", ""V39"": ""Blue"", ""V41"": ""Red"", ""V42"": ""Blue"", ""V44"": ""Blue"", ""V47"": ""Red""}","[""V32"", ""Green""]",22,tight,wipeout,True,"[""V46""]",12.32,4402,213,"After coloring V32 Green, V46 has colored neighbors V29 (Red), V32 (Green), and V34 (Blue). No other uncolored vertex has neighbors in all three colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V46""]",100.0,50.0,50.0,10.0,True,True,"[""V46""]",[],[],True,ok
+1,gc_large_sparse_09,3,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",unweighted,move,"{""V3"": ""Green"", ""V4"": ""Blue"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V14"": ""Red"", ""V15"": ""Red"", ""V18"": ""Green"", ""V21"": ""Red"", ""V22"": ""Green"", ""V23"": ""Red"", ""V24"": ""Red"", ""V29"": ""Red"", ""V34"": ""Blue"", ""V36"": ""Red"", ""V37"": ""Blue"", ""V38"": ""Green"", ""V39"": ""Blue"", ""V41"": ""Red"", ""V42"": ""Blue"", ""V44"": ""Blue"", ""V47"": ""Red""}","[""V32"", ""Green""]",22,tight,wipeout,True,"[""V46""]",11.77,3468,207,"After V32 is colored Green, V46 has neighbors V29 (Red), V32 (Green), and V34 (Blue). No other uncolored vertex has neighbors in all three colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V46""]",100.0,50.0,50.0,10.0,True,True,"[""V46""]",[],[],True,ok
+1,gc_large_sparse_09,4,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",weighted,move,"{""V5"": ""Green"", ""V6"": ""Blue"", ""V11"": ""Red"", ""V18"": ""Red"", ""V19"": ""Blue"", ""V23"": ""Blue"", ""V25"": ""Blue"", ""V27"": ""Green"", ""V32"": ""Red"", ""V34"": ""Red"", ""V35"": ""Green"", ""V37"": ""Green"", ""V38"": ""Green"", ""V39"": ""Green"", ""V40"": ""Blue"", ""V42"": ""Green""}","[""V1"", ""Green""]",17,tight,open_unsolvable,False,[],10.32,4433,179,"After coloring V1 Green, I checked the colored neighbors of each uncolored vertex. None has neighbors in all three colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_09,4,large,sparse,47,79,"[""Red"", ""Green"", ""Blue""]",unweighted,move,"{""V5"": ""Green"", ""V6"": ""Blue"", ""V11"": ""Red"", ""V18"": ""Red"", ""V19"": ""Blue"", ""V23"": ""Blue"", ""V25"": ""Blue"", ""V27"": ""Green"", ""V32"": ""Red"", ""V34"": ""Red"", ""V35"": ""Green"", ""V37"": ""Green"", ""V38"": ""Green"", ""V39"": ""Green"", ""V40"": ""Blue"", ""V42"": ""Green""}","[""V1"", ""Green""]",17,tight,open_unsolvable,False,[],15.24,3499,182,"After coloring V1 Green, I checked the colored neighbors of each uncolored vertex. None has neighbors using all three colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_10,1,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V1"": ""Red"", ""V2"": ""Yellow"", ""V3"": ""Blue"", ""V4"": ""Red"", ""V5"": ""Red"", ""V6"": ""Red"", ""V8"": ""Yellow"", ""V9"": ""Green"", ""V12"": ""Green"", ""V13"": ""Yellow"", ""V14"": ""Green"", ""V15"": ""Red"", ""V19"": ""Yellow"", ""V20"": ""Blue"", ""V21"": ""Yellow"", ""V24"": ""Yellow"", ""V25"": ""Red"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Green"", ""V29"": ""Blue"", ""V32"": ""Yellow"", ""V33"": ""Green"", ""V37"": ""Red"", ""V39"": ""Green"", ""V40"": ""Green"", ""V41"": ""Blue"", ""V42"": ""Green"", ""V43"": ""Red"", ""V45"": ""Yellow"", ""V46"": ""Red"", ""V47"": ""Blue"", ""V48"": ""Green"", ""V50"": ""Red""}",null,34,loose,wipeout,True,"[""V35""]",10.77,4550,252,"V35 has colored neighbors using all four colors: V4 is Red, V3 is Blue, V33 is Green, and V45 is Yellow. Every other uncolored vertex has at least one color absent from its colored neighbors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V35""]",100.0,50.0,50.0,10.0,True,True,"[""V35""]",[],[],True,ok
+1,gc_large_sparse_10,1,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V1"": ""Red"", ""V2"": ""Yellow"", ""V3"": ""Blue"", ""V4"": ""Red"", ""V5"": ""Red"", ""V6"": ""Red"", ""V8"": ""Yellow"", ""V9"": ""Green"", ""V12"": ""Green"", ""V13"": ""Yellow"", ""V14"": ""Green"", ""V15"": ""Red"", ""V19"": ""Yellow"", ""V20"": ""Blue"", ""V21"": ""Yellow"", ""V24"": ""Yellow"", ""V25"": ""Red"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Green"", ""V29"": ""Blue"", ""V32"": ""Yellow"", ""V33"": ""Green"", ""V37"": ""Red"", ""V39"": ""Green"", ""V40"": ""Green"", ""V41"": ""Blue"", ""V42"": ""Green"", ""V43"": ""Red"", ""V45"": ""Yellow"", ""V46"": ""Red"", ""V47"": ""Blue"", ""V48"": ""Green"", ""V50"": ""Red""}",null,34,loose,wipeout,True,"[""V35""]",10.91,3488,220,"I checked the colored neighbors of each uncolored vertex. Only V35 has neighbors using all four colors: V4 is Red, V33 is Green, V3 is Blue, and V45 is Yellow.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V35""]",100.0,50.0,50.0,10.0,True,True,"[""V35""]",[],[],True,ok
+1,gc_large_sparse_10,2,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V1"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Red"", ""V6"": ""Yellow"", ""V7"": ""Yellow"", ""V8"": ""Blue"", ""V9"": ""Green"", ""V13"": ""Green"", ""V14"": ""Red"", ""V17"": ""Blue"", ""V18"": ""Red"", ""V20"": ""Green"", ""V22"": ""Yellow"", ""V23"": ""Yellow"", ""V24"": ""Green"", ""V26"": ""Blue"", ""V27"": ""Blue"", ""V28"": ""Yellow"", ""V29"": ""Yellow"", ""V30"": ""Green"", ""V32"": ""Green"", ""V34"": ""Blue"", ""V39"": ""Red"", ""V42"": ""Yellow"", ""V45"": ""Red"", ""V46"": ""Yellow"", ""V47"": ""Blue"", ""V49"": ""Red"", ""V50"": ""Blue""}",null,29,loose,open_unsolvable,False,[],12.78,4576,170,"I checked the colors of the colored neighbors of each uncolored vertex. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_10,2,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V1"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Red"", ""V6"": ""Yellow"", ""V7"": ""Yellow"", ""V8"": ""Blue"", ""V9"": ""Green"", ""V13"": ""Green"", ""V14"": ""Red"", ""V17"": ""Blue"", ""V18"": ""Red"", ""V20"": ""Green"", ""V22"": ""Yellow"", ""V23"": ""Yellow"", ""V24"": ""Green"", ""V26"": ""Blue"", ""V27"": ""Blue"", ""V28"": ""Yellow"", ""V29"": ""Yellow"", ""V30"": ""Green"", ""V32"": ""Green"", ""V34"": ""Blue"", ""V39"": ""Red"", ""V42"": ""Yellow"", ""V45"": ""Red"", ""V46"": ""Yellow"", ""V47"": ""Blue"", ""V49"": ""Red"", ""V50"": ""Blue""}",null,29,loose,open_unsolvable,False,[],12.85,3514,170,"I checked the colors of the colored neighbors of each uncolored vertex. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_10,3,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V6"": ""Yellow"", ""V7"": ""Yellow"", ""V9"": ""Green"", ""V10"": ""Blue"", ""V12"": ""Blue"", ""V16"": ""Blue"", ""V17"": ""Green"", ""V21"": ""Green"", ""V23"": ""Yellow"", ""V24"": ""Blue"", ""V34"": ""Green"", ""V37"": ""Yellow"", ""V42"": ""Green"", ""V43"": ""Yellow"", ""V45"": ""Blue"", ""V50"": ""Red""}","[""V20"", ""Red""]",17,loose,wipeout,True,"[""V4""]",11.46,4745,254,"After V20 is colored Red, V4 has neighbors of all four colors: V20 is Red, V7 is Yellow, V24 is Blue, and V34 is Green. No other uncolored vertex has all four colors among its colored neighbors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4""]",100.0,50.0,50.0,10.0,True,True,"[""V4""]",[],[],True,ok
+1,gc_large_sparse_10,3,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V6"": ""Yellow"", ""V7"": ""Yellow"", ""V9"": ""Green"", ""V10"": ""Blue"", ""V12"": ""Blue"", ""V16"": ""Blue"", ""V17"": ""Green"", ""V21"": ""Green"", ""V23"": ""Yellow"", ""V24"": ""Blue"", ""V34"": ""Green"", ""V37"": ""Yellow"", ""V42"": ""Green"", ""V43"": ""Yellow"", ""V45"": ""Blue"", ""V50"": ""Red""}","[""V20"", ""Red""]",17,loose,wipeout,True,"[""V4""]",11.1,3683,237,"After coloring V20 Red, V4 has neighbors in all four colors: V20 is Red, V34 is Green, V24 is Blue, and V7 is Yellow. No other uncolored vertex has neighbors in all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4""]",100.0,50.0,50.0,10.0,True,True,"[""V4""]",[],[],True,ok
+1,gc_large_sparse_10,4,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V1"": ""Blue"", ""V2"": ""Red"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Red"", ""V16"": ""Blue"", ""V18"": ""Blue"", ""V19"": ""Green"", ""V20"": ""Green"", ""V21"": ""Blue"", ""V22"": ""Red"", ""V24"": ""Red"", ""V28"": ""Red"", ""V29"": ""Red"", ""V30"": ""Red"", ""V31"": ""Green"", ""V32"": ""Yellow"", ""V34"": ""Red"", ""V36"": ""Green"", ""V39"": ""Green"", ""V41"": ""Yellow"", ""V42"": ""Blue"", ""V43"": ""Red"", ""V44"": ""Green"", ""V45"": ""Blue"", ""V46"": ""Blue"", ""V47"": ""Blue"", ""V48"": ""Yellow"", ""V49"": ""Green""}","[""V17"", ""Red""]",32,loose,open_completable,False,[],12.61,4662,190,"After coloring V17 Red, I checked the colored neighbors of each remaining uncolored vertex. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_sparse_10,4,large,sparse,50,90,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V1"": ""Blue"", ""V2"": ""Red"", ""V7"": ""Green"", ""V8"": ""Blue"", ""V9"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Red"", ""V16"": ""Blue"", ""V18"": ""Blue"", ""V19"": ""Green"", ""V20"": ""Green"", ""V21"": ""Blue"", ""V22"": ""Red"", ""V24"": ""Red"", ""V28"": ""Red"", ""V29"": ""Red"", ""V30"": ""Red"", ""V31"": ""Green"", ""V32"": ""Yellow"", ""V34"": ""Red"", ""V36"": ""Green"", ""V39"": ""Green"", ""V41"": ""Yellow"", ""V42"": ""Blue"", ""V43"": ""Red"", ""V44"": ""Green"", ""V45"": ""Blue"", ""V46"": ""Blue"", ""V47"": ""Blue"", ""V48"": ""Yellow"", ""V49"": ""Green""}","[""V17"", ""Red""]",32,loose,open_completable,False,[],11.87,3600,180,"After coloring V17 Red, I checked the colored neighbors of each uncolored vertex. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_01,1,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",weighted,board,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V4"": ""Red"", ""V5"": ""Green"", ""V6"": ""Red"", ""V9"": ""Green"", ""V12"": ""Red"", ""V13"": ""Red"", ""V16"": ""Blue"", ""V17"": ""Blue"", ""V22"": ""Blue"", ""V23"": ""Red"", ""V25"": ""Red"", ""V26"": ""Red""}",null,14,tight,wipeout,True,"[""V7"", ""V8"", ""V11"", ""V14"", ""V18"", ""V19"", ""V20"", ""V21""]",15.17,6259,275,"I checked the colors of the already-colored neighbors of each uncolored vertex. A vertex has an empty domain exactly when those neighbors include Red, Green, and Blue.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V8"", ""V11"", ""V14"", ""V18"", ""V19"", ""V20"", ""V21""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V8"", ""V11"", ""V14"", ""V18"", ""V19"", ""V20"", ""V21""]",[],[],True,ok
+1,gc_large_dense_01,1,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",unweighted,board,"{""V1"": ""Red"", ""V2"": ""Blue"", ""V4"": ""Red"", ""V5"": ""Green"", ""V6"": ""Red"", ""V9"": ""Green"", ""V12"": ""Red"", ""V13"": ""Red"", ""V16"": ""Blue"", ""V17"": ""Blue"", ""V22"": ""Blue"", ""V23"": ""Red"", ""V25"": ""Red"", ""V26"": ""Red""}",null,14,tight,wipeout,True,"[""V7"", ""V8"", ""V11"", ""V14"", ""V18"", ""V19"", ""V20"", ""V21""]",13.57,4006,282,"I checked the colors of the already-colored neighbors of each uncolored vertex. The vertices listed below each have neighbors of all three colors, so their domains are empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V8"", ""V11"", ""V14"", ""V18"", ""V19"", ""V20"", ""V21""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V8"", ""V11"", ""V14"", ""V18"", ""V19"", ""V20"", ""V21""]",[],[],True,ok
+1,gc_large_dense_01,2,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",weighted,board,"{""V1"": ""Blue"", ""V5"": ""Green"", ""V6"": ""Blue"", ""V7"": ""Red"", ""V8"": ""Red"", ""V9"": ""Green"", ""V11"": ""Red"", ""V12"": ""Blue"", ""V14"": ""Red"", ""V15"": ""Green"", ""V18"": ""Red"", ""V19"": ""Red"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Green"", ""V23"": ""Blue"", ""V24"": ""Blue"", ""V26"": ""Blue""}",null,18,tight,open_completable,False,[],11.56,6241,225,"I checked the colors of the already-colored neighbors of each uncolored vertex. V10, V13, V16, and V17 each have neighbors in all three colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V10"", ""V13"", ""V16"", ""V17""]",0.0,0.0,0.0,10.0,True,False,"[""V10"", ""V13"", ""V16"", ""V17""]",[],"[""V10"", ""V13"", ""V16"", ""V17""]",True,ok
+1,gc_large_dense_01,2,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",unweighted,board,"{""V1"": ""Blue"", ""V5"": ""Green"", ""V6"": ""Blue"", ""V7"": ""Red"", ""V8"": ""Red"", ""V9"": ""Green"", ""V11"": ""Red"", ""V12"": ""Blue"", ""V14"": ""Red"", ""V15"": ""Green"", ""V18"": ""Red"", ""V19"": ""Red"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Green"", ""V23"": ""Blue"", ""V24"": ""Blue"", ""V26"": ""Blue""}",null,18,tight,open_completable,False,[],14.17,3988,219,"I checked the colors of each uncolored vertex’s colored neighbors. V2, V3, V10, V16, and V17 each have Green available; V4, V13, and V25 each have Blue available.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_01,3,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",weighted,move,"{""V2"": ""Green"", ""V9"": ""Green"", ""V12"": ""Red"", ""V15"": ""Green"", ""V18"": ""Blue"", ""V24"": ""Red""}","[""V4"", ""Blue""]",7,tight,wipeout,True,"[""V7"", ""V19"", ""V20"", ""V21""]",14.46,6413,260,"I checked each uncolored vertex for neighbors in all three colors after V4 became Blue. V7, V19, V20, and V21 each have Red, Green, and Blue neighbors, so their domains are empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V19"", ""V20"", ""V21""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V19"", ""V20"", ""V21""]",[],[],True,ok
+1,gc_large_dense_01,3,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",unweighted,move,"{""V2"": ""Green"", ""V9"": ""Green"", ""V12"": ""Red"", ""V15"": ""Green"", ""V18"": ""Blue"", ""V24"": ""Red""}","[""V4"", ""Blue""]",7,tight,wipeout,True,"[""V7"", ""V19"", ""V20"", ""V21""]",16.63,4160,232,"I checked each uncolored vertex for neighbors of all three colors, including V4 as Blue. Five vertices have no color remaining in their domains.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V10"", ""V19"", ""V20"", ""V21""]",94.44,50.0,44.44,10.0,True,True,"[""V7"", ""V10"", ""V19"", ""V20"", ""V21""]",[],"[""V10""]",True,ok
+1,gc_large_dense_01,4,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",weighted,move,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V5"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Red"", ""V8"": ""Red"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V17"": ""Blue"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Blue"", ""V23"": ""Green"", ""V24"": ""Green"", ""V25"": ""Green"", ""V26"": ""Green""}","[""V9"", ""Blue""]",17,tight,open_completable,False,[],20.6,6365,226,"After coloring V9 Blue, V10 has neighbors of all three colors: V6 is Green, V7 is Red, and V9 is Blue. Every other uncolored vertex has at least one color available.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V10""]",0.0,0.0,0.0,10.0,True,False,"[""V10""]",[],"[""V10""]",True,ok
+1,gc_large_dense_01,4,large,dense,26,193,"[""Red"", ""Green"", ""Blue""]",unweighted,move,"{""V1"": ""Green"", ""V2"": ""Blue"", ""V5"": ""Blue"", ""V6"": ""Green"", ""V7"": ""Red"", ""V8"": ""Red"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V17"": ""Blue"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Blue"", ""V23"": ""Green"", ""V24"": ""Green"", ""V25"": ""Green"", ""V26"": ""Green""}","[""V9"", ""Blue""]",17,tight,open_completable,False,[],22.41,4112,202,"V11 has neighbors V1 (Green), V2 (Blue), and V20 (Red), so its domain is empty. Each other uncolored vertex has at least one available color.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V11""]",0.0,0.0,0.0,10.0,True,False,"[""V11""]",[],"[""V11""]",True,ok
+1,gc_large_dense_02,1,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V1"": ""Purple"", ""V2"": ""Red"", ""V3"": ""Yellow"", ""V5"": ""Red"", ""V6"": ""Yellow"", ""V8"": ""Green"", ""V9"": ""Blue"", ""V10"": ""Blue"", ""V12"": ""Purple"", ""V13"": ""Red"", ""V14"": ""Green"", ""V15"": ""Yellow"", ""V17"": ""Purple"", ""V18"": ""Purple"", ""V19"": ""Blue"", ""V20"": ""Purple"", ""V22"": ""Blue"", ""V26"": ""Yellow"", ""V27"": ""Red"", ""V28"": ""Red""}",null,20,loose,wipeout,True,"[""V7"", ""V21"", ""V24""]",14.76,7220,286,"I compared each uncolored vertex’s colored neighbors against the five colors. V7, V11, V21, and V24 each have neighbors using all five colors; every other uncolored vertex has at least one color available.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V11"", ""V21"", ""V24""]",92.86,50.0,42.86,10.0,True,True,"[""V7"", ""V11"", ""V21"", ""V24""]",[],"[""V11""]",True,ok
+1,gc_large_dense_02,1,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V1"": ""Purple"", ""V2"": ""Red"", ""V3"": ""Yellow"", ""V5"": ""Red"", ""V6"": ""Yellow"", ""V8"": ""Green"", ""V9"": ""Blue"", ""V10"": ""Blue"", ""V12"": ""Purple"", ""V13"": ""Red"", ""V14"": ""Green"", ""V15"": ""Yellow"", ""V17"": ""Purple"", ""V18"": ""Purple"", ""V19"": ""Blue"", ""V20"": ""Purple"", ""V22"": ""Blue"", ""V26"": ""Yellow"", ""V27"": ""Red"", ""V28"": ""Red""}",null,20,loose,wipeout,True,"[""V7"", ""V21"", ""V24""]",15.21,4484,297,"I checked the colors of each uncolored vertex’s already-colored neighbors. V7, V21, V24, and V25 each have neighbors in all five colors; every other uncolored vertex has at least one color missing from its neighbors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V21"", ""V24"", ""V25""]",92.86,50.0,42.86,10.0,True,True,"[""V7"", ""V21"", ""V24"", ""V25""]",[],"[""V25""]",True,ok
+1,gc_large_dense_02,2,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V9"": ""Purple"", ""V12"": ""Red"", ""V14"": ""Yellow"", ""V15"": ""Yellow"", ""V18"": ""Blue"", ""V21"": ""Green"", ""V24"": ""Green""}",null,7,loose,open_unsolvable,False,[],10.58,7277,231,"An empty domain requires neighbors of all five colors. Only V7 and V23 have both a Purple neighbor and a Red neighbor. V7 has no Green neighbor, and V23 has no Blue neighbor.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_02,2,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V9"": ""Purple"", ""V12"": ""Red"", ""V14"": ""Yellow"", ""V15"": ""Yellow"", ""V18"": ""Blue"", ""V21"": ""Green"", ""V24"": ""Green""}",null,7,loose,open_unsolvable,False,[],9.42,4541,225,"Only V7 and V23 are adjacent to both Purple V9 and Red V12, so they are the only candidates for an empty domain. V7 has no Green neighbor, and V23 has no Blue neighbor.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_02,3,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V2"": ""Red"", ""V6"": ""Purple"", ""V18"": ""Yellow"", ""V21"": ""Green"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V28"": ""Blue""}","[""V14"", ""Yellow""]",8,loose,wipeout,True,"[""V17""]",11.19,7386,241,"After coloring V14 Yellow, I checked each uncolored vertex’s colored neighbors. V17 has neighbors of all five colors; every other uncolored vertex has at least one color available.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V17""]",100.0,50.0,50.0,10.0,True,True,"[""V17""]",[],[],True,ok
+1,gc_large_dense_02,3,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V2"": ""Red"", ""V6"": ""Purple"", ""V18"": ""Yellow"", ""V21"": ""Green"", ""V22"": ""Red"", ""V23"": ""Blue"", ""V28"": ""Blue""}","[""V14"", ""Yellow""]",8,loose,wipeout,True,"[""V17""]",10.39,4650,189,"I checked each uncolored vertex’s neighbors for all five colors, including Yellow at V14. Only V17 has neighbors in every color.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V17""]",100.0,50.0,50.0,10.0,True,True,"[""V17""]",[],[],True,ok
+1,gc_large_dense_02,4,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V2"": ""Red"", ""V7"": ""Yellow"", ""V10"": ""Purple"", ""V18"": ""Green"", ""V19"": ""Yellow"", ""V21"": ""Yellow"", ""V25"": ""Blue"", ""V26"": ""Blue""}","[""V28"", ""Red""]",9,loose,open_completable,False,[],11.1,7380,212,"An empty domain requires a neighbor of every color. Green appears only on V18, so I checked its uncolored neighbors; none has neighbors in all five colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_02,4,large,dense,29,235,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V2"": ""Red"", ""V7"": ""Yellow"", ""V10"": ""Purple"", ""V18"": ""Green"", ""V19"": ""Yellow"", ""V21"": ""Yellow"", ""V25"": ""Blue"", ""V26"": ""Blue""}","[""V28"", ""Red""]",9,loose,open_completable,False,[],13.99,4644,261,"I checked which uncolored vertices have neighbors in all five colors. V17 has neighbors V2 (Red), V18 (Green), V26 (Blue), V7 (Yellow), and V10 (Purple). No other uncolored vertex has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V17""]",0.0,0.0,0.0,10.0,True,False,"[""V17""]",[],"[""V17""]",True,ok
+1,gc_large_dense_03,1,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V2"": ""Red"", ""V5"": ""Red"", ""V8"": ""Purple"", ""V10"": ""Yellow"", ""V11"": ""Green"", ""V12"": ""Red"", ""V13"": ""Purple"", ""V16"": ""Green"", ""V19"": ""Purple"", ""V20"": ""Yellow"", ""V22"": ""Red"", ""V25"": ""Blue"", ""V27"": ""Green"", ""V28"": ""Blue"", ""V29"": ""Purple""}",null,15,tight,wipeout,True,"[""V3"", ""V15"", ""V21"", ""V26"", ""V30""]",15.21,8103,229,"I checked the colors of the already colored neighbors of each uncolored vertex. Five uncolored vertices have neighbors using all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V3"", ""V15"", ""V21"", ""V26"", ""V30""]",100.0,50.0,50.0,10.0,True,True,"[""V3"", ""V15"", ""V21"", ""V26"", ""V30""]",[],[],True,ok
+1,gc_large_dense_03,1,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V2"": ""Red"", ""V5"": ""Red"", ""V8"": ""Purple"", ""V10"": ""Yellow"", ""V11"": ""Green"", ""V12"": ""Red"", ""V13"": ""Purple"", ""V16"": ""Green"", ""V19"": ""Purple"", ""V20"": ""Yellow"", ""V22"": ""Red"", ""V25"": ""Blue"", ""V27"": ""Green"", ""V28"": ""Blue"", ""V29"": ""Purple""}",null,15,tight,wipeout,True,"[""V3"", ""V15"", ""V21"", ""V26"", ""V30""]",12.88,4926,249,"I checked the colors of the already colored neighbors of each uncolored vertex. The vertices listed below have neighbors in all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V3"", ""V15"", ""V17"", ""V21"", ""V23"", ""V24"", ""V26"", ""V30""]",88.46,50.0,38.46,10.0,True,True,"[""V3"", ""V15"", ""V17"", ""V21"", ""V23"", ""V24"", ""V26"", ""V30""]",[],"[""V17"", ""V23"", ""V24""]",True,ok
+1,gc_large_dense_03,2,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V2"": ""Red"", ""V3"": ""Purple"", ""V10"": ""Blue"", ""V11"": ""Yellow"", ""V19"": ""Green"", ""V23"": ""Yellow"", ""V29"": ""Green"", ""V30"": ""Red"", ""V31"": ""Blue""}",null,9,tight,open_completable,False,[],12.82,8128,249,"Only uncolored neighbors of V3 can have Purple excluded from their domains. Each of those vertices is missing at least one other color among its colored neighbors, so none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_03,2,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V2"": ""Red"", ""V3"": ""Purple"", ""V10"": ""Blue"", ""V11"": ""Yellow"", ""V19"": ""Green"", ""V23"": ""Yellow"", ""V29"": ""Green"", ""V30"": ""Red"", ""V31"": ""Blue""}",null,9,tight,open_completable,False,[],11.26,4951,251,"Only neighbors of V3 can have Purple in their domains ruled out. I checked those uncolored vertices against the other four colors; each is missing at least one color among its colored neighbors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_03,3,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V1"": ""Green"", ""V5"": ""Yellow"", ""V9"": ""Purple"", ""V10"": ""Blue"", ""V11"": ""Yellow"", ""V23"": ""Purple"", ""V27"": ""Purple""}","[""V3"", ""Red""]",8,tight,wipeout,True,"[""V8"", ""V15"", ""V19"", ""V28""]",10.98,8248,247,"After V3 is colored Red, I checked each uncolored vertex for neighbors in all five colors. V8, V15, V19, and V28 each have such neighbors, so their domains are empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V8"", ""V15"", ""V19"", ""V28""]",100.0,50.0,50.0,10.0,True,True,"[""V8"", ""V15"", ""V19"", ""V28""]",[],[],True,ok
+1,gc_large_dense_03,3,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V1"": ""Green"", ""V5"": ""Yellow"", ""V9"": ""Purple"", ""V10"": ""Blue"", ""V11"": ""Yellow"", ""V23"": ""Purple"", ""V27"": ""Purple""}","[""V3"", ""Red""]",8,tight,wipeout,True,"[""V8"", ""V15"", ""V19"", ""V28""]",11.36,5071,251,"After V3 is colored Red, an uncolored vertex has an empty domain only if its colored neighbors include all five colors. Checking those neighbors gives four such vertices.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V8"", ""V15"", ""V19"", ""V28""]",100.0,50.0,50.0,10.0,True,True,"[""V8"", ""V15"", ""V19"", ""V28""]",[],[],True,ok
+1,gc_large_dense_03,4,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V4"": ""Green"", ""V5"": ""Purple"", ""V8"": ""Yellow"", ""V14"": ""Red"", ""V16"": ""Purple"", ""V23"": ""Blue"", ""V25"": ""Red"", ""V31"": ""Green""}","[""V18"", ""Green""]",9,tight,open_unsolvable,False,[],13.63,8244,214,"I checked each uncolored vertex’s colored neighbors against all five colors. None has neighbors of every color, so each has at least one color in its domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_03,4,large,dense,31,273,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V4"": ""Green"", ""V5"": ""Purple"", ""V8"": ""Yellow"", ""V14"": ""Red"", ""V16"": ""Purple"", ""V23"": ""Blue"", ""V25"": ""Red"", ""V31"": ""Green""}","[""V18"", ""Green""]",9,tight,open_unsolvable,False,[],15.52,5067,179,"I checked the colored neighbors of each uncolored vertex after V18 became Green. None has neighbors using all five colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_04,1,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V1"": ""Blue"", ""V3"": ""Blue"", ""V4"": ""Blue"", ""V7"": ""Yellow"", ""V8"": ""Green"", ""V9"": ""Blue"", ""V11"": ""Red"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V15"": ""Blue"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V18"": ""Red"", ""V19"": ""Red"", ""V20"": ""Red"", ""V21"": ""Green"", ""V24"": ""Green"", ""V27"": ""Blue"", ""V29"": ""Yellow"", ""V30"": ""Yellow"", ""V33"": ""Yellow""}",null,21,loose,wipeout,True,"[""V2"", ""V5"", ""V6"", ""V10"", ""V14"", ""V22"", ""V23"", ""V25"", ""V26"", ""V28"", ""V31"", ""V32"", ""V34""]",11.21,8628,237,"Each uncolored vertex has colored neighbors using all four colors, so each has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V2"", ""V5"", ""V6"", ""V10"", ""V14"", ""V22"", ""V23"", ""V25"", ""V26"", ""V28"", ""V31"", ""V32"", ""V34""]",100.0,50.0,50.0,10.0,True,True,"[""V2"", ""V5"", ""V6"", ""V10"", ""V14"", ""V22"", ""V23"", ""V25"", ""V26"", ""V28"", ""V31"", ""V32"", ""V34""]",[],[],True,ok
+1,gc_large_dense_04,1,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V1"": ""Blue"", ""V3"": ""Blue"", ""V4"": ""Blue"", ""V7"": ""Yellow"", ""V8"": ""Green"", ""V9"": ""Blue"", ""V11"": ""Red"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V15"": ""Blue"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V18"": ""Red"", ""V19"": ""Red"", ""V20"": ""Red"", ""V21"": ""Green"", ""V24"": ""Green"", ""V27"": ""Blue"", ""V29"": ""Yellow"", ""V30"": ""Yellow"", ""V33"": ""Yellow""}",null,21,loose,wipeout,True,"[""V2"", ""V5"", ""V6"", ""V10"", ""V14"", ""V22"", ""V23"", ""V25"", ""V26"", ""V28"", ""V31"", ""V32"", ""V34""]",13.24,5176,285,"I checked the colored neighbors of each uncolored vertex. Each has neighbors in all four colors, so every uncolored vertex has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V2"", ""V5"", ""V6"", ""V10"", ""V14"", ""V22"", ""V23"", ""V25"", ""V26"", ""V28"", ""V31"", ""V32"", ""V34""]",100.0,50.0,50.0,10.0,True,True,"[""V2"", ""V5"", ""V6"", ""V10"", ""V14"", ""V22"", ""V23"", ""V25"", ""V26"", ""V28"", ""V31"", ""V32"", ""V34""]",[],[],True,ok
+1,gc_large_dense_04,2,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V11"": ""Green"", ""V12"": ""Blue"", ""V23"": ""Green"", ""V28"": ""Green"", ""V30"": ""Blue"", ""V31"": ""Yellow"", ""V34"": ""Green""}",null,7,loose,open_unsolvable,False,[],9.24,8698,141,"No vertex is currently colored Red, so every uncolored vertex has Red in its domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_04,2,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V11"": ""Green"", ""V12"": ""Blue"", ""V23"": ""Green"", ""V28"": ""Green"", ""V30"": ""Blue"", ""V31"": ""Yellow"", ""V34"": ""Green""}",null,7,loose,open_unsolvable,False,[],6.48,5246,191,"No vertex is currently colored Red, so Red is available to every uncolored vertex. Therefore, no uncolored vertex has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_04,3,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V3"": ""Blue"", ""V8"": ""Green"", ""V10"": ""Red"", ""V12"": ""Green"", ""V19"": ""Blue"", ""V20"": ""Yellow"", ""V24"": ""Red"", ""V26"": ""Red"", ""V31"": ""Blue"", ""V32"": ""Red"", ""V33"": ""Green""}","[""V18"", ""Yellow""]",12,loose,wipeout,True,"[""V6"", ""V25"", ""V28"", ""V30"", ""V34""]",20.52,8786,227,"I checked each uncolored vertex’s colored neighbors after V18 became Yellow. An empty domain means those neighbors include all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V6"", ""V25"", ""V28"", ""V30"", ""V34""]",100.0,50.0,50.0,10.0,True,True,"[""V6"", ""V25"", ""V28"", ""V30"", ""V34""]",[],[],True,ok
+1,gc_large_dense_04,3,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V3"": ""Blue"", ""V8"": ""Green"", ""V10"": ""Red"", ""V12"": ""Green"", ""V19"": ""Blue"", ""V20"": ""Yellow"", ""V24"": ""Red"", ""V26"": ""Red"", ""V31"": ""Blue"", ""V32"": ""Red"", ""V33"": ""Green""}","[""V18"", ""Yellow""]",12,loose,wipeout,True,"[""V6"", ""V25"", ""V28"", ""V30"", ""V34""]",21.38,5334,261,"I checked each uncolored vertex’s neighbors for all four colors, including the newly Yellow V18. Eight uncolored vertices have neighbors in every color.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V6"", ""V14"", ""V16"", ""V17"", ""V25"", ""V28"", ""V30"", ""V34""]",88.46,50.0,38.46,10.0,True,True,"[""V6"", ""V14"", ""V16"", ""V17"", ""V25"", ""V28"", ""V30"", ""V34""]",[],"[""V14"", ""V16"", ""V17""]",True,ok
+1,gc_large_dense_04,4,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V1"": ""Red"", ""V2"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Green"", ""V8"": ""Red"", ""V10"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Red"", ""V14"": ""Blue"", ""V16"": ""Green"", ""V18"": ""Yellow"", ""V21"": ""Blue"", ""V22"": ""Blue"", ""V26"": ""Blue"", ""V27"": ""Red"", ""V30"": ""Green"", ""V31"": ""Green"", ""V33"": ""Red"", ""V34"": ""Green""}","[""V20"", ""Green""]",22,loose,open_completable,False,[],29.58,8736,210,"I checked the colored neighbors of each remaining uncolored vertex, including V20 as Green. Each uncolored vertex still has at least one available color.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_04,4,large,dense,34,296,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V1"": ""Red"", ""V2"": ""Yellow"", ""V3"": ""Red"", ""V4"": ""Red"", ""V5"": ""Blue"", ""V6"": ""Green"", ""V8"": ""Red"", ""V10"": ""Blue"", ""V11"": ""Green"", ""V12"": ""Red"", ""V14"": ""Blue"", ""V16"": ""Green"", ""V18"": ""Yellow"", ""V21"": ""Blue"", ""V22"": ""Blue"", ""V26"": ""Blue"", ""V27"": ""Red"", ""V30"": ""Green"", ""V31"": ""Green"", ""V33"": ""Red"", ""V34"": ""Green""}","[""V20"", ""Green""]",22,loose,open_completable,False,[],27.24,5284,196,"I checked each uncolored vertex’s colored neighbors after V20 becomes Green. Every uncolored vertex still has at least one available color.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_05,1,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V2"": ""Blue"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V18"": ""Green"", ""V19"": ""Yellow"", ""V22"": ""Red"", ""V27"": ""Yellow"", ""V30"": ""Green"", ""V32"": ""Green""}",null,11,tight,wipeout,True,"[""V1"", ""V3"", ""V12"", ""V15"", ""V21"", ""V26"", ""V28"", ""V31"", ""V34"", ""V35"", ""V37""]",19.15,10664,259,"I checked the colored neighbors of each uncolored vertex. A vertex has an empty domain if those neighbors include all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V1"", ""V3"", ""V12"", ""V15"", ""V21"", ""V26"", ""V28"", ""V31"", ""V34"", ""V35"", ""V37""]",100.0,50.0,50.0,10.0,True,True,"[""V1"", ""V3"", ""V12"", ""V15"", ""V21"", ""V26"", ""V28"", ""V31"", ""V34"", ""V35"", ""V37""]",[],[],True,ok
+1,gc_large_dense_05,1,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V2"": ""Blue"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V8"": ""Red"", ""V9"": ""Blue"", ""V18"": ""Green"", ""V19"": ""Yellow"", ""V22"": ""Red"", ""V27"": ""Yellow"", ""V30"": ""Green"", ""V32"": ""Green""}",null,11,tight,wipeout,True,"[""V1"", ""V3"", ""V12"", ""V15"", ""V21"", ""V26"", ""V28"", ""V31"", ""V34"", ""V35"", ""V37""]",19.59,6167,274,"I checked the colors of the already-colored neighbors of each uncolored vertex. The vertices listed below each have neighbors in all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V1"", ""V3"", ""V12"", ""V15"", ""V21"", ""V26"", ""V28"", ""V31"", ""V34"", ""V35"", ""V37""]",100.0,50.0,50.0,10.0,True,True,"[""V1"", ""V3"", ""V12"", ""V15"", ""V21"", ""V26"", ""V28"", ""V31"", ""V34"", ""V35"", ""V37""]",[],[],True,ok
+1,gc_large_dense_05,2,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V2"": ""Green"", ""V6"": ""Yellow"", ""V7"": ""Green"", ""V10"": ""Blue"", ""V11"": ""Blue"", ""V12"": ""Red"", ""V16"": ""Yellow"", ""V18"": ""Yellow"", ""V19"": ""Yellow"", ""V20"": ""Green"", ""V23"": ""Green"", ""V24"": ""Yellow"", ""V25"": ""Red"", ""V29"": ""Yellow"", ""V32"": ""Yellow"", ""V33"": ""Green"", ""V34"": ""Blue"", ""V35"": ""Red""}",null,18,tight,open_completable,False,[],24.67,10640,156,"I checked the colored neighbors of each uncolored vertex. None has neighbors using all four colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_05,2,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V2"": ""Green"", ""V6"": ""Yellow"", ""V7"": ""Green"", ""V10"": ""Blue"", ""V11"": ""Blue"", ""V12"": ""Red"", ""V16"": ""Yellow"", ""V18"": ""Yellow"", ""V19"": ""Yellow"", ""V20"": ""Green"", ""V23"": ""Green"", ""V24"": ""Yellow"", ""V25"": ""Red"", ""V29"": ""Yellow"", ""V32"": ""Yellow"", ""V33"": ""Green"", ""V34"": ""Blue"", ""V35"": ""Red""}",null,18,tight,open_completable,False,[],21.4,6143,215,"I checked the colors of the already-colored neighbors of each uncolored vertex. An empty domain requires neighbors in all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4"", ""V26"", ""V30"", ""V37""]",0.0,0.0,0.0,10.0,True,False,"[""V4"", ""V26"", ""V30"", ""V37""]",[],"[""V4"", ""V26"", ""V30"", ""V37""]",True,ok
+1,gc_large_dense_05,3,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V3"": ""Green"", ""V9"": ""Blue"", ""V14"": ""Blue"", ""V15"": ""Yellow"", ""V20"": ""Blue"", ""V21"": ""Yellow"", ""V23"": ""Blue"", ""V24"": ""Red"", ""V31"": ""Green"", ""V35"": ""Green"", ""V37"": ""Yellow""}","[""V8"", ""Red""]",12,tight,wipeout,True,"[""V16"", ""V17"", ""V18"", ""V19"", ""V29"", ""V30""]",20.69,10772,254,"I checked the colors of the already colored neighbors of each uncolored vertex, including V8 as Red. Six uncolored vertices have neighbors in all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V16"", ""V17"", ""V18"", ""V19"", ""V29"", ""V30""]",100.0,50.0,50.0,10.0,True,True,"[""V16"", ""V17"", ""V18"", ""V19"", ""V29"", ""V30""]",[],[],True,ok
+1,gc_large_dense_05,3,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V3"": ""Green"", ""V9"": ""Blue"", ""V14"": ""Blue"", ""V15"": ""Yellow"", ""V20"": ""Blue"", ""V21"": ""Yellow"", ""V23"": ""Blue"", ""V24"": ""Red"", ""V31"": ""Green"", ""V35"": ""Green"", ""V37"": ""Yellow""}","[""V8"", ""Red""]",12,tight,wipeout,True,"[""V16"", ""V17"", ""V18"", ""V19"", ""V29"", ""V30""]",23.6,6275,250,"I checked the colored neighbors of each uncolored vertex after V8 becomes Red. A vertex has an empty domain only if its neighbors include all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V16"", ""V17"", ""V18"", ""V19"", ""V29"", ""V30""]",100.0,50.0,50.0,10.0,True,True,"[""V16"", ""V17"", ""V18"", ""V19"", ""V29"", ""V30""]",[],[],True,ok
+1,gc_large_dense_05,4,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V2"": ""Yellow"", ""V9"": ""Yellow"", ""V12"": ""Green"", ""V15"": ""Red"", ""V21"": ""Red"", ""V23"": ""Yellow"", ""V24"": ""Blue"", ""V25"": ""Green"", ""V32"": ""Blue""}","[""V34"", ""Red""]",10,tight,open_completable,False,[],22.46,10782,210,"I checked each uncolored vertex’s neighbors against all four colors, including Red at V34. Every uncolored vertex still has at least one available color.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_05,4,large,dense,37,388,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V2"": ""Yellow"", ""V9"": ""Yellow"", ""V12"": ""Green"", ""V15"": ""Red"", ""V21"": ""Red"", ""V23"": ""Yellow"", ""V24"": ""Blue"", ""V25"": ""Green"", ""V32"": ""Blue""}","[""V34"", ""Red""]",10,tight,open_completable,False,[],19.87,6285,216,"I checked each uncolored vertex for neighbors in all four colors. V4 and V30 each have a colored neighbor of every color, so their domains are empty.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4"", ""V30""]",0.0,0.0,0.0,10.0,True,False,"[""V4"", ""V30""]",[],"[""V4"", ""V30""]",True,ok
+1,gc_large_dense_06,1,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,board,"{""V3"": ""Orange"", ""V4"": ""Yellow"", ""V5"": ""Orange"", ""V10"": ""Purple"", ""V11"": ""Blue"", ""V13"": ""Red"", ""V14"": ""Green"", ""V16"": ""Green"", ""V20"": ""Purple"", ""V25"": ""Yellow"", ""V26"": ""Orange"", ""V27"": ""Yellow"", ""V29"": ""Blue"", ""V30"": ""Red"", ""V32"": ""Yellow"", ""V35"": ""Red"", ""V36"": ""Green"", ""V37"": ""Orange"", ""V38"": ""Purple""}",null,19,loose,wipeout,True,"[""V1"", ""V7"", ""V8"", ""V22"", ""V24"", ""V28"", ""V34""]",22.85,10712,229,"I checked the colors of each uncolored vertex’s colored neighbors. The vertices listed below have neighbors using all six colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V1"", ""V7"", ""V8"", ""V22"", ""V24"", ""V28"", ""V34""]",100.0,50.0,50.0,10.0,True,True,"[""V1"", ""V7"", ""V8"", ""V22"", ""V24"", ""V28"", ""V34""]",[],[],True,ok
+1,gc_large_dense_06,1,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,board,"{""V3"": ""Orange"", ""V4"": ""Yellow"", ""V5"": ""Orange"", ""V10"": ""Purple"", ""V11"": ""Blue"", ""V13"": ""Red"", ""V14"": ""Green"", ""V16"": ""Green"", ""V20"": ""Purple"", ""V25"": ""Yellow"", ""V26"": ""Orange"", ""V27"": ""Yellow"", ""V29"": ""Blue"", ""V30"": ""Red"", ""V32"": ""Yellow"", ""V35"": ""Red"", ""V36"": ""Green"", ""V37"": ""Orange"", ""V38"": ""Purple""}",null,19,loose,wipeout,True,"[""V1"", ""V7"", ""V8"", ""V22"", ""V24"", ""V28"", ""V34""]",19.62,6207,255,"I checked which colors appear among the colored neighbors of each uncolored vertex. The vertices listed below each have neighbors in all six colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V1"", ""V7"", ""V8"", ""V22"", ""V24"", ""V28"", ""V31"", ""V34""]",96.67,50.0,46.67,10.0,True,True,"[""V1"", ""V7"", ""V8"", ""V22"", ""V24"", ""V28"", ""V31"", ""V34""]",[],"[""V31""]",True,ok
+1,gc_large_dense_06,2,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,board,"{""V2"": ""Orange"", ""V11"": ""Purple"", ""V12"": ""Purple"", ""V15"": ""Red"", ""V16"": ""Red"", ""V19"": ""Purple"", ""V20"": ""Green"", ""V30"": ""Yellow"", ""V39"": ""Green""}",null,9,loose,open_unsolvable,False,[],6.41,10750,141,"No vertex is currently colored Blue, so Blue is available to every uncolored vertex.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_06,2,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,board,"{""V2"": ""Orange"", ""V11"": ""Purple"", ""V12"": ""Purple"", ""V15"": ""Red"", ""V16"": ""Red"", ""V19"": ""Purple"", ""V20"": ""Green"", ""V30"": ""Yellow"", ""V39"": ""Green""}",null,9,loose,open_unsolvable,False,[],8.73,6245,143,"No vertex is currently colored Blue, so every uncolored vertex has Blue in its domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_06,3,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,move,"{""V3"": ""Green"", ""V4"": ""Orange"", ""V12"": ""Purple"", ""V14"": ""Yellow"", ""V18"": ""Red"", ""V20"": ""Purple"", ""V22"": ""Green"", ""V29"": ""Orange""}","[""V34"", ""Blue""]",9,loose,wipeout,True,"[""V19""]",14.8,10865,230,"Blue was not used before the move, so only uncolored neighbors of V34 can now have an empty domain. V19 is the only one that also has neighbors in all five other colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V19""]",100.0,50.0,50.0,10.0,True,True,"[""V19""]",[],[],True,ok
+1,gc_large_dense_06,3,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,move,"{""V3"": ""Green"", ""V4"": ""Orange"", ""V12"": ""Purple"", ""V14"": ""Yellow"", ""V18"": ""Red"", ""V20"": ""Purple"", ""V22"": ""Green"", ""V29"": ""Orange""}","[""V34"", ""Blue""]",9,loose,wipeout,True,"[""V19""]",13.44,6360,226,"An empty domain must include Blue among the colors of its colored neighbors, so I checked the uncolored neighbors of V34. Only V19 has neighbors with all six colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V19""]",100.0,50.0,50.0,10.0,True,True,"[""V19""]",[],[],True,ok
+1,gc_large_dense_06,4,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",weighted,move,"{""V3"": ""Orange"", ""V8"": ""Green"", ""V12"": ""Yellow"", ""V16"": ""Orange"", ""V18"": ""Blue"", ""V19"": ""Yellow"", ""V26"": ""Purple"", ""V27"": ""Blue"", ""V29"": ""Blue"", ""V30"": ""Yellow"", ""V32"": ""Green"", ""V33"": ""Orange""}","[""V7"", ""Green""]",13,loose,open_completable,False,[],6.69,10850,129,"No colored vertex is Red, so Red is available to every uncolored vertex.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_06,4,large,dense,39,388,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple"", ""Orange""]",unweighted,move,"{""V3"": ""Orange"", ""V8"": ""Green"", ""V12"": ""Yellow"", ""V16"": ""Orange"", ""V18"": ""Blue"", ""V19"": ""Yellow"", ""V26"": ""Purple"", ""V27"": ""Blue"", ""V29"": ""Blue"", ""V30"": ""Yellow"", ""V32"": ""Green"", ""V33"": ""Orange""}","[""V7"", ""Green""]",13,loose,open_completable,False,[],6.9,6345,174,"No vertex is colored Red, even after V7 is colored Green. Therefore, Red remains available to every uncolored vertex.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_07,1,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",weighted,board,"{""V1"": ""Red"", ""V2"": ""Green"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V7"": ""Blue"", ""V12"": ""Green"", ""V13"": ""Green"", ""V15"": ""Blue"", ""V16"": ""Red"", ""V17"": ""Green"", ""V18"": ""Blue"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Blue"", ""V23"": ""Blue"", ""V24"": ""Green"", ""V25"": ""Red"", ""V28"": ""Blue"", ""V29"": ""Blue"", ""V30"": ""Blue"", ""V33"": ""Blue"", ""V35"": ""Green"", ""V36"": ""Green"", ""V39"": ""Blue"", ""V40"": ""Blue"", ""V41"": ""Green""}",null,28,tight,wipeout,True,"[""V6"", ""V8"", ""V9"", ""V10"", ""V11"", ""V14"", ""V26"", ""V27"", ""V31"", ""V32"", ""V34"", ""V37"", ""V38"", ""V42""]",12.45,13183,246,"Every uncolored vertex has colored neighbors using all three colors, so each has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V6"", ""V8"", ""V9"", ""V10"", ""V11"", ""V14"", ""V26"", ""V27"", ""V31"", ""V32"", ""V34"", ""V37"", ""V38"", ""V42""]",100.0,50.0,50.0,10.0,True,True,"[""V6"", ""V8"", ""V9"", ""V10"", ""V11"", ""V14"", ""V26"", ""V27"", ""V31"", ""V32"", ""V34"", ""V37"", ""V38"", ""V42""]",[],[],True,ok
+1,gc_large_dense_07,1,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",unweighted,board,"{""V1"": ""Red"", ""V2"": ""Green"", ""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Blue"", ""V7"": ""Blue"", ""V12"": ""Green"", ""V13"": ""Green"", ""V15"": ""Blue"", ""V16"": ""Red"", ""V17"": ""Green"", ""V18"": ""Blue"", ""V19"": ""Blue"", ""V20"": ""Red"", ""V21"": ""Red"", ""V22"": ""Blue"", ""V23"": ""Blue"", ""V24"": ""Green"", ""V25"": ""Red"", ""V28"": ""Blue"", ""V29"": ""Blue"", ""V30"": ""Blue"", ""V33"": ""Blue"", ""V35"": ""Green"", ""V36"": ""Green"", ""V39"": ""Blue"", ""V40"": ""Blue"", ""V41"": ""Green""}",null,28,tight,wipeout,True,"[""V6"", ""V8"", ""V9"", ""V10"", ""V11"", ""V14"", ""V26"", ""V27"", ""V31"", ""V32"", ""V34"", ""V37"", ""V38"", ""V42""]",12.43,7320,256,"Every uncolored vertex has at least one red, one green, and one blue neighbor, so each has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V6"", ""V8"", ""V9"", ""V10"", ""V11"", ""V14"", ""V26"", ""V27"", ""V31"", ""V32"", ""V34"", ""V37"", ""V38"", ""V42""]",100.0,50.0,50.0,10.0,True,True,"[""V6"", ""V8"", ""V9"", ""V10"", ""V11"", ""V14"", ""V26"", ""V27"", ""V31"", ""V32"", ""V34"", ""V37"", ""V38"", ""V42""]",[],[],True,ok
+1,gc_large_dense_07,2,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",weighted,board,"{""V2"": ""Red"", ""V7"": ""Blue"", ""V11"": ""Green"", ""V14"": ""Green"", ""V24"": ""Red"", ""V25"": ""Red"", ""V30"": ""Blue"", ""V33"": ""Blue"", ""V35"": ""Red""}",null,9,tight,open_completable,False,[],26.87,13274,170,"I checked each uncolored vertex against its already colored neighbors. None has neighbors using all three colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_07,2,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",unweighted,board,"{""V2"": ""Red"", ""V7"": ""Blue"", ""V11"": ""Green"", ""V14"": ""Green"", ""V24"": ""Red"", ""V25"": ""Red"", ""V30"": ""Blue"", ""V33"": ""Blue"", ""V35"": ""Red""}",null,9,tight,open_completable,False,[],24.2,7411,221,"I checked each uncolored vertex for neighbors among the currently colored vertices. Every uncolored vertex has at least one color absent from its colored neighbors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_07,3,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",weighted,move,"{""V34"": ""Red"", ""V33"": ""Blue""}","[""V40"", ""Green""]",3,tight,wipeout,True,"[""V2"", ""V3"", ""V12"", ""V13"", ""V16"", ""V20"", ""V24"", ""V25"", ""V35"", ""V41""]",11.33,13421,256,"An uncolored vertex has an empty domain exactly when it is adjacent to V33, V34, and V40, which are Blue, Red, and Green respectively.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V2"", ""V3"", ""V12"", ""V13"", ""V16"", ""V20"", ""V24"", ""V25"", ""V35"", ""V41""]",100.0,50.0,50.0,10.0,True,True,"[""V2"", ""V3"", ""V12"", ""V13"", ""V16"", ""V20"", ""V24"", ""V25"", ""V35"", ""V41""]",[],[],True,ok
+1,gc_large_dense_07,3,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",unweighted,move,"{""V34"": ""Red"", ""V33"": ""Blue""}","[""V40"", ""Green""]",3,tight,wipeout,True,"[""V2"", ""V3"", ""V12"", ""V13"", ""V16"", ""V20"", ""V24"", ""V25"", ""V35"", ""V41""]",11.24,7558,256,"An uncolored vertex has an empty domain exactly when it is adjacent to V33, V34, and V40, which are Blue, Red, and Green respectively.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V2"", ""V3"", ""V12"", ""V13"", ""V16"", ""V20"", ""V24"", ""V25"", ""V35"", ""V41""]",100.0,50.0,50.0,10.0,True,True,"[""V2"", ""V3"", ""V12"", ""V13"", ""V16"", ""V20"", ""V24"", ""V25"", ""V35"", ""V41""]",[],[],True,ok
+1,gc_large_dense_07,4,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",weighted,move,"{""V1"": ""Green"", ""V3"": ""Green"", ""V6"": ""Red"", ""V7"": ""Blue"", ""V9"": ""Red"", ""V11"": ""Red"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V17"": ""Green"", ""V18"": ""Blue"", ""V20"": ""Green"", ""V22"": ""Blue"", ""V23"": ""Blue"", ""V24"": ""Green"", ""V29"": ""Blue"", ""V32"": ""Red"", ""V33"": ""Blue"", ""V35"": ""Green"", ""V36"": ""Green"", ""V37"": ""Red"", ""V39"": ""Blue"", ""V40"": ""Blue"", ""V41"": ""Green"", ""V42"": ""Red""}","[""V13"", ""Green""]",25,tight,open_completable,False,[],37.35,13315,288,"After coloring V13 Green, I checked the colored neighbors of each uncolored vertex. V16 has neighbors V13, V6, and V15, which are Green, Red, and Blue respectively. Every other uncolored vertex has at least one color available.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V16""]",0.0,0.0,0.0,10.0,True,False,"[""V16""]",[],"[""V16""]",True,ok
+1,gc_large_dense_07,4,large,dense,42,506,"[""Red"", ""Green"", ""Blue""]",unweighted,move,"{""V1"": ""Green"", ""V3"": ""Green"", ""V6"": ""Red"", ""V7"": ""Blue"", ""V9"": ""Red"", ""V11"": ""Red"", ""V12"": ""Green"", ""V15"": ""Blue"", ""V17"": ""Green"", ""V18"": ""Blue"", ""V20"": ""Green"", ""V22"": ""Blue"", ""V23"": ""Blue"", ""V24"": ""Green"", ""V29"": ""Blue"", ""V32"": ""Red"", ""V33"": ""Blue"", ""V35"": ""Green"", ""V36"": ""Green"", ""V37"": ""Red"", ""V39"": ""Blue"", ""V40"": ""Blue"", ""V41"": ""Green"", ""V42"": ""Red""}","[""V13"", ""Green""]",25,tight,open_completable,False,[],34.26,7452,210,"I checked the colors of each uncolored vertex’s colored neighbors after V13 becomes Green. Every uncolored vertex still has at least one available color.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_08,1,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V1"": ""Green"", ""V3"": ""Green"", ""V4"": ""Purple"", ""V5"": ""Yellow"", ""V6"": ""Green"", ""V7"": ""Red"", ""V10"": ""Green"", ""V13"": ""Blue"", ""V14"": ""Blue"", ""V16"": ""Purple"", ""V17"": ""Blue"", ""V18"": ""Green"", ""V19"": ""Red"", ""V20"": ""Purple"", ""V21"": ""Red"", ""V22"": ""Purple"", ""V24"": ""Green"", ""V29"": ""Red"", ""V32"": ""Yellow"", ""V37"": ""Blue"", ""V40"": ""Green"", ""V43"": ""Blue"", ""V44"": ""Yellow"", ""V45"": ""Yellow""}",null,24,loose,wipeout,True,"[""V2"", ""V9"", ""V12"", ""V15"", ""V23"", ""V25"", ""V26"", ""V27"", ""V28"", ""V31"", ""V33"", ""V34"", ""V36"", ""V39"", ""V41"", ""V42""]",23.7,14859,312,"I checked the colors of the already-colored neighbors of each uncolored vertex. The vertices listed below each have neighbors using all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V2"", ""V9"", ""V12"", ""V15"", ""V23"", ""V25"", ""V26"", ""V27"", ""V28"", ""V31"", ""V33"", ""V34"", ""V36"", ""V39"", ""V41"", ""V42""]",100.0,50.0,50.0,10.0,True,True,"[""V2"", ""V9"", ""V12"", ""V15"", ""V23"", ""V25"", ""V26"", ""V27"", ""V28"", ""V31"", ""V33"", ""V34"", ""V36"", ""V39"", ""V41"", ""V42""]",[],[],True,ok
+1,gc_large_dense_08,1,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V1"": ""Green"", ""V3"": ""Green"", ""V4"": ""Purple"", ""V5"": ""Yellow"", ""V6"": ""Green"", ""V7"": ""Red"", ""V10"": ""Green"", ""V13"": ""Blue"", ""V14"": ""Blue"", ""V16"": ""Purple"", ""V17"": ""Blue"", ""V18"": ""Green"", ""V19"": ""Red"", ""V20"": ""Purple"", ""V21"": ""Red"", ""V22"": ""Purple"", ""V24"": ""Green"", ""V29"": ""Red"", ""V32"": ""Yellow"", ""V37"": ""Blue"", ""V40"": ""Green"", ""V43"": ""Blue"", ""V44"": ""Yellow"", ""V45"": ""Yellow""}",null,24,loose,wipeout,True,"[""V2"", ""V9"", ""V12"", ""V15"", ""V23"", ""V25"", ""V26"", ""V27"", ""V28"", ""V31"", ""V33"", ""V34"", ""V36"", ""V39"", ""V41"", ""V42""]",31.59,8133,318,"I checked the colors of each uncolored vertex’s colored neighbors. A vertex has an empty domain when those neighbors include all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V2"", ""V8"", ""V9"", ""V12"", ""V15"", ""V23"", ""V25"", ""V26"", ""V27"", ""V28"", ""V31"", ""V33"", ""V34"", ""V36"", ""V38"", ""V39"", ""V41"", ""V42""]",97.06,50.0,47.06,10.0,True,True,"[""V2"", ""V8"", ""V9"", ""V12"", ""V15"", ""V23"", ""V25"", ""V26"", ""V27"", ""V28"", ""V31"", ""V33"", ""V34"", ""V36"", ""V38"", ""V39"", ""V41"", ""V42""]",[],"[""V8"", ""V38""]",True,ok
+1,gc_large_dense_08,2,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V4"": ""Green"", ""V7"": ""Yellow"", ""V16"": ""Green"", ""V18"": ""Green"", ""V22"": ""Green"", ""V32"": ""Red"", ""V33"": ""Blue"", ""V34"": ""Blue"", ""V42"": ""Red"", ""V45"": ""Yellow""}",null,10,loose,open_unsolvable,False,[],19.08,14916,281,"I compared each uncolored vertex’s colored neighbors with the five available colors. The vertices listed below have neighbors in all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V3"", ""V6"", ""V10"", ""V12"", ""V13"", ""V17"", ""V27"", ""V28"", ""V30"", ""V38"", ""V40"", ""V41""]",0.0,0.0,0.0,10.0,True,False,"[""V3"", ""V6"", ""V10"", ""V12"", ""V13"", ""V17"", ""V27"", ""V28"", ""V30"", ""V38"", ""V40"", ""V41""]",[],"[""V3"", ""V6"", ""V10"", ""V12"", ""V13"", ""V17"", ""V27"", ""V28"", ""V30"", ""V38"", ""V40"", ""V41""]",True,ok
+1,gc_large_dense_08,2,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V4"": ""Green"", ""V7"": ""Yellow"", ""V16"": ""Green"", ""V18"": ""Green"", ""V22"": ""Green"", ""V32"": ""Red"", ""V33"": ""Blue"", ""V34"": ""Blue"", ""V42"": ""Red"", ""V45"": ""Yellow""}",null,10,loose,open_unsolvable,False,[],6.74,8190,185,"No vertex is currently colored Purple, so Purple is available in every uncolored vertex’s domain. Therefore, no domain is empty.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_08,3,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V1"": ""Yellow"", ""V9"": ""Red"", ""V10"": ""Yellow"", ""V11"": ""Red"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V17"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Blue"", ""V37"": ""Green""}","[""V38"", ""Purple""]",11,loose,wipeout,True,"[""V7"", ""V8"", ""V19"", ""V21"", ""V23"", ""V25"", ""V32"", ""V36"", ""V44"", ""V45""]",19.0,15027,285,"Only uncolored neighbors of V38 can lose Purple from their domains. I checked which of those vertices also have colored neighbors in each of the other four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V8"", ""V19"", ""V21"", ""V23"", ""V25"", ""V32"", ""V36"", ""V44"", ""V45""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V8"", ""V19"", ""V21"", ""V23"", ""V25"", ""V32"", ""V36"", ""V44"", ""V45""]",[],[],True,ok
+1,gc_large_dense_08,3,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V1"": ""Yellow"", ""V9"": ""Red"", ""V10"": ""Yellow"", ""V11"": ""Red"", ""V12"": ""Blue"", ""V13"": ""Blue"", ""V17"": ""Green"", ""V27"": ""Blue"", ""V28"": ""Blue"", ""V37"": ""Green""}","[""V38"", ""Purple""]",11,loose,wipeout,True,"[""V7"", ""V8"", ""V19"", ""V21"", ""V23"", ""V25"", ""V32"", ""V36"", ""V44"", ""V45""]",20.24,8301,298,"After V38 is colored Purple, only its uncolored neighbors can lose Purple from their domains. I checked which of those also have colored neighbors in all four remaining colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V8"", ""V19"", ""V21"", ""V23"", ""V25"", ""V32"", ""V36"", ""V44"", ""V45""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V8"", ""V19"", ""V21"", ""V23"", ""V25"", ""V32"", ""V36"", ""V44"", ""V45""]",[],[],True,ok
+1,gc_large_dense_08,4,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V1"": ""Red"", ""V5"": ""Green"", ""V7"": ""Purple"", ""V8"": ""Yellow"", ""V11"": ""Green"", ""V14"": ""Green"", ""V15"": ""Green"", ""V18"": ""Red"", ""V20"": ""Red"", ""V23"": ""Purple"", ""V25"": ""Yellow"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V32"": ""Yellow"", ""V37"": ""Green"", ""V38"": ""Red"", ""V40"": ""Red"", ""V42"": ""Green"", ""V43"": ""Green"", ""V44"": ""Yellow""}","[""V39"", ""Blue""]",21,loose,open_completable,False,[],25.45,14984,216,"I checked each uncolored vertex’s neighbors for all five colors, including Blue at V39. V28, V29, and V41 each have neighbors of every color.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V28"", ""V29"", ""V41""]",0.0,0.0,0.0,10.0,True,False,"[""V28"", ""V29"", ""V41""]",[],"[""V28"", ""V29"", ""V41""]",True,ok
+1,gc_large_dense_08,4,large,dense,45,579,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V1"": ""Red"", ""V5"": ""Green"", ""V7"": ""Purple"", ""V8"": ""Yellow"", ""V11"": ""Green"", ""V14"": ""Green"", ""V15"": ""Green"", ""V18"": ""Red"", ""V20"": ""Red"", ""V23"": ""Purple"", ""V25"": ""Yellow"", ""V26"": ""Green"", ""V27"": ""Blue"", ""V32"": ""Yellow"", ""V37"": ""Green"", ""V38"": ""Red"", ""V40"": ""Red"", ""V42"": ""Green"", ""V43"": ""Green"", ""V44"": ""Yellow""}","[""V39"", ""Blue""]",21,loose,open_completable,False,[],27.69,8258,245,"After coloring V39 Blue, I checked the colors of each uncolored vertex’s neighbors. V41 has neighbors in all five colors; every other uncolored vertex has at least one color available.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V41""]",0.0,0.0,0.0,10.0,True,False,"[""V41""]",[],"[""V41""]",True,ok
+1,gc_large_dense_09,1,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Red"", ""V7"": ""Purple"", ""V10"": ""Red"", ""V14"": ""Green"", ""V18"": ""Yellow"", ""V19"": ""Yellow"", ""V21"": ""Green"", ""V25"": ""Yellow"", ""V27"": ""Purple"", ""V28"": ""Blue"", ""V41"": ""Purple"", ""V45"": ""Blue"", ""V47"": ""Green""}",null,15,tight,wipeout,True,"[""V1"", ""V8"", ""V17"", ""V23"", ""V26"", ""V30"", ""V31"", ""V35"", ""V39"", ""V40"", ""V42"", ""V46""]",21.18,14582,318,"I compared each uncolored vertex’s colored neighbors with the five available colors. A vertex has an empty domain when those neighbors collectively use all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V1"", ""V8"", ""V12"", ""V17"", ""V23"", ""V26"", ""V30"", ""V31"", ""V35"", ""V39"", ""V40"", ""V42"", ""V44"", ""V46""]",96.15,50.0,46.15,10.0,True,True,"[""V1"", ""V8"", ""V12"", ""V17"", ""V23"", ""V26"", ""V30"", ""V31"", ""V35"", ""V39"", ""V40"", ""V42"", ""V44"", ""V46""]",[],"[""V12"", ""V44""]",True,ok
+1,gc_large_dense_09,1,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V3"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Red"", ""V7"": ""Purple"", ""V10"": ""Red"", ""V14"": ""Green"", ""V18"": ""Yellow"", ""V19"": ""Yellow"", ""V21"": ""Green"", ""V25"": ""Yellow"", ""V27"": ""Purple"", ""V28"": ""Blue"", ""V41"": ""Purple"", ""V45"": ""Blue"", ""V47"": ""Green""}",null,15,tight,wipeout,True,"[""V1"", ""V8"", ""V17"", ""V23"", ""V26"", ""V30"", ""V31"", ""V35"", ""V39"", ""V40"", ""V42"", ""V46""]",23.7,8079,264,"I checked each uncolored vertex for neighbors in all five colors. The vertices listed below have no color left in their domains.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V1"", ""V8"", ""V17"", ""V23"", ""V26"", ""V30"", ""V31"", ""V35"", ""V39"", ""V40"", ""V42"", ""V46""]",100.0,50.0,50.0,10.0,True,True,"[""V1"", ""V8"", ""V17"", ""V23"", ""V26"", ""V30"", ""V31"", ""V35"", ""V39"", ""V40"", ""V42"", ""V46""]",[],[],True,ok
+1,gc_large_dense_09,2,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,board,"{""V2"": ""Green"", ""V3"": ""Green"", ""V4"": ""Purple"", ""V8"": ""Green"", ""V10"": ""Yellow"", ""V12"": ""Red"", ""V13"": ""Red"", ""V15"": ""Red"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V18"": ""Red"", ""V21"": ""Blue"", ""V23"": ""Blue"", ""V24"": ""Purple"", ""V28"": ""Purple"", ""V30"": ""Blue"", ""V32"": ""Purple"", ""V33"": ""Red"", ""V34"": ""Purple"", ""V38"": ""Green"", ""V41"": ""Yellow"", ""V42"": ""Blue"", ""V43"": ""Red"", ""V44"": ""Purple"", ""V46"": ""Blue"", ""V47"": ""Yellow""}",null,26,tight,open_completable,False,[],34.4,14530,215,"For each uncolored vertex, I checked which colors appear among its colored neighbors. Every uncolored vertex has at least one color absent from its neighbors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_09,2,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,board,"{""V2"": ""Green"", ""V3"": ""Green"", ""V4"": ""Purple"", ""V8"": ""Green"", ""V10"": ""Yellow"", ""V12"": ""Red"", ""V13"": ""Red"", ""V15"": ""Red"", ""V16"": ""Red"", ""V17"": ""Blue"", ""V18"": ""Red"", ""V21"": ""Blue"", ""V23"": ""Blue"", ""V24"": ""Purple"", ""V28"": ""Purple"", ""V30"": ""Blue"", ""V32"": ""Purple"", ""V33"": ""Red"", ""V34"": ""Purple"", ""V38"": ""Green"", ""V41"": ""Yellow"", ""V42"": ""Blue"", ""V43"": ""Red"", ""V44"": ""Purple"", ""V46"": ""Blue"", ""V47"": ""Yellow""}",null,26,tight,open_completable,False,[],22.97,8027,200,"I checked the colors of each uncolored vertex’s colored neighbors. Four vertices have neighbors using all five colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V25"", ""V26"", ""V29"", ""V39""]",0.0,0.0,0.0,10.0,True,False,"[""V25"", ""V26"", ""V29"", ""V39""]",[],"[""V25"", ""V26"", ""V29"", ""V39""]",True,ok
+1,gc_large_dense_09,3,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V2"": ""Yellow"", ""V3"": ""Yellow"", ""V6"": ""Green"", ""V8"": ""Purple"", ""V25"": ""Purple"", ""V26"": ""Purple"", ""V32"": ""Red"", ""V37"": ""Yellow"", ""V39"": ""Yellow"", ""V46"": ""Blue""}","[""V10"", ""Green""]",11,tight,wipeout,True,"[""V7"", ""V29"", ""V40""]",17.44,14720,246,"I checked each uncolored vertex for neighbors in all five colors, including V10’s new Green color. V7, V29, and V40 each have all five colors among their colored neighbors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V29"", ""V40""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V29"", ""V40""]",[],[],True,ok
+1,gc_large_dense_09,3,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V2"": ""Yellow"", ""V3"": ""Yellow"", ""V6"": ""Green"", ""V8"": ""Purple"", ""V25"": ""Purple"", ""V26"": ""Purple"", ""V32"": ""Red"", ""V37"": ""Yellow"", ""V39"": ""Yellow"", ""V46"": ""Blue""}","[""V10"", ""Green""]",11,tight,wipeout,True,"[""V7"", ""V29"", ""V40""]",14.31,8217,216,"I checked each uncolored vertex for neighbors in all five colors after V10 becomes Green. V7, V29, and V40 each have neighbors in every color.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V29"", ""V40""]",100.0,50.0,50.0,10.0,True,True,"[""V7"", ""V29"", ""V40""]",[],[],True,ok
+1,gc_large_dense_09,4,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",weighted,move,"{""V5"": ""Green"", ""V8"": ""Red"", ""V12"": ""Red"", ""V13"": ""Purple"", ""V14"": ""Blue"", ""V20"": ""Blue"", ""V23"": ""Yellow"", ""V42"": ""Yellow"", ""V44"": ""Blue"", ""V46"": ""Yellow""}","[""V17"", ""Yellow""]",11,tight,open_unsolvable,False,[],13.96,14715,224,"I checked the uncolored vertices adjacent to V13, the only Purple vertex. Each is missing at least one color among its colored neighbors, including V17 after the move.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_09,4,large,dense,47,562,"[""Red"", ""Green"", ""Blue"", ""Yellow"", ""Purple""]",unweighted,move,"{""V5"": ""Green"", ""V8"": ""Red"", ""V12"": ""Red"", ""V13"": ""Purple"", ""V14"": ""Blue"", ""V20"": ""Blue"", ""V23"": ""Yellow"", ""V42"": ""Yellow"", ""V44"": ""Blue"", ""V46"": ""Yellow""}","[""V17"", ""Yellow""]",11,tight,open_unsolvable,False,[],19.02,8212,265,"After V17 is colored Yellow, only V7, V21, and V39 have colored neighbors in the Red, Green, and Purple groups. V7 has no Blue neighbor, while V21 and V39 have no Yellow neighbor. So none has an empty domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_10,1,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V2"": ""Red"", ""V3"": ""Green"", ""V5"": ""Green"", ""V7"": ""Red"", ""V8"": ""Blue"", ""V9"": ""Yellow"", ""V10"": ""Blue"", ""V12"": ""Red"", ""V13"": ""Blue"", ""V14"": ""Green"", ""V15"": ""Green"", ""V16"": ""Red"", ""V17"": ""Red"", ""V21"": ""Red"", ""V25"": ""Yellow"", ""V26"": ""Yellow"", ""V28"": ""Green"", ""V29"": ""Blue"", ""V30"": ""Red"", ""V31"": ""Red"", ""V32"": ""Green"", ""V35"": ""Blue"", ""V41"": ""Green"", ""V43"": ""Red"", ""V44"": ""Red"", ""V45"": ""Green"", ""V46"": ""Green"", ""V47"": ""Red"", ""V48"": ""Green"", ""V49"": ""Red"", ""V50"": ""Yellow""}",null,31,loose,wipeout,True,"[""V4"", ""V6"", ""V19"", ""V23"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",31.65,16001,279,"I compared each uncolored vertex’s colored neighbors with the four available colors. A vertex has an empty domain if those neighbors include all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4"", ""V6"", ""V11"", ""V19"", ""V23"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",97.37,50.0,47.37,10.0,True,True,"[""V4"", ""V6"", ""V11"", ""V19"", ""V23"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",[],"[""V11""]",True,ok
+1,gc_large_dense_10,1,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V2"": ""Red"", ""V3"": ""Green"", ""V5"": ""Green"", ""V7"": ""Red"", ""V8"": ""Blue"", ""V9"": ""Yellow"", ""V10"": ""Blue"", ""V12"": ""Red"", ""V13"": ""Blue"", ""V14"": ""Green"", ""V15"": ""Green"", ""V16"": ""Red"", ""V17"": ""Red"", ""V21"": ""Red"", ""V25"": ""Yellow"", ""V26"": ""Yellow"", ""V28"": ""Green"", ""V29"": ""Blue"", ""V30"": ""Red"", ""V31"": ""Red"", ""V32"": ""Green"", ""V35"": ""Blue"", ""V41"": ""Green"", ""V43"": ""Red"", ""V44"": ""Red"", ""V45"": ""Green"", ""V46"": ""Green"", ""V47"": ""Red"", ""V48"": ""Green"", ""V49"": ""Red"", ""V50"": ""Yellow""}",null,31,loose,wipeout,True,"[""V4"", ""V6"", ""V19"", ""V23"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",25.14,8704,268,"I checked the colored neighbors of each uncolored vertex. A vertex has an empty domain when those neighbors include all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4"", ""V6"", ""V11"", ""V19"", ""V22"", ""V23"", ""V27"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",92.86,50.0,42.86,10.0,True,True,"[""V4"", ""V6"", ""V11"", ""V19"", ""V22"", ""V23"", ""V27"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",[],"[""V11"", ""V22"", ""V27""]",True,ok
+1,gc_large_dense_10,2,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,board,"{""V1"": ""Red"", ""V2"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Yellow"", ""V6"": ""Blue"", ""V8"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Yellow"", ""V15"": ""Green"", ""V21"": ""Red"", ""V23"": ""Green"", ""V24"": ""Yellow"", ""V25"": ""Blue"", ""V31"": ""Red"", ""V36"": ""Blue"", ""V43"": ""Red"", ""V46"": ""Yellow"", ""V49"": ""Red""}",null,18,loose,open_completable,False,[],30.82,16063,177,"I checked the colored neighbors of each uncolored vertex. V18 and V40 each have neighbors in all four colors.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V18"", ""V40""]",0.0,0.0,0.0,10.0,True,False,"[""V18"", ""V40""]",[],"[""V18"", ""V40""]",True,ok
+1,gc_large_dense_10,2,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,board,"{""V1"": ""Red"", ""V2"": ""Red"", ""V4"": ""Blue"", ""V5"": ""Yellow"", ""V6"": ""Blue"", ""V8"": ""Blue"", ""V9"": ""Red"", ""V10"": ""Yellow"", ""V15"": ""Green"", ""V21"": ""Red"", ""V23"": ""Green"", ""V24"": ""Yellow"", ""V25"": ""Blue"", ""V31"": ""Red"", ""V36"": ""Blue"", ""V43"": ""Red"", ""V46"": ""Yellow"", ""V49"": ""Red""}",null,18,loose,open_completable,False,[],36.89,8766,195,"I checked the colored neighbors of each uncolored vertex against all four colors. V7 and V18 each have neighbors in every color.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V7"", ""V18""]",0.0,0.0,0.0,10.0,True,False,"[""V7"", ""V18""]",[],"[""V7"", ""V18""]",True,ok
+1,gc_large_dense_10,3,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V2"": ""Blue"", ""V9"": ""Blue"", ""V10"": ""Green"", ""V17"": ""Blue"", ""V26"": ""Red"", ""V28"": ""Green"", ""V31"": ""Red"", ""V32"": ""Red"", ""V35"": ""Yellow"", ""V38"": ""Green""}","[""V12"", ""Yellow""]",11,loose,wipeout,True,"[""V4"", ""V6"", ""V8"", ""V13"", ""V18"", ""V19"", ""V23"", ""V25"", ""V27"", ""V29"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",24.1,16215,309,"I checked each uncolored vertex for neighbors in all four colors, including the newly Yellow V12. The vertices below have no color left in their domains.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4"", ""V6"", ""V8"", ""V13"", ""V18"", ""V19"", ""V23"", ""V25"", ""V27"", ""V29"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",100.0,50.0,50.0,10.0,True,True,"[""V4"", ""V6"", ""V8"", ""V13"", ""V18"", ""V19"", ""V23"", ""V25"", ""V27"", ""V29"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",[],[],True,ok
+1,gc_large_dense_10,3,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V2"": ""Blue"", ""V9"": ""Blue"", ""V10"": ""Green"", ""V17"": ""Blue"", ""V26"": ""Red"", ""V28"": ""Green"", ""V31"": ""Red"", ""V32"": ""Red"", ""V35"": ""Yellow"", ""V38"": ""Green""}","[""V12"", ""Yellow""]",11,loose,wipeout,True,"[""V4"", ""V6"", ""V8"", ""V13"", ""V18"", ""V19"", ""V23"", ""V25"", ""V27"", ""V29"", ""V33"", ""V36"", ""V37"", ""V39"", ""V42""]",24.41,8918,259,"I checked each uncolored vertex’s neighbors for all four colors, including Yellow at V12.
+
+FINAL ANSWER:
+DEAD_END: True
+EMPTY_DOMAIN_VERTICES: [""V4"", ""V6"", ""V8"", ""V13"", ""V18"", ""V19"", ""V22"", ""V23"", ""V25"", ""V27"", ""V29"", ""V33"", ""V36"", ""V37"", ""V39"", ""V41"", ""V42""]",96.88,50.0,46.88,10.0,True,True,"[""V4"", ""V6"", ""V8"", ""V13"", ""V18"", ""V19"", ""V22"", ""V23"", ""V25"", ""V27"", ""V29"", ""V33"", ""V36"", ""V37"", ""V39"", ""V41"", ""V42""]",[],"[""V22"", ""V41""]",True,ok
+1,gc_large_dense_10,4,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",weighted,move,"{""V8"": ""Blue"", ""V9"": ""Green"", ""V14"": ""Red"", ""V18"": ""Blue"", ""V26"": ""Red"", ""V32"": ""Red"", ""V33"": ""Blue"", ""V35"": ""Blue"", ""V36"": ""Blue"", ""V37"": ""Blue"", ""V40"": ""Yellow"", ""V44"": ""Green"", ""V45"": ""Red"", ""V50"": ""Green""}","[""V48"", ""Red""]",15,loose,open_completable,False,[],27.1,16188,205,"I checked the colored neighbors of each uncolored vertex for all four colors. Every uncolored vertex has at least one color remaining in its domain.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok
+1,gc_large_dense_10,4,large,dense,50,630,"[""Red"", ""Green"", ""Blue"", ""Yellow""]",unweighted,move,"{""V8"": ""Blue"", ""V9"": ""Green"", ""V14"": ""Red"", ""V18"": ""Blue"", ""V26"": ""Red"", ""V32"": ""Red"", ""V33"": ""Blue"", ""V35"": ""Blue"", ""V36"": ""Blue"", ""V37"": ""Blue"", ""V40"": ""Yellow"", ""V44"": ""Green"", ""V45"": ""Red"", ""V50"": ""Green""}","[""V48"", ""Red""]",15,loose,open_completable,False,[],24.57,8891,261,"Yellow appears only at V40, so an uncolored vertex must be adjacent to V40 to have an empty domain. After adding Red at V48, none of V40’s uncolored neighbors also has neighbors in all three other colors.
+
+FINAL ANSWER:
+DEAD_END: False
+EMPTY_DOMAIN_VERTICES: []",100.0,50.0,50.0,10.0,False,True,[],[],[],True,ok

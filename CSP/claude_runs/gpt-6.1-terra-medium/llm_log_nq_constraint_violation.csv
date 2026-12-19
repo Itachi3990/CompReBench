@@ -1,0 +1,1441 @@
+Attempt,Instance ID,Item #,N,Tier,Encoding,Fill Level,Queens,Placement,Expected Has Violation,Expected Violations,Execution Time (s),Prompt Length (chars),Response Length (chars),Raw Response,Total Score (100),Verdict Score (50),Identification Score (50),"Format Check (0-10, not scored)",LLM Has Violation,Verdict Correct,LLM Violations,Missed Violations,Hallucinated Violations,Wrong Kind Violations,Parsed,Judge Note
+1,nq_04_1,1,4,small,grid,sparse,2,"{""1"": 2, ""2"": 1}",True,"[[1, 2, ""diagonal""]]",8.16,2148,173,"The queens are at (1, 2) and (2, 1). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_1,2,4,small,grid,medium,2,"{""2"": 1, ""3"": 2}",True,"[[2, 3, ""diagonal""]]",10.05,2148,173,"The queens are at (2, 1) and (3, 2). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_1,3,4,small,grid,dense,3,"{""1"": 3, ""3"": 4, ""4"": 2}",False,[],8.18,2148,167,"The queens are in columns 3, 4, and 2, so none share a column. None of the pairs has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_1,4,4,small,grid,full,4,"{""1"": 3, ""2"": 1, ""3"": 4, ""4"": 2}",False,[],7.97,2148,176,"The queens occupy columns 3, 1, 4, and 2, so no two share a column. Checking each pair also shows that none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_2,1,4,small,grid,sparse,2,"{""1"": 3, ""2"": 1}",False,[],8.07,2148,213,"The queens are at (1, 3) and (2, 1). They are in different columns, and their row distance is 1 while their column distance is 2, so they do not share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_2,2,4,small,grid,medium,2,"{""3"": 4, ""4"": 2}",False,[],13.12,2148,187,"The queens are at (3, 4) and (4, 2). They are in different columns, and their row distance of 1 differs from their column distance of 2.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_2,3,4,small,grid,dense,3,"{""1"": 3, ""3"": 2, ""4"": 1}",True,"[[3, 4, ""diagonal""]]",9.88,2148,190,"The queens occupy columns 3, 2, and 1 in rows 1, 3, and 4, respectively. Only the queens in rows 3 and 4 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_2,4,4,small,grid,full,4,"{""1"": 3, ""2"": 1, ""3"": 4, ""4"": 1}",True,"[[2, 4, ""column""]]",10.34,2148,151,"The queens in rows 2 and 4 share column 1. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_04_3,1,4,small,grid,sparse,2,"{""1"": 2, ""3"": 4}",True,"[[1, 3, ""diagonal""]]",9.33,2148,173,"The queens are at (1, 2) and (3, 4). Their row and column distances are both 2, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_3,2,4,small,grid,medium,2,"{""1"": 2, ""2"": 4}",False,[],11.73,2148,185,"The queens are at (1, 2) and (2, 4). They are in different columns, and their row distance (1) differs from their column distance (2).
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_3,3,4,small,grid,dense,3,"{""1"": 2, ""3"": 1, ""4"": 3}",False,[],12.21,2148,191,"The queens are in columns 2, 1, and 3, so none share a column. For each pair, the row and column distances differ, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_3,4,4,small,grid,full,4,"{""1"": 2, ""2"": 4, ""3"": 1, ""4"": 4}",True,"[[2, 4, ""column""]]",14.38,2148,135,"The queens in rows 2 and 4 share column 4. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_04_4,1,4,small,grid,sparse,2,"{""1"": 2, ""3"": 1}",False,[],10.24,2148,187,"The queens are at (1, 2) and (3, 1). They are in different columns, and their row distance of 2 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_4,2,4,small,grid,medium,2,"{""3"": 4, ""4"": 3}",True,"[[3, 4, ""diagonal""]]",11.27,2148,173,"The queens are at (3, 4) and (4, 3). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_4,3,4,small,grid,dense,3,"{""1"": 4, ""3"": 3, ""4"": 3}",True,"[[3, 4, ""column""]]",11.87,2148,135,"The queens in rows 3 and 4 share column 3. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""column""]]",[],[],[],True,ok
+1,nq_04_4,4,4,small,grid,full,4,"{""1"": 2, ""2"": 4, ""3"": 1, ""4"": 3}",False,[],9.78,2148,173,"The queens occupy columns 2, 4, 1, and 3, so no two share a column. Checking each pair shows that no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_5,1,4,small,grid,sparse,2,"{""1"": 3, ""3"": 1}",True,"[[1, 3, ""diagonal""]]",9.98,2148,173,"The queens are at (1, 3) and (3, 1). Their row and column distances are both 2, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_5,2,4,small,grid,medium,2,"{""1"": 2, ""2"": 4}",False,[],11.41,2148,187,"The queens are at (1, 2) and (2, 4). They are in different columns, and their row distance of 1 differs from their column distance of 2.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_5,3,4,small,grid,dense,3,"{""1"": 4, ""2"": 4, ""3"": 1}",True,"[[1, 2, ""column""]]",11.27,2148,158,"The queens in rows 1 and 2 share column 4. Neither forms a diagonal with the queen in row 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""column""]]",[],[],[],True,ok
+1,nq_04_5,4,4,small,grid,full,4,"{""1"": 2, ""2"": 4, ""3"": 1, ""4"": 3}",False,[],9.7,2148,196,"The queens occupy columns 2, 4, 1, and 3, so no two share a column. No pair has equal row and column distances, so there are no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_6,1,4,small,grid,sparse,2,"{""2"": 1, ""4"": 2}",False,[],9.19,2148,187,"The queens are at (2, 1) and (4, 2). They are in different columns, and their row distance of 2 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_6,2,4,small,grid,medium,2,"{""3"": 2, ""4"": 3}",True,"[[3, 4, ""diagonal""]]",8.21,2148,173,"The queens are at (3, 2) and (4, 3). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_04_6,3,4,small,grid,dense,3,"{""2"": 1, ""3"": 4, ""4"": 2}",False,[],9.33,2148,183,"The queens are in columns 1, 4, and 2, so none share a column. No pair has equal row and column distances, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_6,4,4,small,grid,full,4,"{""1"": 4, ""2"": 1, ""3"": 4, ""4"": 2}",True,"[[1, 3, ""column""]]",13.17,2148,135,"The queens in rows 1 and 3 share column 4. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 3, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 3, ""column""]]",[],[],[],True,ok
+1,nq_04_7,1,4,small,grid,sparse,2,"{""1"": 3, ""4"": 3}",True,"[[1, 4, ""column""]]",8.83,2148,147,"The queens in rows 1 and 4 are both in column 3, so they violate the column rule.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""column""]]",[],[],[],True,ok
+1,nq_04_7,2,4,small,grid,medium,2,"{""1"": 2, ""4"": 2}",True,"[[1, 4, ""column""]]",9.26,2148,182,"The queens in rows 1 and 4 are both in column 2, so they violate the column rule. They are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""column""]]",[],[],[],True,ok
+1,nq_04_7,3,4,small,grid,dense,3,"{""2"": 1, ""3"": 4, ""4"": 2}",False,[],8.92,2148,133,"The queens are at (2, 1), (3, 4), and (4, 2). No pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_7,4,4,small,grid,full,4,"{""1"": 3, ""2"": 1, ""3"": 4, ""4"": 2}",False,[],10.28,2148,199,"The queens occupy distinct columns: 3, 1, 4, and 2. For every pair, the row distance differs from the column distance, so no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_8,1,4,small,grid,sparse,2,"{""1"": 2, ""3"": 1}",False,[],7.7,2148,187,"The queens are at (1, 2) and (3, 1). They are in different columns, and their row distance of 2 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_8,2,4,small,grid,medium,2,"{""1"": 2, ""4"": 3}",False,[],10.71,2148,187,"The queens are at (1, 2) and (4, 3). They are in different columns, and their row distance of 3 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_04_8,3,4,small,grid,dense,3,"{""2"": 4, ""3"": 1, ""4"": 4}",True,"[[2, 4, ""column""]]",10.22,2148,135,"The queens in rows 2 and 4 share column 4. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_04_8,4,4,small,grid,full,4,"{""1"": 2, ""2"": 4, ""3"": 1, ""4"": 4}",True,"[[2, 4, ""column""]]",9.02,2148,135,"The queens in rows 2 and 4 share column 4. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_05_1,1,5,small,grid,sparse,2,"{""1"": 4, ""4"": 1}",True,"[[1, 4, ""diagonal""]]",10.93,2173,173,"The queens are at (1, 4) and (4, 1). Their row and column distances are both 3, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_05_1,2,5,small,grid,medium,3,"{""1"": 1, ""4"": 3, ""5"": 1}",True,"[[1, 5, ""column""]]",8.44,2173,164,"The queens in rows 1 and 5 share column 1. Neither of the other pairs shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_1,3,5,small,grid,dense,4,"{""1"": 4, ""3"": 5, ""4"": 3, ""5"": 1}",False,[],10.99,2173,209,"The queens occupy columns 4, 5, 3, and 1, so none share a column. For every pair, the row distance differs from the column distance, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_1,4,5,small,grid,full,5,"{""1"": 4, ""2"": 2, ""3"": 5, ""4"": 3, ""5"": 1}",False,[],10.0,2173,180,"The queens occupy distinct columns: 4, 2, 5, 3, and 1. No pair has equal row and column distances, so no queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_2,1,5,small,grid,sparse,2,"{""1"": 5, ""2"": 3}",False,[],9.69,2173,218,"The queens are at (1, 5) and (2, 3). They are in different columns, and their row distance is 1 while their column distance is 2, so they are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_2,2,5,small,grid,medium,3,"{""3"": 1, ""4"": 4, ""5"": 2}",False,[],9.37,2173,133,"The queens are at (3, 1), (4, 4), and (5, 2). No pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_2,3,5,small,grid,dense,4,"{""1"": 4, ""3"": 1, ""4"": 4, ""5"": 2}",True,"[[1, 4, ""column""]]",10.29,2173,181,"The queens in rows 1 and 4 share column 4. The queens in rows 3 and 5 are on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""], [3, 5, ""diagonal""]]",83.33,50.0,33.33,10.0,True,True,"[[1, 4, ""column""], [3, 5, ""diagonal""]]",[],"[[3, 5, ""diagonal""]]",[],True,ok
+1,nq_05_2,4,5,small,grid,full,5,"{""1"": 5, ""2"": 1, ""3"": 1, ""4"": 4, ""5"": 2}",True,"[[2, 3, ""column""]]",11.89,2173,135,"The queens in rows 2 and 3 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""column""]]",[],[],[],True,ok
+1,nq_05_3,1,5,small,grid,sparse,2,"{""2"": 5, ""3"": 4}",True,"[[2, 3, ""diagonal""]]",10.57,2173,173,"The queens are at (2, 5) and (3, 4). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_05_3,2,5,small,grid,medium,3,"{""2"": 5, ""3"": 2, ""4"": 4}",False,[],9.75,2173,159,"The queens are at (2, 5), (3, 2), and (4, 4). No pair shares a column or has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_3,3,5,small,grid,dense,4,"{""1"": 3, ""2"": 5, ""3"": 2, ""5"": 1}",False,[],11.39,2173,163,"The queens are in columns 3, 5, 2, and 1. No two share a column, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_3,4,5,small,grid,full,5,"{""1"": 1, ""2"": 5, ""3"": 2, ""4"": 4, ""5"": 1}",True,"[[1, 4, ""diagonal""], [1, 5, ""column""]]",12.25,2173,195,"The queens in rows 1 and 5 share column 1. The queens in rows 1 and 4 share a diagonal. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""diagonal""], [1, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""diagonal""], [1, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_4,1,5,small,grid,sparse,2,"{""1"": 5, ""5"": 3}",False,[],11.69,2173,213,"The queens are at (1, 5) and (5, 3). They are in different columns, and their row distance is 4 while their column distance is 2, so they do not share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_4,2,5,small,grid,medium,3,"{""2"": 5, ""4"": 1, ""5"": 1}",True,"[[4, 5, ""column""]]",9.08,2173,135,"The queens in rows 4 and 5 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_4,3,5,small,grid,dense,4,"{""1"": 3, ""3"": 4, ""4"": 1, ""5"": 3}",True,"[[1, 5, ""column""]]",9.66,2173,151,"The queens in rows 1 and 5 share column 3. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_4,4,5,small,grid,full,5,"{""1"": 5, ""2"": 2, ""3"": 4, ""4"": 1, ""5"": 3}",False,[],10.06,2173,202,"The queens occupy columns 5, 2, 4, 1, and 3, so no two share a column. For every pair, the row and column distances differ, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_5,1,5,small,grid,sparse,2,"{""1"": 3, ""4"": 3}",True,"[[1, 4, ""column""]]",7.97,2173,147,"The queens in rows 1 and 4 are both in column 3, so they violate the column rule.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""column""]]",[],[],[],True,ok
+1,nq_05_5,2,5,small,grid,medium,3,"{""1"": 3, ""2"": 5, ""5"": 1}",False,[],9.96,2173,191,"The queens are in columns 3, 5, and 1, so none share a column. For each pair, the row and column distances differ, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_5,3,5,small,grid,dense,4,"{""1"": 2, ""2"": 5, ""3"": 3, ""4"": 4}",True,"[[3, 4, ""diagonal""]]",14.4,2173,196,"All four queens are in different columns. The queens in rows 3 and 4 are one row and one column apart, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_05_5,4,5,small,grid,full,5,"{""1"": 3, ""2"": 5, ""3"": 2, ""4"": 4, ""5"": 1}",False,[],12.43,2173,186,"The queens occupy five distinct columns. For every pair, the row distance differs from the column distance, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_6,1,5,small,grid,sparse,2,"{""3"": 4, ""5"": 5}",False,[],9.62,2173,187,"The queens are at (3, 4) and (5, 5). They are in different columns, and their row distance of 2 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_6,2,5,small,grid,medium,3,"{""2"": 1, ""3"": 4, ""4"": 1}",True,"[[2, 4, ""column""]]",8.54,2173,212,"The queens are at (2, 1), (3, 4), and (4, 1). The queens in rows 2 and 4 share a column; neither pair involving row 3 shares a diagonal or column.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_05_6,3,5,small,grid,dense,4,"{""1"": 3, ""2"": 1, ""3"": 4, ""4"": 2}",False,[],14.56,2173,183,"The queens are in columns 3, 1, 4, and 2, so none share a column. For every pair, the row distance differs from the column distance.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_6,4,5,small,grid,full,5,"{""1"": 3, ""2"": 5, ""3"": 4, ""4"": 2, ""5"": 5}",True,"[[2, 3, ""diagonal""], [2, 5, ""column""]]",16.49,2173,203,"The queens in rows 2 and 3 are diagonally adjacent. The queens in rows 2 and 5 share column 5. No other pair clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""], [2, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""], [2, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_7,1,5,small,grid,sparse,2,"{""3"": 3, ""5"": 3}",True,"[[3, 5, ""column""]]",7.8,2173,182,"The queens in rows 3 and 5 are both in column 3, so they violate the column rule. They are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_7,2,5,small,grid,medium,3,"{""2"": 4, ""3"": 3, ""5"": 2}",True,"[[2, 3, ""diagonal""]]",10.3,2173,163,"The queens are at (2, 4), (3, 3), and (5, 2). Only the queens in rows 2 and 3 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_05_7,3,5,small,grid,dense,4,"{""1"": 2, ""2"": 5, ""3"": 3, ""4"": 1}",False,[],8.76,2173,209,"The queens occupy columns 2, 5, 3, and 1, so none share a column. For every pair, the row distance differs from the column distance, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_7,4,5,small,grid,full,5,"{""1"": 2, ""2"": 5, ""3"": 3, ""4"": 1, ""5"": 4}",False,[],10.21,2173,184,"The queens occupy distinct columns. For every pair, the row distance differs from the column distance, so no queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_8,1,5,small,grid,sparse,2,"{""1"": 2, ""4"": 3}",False,[],7.95,2173,218,"The queens are at (1, 2) and (4, 3). They are in different columns, and their row distance is 3 while their column distance is 1, so they are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_8,2,5,small,grid,medium,3,"{""2"": 4, ""3"": 1, ""5"": 5}",False,[],14.38,2173,175,"The queens are at (2, 4), (3, 1), and (5, 5). They occupy different columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_05_8,3,5,small,grid,dense,4,"{""2"": 4, ""3"": 1, ""4"": 5, ""5"": 5}",True,"[[4, 5, ""column""]]",9.98,2173,135,"The queens in rows 4 and 5 share column 5. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 5, ""column""]]",[],[],[],True,ok
+1,nq_05_8,4,5,small,grid,full,5,"{""1"": 2, ""2"": 4, ""3"": 5, ""4"": 3, ""5"": 1}",True,"[[2, 3, ""diagonal""], [2, 5, ""diagonal""]]",9.93,2173,186,"All queens are in different columns. The pairs in rows 2 and 3, and rows 2 and 5, share diagonals.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""], [2, 5, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""], [2, 5, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_1,1,6,small,grid,sparse,2,"{""3"": 6, ""5"": 4}",True,"[[3, 5, ""diagonal""]]",9.97,2202,173,"The queens are at (3, 6) and (5, 4). Their row and column distances are both 2, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 5, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 5, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_1,2,6,small,grid,medium,3,"{""2"": 3, ""3"": 4, ""4"": 6}",True,"[[2, 3, ""diagonal""]]",10.05,2202,203,"The queens in rows 2 and 3 are one row and one column apart, so they share a diagonal. The queen in row 4 clashes with neither of them.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_1,3,6,small,grid,dense,5,"{""1"": 5, ""2"": 3, ""3"": 1, ""4"": 6, ""6"": 2}",False,[],14.06,2202,211,"The queens occupy columns 5, 3, 1, 6, and 2 in rows 1, 2, 3, 4, and 6, respectively. Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_1,4,6,small,grid,full,6,"{""1"": 5, ""2"": 3, ""3"": 1, ""4"": 6, ""5"": 4, ""6"": 2}",False,[],10.79,2202,169,"The queens occupy distinct columns. Comparing each pair’s row and column distances shows that no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_2,1,6,small,grid,sparse,2,"{""3"": 5, ""4"": 2}",False,[],9.75,2202,218,"The queens are at (3, 5) and (4, 2). They are in different columns, and their row distance is 1 while their column distance is 3, so they are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_2,2,6,small,grid,medium,3,"{""2"": 1, ""3"": 5, ""5"": 6}",False,[],13.0,2202,172,"The queens are at (2, 1), (3, 5), and (5, 6). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_2,3,6,small,grid,dense,5,"{""1"": 4, ""2"": 1, ""4"": 4, ""5"": 6, ""6"": 3}",True,"[[1, 4, ""column""]]",13.57,2202,151,"The queens in rows 1 and 4 share column 4. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""column""]]",[],[],[],True,ok
+1,nq_06_2,4,6,small,grid,full,6,"{""1"": 4, ""2"": 1, ""3"": 5, ""4"": 2, ""5"": 6, ""6"": 1}",True,"[[2, 6, ""column""]]",12.3,2202,135,"The queens in rows 2 and 6 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 6, ""column""]]",[],[],[],True,ok
+1,nq_06_3,1,6,small,grid,sparse,2,"{""5"": 3, ""6"": 3}",True,"[[5, 6, ""column""]]",8.06,2202,182,"The queens in rows 5 and 6 are both in column 3, so they violate the column rule. They are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[5, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[5, 6, ""column""]]",[],[],[],True,ok
+1,nq_06_3,2,6,small,grid,medium,3,"{""3"": 6, ""5"": 3, ""6"": 5}",False,[],10.71,2202,175,"The queens are at (3, 6), (5, 3), and (6, 5). They occupy different columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_3,3,6,small,grid,dense,5,"{""1"": 2, ""2"": 4, ""3"": 6, ""4"": 1, ""5"": 3}",False,[],10.82,2202,196,"The queens occupy columns 2, 4, 6, 1, and 3, so none share a column. Comparing row and column distances for every pair shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_3,4,6,small,grid,full,6,"{""1"": 2, ""2"": 4, ""3"": 6, ""4"": 1, ""5"": 5, ""6"": 5}",True,"[[5, 6, ""column""]]",13.47,2202,183,"The queens are in columns 2, 4, 6, 1, 5, and 5. The queens in rows 5 and 6 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[5, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[5, 6, ""column""]]",[],[],[],True,ok
+1,nq_06_4,1,6,small,grid,sparse,2,"{""1"": 3, ""3"": 2}",False,[],8.91,2202,187,"The queens are at (1, 3) and (3, 2). They are in different columns, and their row distance of 2 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_4,2,6,small,grid,medium,3,"{""3"": 2, ""4"": 5, ""6"": 3}",True,"[[4, 6, ""diagonal""]]",11.93,2202,221,"The queens occupy columns 2, 5, and 3 in rows 3, 4, and 6. Only the queens in rows 4 and 6 have equal row and column distances, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_4,3,6,small,grid,dense,5,"{""1"": 3, ""2"": 5, ""3"": 2, ""4"": 5, ""6"": 4}",True,"[[2, 4, ""column""]]",11.82,2202,135,"The queens in rows 2 and 4 share column 5. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_06_4,4,6,small,grid,full,6,"{""1"": 3, ""2"": 6, ""3"": 2, ""4"": 5, ""5"": 1, ""6"": 4}",False,[],11.17,2202,183,"The queens occupy distinct columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_5,1,6,small,grid,sparse,2,"{""2"": 6, ""4"": 4}",True,"[[2, 4, ""diagonal""]]",8.63,2202,173,"The queens are at (2, 6) and (4, 4). Their row and column distances are both 2, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_5,2,6,small,grid,medium,3,"{""2"": 6, ""3"": 2, ""6"": 4}",False,[],9.84,2202,175,"The queens are at (2, 6), (3, 2), and (6, 4). They occupy different columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_5,3,6,small,grid,dense,5,"{""1"": 6, ""2"": 6, ""3"": 2, ""4"": 5, ""6"": 4}",True,"[[1, 2, ""column""]]",14.02,2202,135,"The queens in rows 1 and 2 share column 6. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""column""]]",[],[],[],True,ok
+1,nq_06_5,4,6,small,grid,full,6,"{""1"": 3, ""2"": 6, ""3"": 2, ""4"": 5, ""5"": 1, ""6"": 4}",False,[],13.96,2202,156,"The queens occupy distinct columns. No pair has equal row and column distances, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_6,1,6,small,grid,sparse,2,"{""2"": 3, ""4"": 6}",False,[],12.17,2202,190,"The queens are at (2, 3) and (4, 6). Their row distance is 2 and their column distance is 3, so they share neither a column nor a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_6,2,6,small,grid,medium,3,"{""2"": 1, ""3"": 1, ""4"": 6}",True,"[[2, 3, ""column""]]",9.45,2202,225,"The queens are at (2, 1), (3, 1), and (4, 6). The queens in rows 2 and 3 share a column. Neither pair involving the queen in row 4 shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""column""]]",[],[],[],True,ok
+1,nq_06_6,3,6,small,grid,dense,5,"{""1"": 5, ""2"": 3, ""3"": 1, ""4"": 6, ""6"": 2}",False,[],13.62,2202,206,"The queens occupy columns 5, 3, 1, 6, and 2 in rows 1, 2, 3, 4, and 6, respectively. No two share a column, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_6,4,6,small,grid,full,6,"{""1"": 5, ""2"": 5, ""3"": 1, ""4"": 6, ""5"": 4, ""6"": 2}",True,"[[1, 2, ""column""]]",13.45,2202,151,"The queens in rows 1 and 2 share column 5. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""column""]]",[],[],[],True,ok
+1,nq_06_7,1,6,small,grid,sparse,2,"{""4"": 1, ""5"": 1}",True,"[[4, 5, ""column""]]",9.51,2202,147,"The queens in rows 4 and 5 are both in column 1, so they violate the column rule.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 5, ""column""]]",[],[],[],True,ok
+1,nq_06_7,2,6,small,grid,medium,3,"{""1"": 4, ""3"": 2, ""4"": 5}",True,"[[1, 3, ""diagonal""]]",10.27,2202,181,"The queens are at (1, 4), (3, 2), and (4, 5). The queens in rows 1 and 3 share a diagonal; no other pair clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_7,3,6,small,grid,dense,5,"{""1"": 3, ""2"": 6, ""3"": 2, ""4"": 5, ""6"": 4}",False,[],16.85,2202,183,"The queens occupy distinct columns. For every pair, the row distance differs from the column distance, so no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_7,4,6,small,grid,full,6,"{""1"": 3, ""2"": 6, ""3"": 2, ""4"": 5, ""5"": 1, ""6"": 4}",False,[],16.91,2202,156,"The queens occupy distinct columns. No pair has equal row and column distances, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_8,1,6,small,grid,sparse,2,"{""2"": 4, ""4"": 1}",False,[],7.81,2202,180,"The queens are at (2, 4) and (4, 1). They are in different columns, and their row distance is 2 while their column distance is 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_8,2,6,small,grid,medium,3,"{""4"": 1, ""5"": 3, ""6"": 5}",False,[],12.43,2202,172,"The queens are at (4, 1), (5, 3), and (6, 5). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_06_8,3,6,small,grid,dense,5,"{""1"": 6, ""2"": 4, ""3"": 2, ""5"": 3, ""6"": 5}",True,"[[3, 6, ""diagonal""]]",12.51,2202,198,"The queens occupy distinct columns. Only the queens in rows 3 and 6 have equal row and column differences: both differences are 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_06_8,4,6,small,grid,full,6,"{""1"": 2, ""2"": 4, ""3"": 6, ""4"": 1, ""5"": 3, ""6"": 6}",True,"[[3, 6, ""column""]]",13.2,2202,217,"The queens in rows 1, 2, and 3 share a diagonal. The queens in rows 3 and 6 share column 6.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""diagonal""], [1, 3, ""diagonal""], [2, 3, ""diagonal""], [3, 6, ""column""]]",70.0,50.0,20.0,10.0,True,True,"[[1, 2, ""diagonal""], [1, 3, ""diagonal""], [2, 3, ""diagonal""], [3, 6, ""column""]]",[],"[[1, 2, ""diagonal""], [1, 3, ""diagonal""], [2, 3, ""diagonal""]]",[],True,ok
+1,nq_07_1,1,7,medium,grid,sparse,2,"{""3"": 2, ""5"": 2}",True,"[[3, 5, ""column""]]",15.1,2235,182,"The queens in rows 3 and 5 are both in column 2, so they violate the column rule. They are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 5, ""column""]]",[],[],[],True,ok
+1,nq_07_1,2,7,medium,grid,medium,4,"{""2"": 7, ""4"": 4, ""5"": 6, ""6"": 5}",True,"[[5, 6, ""diagonal""]]",12.57,2235,194,"The queens are at (2, 7), (4, 4), (5, 6), and (6, 5). Only the queens in rows 5 and 6 share a diagonal; no two share a column.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[5, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[5, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_07_1,3,7,medium,grid,dense,5,"{""1"": 5, ""2"": 7, ""3"": 2, ""4"": 4, ""7"": 3}",False,[],12.03,2235,181,"The queens occupy distinct columns. For every pair, the row distance differs from the column distance, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_1,4,7,medium,grid,full,7,"{""1"": 5, ""2"": 7, ""3"": 2, ""4"": 4, ""5"": 6, ""6"": 1, ""7"": 3}",False,[],11.82,2235,187,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_2,1,7,medium,grid,sparse,2,"{""2"": 4, ""6"": 5}",False,[],10.59,2235,187,"The queens are at (2, 4) and (6, 5). They are in different columns, and their row distance of 4 differs from their column distance of 1.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_2,2,7,medium,grid,medium,4,"{""2"": 4, ""3"": 7, ""6"": 5, ""7"": 2}",False,[],13.46,2235,141,"The queens are at (2, 4), (3, 7), (6, 5), and (7, 2). No pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_2,3,7,medium,grid,dense,5,"{""2"": 2, ""3"": 7, ""5"": 3, ""6"": 5, ""7"": 2}",True,"[[2, 7, ""column""]]",11.55,2235,135,"The queens in rows 2 and 7 share column 2. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 7, ""column""]]",[],[],[],True,ok
+1,nq_07_2,4,7,medium,grid,full,7,"{""1"": 6, ""2"": 2, ""3"": 7, ""4"": 1, ""5"": 3, ""6"": 5, ""7"": 2}",True,"[[2, 7, ""column""]]",11.64,2235,186,"The queens are in columns 6, 2, 7, 1, 3, 5, and 2, respectively. Rows 2 and 7 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 7, ""column""]]",[],[],[],True,ok
+1,nq_07_3,1,7,medium,grid,sparse,2,"{""1"": 2, ""2"": 3}",True,"[[1, 2, ""diagonal""]]",7.83,2235,173,"The queens are at (1, 2) and (2, 3). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""diagonal""]]",[],[],[],True,ok
+1,nq_07_3,2,7,medium,grid,medium,4,"{""3"": 7, ""4"": 4, ""5"": 1, ""7"": 6}",False,[],9.59,2235,177,"The queens are at (3, 7), (4, 4), (5, 1), and (7, 6). No pair shares a column, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_3,3,7,medium,grid,dense,5,"{""2"": 5, ""3"": 7, ""5"": 1, ""6"": 3, ""7"": 6}",False,[],13.27,2235,183,"The queens occupy distinct columns. For every pair, the row distance differs from the column distance, so no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_3,4,7,medium,grid,full,7,"{""1"": 2, ""2"": 5, ""3"": 7, ""4"": 4, ""5"": 1, ""6"": 3, ""7"": 5}",True,"[[2, 7, ""column""]]",12.03,2235,172,"The queens are in columns 2, 5, 7, 4, 1, 3, and 5. Rows 2 and 7 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 7, ""column""]]",[],[],[],True,ok
+1,nq_07_4,1,7,medium,grid,sparse,2,"{""2"": 3, ""3"": 5}",False,[],7.72,2235,187,"The queens are at (2, 3) and (3, 5). They are in different columns, and their row distance of 1 differs from their column distance of 2.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_4,2,7,medium,grid,medium,4,"{""1"": 6, ""2"": 3, ""4"": 7, ""7"": 6}",True,"[[1, 7, ""column""]]",10.46,2235,175,"The queens are at (1, 6), (2, 3), (4, 7), and (7, 6). Rows 1 and 7 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 7, ""column""]]",[],[],[],True,ok
+1,nq_07_4,3,7,medium,grid,dense,5,"{""2"": 3, ""3"": 3, ""5"": 2, ""6"": 4, ""7"": 1}",True,"[[2, 3, ""column""]]",12.73,2235,151,"The queens in rows 2 and 3 share column 3. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""column""]]",[],[],[],True,ok
+1,nq_07_4,4,7,medium,grid,full,7,"{""1"": 1, ""2"": 3, ""3"": 5, ""4"": 7, ""5"": 2, ""6"": 4, ""7"": 6}",False,[],10.76,2235,183,"The queens occupy distinct columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_5,1,7,medium,grid,sparse,2,"{""2"": 7, ""4"": 7}",True,"[[2, 4, ""column""]]",8.26,2235,147,"The queens in rows 2 and 4 are both in column 7, so they violate the column rule.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""column""]]",[],[],[],True,ok
+1,nq_07_5,2,7,medium,grid,medium,4,"{""1"": 2, ""4"": 7, ""5"": 4, ""6"": 1}",False,[],10.31,2235,180,"The queens are at (1, 2), (4, 7), (5, 4), and (6, 1). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_5,3,7,medium,grid,dense,5,"{""1"": 2, ""2"": 5, ""3"": 3, ""5"": 4, ""6"": 1}",True,"[[2, 6, ""diagonal""]]",13.73,2235,215,"All queens occupy different columns. The queens in rows 2 and 6 are four rows and four columns apart, so they share a diagonal; no other pair does.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_07_5,4,7,medium,grid,full,7,"{""1"": 2, ""2"": 6, ""3"": 3, ""4"": 7, ""5"": 4, ""6"": 1, ""7"": 5}",False,[],12.63,2235,220,"The queen columns are 2, 6, 3, 7, 4, 1, and 5, so none share a column. Their row-plus-column and row-minus-column values are also all distinct, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_6,1,7,medium,grid,sparse,2,"{""2"": 7, ""4"": 6}",False,[],10.82,2235,218,"The queens are at (2, 7) and (4, 6). They are in different columns, and their row distance is 2 while their column distance is 1, so they are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_6,2,7,medium,grid,medium,4,"{""3"": 4, ""4"": 6, ""5"": 3, ""6"": 7}",True,"[[3, 6, ""diagonal""]]",10.27,2235,171,"The queens are at (3, 4), (4, 6), (5, 3), and (6, 7). Only the queens in rows 3 and 6 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_07_6,3,7,medium,grid,dense,5,"{""1"": 5, ""4"": 6, ""5"": 3, ""6"": 1, ""7"": 4}",False,[],13.81,2235,197,"The queens occupy columns 5, 6, 3, 1, and 4, so no two share a column. Comparing each pair’s row and column distances reveals no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_6,4,7,medium,grid,full,7,"{""1"": 5, ""2"": 2, ""3"": 2, ""4"": 6, ""5"": 3, ""6"": 1, ""7"": 7}",True,"[[2, 3, ""column""], [2, 7, ""diagonal""]]",15.83,2235,181,"The queens in rows 2 and 3 share a column. The queens in rows 2 and 7 are on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""column""], [2, 7, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""column""], [2, 7, ""diagonal""]]",[],[],[],True,ok
+1,nq_07_7,1,7,medium,grid,sparse,2,"{""1"": 5, ""6"": 5}",True,"[[1, 6, ""column""]]",8.0,2235,138,"The queens in rows 1 and 6 are both in column 5, so they share a column.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 6, ""column""]]",[],[],[],True,ok
+1,nq_07_7,2,7,medium,grid,medium,4,"{""1"": 5, ""4"": 1, ""5"": 6, ""6"": 1}",True,"[[4, 6, ""column""]]",10.7,2235,189,"The queens are at (1, 5), (4, 1), (5, 6), and (6, 1). The queens in rows 4 and 6 share column 1; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 6, ""column""]]",[],[],[],True,ok
+1,nq_07_7,3,7,medium,grid,dense,5,"{""1"": 5, ""3"": 2, ""4"": 4, ""5"": 6, ""7"": 3}",False,[],10.63,2235,207,"The queens occupy distinct columns. For every pair, the difference in row numbers differs from the difference in column numbers, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_7,4,7,medium,grid,full,7,"{""1"": 5, ""2"": 7, ""3"": 2, ""4"": 4, ""5"": 6, ""6"": 1, ""7"": 3}",False,[],12.24,2235,192,"The queen columns are all distinct. The row-plus-column and row-minus-column values are also all distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_8,1,7,medium,grid,sparse,2,"{""3"": 2, ""5"": 6}",False,[],8.67,2235,218,"The queens are at (3, 2) and (5, 6). They are in different columns, and their row distance is 2 while their column distance is 4, so they are not on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_8,2,7,medium,grid,medium,4,"{""2"": 7, ""4"": 4, ""6"": 1, ""7"": 3}",False,[],10.59,2235,205,"The queens are in columns 7, 4, 1, and 3 of rows 2, 4, 6, and 7, respectively. Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_07_8,3,7,medium,grid,dense,5,"{""1"": 1, ""2"": 7, ""4"": 4, ""5"": 6, ""7"": 3}",True,"[[1, 4, ""diagonal""]]",9.96,2235,172,"The queens occupy distinct columns. Only the queens in rows 1 and 4 have equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_07_8,4,7,medium,grid,full,7,"{""1"": 5, ""2"": 7, ""3"": 6, ""4"": 4, ""5"": 6, ""6"": 1, ""7"": 3}",True,"[[2, 3, ""diagonal""], [3, 5, ""column""]]",13.74,2235,179,"Rows 2 and 3 are on the same diagonal, and rows 3 and 5 share column 6. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""], [3, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""], [3, 5, ""column""]]",[],[],[],True,ok
+1,nq_08_1,1,8,medium,grid,sparse,2,"{""2"": 4, ""3"": 3}",True,"[[2, 3, ""diagonal""]]",16.45,2272,173,"The queens are at (2, 4) and (3, 3). Their row and column distances are both 1, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 3, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 3, ""diagonal""]]",[],[],[],True,ok
+1,nq_08_1,2,8,medium,grid,medium,4,"{""1"": 7, ""2"": 4, ""3"": 1, ""6"": 2}",True,"[[1, 6, ""diagonal""]]",11.17,2272,235,"The queens are at (1, 7), (2, 4), (3, 1), and (6, 2). The queens in rows 1 and 6 are five rows and five columns apart, so they share a diagonal. No other pair clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_08_1,3,8,medium,grid,dense,6,"{""1"": 8, ""3"": 1, ""4"": 3, ""5"": 6, ""6"": 2, ""8"": 5}",False,[],13.87,2272,178,"The queens occupy distinct columns. Comparing every pair, no two have equal row and column distances, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_1,4,8,medium,grid,full,8,"{""1"": 8, ""2"": 4, ""3"": 1, ""4"": 3, ""5"": 6, ""6"": 2, ""7"": 7, ""8"": 5}",False,[],13.58,2272,213,"The queen columns are 8, 4, 1, 3, 6, 2, 7, and 5, so none share a column. The values of both row + column and row − column are distinct, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_2,1,8,medium,grid,sparse,3,"{""1"": 2, ""2"": 7, ""3"": 5}",False,[],14.35,2272,128,"The queens are in columns 2, 7, and 5. No pair shares a column or a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_2,2,8,medium,grid,medium,4,"{""1"": 2, ""2"": 7, ""4"": 8, ""6"": 4}",False,[],11.87,2272,167,"The queens are at (1, 2), (2, 7), (4, 8), and (6, 4). No pair shares a column or has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_2,3,8,medium,grid,dense,6,"{""1"": 2, ""3"": 5, ""4"": 8, ""5"": 1, ""6"": 4, ""8"": 8}",True,"[[4, 8, ""column""]]",12.01,2272,135,"The queens in rows 4 and 8 share column 8. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 8, ""column""]]",[],[],[],True,ok
+1,nq_08_2,4,8,medium,grid,full,8,"{""1"": 1, ""2"": 7, ""3"": 5, ""4"": 8, ""5"": 1, ""6"": 4, ""7"": 6, ""8"": 3}",True,"[[1, 5, ""column""]]",16.32,2272,191,"The queens in rows 1 and 5 share column 1. Checking the row–column differences and row–column sums shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 5, ""column""]]",[],[],[],True,ok
+1,nq_08_3,1,8,medium,grid,sparse,3,"{""3"": 4, ""6"": 5, ""8"": 4}",True,"[[3, 8, ""column""]]",10.86,2272,181,"The queens are at (3, 4), (6, 5), and (8, 4). The queens in rows 3 and 8 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 8, ""column""]]",[],[],[],True,ok
+1,nq_08_3,2,8,medium,grid,medium,4,"{""1"": 2, ""2"": 7, ""3"": 3, ""5"": 8}",False,[],14.54,2272,195,"The queens are in columns 2, 7, 3, and 8, so none share a column. For every pair, the row and column distances differ, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_3,3,8,medium,grid,dense,6,"{""2"": 7, ""3"": 3, ""4"": 6, ""5"": 8, ""6"": 5, ""7"": 1}",False,[],13.0,2272,203,"The queens occupy columns 7, 3, 6, 8, 5, and 1 in rows 2 through 7, respectively. No two share a column, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_3,4,8,medium,grid,full,8,"{""1"": 2, ""2"": 7, ""3"": 3, ""4"": 6, ""5"": 8, ""6"": 5, ""7"": 2, ""8"": 4}",True,"[[1, 7, ""column""], [2, 7, ""diagonal""]]",13.36,2272,241,"The queens in rows 1 and 7 share column 2. The queens in rows 2 and 7 are five rows and five columns apart, so they share a diagonal. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""], [2, 7, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 7, ""column""], [2, 7, ""diagonal""]]",[],[],[],True,ok
+1,nq_08_4,1,8,medium,grid,sparse,2,"{""1"": 5, ""3"": 1}",False,[],9.58,2272,187,"The queens are at (1, 5) and (3, 1). They are in different columns, and their row distance of 2 differs from their column distance of 4.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_4,2,8,medium,grid,medium,4,"{""2"": 7, ""3"": 1, ""4"": 1, ""5"": 8}",True,"[[3, 4, ""column""]]",10.0,2272,135,"The queens in rows 3 and 4 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""column""]]",[],[],[],True,ok
+1,nq_08_4,3,8,medium,grid,dense,6,"{""1"": 5, ""2"": 4, ""3"": 1, ""4"": 3, ""5"": 8, ""8"": 2}",True,"[[1, 2, ""diagonal""]]",13.93,2272,189,"The queens occupy distinct columns. Comparing row and column distances, only the queens in rows 1 and 2 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""diagonal""]]",[],[],[],True,ok
+1,nq_08_4,4,8,medium,grid,full,8,"{""1"": 5, ""2"": 7, ""3"": 1, ""4"": 3, ""5"": 8, ""6"": 6, ""7"": 4, ""8"": 2}",False,[],11.51,2272,190,"All eight queens occupy different columns. Their row-plus-column and row-minus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_5,1,8,medium,grid,sparse,2,"{""4"": 5, ""6"": 7}",True,"[[4, 6, ""diagonal""]]",8.86,2272,173,"The queens are at (4, 5) and (6, 7). Their row and column distances are both 2, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 6, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 6, ""diagonal""]]",[],[],[],True,ok
+1,nq_08_5,2,8,medium,grid,medium,4,"{""1"": 5, ""3"": 8, ""4"": 4, ""6"": 7}",False,[],11.45,2272,180,"The queens are at (1, 5), (3, 8), (4, 4), and (6, 7). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_5,3,8,medium,grid,dense,6,"{""1"": 3, ""2"": 1, ""3"": 8, ""4"": 4, ""5"": 2, ""7"": 3}",True,"[[1, 7, ""column""]]",15.33,2272,151,"The queens in rows 1 and 7 share column 3. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 7, ""column""]]",[],[],[],True,ok
+1,nq_08_5,4,8,medium,grid,full,8,"{""1"": 5, ""2"": 1, ""3"": 8, ""4"": 4, ""5"": 2, ""6"": 7, ""7"": 3, ""8"": 6}",False,[],15.51,2272,156,"The queens occupy distinct columns. No pair has equal row and column distances, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_6,1,8,medium,grid,sparse,2,"{""1"": 5, ""5"": 8}",False,[],9.26,2272,187,"The queens are at (1, 5) and (5, 8). They are in different columns, and their row distance of 4 differs from their column distance of 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_6,2,8,medium,grid,medium,4,"{""1"": 5, ""5"": 8, ""6"": 3, ""7"": 8}",True,"[[5, 7, ""column""]]",12.35,2272,141,"The queens in rows 5 and 7 are both in column 8. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[5, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[5, 7, ""column""]]",[],[],[],True,ok
+1,nq_08_6,3,8,medium,grid,dense,6,"{""2"": 2, ""4"": 6, ""5"": 8, ""6"": 3, ""7"": 1, ""8"": 7}",False,[],16.64,2272,166,"The queens occupy distinct columns. Comparing each pair also shows that no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_6,4,8,medium,grid,full,8,"{""1"": 5, ""2"": 2, ""3"": 4, ""4"": 6, ""5"": 8, ""6"": 3, ""7"": 5, ""8"": 7}",True,"[[1, 7, ""column""]]",14.91,2272,170,"The queens in rows 1 and 7 share column 5. Comparing row and column distances shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 7, ""column""]]",[],[],[],True,ok
+1,nq_08_7,1,8,medium,grid,sparse,2,"{""2"": 1, ""8"": 1}",True,"[[2, 8, ""column""]]",11.21,2272,147,"The queens in rows 2 and 8 are both in column 1, so they violate the column rule.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 8, ""column""]]",[],[],[],True,ok
+1,nq_08_7,2,8,medium,grid,medium,4,"{""2"": 1, ""4"": 6, ""7"": 1, ""8"": 4}",True,"[[2, 7, ""column""]]",12.91,2272,135,"The queens in rows 2 and 7 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 7, ""column""]]",[],[],[],True,ok
+1,nq_08_7,3,8,medium,grid,dense,6,"{""1"": 5, ""2"": 1, ""4"": 6, ""6"": 7, ""7"": 2, ""8"": 4}",False,[],13.66,2272,208,"The queens occupy columns 5, 1, 6, 7, 2, and 4, so none share a column. Checking the row and column distances for each pair shows that none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_7,4,8,medium,grid,full,8,"{""1"": 5, ""2"": 1, ""3"": 8, ""4"": 6, ""5"": 3, ""6"": 7, ""7"": 2, ""8"": 4}",False,[],13.84,2272,183,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_8,1,8,medium,grid,sparse,2,"{""1"": 3, ""8"": 6}",False,[],9.56,2272,187,"The queens are at (1, 3) and (8, 6). They are in different columns, and their row distance of 7 differs from their column distance of 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_8,2,8,medium,grid,medium,4,"{""1"": 3, ""2"": 7, ""5"": 5, ""6"": 1}",False,[],10.94,2272,175,"The queens are at (1, 3), (2, 7), (5, 5), and (6, 1). No two share a column, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_08_8,3,8,medium,grid,dense,6,"{""1"": 7, ""2"": 7, ""3"": 2, ""4"": 8, ""5"": 5, ""8"": 6}",True,"[[1, 2, ""column""]]",12.59,2272,135,"The queens in rows 1 and 2 share column 7. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""column""]]",[],[],[],True,ok
+1,nq_08_8,4,8,medium,grid,full,8,"{""1"": 3, ""2"": 7, ""3"": 2, ""4"": 8, ""5"": 5, ""6"": 1, ""7"": 1, ""8"": 6}",True,"[[6, 7, ""column""]]",11.42,2272,141,"Rows 6 and 7 both have a queen in column 1. No two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[6, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[6, 7, ""column""]]",[],[],[],True,ok
+1,nq_09_1,1,9,medium,grid,sparse,3,"{""2"": 9, ""4"": 7, ""7"": 2}",True,"[[2, 4, ""diagonal""]]",12.76,2313,181,"The queens are at (2, 9), (4, 7), and (7, 2). The queens in rows 2 and 4 share a diagonal; no other pair clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_09_1,2,9,medium,grid,medium,5,"{""1"": 3, ""2"": 6, ""3"": 9, ""6"": 4, ""9"": 4}",True,"[[6, 9, ""column""]]",12.98,2313,135,"The queens in rows 6 and 9 share column 4. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[6, 9, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[6, 9, ""column""]]",[],[],[],True,ok
+1,nq_09_1,3,9,medium,grid,dense,7,"{""2"": 6, ""3"": 9, ""4"": 7, ""5"": 1, ""6"": 4, ""7"": 2, ""8"": 5}",False,[],18.13,2313,181,"The occupied columns are all different. Comparing every pair of queens also shows that no row distance equals its column distance.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_1,4,9,medium,grid,full,9,"{""1"": 3, ""2"": 6, ""3"": 9, ""4"": 7, ""5"": 1, ""6"": 4, ""7"": 2, ""8"": 5, ""9"": 8}",False,[],11.19,2313,183,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_2,1,9,medium,grid,sparse,3,"{""4"": 2, ""5"": 9, ""7"": 1}",False,[],8.54,2313,175,"The queens are at (4, 2), (5, 9), and (7, 1). They occupy different columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_2,2,9,medium,grid,medium,5,"{""4"": 2, ""5"": 9, ""7"": 1, ""8"": 4, ""9"": 6}",False,[],13.11,2313,216,"The queens occupy columns 2, 9, 1, 4, and 6 in rows 4 through 9 where queens are present. Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_2,3,9,medium,grid,dense,7,"{""2"": 5, ""3"": 2, ""4"": 2, ""5"": 9, ""6"": 7, ""7"": 1, ""9"": 6}",True,"[[3, 4, ""column""]]",12.32,2313,151,"The queens in rows 3 and 4 share column 2. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""column""]]",[],[],[],True,ok
+1,nq_09_2,4,9,medium,grid,full,9,"{""1"": 3, ""2"": 5, ""3"": 8, ""4"": 1, ""5"": 9, ""6"": 7, ""7"": 1, ""8"": 4, ""9"": 6}",True,"[[4, 7, ""column""], [4, 9, ""diagonal""]]",16.13,2313,202,"Rows 4 and 7 have queens in column 1. Rows 4 and 9 are 5 rows and 5 columns apart, so their queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 7, ""column""], [4, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 7, ""column""], [4, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_09_3,1,9,medium,grid,sparse,3,"{""1"": 4, ""7"": 4, ""8"": 7}",True,"[[1, 7, ""column""]]",9.57,2313,151,"The queens in rows 1 and 7 share column 4. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 7, ""column""]]",[],[],[],True,ok
+1,nq_09_3,2,9,medium,grid,medium,5,"{""3"": 1, ""5"": 8, ""6"": 2, ""7"": 4, ""8"": 7}",False,[],10.9,2313,134,"The queens occupy distinct columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_3,3,9,medium,grid,dense,7,"{""1"": 5, ""2"": 3, ""4"": 6, ""5"": 8, ""7"": 4, ""8"": 7, ""9"": 9}",False,[],10.7,2313,186,"All occupied columns are distinct. The values of both row minus column and row plus column are distinct, so no queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_3,4,9,medium,grid,full,9,"{""1"": 5, ""2"": 3, ""3"": 1, ""4"": 6, ""5"": 8, ""6"": 2, ""7"": 4, ""8"": 4, ""9"": 9}",True,"[[6, 8, ""diagonal""], [7, 8, ""column""]]",12.43,2313,195,"The queens in rows 7 and 8 share column 4. The queens in rows 6 and 8 share a diagonal. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[6, 8, ""diagonal""], [7, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[6, 8, ""diagonal""], [7, 8, ""column""]]",[],[],[],True,ok
+1,nq_09_4,1,9,medium,grid,sparse,3,"{""3"": 1, ""5"": 5, ""7"": 9}",False,[],10.9,2313,194,"The queens are at (3, 1), (5, 5), and (7, 9). Their columns are distinct. The queens in rows 3 and 7 are on the same diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 7, ""diagonal""]]",0.0,0.0,0.0,10.0,True,False,"[[3, 7, ""diagonal""]]",[],"[[3, 7, ""diagonal""]]",[],True,ok
+1,nq_09_4,2,9,medium,grid,medium,5,"{""1"": 1, ""3"": 1, ""6"": 3, ""7"": 9, ""8"": 4}",True,"[[1, 3, ""column""]]",13.15,2313,135,"The queens in rows 1 and 3 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 3, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 3, ""column""]]",[],[],[],True,ok
+1,nq_09_4,3,9,medium,grid,dense,7,"{""1"": 2, ""2"": 6, ""3"": 1, ""4"": 7, ""6"": 3, ""7"": 6, ""8"": 4}",True,"[[2, 7, ""column""]]",10.5,2313,141,"Rows 2 and 7 both have a queen in column 6. No two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 7, ""column""]]",[],[],[],True,ok
+1,nq_09_4,4,9,medium,grid,full,9,"{""1"": 2, ""2"": 6, ""3"": 1, ""4"": 7, ""5"": 5, ""6"": 3, ""7"": 9, ""8"": 4, ""9"": 8}",False,[],11.1,2313,188,"All queens occupy different columns. Their row-minus-column and row-plus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_5,1,9,medium,grid,sparse,3,"{""3"": 8, ""7"": 6, ""8"": 3}",True,"[[3, 8, ""diagonal""]]",9.16,2313,163,"The queens are at (3, 8), (7, 6), and (8, 3). Only the queens in rows 3 and 8 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_09_5,2,9,medium,grid,medium,5,"{""1"": 4, ""2"": 8, ""5"": 7, ""6"": 2, ""7"": 6}",False,[],11.87,2313,209,"The queens occupy distinct columns. For every pair, the difference in row numbers differs from the difference in column numbers, so no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_5,3,9,medium,grid,dense,7,"{""1"": 4, ""2"": 6, ""3"": 1, ""4"": 5, ""5"": 7, ""6"": 2, ""8"": 7}",True,"[[2, 6, ""diagonal""], [5, 8, ""column""]]",12.42,2313,241,"The queens in rows 2 and 6 are four rows and four columns apart, so they share a diagonal. The queens in rows 5 and 8 share column 7. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 6, ""diagonal""], [5, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 6, ""diagonal""], [5, 8, ""column""]]",[],[],[],True,ok
+1,nq_09_5,4,9,medium,grid,full,9,"{""1"": 4, ""2"": 8, ""3"": 1, ""4"": 5, ""5"": 7, ""6"": 2, ""7"": 6, ""8"": 3, ""9"": 9}",False,[],11.24,2313,188,"All queens occupy different columns. Their row-minus-column and row-plus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_6,1,9,medium,grid,sparse,3,"{""1"": 7, ""7"": 6, ""8"": 9}",False,[],12.54,2313,172,"The queens are at (1, 7), (7, 6), and (8, 9). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_6,2,9,medium,grid,medium,5,"{""2"": 4, ""3"": 8, ""5"": 9, ""7"": 6, ""8"": 9}",True,"[[5, 8, ""column""]]",13.19,2313,157,"The queens in rows 5 and 8 both occupy column 9. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[5, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[5, 8, ""column""]]",[],[],[],True,ok
+1,nq_09_6,3,9,medium,grid,dense,7,"{""1"": 7, ""2"": 4, ""3"": 1, ""5"": 5, ""6"": 3, ""8"": 9, ""9"": 2}",False,[],12.43,2313,178,"All occupied columns are distinct. Both diagonal identifiers, row − column and row + column, are also distinct for every queen.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_6,4,9,medium,grid,full,9,"{""1"": 7, ""2"": 4, ""3"": 1, ""4"": 9, ""5"": 5, ""6"": 3, ""7"": 6, ""8"": 9, ""9"": 2}",True,"[[4, 7, ""diagonal""], [4, 8, ""column""]]",15.78,2313,192,"Rows 4 and 7 share a diagonal, and rows 4 and 8 share column 9. No other pairs share a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 7, ""diagonal""], [4, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 7, ""diagonal""], [4, 8, ""column""]]",[],[],[],True,ok
+1,nq_09_7,1,9,medium,grid,sparse,3,"{""4"": 9, ""5"": 7, ""8"": 5}",True,"[[4, 8, ""diagonal""]]",10.27,2313,206,"The queens are at (4, 9), (5, 7), and (8, 5). Only the queens in rows 4 and 8 share a diagonal: their row and column distances are both 4.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_09_7,2,9,medium,grid,medium,5,"{""4"": 9, ""5"": 9, ""6"": 4, ""7"": 1, ""9"": 8}",True,"[[4, 5, ""column""]]",14.13,2313,151,"The queens in rows 4 and 5 share column 9. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 5, ""column""]]",[],[],[],True,ok
+1,nq_09_7,3,9,medium,grid,dense,7,"{""1"": 5, ""2"": 2, ""3"": 6, ""4"": 9, ""5"": 7, ""7"": 1, ""9"": 8}",False,[],14.17,2313,185,"All queen columns are distinct. The values of both row + column and row − column are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_7,4,9,medium,grid,full,9,"{""1"": 5, ""2"": 2, ""3"": 6, ""4"": 9, ""5"": 7, ""6"": 4, ""7"": 1, ""8"": 3, ""9"": 8}",False,[],10.8,2313,182,"Each column contains one queen. The row-minus-column and row-plus-column values are also unique, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_8,1,9,medium,grid,sparse,3,"{""1"": 8, ""4"": 9, ""9"": 6}",False,[],10.26,2313,172,"The queens are at (1, 8), (4, 9), and (9, 6). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_8,2,9,medium,grid,medium,5,"{""3"": 2, ""4"": 9, ""6"": 4, ""7"": 7, ""9"": 6}",False,[],16.25,2313,209,"The queens occupy columns 2, 9, 4, 7, and 6 in rows 3, 4, 6, 7, and 9, respectively. All columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_09_8,3,9,medium,grid,dense,7,"{""1"": 8, ""4"": 9, ""5"": 1, ""6"": 4, ""7"": 7, ""8"": 2, ""9"": 6}",True,"[[6, 8, ""diagonal""]]",12.34,2313,197,"The queens occupy distinct columns. Comparing their row and column differences, only the queens in rows 6 and 8 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[6, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[6, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_09_8,4,9,medium,grid,full,9,"{""1"": 8, ""2"": 5, ""3"": 2, ""4"": 9, ""5"": 1, ""6"": 4, ""7"": 5, ""8"": 3, ""9"": 6}",True,"[[2, 7, ""column""], [6, 7, ""diagonal""]]",14.6,2313,195,"The queens in rows 2 and 7 share column 5. The queens in rows 6 and 7 share a diagonal. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 7, ""column""], [6, 7, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 7, ""column""], [6, 7, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_1,1,10,large,grid,sparse,3,"{""1"": 10, ""3"": 5, ""7"": 9}",True,"[[3, 7, ""diagonal""]]",9.49,2365,228,"The queens are at (1, 10), (3, 5), and (7, 9). The queens in rows 3 and 7 are four rows and four columns apart, so they share a diagonal. No other pair clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 7, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 7, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_1,2,10,large,grid,medium,5,"{""1"": 1, ""6"": 2, ""7"": 9, ""8"": 5, ""9"": 1}",True,"[[1, 9, ""column""]]",10.2,2365,135,"The queens in rows 1 and 9 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 9, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 9, ""column""]]",[],[],[],True,ok
+1,nq_10_1,3,10,large,grid,dense,8,"{""1"": 10, ""2"": 5, ""3"": 3, ""4"": 8, ""5"": 4, ""6"": 2, ""9"": 1, ""10"": 7}",False,[],11.61,2365,187,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_1,4,10,large,grid,full,10,"{""1"": 10, ""2"": 5, ""3"": 3, ""4"": 8, ""5"": 4, ""6"": 2, ""7"": 9, ""8"": 6, ""9"": 1, ""10"": 7}",False,[],9.7,2365,188,"Each column contains one queen. The row-plus-column and row-minus-column values are also all distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_2,1,10,large,grid,sparse,4,"{""3"": 1, ""5"": 7, ""8"": 2, ""10"": 3}",False,[],9.44,2365,181,"The queens are at (3, 1), (5, 7), (8, 2), and (10, 3). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_2,2,10,large,grid,medium,6,"{""1"": 4, ""2"": 6, ""5"": 7, ""7"": 8, ""8"": 2, ""9"": 9}",False,[],9.86,2365,215,"The occupied columns are 4, 6, 7, 8, 2, and 9, so none are shared. The row-minus-column and row-plus-column values are also distinct, so no queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_2,3,10,large,grid,dense,8,"{""1"": 4, ""2"": 5, ""3"": 1, ""4"": 10, ""5"": 7, ""7"": 8, ""9"": 9, ""10"": 3}",True,"[[1, 2, ""diagonal""]]",10.9,2365,209,"The occupied columns are all different. Comparing diagonal values for each queen shows that only the queens in rows 1 and 2 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_2,4,10,large,grid,full,10,"{""1"": 4, ""2"": 6, ""3"": 1, ""4"": 10, ""5"": 7, ""6"": 5, ""7"": 4, ""8"": 2, ""9"": 9, ""10"": 3}",True,"[[1, 7, ""column""], [6, 7, ""diagonal""]]",12.48,2365,215,"Rows 1 and 7 both have queens in column 4. The queens in rows 6 and 7 are one row and one column apart, so they share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""], [6, 7, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 7, ""column""], [6, 7, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_3,1,10,large,grid,sparse,4,"{""2"": 6, ""5"": 9, ""8"": 8, ""10"": 3}",True,"[[2, 5, ""diagonal""]]",11.45,2365,225,"The queens are at (2, 6), (5, 9), (8, 8), and (10, 3). Only the queens in rows 2 and 5 share a column or diagonal: both their row and column distances are 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 5, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 5, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_3,2,10,large,grid,medium,5,"{""1"": 10, ""5"": 7, ""7"": 2, ""8"": 8, ""9"": 5}",False,[],11.29,2365,150,"The queens are at (1, 10), (5, 7), (7, 2), (8, 8), and (9, 5). No pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_3,3,10,large,grid,dense,8,"{""1"": 10, ""2"": 6, ""3"": 4, ""4"": 1, ""5"": 7, ""6"": 9, ""9"": 5, ""10"": 3}",False,[],15.76,2365,187,"The occupied columns are all distinct. The values of row − column and row + column are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_3,4,10,large,grid,full,10,"{""1"": 1, ""2"": 6, ""3"": 4, ""4"": 1, ""5"": 7, ""6"": 9, ""7"": 2, ""8"": 8, ""9"": 5, ""10"": 3}",True,"[[1, 4, ""column""], [1, 8, ""diagonal""]]",13.3,2365,210,"Rows 1 and 4 share column 1. Rows 1 and 8 share a diagonal: their row and column distances are both 7. No other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""], [1, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""column""], [1, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_4,1,10,large,grid,sparse,4,"{""2"": 8, ""7"": 5, ""8"": 7, ""10"": 10}",False,[],13.72,2365,182,"The queens are at (2, 8), (7, 5), (8, 7), and (10, 10). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_4,2,10,large,grid,medium,6,"{""2"": 8, ""5"": 9, ""6"": 6, ""7"": 2, ""8"": 7, ""9"": 4}",True,"[[7, 9, ""diagonal""]]",13.86,2365,199,"The queens occupy distinct columns. Comparing row and column distances shows that only the queens in rows 7 and 9 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[7, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[7, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_4,3,10,large,grid,dense,8,"{""1"": 3, ""2"": 1, ""3"": 6, ""5"": 9, ""7"": 5, ""8"": 7, ""9"": 4, ""10"": 10}",True,"[[2, 8, ""diagonal""]]",10.98,2365,192,"All occupied columns are distinct. Comparing diagonal distances shows that only the queens in rows 2 and 8 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_4,4,10,large,grid,full,10,"{""1"": 3, ""2"": 8, ""3"": 6, ""4"": 1, ""5"": 9, ""6"": 2, ""7"": 5, ""8"": 7, ""9"": 4, ""10"": 10}",False,[],12.7,2365,184,"All queens occupy different columns. Their row-plus-column and row-minus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_5,1,10,large,grid,sparse,4,"{""4"": 8, ""7"": 9, ""8"": 6, ""10"": 9}",True,"[[7, 10, ""column""]]",11.46,2365,178,"The queens are at (4, 8), (7, 9), (8, 6), and (10, 9). Rows 7 and 10 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[7, 10, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[7, 10, ""column""]]",[],[],[],True,ok
+1,nq_10_5,2,10,large,grid,medium,6,"{""1"": 7, ""4"": 8, ""5"": 10, ""7"": 9, ""9"": 1, ""10"": 3}",False,[],13.38,2365,208,"The queens occupy columns 7, 8, 10, 9, 1, and 3, so no two share a column. Comparing each pair’s row and column distances shows that no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_5,3,10,large,grid,dense,7,"{""2"": 2, ""4"": 1, ""5"": 10, ""7"": 9, ""8"": 6, ""9"": 1, ""10"": 3}",True,"[[4, 9, ""column""]]",14.2,2365,197,"I compared the columns and diagonals of every pair of queens. The queens in rows 4 and 9 share column 1; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 9, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 9, ""column""]]",[],[],[],True,ok
+1,nq_10_5,4,10,large,grid,full,10,"{""1"": 7, ""2"": 2, ""3"": 4, ""4"": 8, ""5"": 10, ""6"": 5, ""7"": 9, ""8"": 6, ""9"": 1, ""10"": 3}",False,[],12.49,2365,184,"All queens occupy different columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_6,1,10,large,grid,sparse,3,"{""3"": 8, ""6"": 9, ""9"": 10}",False,[],11.13,2365,176,"The queens are at (3, 8), (6, 9), and (9, 10). They are in different columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_6,2,10,large,grid,medium,6,"{""2"": 1, ""3"": 8, ""4"": 3, ""7"": 2, ""8"": 5, ""9"": 10}",True,"[[2, 4, ""diagonal""]]",11.71,2365,200,"The queens occupy different columns. Comparing row and column distances shows that only the queens in rows 2 and 4 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 4, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 4, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_6,3,10,large,grid,dense,8,"{""1"": 1, ""2"": 6, ""3"": 8, ""4"": 3, ""5"": 7, ""6"": 9, ""8"": 5, ""9"": 10}",False,[],13.54,2365,194,"All occupied columns are distinct. The sums and differences of the row and column numbers are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_6,4,10,large,grid,full,10,"{""1"": 1, ""2"": 6, ""3"": 8, ""4"": 3, ""5"": 7, ""6"": 9, ""7"": 2, ""8"": 5, ""9"": 10, ""10"": 6}",True,"[[2, 10, ""column""]]",16.42,2365,226,"The queens in rows 2 and 10 both occupy column 6. The row-plus-column and row-minus-column values are otherwise all distinct, so there are no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 10, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 10, ""column""]]",[],[],[],True,ok
+1,nq_10_7,1,10,large,grid,sparse,3,"{""4"": 3, ""7"": 5, ""9"": 7}",True,"[[7, 9, ""diagonal""]]",11.28,2365,163,"The queens are at (4, 3), (7, 5), and (9, 7). Only the queens in rows 7 and 9 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[7, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[7, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_7,2,10,large,grid,medium,6,"{""1"": 7, ""4"": 7, ""5"": 5, ""6"": 8, ""7"": 2, ""8"": 9}",True,"[[1, 4, ""column""]]",12.56,2365,151,"The queens in rows 1 and 4 share column 7. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 4, ""column""]]",[],[],[],True,ok
+1,nq_10_7,3,10,large,grid,dense,7,"{""1"": 4, ""3"": 10, ""4"": 3, ""5"": 5, ""7"": 2, ""8"": 9, ""10"": 1}",False,[],11.33,2365,190,"The occupied columns are 4, 10, 3, 5, 2, 9, and 1, so none are shared. Comparing row and column distances also reveals no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_7,4,10,large,grid,full,10,"{""1"": 4, ""2"": 6, ""3"": 10, ""4"": 3, ""5"": 5, ""6"": 8, ""7"": 2, ""8"": 9, ""9"": 7, ""10"": 1}",False,[],10.6,2365,184,"All queens are in different columns. Their row-plus-column and row-minus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_8,1,10,large,grid,sparse,4,"{""2"": 3, ""5"": 1, ""9"": 2, ""10"": 4}",False,[],9.17,2365,181,"The queens are at (2, 3), (5, 1), (9, 2), and (10, 4). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_8,2,10,large,grid,medium,6,"{""1"": 7, ""2"": 3, ""4"": 6, ""7"": 5, ""8"": 8, ""9"": 2}",False,[],13.08,2365,197,"The occupied columns are 7, 3, 6, 5, 8, and 2, so none are repeated. Comparing row and column distances for each pair reveals no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_10_8,3,10,large,grid,dense,8,"{""1"": 7, ""3"": 10, ""4"": 6, ""5"": 1, ""6"": 9, ""7"": 5, ""8"": 8, ""9"": 4}",True,"[[3, 9, ""diagonal""]]",13.28,2365,196,"All occupied columns are distinct. Comparing diagonals shows that the queens in rows 3 and 9 are six rows and six columns apart.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_10_8,4,10,large,grid,full,10,"{""1"": 7, ""2"": 3, ""3"": 10, ""4"": 6, ""5"": 1, ""6"": 9, ""7"": 5, ""8"": 8, ""9"": 2, ""10"": 2}",True,"[[7, 10, ""diagonal""], [9, 10, ""column""]]",13.28,2365,199,"The queens in rows 9 and 10 share column 2. The queens in rows 7 and 10 share a diagonal; no other pairs clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[7, 10, ""diagonal""], [9, 10, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[7, 10, ""diagonal""], [9, 10, ""column""]]",[],[],[],True,ok
+1,nq_11_1,1,11,large,grid,sparse,4,"{""1"": 2, ""3"": 2, ""4"": 10, ""5"": 8}",True,"[[1, 3, ""column""]]",9.97,2415,135,"The queens in rows 1 and 3 share column 2. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 3, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 3, ""column""]]",[],[],[],True,ok
+1,nq_11_1,2,11,large,grid,medium,6,"{""2"": 7, ""3"": 2, ""4"": 10, ""6"": 4, ""8"": 8, ""11"": 5}",True,"[[8, 11, ""diagonal""]]",12.91,2415,205,"The queens in rows 8 and 11 are three rows and three columns apart, so they share a diagonal. No other pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[8, 11, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[8, 11, ""diagonal""]]",[],[],[],True,ok
+1,nq_11_1,3,11,large,grid,dense,9,"{""2"": 7, ""3"": 2, ""5"": 8, ""6"": 4, ""7"": 11, ""8"": 9, ""9"": 6, ""10"": 1, ""11"": 5}",False,[],12.62,2415,183,"All occupied columns are distinct. The values of row − column and row + column are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_1,4,11,large,grid,full,11,"{""1"": 3, ""2"": 7, ""3"": 2, ""4"": 10, ""5"": 8, ""6"": 4, ""7"": 11, ""8"": 9, ""9"": 6, ""10"": 1, ""11"": 5}",False,[],12.07,2415,184,"All queens occupy different columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_2,1,11,large,grid,sparse,3,"{""7"": 9, ""8"": 4, ""9"": 1}",False,[],10.18,2415,172,"The queens are at (7, 9), (8, 4), and (9, 1). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_2,2,11,large,grid,medium,5,"{""1"": 5, ""3"": 11, ""8"": 4, ""9"": 1, ""11"": 6}",False,[],11.93,2415,156,"The queens occupy distinct columns. No pair has equal row and column distances, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_2,3,11,large,grid,dense,9,"{""1"": 5, ""2"": 2, ""3"": 11, ""4"": 7, ""5"": 10, ""6"": 7, ""7"": 9, ""8"": 4, ""9"": 1}",True,"[[4, 6, ""column""]]",10.61,2415,141,"Rows 4 and 6 both have a queen in column 7. No two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 6, ""column""]]",[],[],[],True,ok
+1,nq_11_2,4,11,large,grid,full,11,"{""1"": 5, ""2"": 2, ""3"": 11, ""4"": 7, ""5"": 10, ""6"": 7, ""7"": 9, ""8"": 4, ""9"": 1, ""10"": 8, ""11"": 6}",True,"[[4, 6, ""column""]]",12.89,2415,189,"The queens in rows 4 and 6 share column 7. Comparing row-plus-column and row-minus-column values shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 6, ""column""]]",[],[],[],True,ok
+1,nq_11_3,1,11,large,grid,sparse,3,"{""4"": 7, ""8"": 4, ""10"": 2}",True,"[[8, 10, ""diagonal""]]",11.53,2415,166,"The queens are at (4, 7), (8, 4), and (10, 2). Only the queens in rows 8 and 10 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[8, 10, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[8, 10, ""diagonal""]]",[],[],[],True,ok
+1,nq_11_3,2,11,large,grid,medium,5,"{""1"": 6, ""2"": 8, ""4"": 7, ""6"": 3, ""11"": 10}",False,[],10.04,2415,207,"The queens are at columns 6, 8, 7, 3, and 9 in rows 1, 2, 4, 6, and 11, respectively. No two share a column, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_3,3,11,large,grid,dense,8,"{""1"": 6, ""3"": 5, ""4"": 7, ""5"": 1, ""6"": 3, ""7"": 11, ""8"": 9, ""11"": 10}",False,[],11.02,2415,187,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_3,4,11,large,grid,full,11,"{""1"": 6, ""2"": 8, ""3"": 5, ""4"": 7, ""5"": 1, ""6"": 3, ""7"": 11, ""8"": 9, ""9"": 4, ""10"": 2, ""11"": 4}",True,"[[9, 11, ""column""]]",12.62,2415,220,"The queens in rows 9 and 11 both occupy column 4. All queens have distinct row-minus-column and row-plus-column values, so there are no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[9, 11, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[9, 11, ""column""]]",[],[],[],True,ok
+1,nq_11_4,1,11,large,grid,sparse,3,"{""3"": 4, ""5"": 5, ""7"": 9}",False,[],10.67,2415,133,"The queens are at (3, 4), (5, 5), and (7, 9). No pair shares a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_4,2,11,large,grid,medium,5,"{""3"": 4, ""6"": 2, ""8"": 1, ""10"": 1, ""11"": 6}",True,"[[8, 10, ""column""]]",10.84,2415,137,"The queens in rows 8 and 10 share column 1. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[8, 10, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[8, 10, ""column""]]",[],[],[],True,ok
+1,nq_11_4,3,11,large,grid,dense,9,"{""1"": 8, ""2"": 11, ""3"": 4, ""4"": 10, ""7"": 9, ""8"": 7, ""9"": 3, ""10"": 8, ""11"": 6}",True,"[[1, 10, ""column""]]",12.52,2415,282,"I compared the columns and diagonals of all the queens. Rows 1, 7, and 10 share a column; rows 3 and 7, and rows 7 and 8, share diagonals.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 7, ""column""], [1, 10, ""column""], [3, 7, ""diagonal""], [7, 8, ""diagonal""], [7, 10, ""column""]]",66.67,50.0,16.67,10.0,True,True,"[[1, 7, ""column""], [1, 10, ""column""], [3, 7, ""diagonal""], [7, 8, ""diagonal""], [7, 10, ""column""]]",[],"[[1, 7, ""column""], [3, 7, ""diagonal""], [7, 8, ""diagonal""], [7, 10, ""column""]]",[],True,ok
+1,nq_11_4,4,11,large,grid,full,11,"{""1"": 8, ""2"": 11, ""3"": 4, ""4"": 10, ""5"": 5, ""6"": 2, ""7"": 9, ""8"": 7, ""9"": 3, ""10"": 1, ""11"": 6}",False,[],12.05,2415,187,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_5,1,11,large,grid,sparse,3,"{""3"": 1, ""8"": 9, ""9"": 10}",True,"[[8, 9, ""diagonal""]]",10.18,2415,164,"The queens are at (3, 1), (8, 9), and (9, 10). Only the queens in rows 8 and 9 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[8, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[8, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_11_5,2,11,large,grid,medium,5,"{""3"": 1, ""4"": 4, ""8"": 7, ""9"": 10, ""10"": 2}",False,[],11.4,2415,190,"The queens are at (3, 1), (4, 4), (8, 7), (9, 10), and (10, 2). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_5,3,11,large,grid,dense,9,"{""1"": 6, ""2"": 9, ""3"": 1, ""5"": 8, ""6"": 3, ""7"": 11, ""8"": 3, ""9"": 10, ""10"": 2}",True,"[[2, 8, ""diagonal""], [6, 8, ""column""]]",11.42,2415,211,"I compared the columns and diagonals of every pair of queens. Rows 6 and 8 share a column, and rows 2 and 8 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 8, ""diagonal""], [6, 8, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 8, ""diagonal""], [6, 8, ""column""]]",[],[],[],True,ok
+1,nq_11_5,4,11,large,grid,full,11,"{""1"": 6, ""2"": 9, ""3"": 1, ""4"": 4, ""5"": 8, ""6"": 3, ""7"": 11, ""8"": 7, ""9"": 10, ""10"": 2, ""11"": 5}",False,[],11.13,2415,184,"All queens are in different columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_6,1,11,large,grid,sparse,4,"{""4"": 4, ""7"": 3, ""9"": 6, ""10"": 2}",False,[],8.52,2415,168,"The queens are at (4, 4), (7, 3), (9, 6), and (10, 2). No pair shares a column or has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_6,2,11,large,grid,medium,6,"{""1"": 10, ""4"": 4, ""6"": 7, ""7"": 3, ""8"": 9, ""9"": 6}",True,"[[6, 8, ""diagonal""]]",10.97,2415,196,"The queens occupy distinct columns. Comparing their diagonal values shows that only the queens in rows 6 and 8 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[6, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[6, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_11_6,3,11,large,grid,dense,9,"{""1"": 10, ""2"": 7, ""3"": 11, ""4"": 4, ""5"": 8, ""6"": 1, ""7"": 3, ""9"": 6, ""11"": 5}",False,[],9.46,2415,187,"All occupied columns are distinct. The row-plus-column and row-minus-column values are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_6,4,11,large,grid,full,11,"{""1"": 10, ""2"": 1, ""3"": 11, ""4"": 4, ""5"": 8, ""6"": 1, ""7"": 3, ""8"": 9, ""9"": 6, ""10"": 2, ""11"": 5}",True,"[[2, 6, ""column""]]",10.36,2415,205,"Rows 2 and 6 both have a queen in column 1. All row-plus-column and row-minus-column values are distinct, so there are no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 6, ""column""]]",[],[],[],True,ok
+1,nq_11_7,1,11,large,grid,sparse,4,"{""2"": 3, ""3"": 6, ""7"": 1, ""8"": 9}",True,"[[2, 8, ""diagonal""]]",10.06,2415,171,"The queens are at (2, 3), (3, 6), (7, 1), and (8, 9). Only the queens in rows 2 and 8 share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 8, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 8, ""diagonal""]]",[],[],[],True,ok
+1,nq_11_7,2,11,large,grid,medium,6,"{""1"": 5, ""2"": 3, ""4"": 10, ""5"": 2, ""7"": 9, ""9"": 11}",True,"[[7, 9, ""diagonal""]]",12.55,2415,257,"The queens occupy columns 5, 3, 10, 2, 9, and 11 in rows 1, 2, 4, 5, 7, and 9, respectively. All columns are distinct, and the only matching row and column distances occur for rows 7 and 9.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[7, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[7, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_11_7,3,11,large,grid,dense,8,"{""1"": 5, ""2"": 3, ""5"": 2, ""6"": 4, ""7"": 1, ""8"": 8, ""10"": 9, ""11"": 7}",False,[],10.23,2415,193,"The occupied columns are all different. The row-plus-column and row-minus-column values are also all different, so no queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_7,4,11,large,grid,full,11,"{""1"": 5, ""2"": 3, ""3"": 6, ""4"": 10, ""5"": 2, ""6"": 4, ""7"": 1, ""8"": 8, ""9"": 11, ""10"": 9, ""11"": 7}",False,[],10.65,2415,184,"All queens occupy different columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_8,1,11,large,grid,sparse,3,"{""4"": 11, ""6"": 4, ""9"": 3}",False,[],11.35,2415,160,"The queens are at (4, 11), (6, 4), and (9, 3). No pair shares a column or has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_8,2,11,large,grid,medium,6,"{""1"": 6, ""2"": 1, ""6"": 4, ""8"": 9, ""9"": 3, ""11"": 7}",False,[],13.34,2415,179,"The queens occupy distinct columns. For every pair, the row distance differs from the column distance, so none share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_11_8,3,11,large,grid,dense,8,"{""2"": 1, ""3"": 5, ""4"": 11, ""5"": 8, ""7"": 11, ""8"": 9, ""9"": 3, ""10"": 10}",True,"[[4, 7, ""column""]]",10.08,2415,190,"The queens in rows 4 and 7 share column 11. Comparing row-plus-column and row-minus-column values shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 7, ""column""]]",[],[],[],True,ok
+1,nq_11_8,4,11,large,grid,full,11,"{""1"": 6, ""2"": 1, ""3"": 5, ""4"": 11, ""5"": 8, ""6"": 4, ""7"": 2, ""8"": 9, ""9"": 6, ""10"": 10, ""11"": 7}",True,"[[1, 9, ""column""], [4, 9, ""diagonal""]]",11.59,2415,216,"The queens in rows 1 and 9 share column 6. The queens in rows 4 and 9 share a diagonal; no other pairs share a column or diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 9, ""column""], [4, 9, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 9, ""column""], [4, 9, ""diagonal""]]",[],[],[],True,ok
+1,nq_12_1,1,12,large,grid,sparse,3,"{""2"": 11, ""3"": 4, ""10"": 3}",True,"[[2, 10, ""diagonal""]]",13.04,2469,225,"The queens are at (2, 11), (3, 4), and (10, 3). The queens in rows 2 and 10 are 8 rows and 8 columns apart, so they share a diagonal. No other pair clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 10, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 10, ""diagonal""]]",[],[],[],True,ok
+1,nq_12_1,2,12,large,grid,medium,6,"{""1"": 5, ""3"": 4, ""6"": 2, ""7"": 12, ""10"": 6, ""11"": 3}",True,"[[6, 10, ""diagonal""]]",10.45,2469,181,"The queens occupy distinct columns. Comparing their diagonals shows that only the queens in rows 6 and 10 clash.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[6, 10, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[6, 10, ""diagonal""]]",[],[],[],True,ok
+1,nq_12_1,3,12,large,grid,dense,9,"{""2"": 11, ""4"": 1, ""5"": 7, ""6"": 9, ""7"": 12, ""8"": 2, ""9"": 8, ""11"": 3, ""12"": 10}",False,[],12.85,2469,184,"All occupied columns are distinct. The values of both row + column and row − column are also distinct, so no queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_1,4,12,large,grid,full,12,"{""1"": 5, ""2"": 11, ""3"": 4, ""4"": 1, ""5"": 7, ""6"": 9, ""7"": 12, ""8"": 2, ""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",False,[],10.97,2469,188,"All queens occupy different columns. Their row-minus-column and row-plus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_2,1,12,large,grid,sparse,4,"{""1"": 4, ""6"": 2, ""8"": 6, ""9"": 8}",False,[],8.98,2469,180,"The queens are at (1, 4), (6, 2), (8, 6), and (9, 8). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_2,2,12,large,grid,medium,7,"{""4"": 5, ""6"": 2, ""8"": 6, ""9"": 8, ""10"": 12, ""11"": 1, ""12"": 7}",False,[],13.58,2469,183,"The queens occupy distinct columns. Their row-minus-column and row-plus-column values are also distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_2,3,12,large,grid,dense,10,"{""1"": 4, ""2"": 9, ""3"": 3, ""4"": 5, ""5"": 10, ""6"": 2, ""7"": 11, ""10"": 12, ""11"": 1, ""12"": 4}",True,"[[1, 12, ""column""]]",10.46,2469,182,"The queens in rows 1 and 12 share column 4. Checking the row–column differences and sums shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 12, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 12, ""column""]]",[],[],[],True,ok
+1,nq_12_2,4,12,large,grid,full,12,"{""1"": 4, ""2"": 9, ""3"": 3, ""4"": 5, ""5"": 10, ""6"": 2, ""7"": 11, ""8"": 6, ""9"": 8, ""10"": 12, ""11"": 1, ""12"": 9}",True,"[[2, 12, ""column""]]",10.23,2469,197,"The queens in rows 2 and 12 both occupy column 9. Comparing row-plus-column and row-minus-column values shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 12, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 12, ""column""]]",[],[],[],True,ok
+1,nq_12_3,1,12,large,grid,sparse,4,"{""3"": 2, ""4"": 7, ""8"": 10, ""10"": 7}",True,"[[4, 10, ""column""]]",11.17,2469,193,"The queens are at (3, 2), (4, 7), (8, 10), and (10, 7). The queens in rows 4 and 10 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 10, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 10, ""column""]]",[],[],[],True,ok
+1,nq_12_3,2,12,large,grid,medium,6,"{""1"": 8, ""2"": 11, ""4"": 7, ""5"": 5, ""9"": 3, ""11"": 4}",False,[],14.84,2469,179,"The queens occupy columns 8, 11, 7, 5, 3, and 4, all distinct. Comparing every pair, no row distance equals its column distance.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_3,3,12,large,grid,dense,10,"{""1"": 8, ""3"": 2, ""4"": 7, ""6"": 1, ""7"": 12, ""8"": 10, ""9"": 3, ""10"": 6, ""11"": 4, ""12"": 9}",False,[],12.56,2469,187,"The occupied columns are all distinct. The values of row − column and row + column are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_3,4,12,large,grid,full,12,"{""1"": 5, ""2"": 11, ""3"": 2, ""4"": 7, ""5"": 5, ""6"": 1, ""7"": 12, ""8"": 10, ""9"": 3, ""10"": 6, ""11"": 4, ""12"": 9}",True,"[[1, 5, ""column""]]",10.17,2469,188,"The queens in rows 1 and 5 share column 5. Checking row-plus-column and row-minus-column values shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 5, ""column""]]",[],[],[],True,ok
+1,nq_12_4,1,12,large,grid,sparse,3,"{""3"": 3, ""6"": 5, ""10"": 8}",False,[],10.65,2469,176,"The queens are at (3, 3), (6, 5), and (10, 8). They occupy different columns, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_4,2,12,large,grid,medium,7,"{""1"": 7, ""2"": 12, ""3"": 3, ""4"": 11, ""6"": 5, ""9"": 3, ""11"": 8}",True,"[[3, 9, ""column""]]",10.84,2469,184,"I compared the columns and diagonal distances of every pair of queens. Only the queens in rows 3 and 9 share a column.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 9, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 9, ""column""]]",[],[],[],True,ok
+1,nq_12_4,3,12,large,grid,dense,10,"{""1"": 7, ""2"": 7, ""3"": 3, ""5"": 2, ""6"": 5, ""7"": 9, ""9"": 10, ""10"": 8, ""11"": 6, ""12"": 1}",True,"[[1, 2, ""column""]]",11.45,2469,181,"Rows 1 and 2 both have a queen in column 7. Comparing the diagonal values for all queens shows no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[1, 2, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[1, 2, ""column""]]",[],[],[],True,ok
+1,nq_12_4,4,12,large,grid,full,12,"{""1"": 7, ""2"": 12, ""3"": 3, ""4"": 11, ""5"": 2, ""6"": 5, ""7"": 9, ""8"": 4, ""9"": 10, ""10"": 8, ""11"": 6, ""12"": 1}",False,[],14.51,2469,202,"The queens occupy distinct columns, and their row-plus-column and row-minus-column values are also distinct. Therefore, no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_5,1,12,large,grid,sparse,4,"{""1"": 6, ""4"": 5, ""7"": 5, ""10"": 1}",True,"[[4, 7, ""column""]]",9.58,2469,201,"The queens are in columns 6, 5, 5, and 1 of rows 1, 4, 7, and 10, respectively. Rows 4 and 7 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 7, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 7, ""column""]]",[],[],[],True,ok
+1,nq_12_5,2,12,large,grid,medium,6,"{""2"": 3, ""4"": 4, ""5"": 11, ""6"": 9, ""7"": 5, ""8"": 12}",False,[],11.76,2469,216,"The occupied columns are 3, 4, 11, 9, 5, and 12, all distinct. The queens also have distinct row-minus-column and row-plus-column values, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_5,3,12,large,grid,dense,10,"{""1"": 6, ""2"": 3, ""3"": 10, ""4"": 10, ""5"": 5, ""6"": 9, ""8"": 12, ""9"": 8, ""10"": 1, ""11"": 7}",True,"[[3, 4, ""column""]]",10.5,2469,229,"I compared the queens’ columns and their diagonal values, row − column and row + column. Only the queens in rows 3 and 4 share a column; no diagonal values repeat.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 4, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 4, ""column""]]",[],[],[],True,ok
+1,nq_12_5,4,12,large,grid,full,12,"{""1"": 6, ""2"": 3, ""3"": 10, ""4"": 4, ""5"": 11, ""6"": 9, ""7"": 5, ""8"": 12, ""9"": 8, ""10"": 1, ""11"": 7, ""12"": 2}",False,[],11.63,2469,187,"The queens occupy distinct columns. Their row-minus-column and row-plus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_6,1,12,large,grid,sparse,4,"{""4"": 1, ""5"": 5, ""6"": 9, ""9"": 8}",False,[],8.96,2469,205,"The queens are in columns 1, 5, 9, and 8 of rows 4, 5, 6, and 9, respectively. Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_6,2,12,large,grid,medium,7,"{""3"": 9, ""5"": 5, ""6"": 9, ""7"": 2, ""9"": 8, ""11"": 3, ""12"": 10}",True,"[[3, 6, ""column""]]",13.5,2469,141,"The queens in rows 3 and 6 both occupy column 9. No pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[3, 6, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[3, 6, ""column""]]",[],[],[],True,ok
+1,nq_12_6,3,12,large,grid,dense,9,"{""3"": 4, ""4"": 1, ""5"": 5, ""6"": 9, ""7"": 2, ""8"": 12, ""9"": 8, ""10"": 6, ""11"": 3}",False,[],10.82,2469,188,"All occupied columns are distinct. The queens also have distinct row-plus-column and row-minus-column values, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_6,4,12,large,grid,full,12,"{""1"": 7, ""2"": 10, ""3"": 4, ""4"": 1, ""5"": 5, ""6"": 9, ""7"": 2, ""8"": 12, ""9"": 8, ""10"": 6, ""11"": 3, ""12"": 10}",True,"[[2, 12, ""column""]]",9.97,2469,207,"The queens in rows 2 and 12 share column 10. All row-minus-column and row-plus-column values are distinct, so there are no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 12, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 12, ""column""]]",[],[],[],True,ok
+1,nq_12_7,1,12,large,grid,sparse,4,"{""4"": 7, ""8"": 12, ""10"": 9, ""11"": 7}",True,"[[4, 11, ""column""]]",10.0,2469,180,"The queens are at (4, 7), (8, 12), (10, 9), and (11, 7). Rows 4 and 11 share a column; no pair shares a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 11, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 11, ""column""]]",[],[],[],True,ok
+1,nq_12_7,2,12,large,grid,medium,6,"{""1"": 8, ""2"": 11, ""5"": 1, ""6"": 4, ""7"": 12, ""11"": 7}",True,"[[5, 11, ""diagonal""]]",10.29,2469,194,"The queens occupy distinct columns. Comparing their row and column distances shows one diagonal clash, between rows 5 and 11.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[5, 11, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[5, 11, ""diagonal""]]",[],[],[],True,ok
+1,nq_12_7,3,12,large,grid,dense,10,"{""1"": 8, ""2"": 11, ""4"": 1, ""5"": 6, ""6"": 4, ""7"": 10, ""8"": 12, ""9"": 3, ""10"": 9, ""11"": 7}",False,[],9.83,2469,190,"All occupied columns are distinct. The values of row minus column and row plus column are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_7,4,12,large,grid,full,12,"{""1"": 8, ""2"": 11, ""3"": 5, ""4"": 1, ""5"": 6, ""6"": 4, ""7"": 10, ""8"": 12, ""9"": 3, ""10"": 9, ""11"": 7, ""12"": 2}",False,[],10.34,2469,181,"All columns are distinct. The values of row minus column and row plus column are also distinct, so no two queens share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_8,1,12,large,grid,sparse,3,"{""1"": 3, ""11"": 4, ""12"": 8}",False,[],9.27,2469,174,"The queens are at (1, 3), (11, 4), and (12, 8). Their columns are distinct, and no pair has equal row and column distances.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_8,2,12,large,grid,medium,6,"{""1"": 3, ""2"": 7, ""6"": 12, ""7"": 10, ""8"": 5, ""12"": 8}",False,[],9.88,2469,187,"The queens occupy distinct columns. Their row-plus-column and row-minus-column values are also all distinct, so no two share a diagonal.
+
+FINAL ANSWER:
+HAS_VIOLATION: False
+VIOLATIONS: []",100.0,50.0,50.0,10.0,False,True,[],[],[],[],True,ok
+1,nq_12_8,3,12,large,grid,dense,10,"{""1"": 8, ""2"": 6, ""3"": 11, ""4"": 2, ""5"": 6, ""6"": 12, ""7"": 10, ""8"": 5, ""9"": 1, ""11"": 4}",True,"[[2, 5, ""column""]]",13.12,2469,187,"The queens in rows 2 and 5 share column 6. Comparing row and column distances for every pair reveals no diagonal clashes.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[2, 5, ""column""]]",100.0,50.0,50.0,10.0,True,True,"[[2, 5, ""column""]]",[],[],[],True,ok
+1,nq_12_8,4,12,large,grid,full,12,"{""1"": 3, ""2"": 7, ""3"": 11, ""4"": 2, ""5"": 6, ""6"": 12, ""7"": 10, ""8"": 5, ""9"": 1, ""10"": 9, ""11"": 2, ""12"": 8}",True,"[[4, 11, ""column""], [8, 11, ""diagonal""]]",15.6,2469,201,"Rows 4 and 11 share column 2. Rows 8 and 11 share a diagonal because their row and column differences are both 3.
+
+FINAL ANSWER:
+HAS_VIOLATION: True
+VIOLATIONS: [[4, 11, ""column""], [8, 11, ""diagonal""]]",100.0,50.0,50.0,10.0,True,True,"[[4, 11, ""column""], [8, 11, ""diagonal""]]",[],[],[],True,ok

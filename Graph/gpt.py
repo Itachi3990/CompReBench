@@ -73,7 +73,7 @@ for _stream in (sys.stdout, sys.stderr):          # Windows pipes default to cp1
 # SETTINGS
 # ============================================================================
 MODELS = {"luna": "gpt-6-luna", "terra": "gpt-6.1-terra"}
-MODEL_CHOICE = "luna"            # "luna" or "terra"  (--model on the command line wins)
+MODEL_CHOICE = "terra"            # "luna" or "terra"  (--model on the command line wins)
 EFFORT = "medium"                 # model_reasoning_effort: minimal, low, medium, high, xhigh   (--effort wins)
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
 PARTS = ("structure", "scenario")  # which prompt sets to send: either one or both
@@ -476,6 +476,8 @@ def main():
     try:
         send_all(records)
     except KeyboardInterrupt:
+        print("\nScoring the replies saved so far before exiting ...")
+        export_and_judge(records)               # partial run: still write the CSVs and summaries
         sys.exit(1)
     export_and_judge(records)
     print(f"\nResults: {RUN_DIR}")
