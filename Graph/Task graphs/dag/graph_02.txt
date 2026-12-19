@@ -1,0 +1,6 @@
+DIRECTED
+4 4
+B A 7
+C A 7
+C B 3
+D C 1

@@ -1,0 +1,18 @@
+DIRECTED
+11 16
+B A -10
+B C 15
+D C -1
+E D -10
+E F 1
+E K -2
+F C 1
+F G 5
+F H -3
+G A 4
+G H 3
+H I -4
+J C -10
+J I 7
+J K 15
+K A 3

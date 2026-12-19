@@ -1,0 +1,12 @@
+DIRECTED
+5 10
+A B -3
+A D -10
+B D -3
+C A 2
+C B -3
+C D 5
+C E 1
+E A 15
+E B 7
+E D 10

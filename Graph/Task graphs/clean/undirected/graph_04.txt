@@ -1,0 +1,15 @@
+UNDIRECTED
+6 13
+P Q 1
+P R 1
+P T 1
+P U 1
+Q R 1
+Q S 1
+Q U 1
+R S 1
+R T 1
+R U 1
+S T 1
+S U 1
+T U 1

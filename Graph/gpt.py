@@ -23,6 +23,13 @@ problem_scenario.py; the exact numbers are printed again every time the script s
                                (with Claude's Haiku + Sonnet: all four models together = 2,768 calls).
 If you raise an attempts constant the counts grow with it.
 
+NEW TASKS (not sent unless you ask for them with --parts; instances are made by make_task_instances.py)
+    path_cost             386  path validity, missing edge, path cost         (path_cost.py)
+    topological_order     144  is this order valid, which edge breaks it      (topological_order.py)
+    one_step              695  one step of BFS / Dijkstra / Prim / Kahn       (one_step.py)
+    python Graph/gpt.py --parts path_cost,topological_order,one_step      (or --parts all for everything)
+Each task writes llm_log_<task>.csv/.txt next to the other results. Their replies are scored by the task files.
+
 Each prompt is one fresh  codex exec  call (exactly the recipe of CSP/gpt.py):
     * memoryless   --ephemeral, run from an empty temporary folder (-C, no AGENTS.md, no project files),
                    --ignore-user-config + --ignore-rules (the login is still used)
@@ -63,6 +70,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import problem_scenario as ps
 import structure as st
+import task_runner as tr
 from graph import Graph
 
 for _stream in (sys.stdout, sys.stderr):          # Windows pipes default to cp1252
@@ -76,7 +84,7 @@ MODELS = {"luna": "gpt-6-luna", "terra": "gpt-6.1-terra"}
 MODEL_CHOICE = "terra"            # "luna" or "terra"  (--model on the command line wins)
 EFFORT = "medium"                 # model_reasoning_effort: minimal, low, medium, high, xhigh   (--effort wins)
 WORKERS = 4                       # parallel calls; lower it if you hit rate limits
-PARTS = ("structure", "scenario")  # which prompt sets to send: either one or both
+PARTS = ("structure", "scenario")  # prompt sets sent by default; --parts adds path_cost, topological_order, one_step
 LIMIT_PER_PART = None             # None = every prompt; a number = only the first N of each group
                                   # (structure-main, structure-paired, scenario), for a quick test
 TIMEOUT_SECONDS = 900             # per call
@@ -102,6 +110,10 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Send the Graph prompts to an OpenAI model through Codex.")
     parser.add_argument("--model", choices=sorted(MODELS), default=MODEL_CHOICE)
     parser.add_argument("--effort", choices=("minimal", "low", "medium", "high", "xhigh"), default=EFFORT)
+    parser.add_argument("--parts", default=None, help="comma-separated prompt sets to send (structure, scenario, path_cost, topological_order, one_step) or 'all'; default: the PARTS constant")
+    parser.add_argument("--sample", type=int, default=None, help="send only N prompts, a fair random sample of the new "
+                        "tasks (path_cost, topological_order, one_step); same N and --seed give the same prompts for every model")
+    parser.add_argument("--seed", type=int, default=42, help="seed of --sample (default 42)")
     return parser.parse_args()
 
 
@@ -111,6 +123,13 @@ def parse_args():
 STRUCTURE_MODES = ("main", "paired")
 
 _args = parse_args()
+ALL_PARTS = ("structure", "scenario") + tr.TASK_NAMES
+if _args.sample and not _args.parts:
+    PARTS = tr.TASK_NAMES
+if _args.parts:
+    PARTS = ALL_PARTS if _args.parts.strip() == "all" else tuple(p.strip() for p in _args.parts.split(",") if p.strip())
+    if not PARTS or any(p not in ALL_PARTS for p in PARTS):
+        raise SystemExit(f"--parts must be 'all' or a comma-separated list of: {', '.join(ALL_PARTS)}")
 MODEL, EFFORT = MODELS[_args.model], _args.effort
 RUN_DIR = os.path.join(HERE, "Runs", f"{MODEL}-{EFFORT}")
 RESPONSES_FILE = os.path.join(RUN_DIR, "responses.jsonl")
@@ -122,11 +141,12 @@ _write_lock = threading.Lock()
 # THE PROMPTS (built by structure.py and problem_scenario.py)
 # ============================================================================
 
-def build_records() -> list:
+def build_records(parts=None) -> list:
     """Every prompt of the selected parts, in a fixed order (structure main, structure paired, scenarios),
     each with the CSV row it belongs to. "group" is structure-main, structure-paired or scenario."""
+    parts = PARTS if parts is None else parts
     records = []
-    if "structure" in PARTS:
+    if "structure" in parts:
         for mode in STRUCTURE_MODES:
             for i, item in enumerate(st.make_combinations(mode), 1):
                 graph = Graph.from_file(os.path.join(HERE, "Graph samples", item["graph_type"], item["graph_file"]))
@@ -149,7 +169,7 @@ def build_records() -> list:
             twin = main.get(key(r)) if r["group"] == "structure-paired" else None
             if twin and twin["prompt"] == r["prompt"]:
                 r["reuse_of"] = twin["id"]
-    if "scenario" in PARTS:
+    if "scenario" in parts:
         choices = "\n".join(f"- {name}" for name in ps.ALGORITHM_CHOICES)
         for i, item in enumerate(ps.make_combinations(), 1):
             scenario = (ps.PROBLEMS_BASE / item["category"] / item["file"]).read_text(encoding="utf-8")
@@ -159,6 +179,7 @@ def build_records() -> list:
                 "prompt": ps.PROBLEM_PROMPT.format(choices=choices, problem_description=scenario),
                 "row": {"Problem Category": item["category"], "Problem Name": item["file"],
                         "Is Distractor": item["file"].endswith("_distractor.txt"), "Attempt": item["attempt"]}})
+    records.extend(tr.llm_records(parts))
     return records
 
 
@@ -193,6 +214,9 @@ def describe_selection(records: list) -> str:
         s = [r["item"] for r in records if r["group"] == "scenario"]
         lines.append(f"  problem_scenario.py  {n['scenario']:>4}   {len({(i['category'], i['file']) for i in s})} scenarios "
                      f"x {len({i['attempt'] for i in s})} attempt(s)")
+    for name in tr.TASK_NAMES:
+        if n[name]:
+            lines.append(f"  {name + '.py':<20} {n[name]:>4}")
     lines.append(f"  TOTAL prompts        {len(records):>4}")
     lines.append(f"  CALLS SENT           {sum(1 for r in records if not r.get('reuse_of')):>4}   calls to this model")
     return "\n".join(lines)
@@ -340,10 +364,10 @@ def append_result(result: dict):
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
 
 
-def check_saved_ids(everything: list):
+def check_saved_ids(everything: list, other_ids=frozenset()):
     """Stop if responses.jsonl holds replies whose ids no longer exist (for example after the sample or
     scenario files changed). They would never match, so every prompt would silently be sent AGAIN."""
-    known = {r["id"] for r in everything}
+    known = {r["id"] for r in everything} | set(other_ids)
     stale = sorted(i for i in load_results() if i not in known)
     if stale:
         raise SystemExit(
@@ -464,11 +488,33 @@ def export_and_judge(records: list):
         if RUN_JUDGES:
             ps.summarize()
 
+    for name in tr.TASK_NAMES:                   # path_cost, topological_order, one_step
+        group = [r for r in records if r["group"] == name]
+        if group:
+            answered = sum(1 for r in group if r["id"] in results)
+            print(f"\n{'#' * 78}\n# {name}: {answered} of {len(group)} answered -> scoring\n{'#' * 78}", flush=True)
+            if RUN_JUDGES:
+                print(tr.write_outputs(name, group, results, RUN_DIR))
+
+
+def other_part_ids() -> set:
+    """Ids of the prompt sets this run does not send, so their saved replies are not mistaken for stale ones."""
+    ids = set()
+    for part in ALL_PARTS:
+        if part not in PARTS:
+            try:
+                ids.update(r["id"] for r in build_records((part,)))
+            except FileNotFoundError:       # a task's instance file has not been generated yet
+                pass
+    return ids
+
 
 def main():
-    everything = build_records()
-    check_saved_ids(everything)
+    everything = build_records(PARTS)
+    check_saved_ids(everything, other_part_ids())
     records = select_prompts(everything)
+    if _args.sample:                             # a fair sample of the new tasks only
+        records = tr.fair_sample([r for r in records if r["part"] in tr.TASK_NAMES], _args.sample, _args.seed)
     print(describe_selection(records))
     if not records:
         print("Nothing selected (check PARTS and LIMIT_PER_PART).")

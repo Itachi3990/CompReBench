@@ -1,0 +1,16 @@
+DIRECTED
+6 14
+B A 10
+B C 2
+B F 20
+D A 1
+D B 10
+D C 10
+D E 2
+D F 8
+E A -8
+E B -8
+E C -3
+E F -5
+F A 5
+F C 2

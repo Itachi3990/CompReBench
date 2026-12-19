@@ -1,0 +1,2740 @@
+Instance,Graph Set,Graph File,Graph Type,Number of Nodes,Number of Edges,Density,Size,Encoding,Kind,Violations,Violation Span,DAG Depth,Expected Valid,Expected Violated,Execution Time (s),Prompt,Raw Response,Status,Parsed,Unreadable Lines,Score,Valid Score,Violated Edge Score,Predicted Valid,Predicted Violated Edge
+topological_order/dag/graph_09.txt/4,Task graphs/dag,graph_09.txt,directed,10,9,sparse,small,twinport_compressed,move_to_back,1,near (2-5),shallow (<=3),False,V1->V2,2.39,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: 15)
+  E02: V3:p01 -> V1:p02 (wt: 3)
+  E03: V3:p02 -> V4:p01 (wt: 10)
+  E04: V3:p03 -> V6:p01 (wt: 5)
+  E05: V5:p01 -> V4:p02 (wt: 17)
+  E06: V8:p01 -> V6:p02 (wt: 19)
+  E07: V8:p02 -> V7:p01 (wt: 19)
+  E08: V9:p01 -> V4:p03 (wt: 7)
+  E09: V10:p01 -> V9:p02 (wt: 14)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V5, V3, V10, V8, V7, V9, V4, V2, V6, V1
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: V1->V2",ok,yes,0,100,40,60,False,V1->V2
+topological_order/dag/graph_10.txt/4,Task graphs/dag,graph_10.txt,directed,11,16,sparse,small,twinport_compressed,move_to_front,2-3,near (2-5),medium (4-8),False,H->I; J->I,6.31,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: B:p01 -> A:p01 (wt: -10)
+  E02: B:p02 -> C:p01 (wt: 15)
+  E03: D:p01 -> C:p02 (wt: -1)
+  E04: E:p01 -> D:p02 (wt: -10)
+  E05: E:p02 -> F:p01 (wt: 1)
+  E06: E:p03 -> K:p01 (wt: -2)
+  E07: F:p02 -> C:p03 (wt: 1)
+  E08: F:p03 -> G:p01 (wt: 5)
+  E09: F:p04 -> H:p01 (wt: -3)
+  E10: G:p02 -> A:p02 (wt: 4)
+  E11: G:p03 -> H:p02 (wt: 3)
+  E12: H:p03 -> I:p01 (wt: -4)
+  E13: J:p01 -> C:p04 (wt: -10)
+  E14: J:p02 -> I:p02 (wt: 7)
+  E15: J:p03 -> K:p02 (wt: 15)
+  E16: K:p03 -> A:p03 (wt: 3)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: I, B, E, F, G, H, D, J, K, A, C
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: H->I",ok,yes,0,100,40,60,False,H->I
+topological_order/dag/graph_12.txt/3,Task graphs/dag,graph_12.txt,directed,13,78,dense,small,twinport_compressed,move_to_front,4+,adjacent,deep (9+),False,B->E; C->E; D->E; F->E; G->E; H->E; I->E; J->E; L->E; M->E,5.91,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: A:p01 -> K:p01 (wt: 1)
+  E02: B:p01 -> A:p02 (wt: 10)
+  E03: B:p02 -> E:p01 (wt: 15)
+  E04: B:p03 -> I:p01 (wt: -2)
+  E05: B:p04 -> K:p02 (wt: 12)
+  E06: B:p05 -> L:p01 (wt: -3)
+  E07: B:p06 -> M:p01 (wt: 8)
+  E08: C:p01 -> A:p03 (wt: 4)
+  E09: C:p02 -> B:p07 (wt: 3)
+  E10: C:p03 -> E:p02 (wt: -1)
+  E11: C:p04 -> G:p01 (wt: -4)
+  E12: C:p05 -> I:p02 (wt: -1)
+  E13: C:p06 -> J:p01 (wt: 10)
+  E14: C:p07 -> K:p03 (wt: -4)
+  E15: C:p08 -> L:p02 (wt: -1)
+  E16: C:p09 -> M:p02 (wt: 4)
+  E17: D:p01 -> A:p04 (wt: 20)
+  E18: D:p02 -> B:p08 (wt: 20)
+  E19: D:p03 -> C:p10 (wt: 2)
+  E20: D:p04 -> E:p03 (wt: -8)
+  E21: D:p05 -> G:p02 (wt: 10)
+  E22: D:p06 -> H:p01 (wt: 20)
+  E23: D:p07 -> I:p03 (wt: 10)
+  E24: D:p08 -> J:p02 (wt: 15)
+  E25: D:p09 -> K:p04 (wt: -3)
+  E26: D:p10 -> L:p03 (wt: 12)
+  E27: D:p11 -> M:p03 (wt: -10)
+  E28: E:p04 -> A:p05 (wt: 12)
+  E29: E:p05 -> K:p05 (wt: -3)
+  E30: F:p01 -> A:p06 (wt: 5)
+  E31: F:p02 -> B:p09 (wt: 5)
+  E32: F:p03 -> C:p11 (wt: -1)
+  E33: F:p04 -> D:p12 (wt: -4)
+  E34: F:p05 -> E:p06 (wt: 12)
+  E35: F:p06 -> G:p03 (wt: 2)
+  E36: F:p07 -> H:p02 (wt: 7)
+  E37: F:p08 -> I:p04 (wt: 4)
+  E38: F:p09 -> J:p03 (wt: 3)
+  E39: F:p10 -> K:p06 (wt: 10)
+  E40: F:p11 -> L:p04 (wt: -3)
+  E41: F:p12 -> M:p04 (wt: -3)
+  E42: G:p04 -> A:p07 (wt: 8)
+  E43: G:p05 -> B:p10 (wt: -4)
+  E44: G:p06 -> E:p07 (wt: 15)
+  E45: G:p07 -> I:p05 (wt: -1)
+  E46: G:p08 -> K:p07 (wt: 3)
+  E47: G:p09 -> L:p05 (wt: 5)
+  E48: G:p10 -> M:p05 (wt: -3)
+  E49: H:p03 -> A:p08 (wt: 10)
+  E50: H:p04 -> B:p11 (wt: -8)
+  E51: H:p05 -> C:p12 (wt: 7)
+  E52: H:p06 -> E:p08 (wt: -2)
+  E53: H:p07 -> G:p11 (wt: -1)
+  E54: H:p08 -> I:p06 (wt: 20)
+  E55: H:p09 -> J:p04 (wt: 12)
+  E56: H:p10 -> K:p08 (wt: 8)
+  E57: H:p11 -> L:p06 (wt: 20)
+  E58: H:p12 -> M:p06 (wt: 3)
+  E59: I:p07 -> A:p09 (wt: -4)
+  E60: I:p08 -> E:p09 (wt: -2)
+  E61: I:p09 -> K:p09 (wt: -8)
+  E62: I:p10 -> L:p07 (wt: -8)
+  E63: I:p11 -> M:p07 (wt: -1)
+  E64: J:p05 -> A:p10 (wt: -4)
+  E65: J:p06 -> B:p12 (wt: -2)
+  E66: J:p07 -> E:p10 (wt: -3)
+  E67: J:p08 -> G:p12 (wt: -1)
+  E68: J:p09 -> I:p12 (wt: -3)
+  E69: J:p10 -> K:p10 (wt: 20)
+  E70: J:p11 -> L:p08 (wt: -8)
+  E71: J:p12 -> M:p08 (wt: 5)
+  E72: L:p09 -> A:p11 (wt: -10)
+  E73: L:p10 -> E:p11 (wt: -4)
+  E74: L:p11 -> K:p11 (wt: 3)
+  E75: M:p09 -> A:p12 (wt: 4)
+  E76: M:p10 -> E:p12 (wt: 7)
+  E77: M:p11 -> K:p12 (wt: -8)
+  E78: M:p12 -> L:p12 (wt: 1)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: E, F, D, H, C, J, G, B, I, M, L, A, K
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,0,0,0,True,None
+topological_order/dag/graph_14.txt/4,Task graphs/dag,graph_14.txt,directed,15,64,dense,small,twinport_compressed,move_to_front,4+,near (2-5),medium (4-8),False,D->I; E->I; G->I; K->I; N->I,2.85,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: B:p01 -> A:p01 (wt: 0.008)
+  E02: B:p02 -> C:p01 (wt: 0.015)
+  E03: B:p03 -> D:p01 (wt: 0.005)
+  E04: B:p04 -> E:p01 (wt: 0.015)
+  E05: B:p05 -> F:p01 (wt: 0.025)
+  E06: B:p06 -> H:p01 (wt: 0.005)
+  E07: B:p07 -> K:p01 (wt: 0.008)
+  E08: B:p08 -> L:p01 (wt: 0.008)
+  E09: B:p09 -> N:p01 (wt: 0.005)
+  E10: C:p02 -> A:p02 (wt: 0.05)
+  E11: D:p02 -> A:p03 (wt: 0.025)
+  E12: D:p03 -> C:p03 (wt: 0.012)
+  E13: D:p04 -> F:p02 (wt: 0.002)
+  E14: D:p05 -> I:p01 (wt: -0.015)
+  E15: D:p06 -> M:p01 (wt: 0.05)
+  E16: D:p07 -> O:p01 (wt: 0.002)
+  E17: E:p02 -> A:p04 (wt: 0.012)
+  E18: E:p03 -> C:p04 (wt: 0.025)
+  E19: E:p04 -> D:p08 (wt: 0.002)
+  E20: E:p05 -> F:p03 (wt: 0.001)
+  E21: E:p06 -> G:p01 (wt: 0.012)
+  E22: E:p07 -> I:p02 (wt: 0.008)
+  E23: E:p08 -> J:p01 (wt: -0.008)
+  E24: E:p09 -> L:p02 (wt: 0.002)
+  E25: E:p10 -> M:p02 (wt: 0.015)
+  E26: E:p11 -> N:p02 (wt: 0.008)
+  E27: E:p12 -> O:p02 (wt: 0.025)
+  E28: F:p04 -> J:p02 (wt: -0.05)
+  E29: F:p05 -> M:p03 (wt: -0.012)
+  E30: G:p02 -> A:p05 (wt: 0.005)
+  E31: G:p03 -> C:p05 (wt: -0.008)
+  E32: G:p04 -> F:p06 (wt: -0.015)
+  E33: G:p05 -> H:p02 (wt: 0.008)
+  E34: G:p06 -> I:p03 (wt: 0.002)
+  E35: G:p07 -> O:p03 (wt: -0.05)
+  E36: H:p03 -> A:p06 (wt: 0.001)
+  E37: H:p04 -> M:p04 (wt: -0.015)
+  E38: I:p04 -> A:p07 (wt: 0.015)
+  E39: I:p05 -> H:p05 (wt: 0.001)
+  E40: I:p06 -> J:p03 (wt: -0.005)
+  E41: J:p04 -> A:p08 (wt: 0.005)
+  E42: J:p05 -> M:p05 (wt: -0.008)
+  E43: K:p02 -> G:p08 (wt: 0.008)
+  E44: K:p03 -> H:p06 (wt: 0.05)
+  E45: K:p04 -> I:p07 (wt: 0.005)
+  E46: K:p05 -> J:p06 (wt: 0.008)
+  E47: K:p06 -> L:p03 (wt: 0.05)
+  E48: K:p07 -> M:p06 (wt: 0.015)
+  E49: K:p08 -> O:p04 (wt: 0.001)
+  E50: L:p04 -> A:p09 (wt: 0.001)
+  E51: L:p05 -> F:p07 (wt: 0.015)
+  E52: L:p06 -> M:p07 (wt: 0.012)
+  E53: L:p07 -> O:p05 (wt: -0.025)
+  E54: N:p03 -> A:p10 (wt: 0.025)
+  E55: N:p04 -> C:p06 (wt: 0.001)
+  E56: N:p05 -> D:p09 (wt: 0.05)
+  E57: N:p06 -> G:p09 (wt: 0.012)
+  E58: N:p07 -> I:p08 (wt: -0.005)
+  E59: N:p08 -> J:p07 (wt: 0.012)
+  E60: N:p09 -> M:p08 (wt: -0.05)
+  E61: N:p10 -> O:p06 (wt: 0.005)
+  E62: O:p07 -> A:p11 (wt: 0.005)
+  E63: O:p08 -> F:p08 (wt: 0.05)
+  E64: O:p09 -> H:p07 (wt: 0.008)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: I, B, K, E, L, N, G, D, C, O, H, F, J, M, A
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: D->I",ok,yes,0,100,40,60,False,D->I
+topological_order/dag/graph_16.txt/1,Task graphs/dag,graph_16.txt,directed,15,14,sparse,small,twinport_compressed,valid,0 (valid),n/a (valid),shallow (<=3),True,None,2.66,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V2:p01 -> V1:p01 (wt: 15)
+  E02: V3:p01 -> V1:p02 (wt: 3)
+  E03: V3:p02 -> V4:p01 (wt: 10)
+  E04: V3:p03 -> V6:p01 (wt: 5)
+  E05: V5:p01 -> V4:p02 (wt: 17)
+  E06: V8:p01 -> V6:p02 (wt: 19)
+  E07: V8:p02 -> V7:p01 (wt: 19)
+  E08: V9:p01 -> V4:p03 (wt: 7)
+  E09: V9:p02 -> V10:p01 (wt: 14)
+  E10: V11:p01 -> V10:p02 (wt: 2)
+  E11: V12:p01 -> V6:p03 (wt: 9)
+  E12: V13:p01 -> V11:p02 (wt: 15)
+  E13: V13:p02 -> V12:p02 (wt: 16)
+  E14: V15:p01 -> V7:p02 (wt: 11)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V13, V5, V8, V12, V14, V9, V3, V15, V7, V2, V1, V11, V6, V10, V4
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_17.txt/1,Task graphs/dag,graph_17.txt,directed,16,24,sparse,small,twinport_compressed,valid,0 (valid),n/a (valid),medium (4-8),True,None,3.1,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V2:p01 -> V1:p01 (wt: -8)
+  E02: V2:p02 -> V3:p01 (wt: 2)
+  E03: V2:p03 -> V14:p01 (wt: 20)
+  E04: V4:p01 -> V3:p02 (wt: 5)
+  E05: V4:p02 -> V5:p01 (wt: -10)
+  E06: V4:p03 -> V11:p01 (wt: 12)
+  E07: V6:p01 -> V5:p02 (wt: -4)
+  E08: V6:p02 -> V11:p02 (wt: -4)
+  E09: V7:p01 -> V6:p03 (wt: 5)
+  E10: V7:p02 -> V8:p01 (wt: 20)
+  E11: V8:p02 -> V4:p04 (wt: -2)
+  E12: V8:p03 -> V9:p01 (wt: 3)
+  E13: V9:p02 -> V6:p04 (wt: -1)
+  E14: V9:p03 -> V10:p01 (wt: 5)
+  E15: V10:p02 -> V11:p03 (wt: -1)
+  E16: V11:p04 -> V5:p03 (wt: 8)
+  E17: V11:p05 -> V12:p01 (wt: 2)
+  E18: V13:p01 -> V12:p02 (wt: 10)
+  E19: V14:p02 -> V13:p02 (wt: 4)
+  E20: V15:p01 -> V1:p02 (wt: -2)
+  E21: V15:p02 -> V14:p03 (wt: 2)
+  E22: V16:p01 -> V1:p03 (wt: 5)
+  E23: V16:p02 -> V11:p06 (wt: 20)
+  E24: V16:p03 -> V15:p03 (wt: 5)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V7, V8, V4, V9, V16, V10, V2, V3, V15, V1, V6, V14, V11, V5, V13, V12
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_18.txt/1,Task graphs/dag,graph_18.txt,directed,16,80,dense,small,twinport_compressed,valid,0 (valid),n/a (valid),deep (9+),True,None,6.53,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: A:p01 -> I:p01 (wt: 4.5)
+  E02: A:p02 -> L:p01 (wt: 0.25)
+  E03: A:p03 -> M:p01 (wt: -9.25)
+  E04: A:p04 -> P:p01 (wt: -4.5)
+  E05: B:p01 -> A:p05 (wt: -4.5)
+  E06: B:p02 -> C:p01 (wt: -9.25)
+  E07: B:p03 -> E:p01 (wt: -3.75)
+  E08: B:p04 -> G:p01 (wt: -9.25)
+  E09: B:p05 -> I:p02 (wt: 6.25)
+  E10: B:p06 -> J:p01 (wt: 2.5)
+  E11: B:p07 -> M:p02 (wt: 6.25)
+  E12: B:p08 -> O:p01 (wt: 0.5)
+  E13: C:p02 -> I:p03 (wt: 0.25)
+  E14: C:p03 -> L:p02 (wt: 0.25)
+  E15: C:p04 -> N:p01 (wt: 6.25)
+  E16: C:p05 -> P:p02 (wt: 2.5)
+  E17: D:p01 -> A:p06 (wt: -4.5)
+  E18: D:p02 -> B:p09 (wt: -0.25)
+  E19: D:p03 -> C:p06 (wt: 1.5)
+  E20: D:p04 -> E:p02 (wt: 4.5)
+  E21: D:p05 -> F:p01 (wt: -3.75)
+  E22: D:p06 -> G:p02 (wt: 0.75)
+  E23: D:p07 -> H:p01 (wt: 1.5)
+  E24: D:p08 -> I:p04 (wt: 0.5)
+  E25: D:p09 -> L:p03 (wt: 4.5)
+  E26: D:p10 -> N:p02 (wt: 3.75)
+  E27: D:p11 -> O:p02 (wt: 0.25)
+  E28: E:p03 -> C:p07 (wt: 7.5)
+  E29: E:p04 -> F:p02 (wt: -0.25)
+  E30: E:p05 -> M:p03 (wt: -6.25)
+  E31: E:p06 -> N:p03 (wt: 1.25)
+  E32: E:p07 -> P:p03 (wt: 3.75)
+  E33: F:p03 -> C:p08 (wt: 1.5)
+  E34: F:p04 -> L:p04 (wt: 9.25)
+  E35: F:p05 -> M:p04 (wt: -1.5)
+  E36: F:p06 -> N:p04 (wt: 6.25)
+  E37: F:p07 -> P:p04 (wt: 3.75)
+  E38: G:p03 -> C:p09 (wt: 3.75)
+  E39: G:p04 -> E:p08 (wt: 2.5)
+  E40: G:p05 -> F:p08 (wt: -7.5)
+  E41: G:p06 -> I:p05 (wt: 0.25)
+  E42: G:p07 -> J:p02 (wt: -4.5)
+  E43: G:p08 -> L:p05 (wt: -4.5)
+  E44: G:p09 -> M:p05 (wt: 0.5)
+  E45: G:p10 -> N:p05 (wt: 2.5)
+  E46: G:p11 -> P:p05 (wt: 7.5)
+  E47: H:p02 -> A:p07 (wt: -1.5)
+  E48: H:p03 -> B:p10 (wt: 1.25)
+  E49: H:p04 -> C:p10 (wt: 0.75)
+  E50: H:p05 -> F:p09 (wt: -0.25)
+  E51: H:p06 -> G:p12 (wt: -0.5)
+  E52: H:p07 -> I:p06 (wt: 0.25)
+  E53: H:p08 -> J:p03 (wt: 0.5)
+  E54: H:p09 -> L:p06 (wt: 1.5)
+  E55: H:p10 -> P:p06 (wt: 4.5)
+  E56: I:p07 -> L:p07 (wt: 3.75)
+  E57: I:p08 -> M:p06 (wt: -4.5)
+  E58: J:p04 -> A:p08 (wt: 6.25)
+  E59: J:p05 -> E:p09 (wt: -3.75)
+  E60: J:p06 -> I:p09 (wt: 1.25)
+  E61: J:p07 -> L:p08 (wt: 9.25)
+  E62: J:p08 -> P:p07 (wt: -9.25)
+  E63: K:p01 -> A:p09 (wt: -7.5)
+  E64: K:p02 -> E:p10 (wt: 3.75)
+  E65: K:p03 -> G:p13 (wt: 4.5)
+  E66: K:p04 -> J:p09 (wt: 0.25)
+  E67: K:p05 -> L:p09 (wt: 0.75)
+  E68: K:p06 -> M:p07 (wt: 1.5)
+  E69: K:p07 -> O:p03 (wt: -7.5)
+  E70: M:p08 -> L:p10 (wt: 4.5)
+  E71: N:p06 -> L:p11 (wt: 9.25)
+  E72: N:p07 -> M:p09 (wt: 2.5)
+  E73: O:p04 -> A:p10 (wt: 7.5)
+  E74: O:p05 -> C:p11 (wt: 3.75)
+  E75: O:p06 -> E:p11 (wt: 9.25)
+  E76: O:p07 -> I:p10 (wt: 4.5)
+  E77: O:p08 -> N:p08 (wt: 0.75)
+  E78: O:p09 -> P:p08 (wt: 7.5)
+  E79: P:p09 -> L:p12 (wt: 2.5)
+  E80: P:p10 -> M:p10 (wt: 9.25)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: K, D, H, B, O, G, J, E, F, C, N, A, I, P, M, L
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_19.txt/1,Task graphs/dag,graph_19.txt,directed,17,135,dense,small,twinport_compressed,valid,0 (valid),n/a (valid),deep (9+),True,None,9.16,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: B:p01 -> A:p01 (wt: 3294941)
+  E02: B:p02 -> C:p01 (wt: 7511251)
+  E03: B:p03 -> E:p01 (wt: 2463135)
+  E04: B:p04 -> F:p01 (wt: -3251915)
+  E05: B:p05 -> G:p01 (wt: 3231860)
+  E06: B:p06 -> H:p01 (wt: 1556469)
+  E07: B:p07 -> I:p01 (wt: 5014849)
+  E08: B:p08 -> J:p01 (wt: -7547976)
+  E09: B:p09 -> L:p01 (wt: 5040053)
+  E10: B:p10 -> M:p01 (wt: 2480869)
+  E11: B:p11 -> N:p01 (wt: 3209437)
+  E12: B:p12 -> O:p01 (wt: 10057832)
+  E13: C:p02 -> A:p02 (wt: -5022762)
+  E14: C:p03 -> I:p02 (wt: -4881763)
+  E15: C:p04 -> J:p02 (wt: 7591303)
+  E16: C:p05 -> M:p02 (wt: 1022424)
+  E17: D:p01 -> A:p03 (wt: 10078118)
+  E18: D:p02 -> B:p13 (wt: -7591571)
+  E19: D:p03 -> C:p06 (wt: 2401900)
+  E20: D:p04 -> E:p02 (wt: 1563625)
+  E21: D:p05 -> F:p02 (wt: 1526166)
+  E22: D:p06 -> G:p02 (wt: 10005310)
+  E23: D:p07 -> H:p02 (wt: 3243821)
+  E24: D:p08 -> I:p03 (wt: -10097668)
+  E25: D:p09 -> J:p03 (wt: 2445553)
+  E26: D:p10 -> K:p01 (wt: 5082050)
+  E27: D:p11 -> L:p02 (wt: 4865800)
+  E28: D:p12 -> M:p03 (wt: 4882123)
+  E29: D:p13 -> N:p02 (wt: -4803962)
+  E30: D:p14 -> O:p02 (wt: 4819984)
+  E31: E:p03 -> A:p04 (wt: 4895886)
+  E32: E:p04 -> C:p07 (wt: 5040092)
+  E33: E:p05 -> F:p03 (wt: 2485620)
+  E34: E:p06 -> G:p03 (wt: 2418202)
+  E35: E:p07 -> I:p04 (wt: 2441714)
+  E36: E:p08 -> J:p04 (wt: 1524234)
+  E37: E:p09 -> L:p03 (wt: 1054369)
+  E38: E:p10 -> M:p04 (wt: 7558165)
+  E39: E:p11 -> N:p03 (wt: 4824732)
+  E40: F:p04 -> A:p05 (wt: 7507429)
+  E41: F:p05 -> C:p08 (wt: -10003081)
+  E42: F:p06 -> I:p05 (wt: 3253654)
+  E43: F:p07 -> J:p05 (wt: 1054238)
+  E44: F:p08 -> M:p05 (wt: -10090259)
+  E45: G:p04 -> A:p06 (wt: 5057025)
+  E46: G:p05 -> C:p09 (wt: 5097094)
+  E47: G:p06 -> F:p09 (wt: -7562208)
+  E48: G:p07 -> I:p06 (wt: 10094818)
+  E49: G:p08 -> J:p06 (wt: 1576835)
+  E50: G:p09 -> L:p04 (wt: -5003365)
+  E51: G:p10 -> M:p06 (wt: -2477473)
+  E52: G:p11 -> N:p04 (wt: -3211920)
+  E53: H:p03 -> A:p07 (wt: 7529816)
+  E54: H:p04 -> C:p10 (wt: 3271720)
+  E55: H:p05 -> E:p12 (wt: 4856469)
+  E56: H:p06 -> F:p10 (wt: 2425430)
+  E57: H:p07 -> G:p12 (wt: 1060862)
+  E58: H:p08 -> I:p07 (wt: -1040478)
+  E59: H:p09 -> J:p07 (wt: -4837951)
+  E60: H:p10 -> L:p05 (wt: 3281700)
+  E61: H:p11 -> M:p07 (wt: 4860215)
+  E62: H:p12 -> N:p05 (wt: -10071337)
+  E63: I:p08 -> A:p08 (wt: -1007194)
+  E64: I:p09 -> M:p08 (wt: 4848409)
+  E65: J:p08 -> A:p09 (wt: 4869181)
+  E66: J:p09 -> I:p10 (wt: 7521246)
+  E67: J:p10 -> M:p09 (wt: 1561033)
+  E68: K:p02 -> A:p10 (wt: 4841953)
+  E69: K:p03 -> B:p14 (wt: 5042139)
+  E70: K:p04 -> C:p11 (wt: 1539458)
+  E71: K:p05 -> E:p13 (wt: 5095399)
+  E72: K:p06 -> F:p11 (wt: 3299423)
+  E73: K:p07 -> G:p13 (wt: -2454306)
+  E74: K:p08 -> H:p13 (wt: 2417345)
+  E75: K:p09 -> I:p11 (wt: 4859782)
+  E76: K:p10 -> J:p11 (wt: 2492975)
+  E77: K:p11 -> L:p06 (wt: 10060716)
+  E78: K:p12 -> M:p10 (wt: 7568398)
+  E79: K:p13 -> N:p06 (wt: 4872868)
+  E80: L:p07 -> A:p11 (wt: 2465950)
+  E81: L:p08 -> C:p12 (wt: 2449462)
+  E82: L:p09 -> F:p12 (wt: 3223309)
+  E83: L:p10 -> I:p12 (wt: 5012306)
+  E84: L:p11 -> J:p12 (wt: 4800307)
+  E85: L:p12 -> M:p11 (wt: 4814810)
+  E86: L:p13 -> N:p07 (wt: 5026589)
+  E87: M:p12 -> A:p12 (wt: 3206721)
+  E88: N:p08 -> A:p13 (wt: -7598776)
+  E89: N:p09 -> C:p13 (wt: 1026405)
+  E90: N:p10 -> F:p13 (wt: -5032446)
+  E91: N:p11 -> I:p13 (wt: 7599510)
+  E92: N:p12 -> J:p13 (wt: 1580749)
+  E93: N:p13 -> M:p13 (wt: 1519671)
+  E94: O:p03 -> A:p14 (wt: 1556714)
+  E95: O:p04 -> C:p14 (wt: -10004066)
+  E96: O:p05 -> E:p14 (wt: 1524315)
+  E97: O:p06 -> F:p14 (wt: -7505582)
+  E98: O:p07 -> G:p14 (wt: 2453274)
+  E99: O:p08 -> H:p14 (wt: 1572995)
+  E100: O:p09 -> I:p14 (wt: 1569928)
+  E101: O:p10 -> J:p14 (wt: -7506062)
+  E102: O:p11 -> L:p14 (wt: -1566421)
+  E103: O:p12 -> M:p14 (wt: 2415102)
+  E104: O:p13 -> N:p14 (wt: 10059814)
+  E105: P:p01 -> A:p15 (wt: -4819500)
+  E106: P:p02 -> B:p15 (wt: 1026273)
+  E107: P:p03 -> C:p15 (wt: 4861043)
+  E108: P:p04 -> D:p15 (wt: -5086205)
+  E109: P:p05 -> E:p15 (wt: 1079477)
+  E110: P:p06 -> F:p15 (wt: 7551762)
+  E111: P:p07 -> G:p15 (wt: 4890764)
+  E112: P:p08 -> H:p15 (wt: -1031279)
+  E113: P:p09 -> I:p15 (wt: 7538482)
+  E114: P:p10 -> J:p15 (wt: 1086723)
+  E115: P:p11 -> K:p14 (wt: 1075780)
+  E116: P:p12 -> L:p15 (wt: -1065643)
+  E117: P:p13 -> M:p15 (wt: 1027176)
+  E118: P:p14 -> N:p15 (wt: -4861775)
+  E119: P:p15 -> O:p14 (wt: -3257162)
+  E120: P:p16 -> Q:p01 (wt: -4894182)
+  E121: Q:p02 -> A:p16 (wt: 2410919)
+  E122: Q:p03 -> B:p16 (wt: 5099417)
+  E123: Q:p04 -> C:p16 (wt: 1051040)
+  E124: Q:p05 -> D:p16 (wt: 2495768)
+  E125: Q:p06 -> E:p16 (wt: 5037089)
+  E126: Q:p07 -> F:p16 (wt: 1059293)
+  E127: Q:p08 -> G:p16 (wt: 2412052)
+  E128: Q:p09 -> H:p16 (wt: -3259572)
+  E129: Q:p10 -> I:p16 (wt: 10016093)
+  E130: Q:p11 -> J:p16 (wt: 5073554)
+  E131: Q:p12 -> K:p15 (wt: 5008778)
+  E132: Q:p13 -> L:p16 (wt: 2444679)
+  E133: Q:p14 -> M:p16 (wt: 5035627)
+  E134: Q:p15 -> N:p16 (wt: 3218937)
+  E135: Q:p16 -> O:p15 (wt: 5022786)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: P, Q, D, K, B, O, H, E, G, L, N, F, C, J, I, M, A
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_22.txt/2,Task graphs/dag,graph_22.txt,directed,18,151,dense,small,twinport_compressed,swap_edge,4+,adjacent,deep (9+),False,A->O; B->O; C->O; G->O; K->O; L->O; Q->O; R->A; R->B; R->C; R->G; R->K; R->L; R->O; R->Q,2.6,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: A:p01 -> J:p01 (wt: 2438869)
+  E02: A:p02 -> M:p01 (wt: 10)
+  E03: A:p03 -> O:p01 (wt: 0.75)
+  E04: B:p01 -> A:p04 (wt: -1005896)
+  E05: B:p02 -> G:p01 (wt: 2.5)
+  E06: B:p03 -> J:p02 (wt: 2431378)
+  E07: B:p04 -> K:p01 (wt: 12)
+  E08: B:p05 -> L:p01 (wt: 3246330)
+  E09: B:p06 -> M:p02 (wt: 0.025)
+  E10: B:p07 -> O:p02 (wt: -0.015)
+  E11: C:p01 -> A:p05 (wt: 12)
+  E12: C:p02 -> B:p08 (wt: 1596537)
+  E13: C:p03 -> G:p02 (wt: 10026872)
+  E14: C:p04 -> J:p03 (wt: 10055167)
+  E15: C:p05 -> K:p02 (wt: 9.25)
+  E16: C:p06 -> L:p02 (wt: 0.008)
+  E17: C:p07 -> M:p03 (wt: 1)
+  E18: C:p08 -> O:p03 (wt: -0.05)
+  E19: D:p01 -> A:p06 (wt: 8)
+  E20: D:p02 -> B:p09 (wt: 15)
+  E21: D:p03 -> C:p09 (wt: 0.75)
+  E22: D:p04 -> E:p01 (wt: 2431282)
+  E23: D:p05 -> G:p03 (wt: -0.005)
+  E24: D:p06 -> H:p01 (wt: 0.015)
+  E25: D:p07 -> J:p04 (wt: -5070861)
+  E26: D:p08 -> K:p03 (wt: 4803366)
+  E27: D:p09 -> L:p03 (wt: 4.5)
+  E28: D:p10 -> M:p04 (wt: 2.5)
+  E29: D:p11 -> N:p01 (wt: 20)
+  E30: D:p12 -> O:p04 (wt: -0.012)
+  E31: D:p13 -> P:p01 (wt: -0.005)
+  E32: D:p14 -> Q:p01 (wt: -0.002)
+  E33: D:p15 -> R:p01 (wt: 12)
+  E34: E:p02 -> A:p07 (wt: -3)
+  E35: E:p03 -> B:p10 (wt: 0.001)
+  E36: E:p04 -> C:p10 (wt: -4)
+  E37: E:p05 -> G:p04 (wt: 4803055)
+  E38: E:p06 -> J:p05 (wt: 10023804)
+  E39: E:p07 -> K:p04 (wt: 15)
+  E40: E:p08 -> L:p04 (wt: 9.25)
+  E41: E:p09 -> M:p05 (wt: 1.25)
+  E42: E:p10 -> O:p05 (wt: -0.75)
+  E43: E:p11 -> Q:p02 (wt: 0.001)
+  E44: E:p12 -> R:p02 (wt: 3.75)
+  E45: F:p01 -> A:p08 (wt: -4.5)
+  E46: F:p02 -> C:p11 (wt: 4891467)
+  E47: F:p03 -> D:p16 (wt: -8)
+  E48: F:p04 -> E:p13 (wt: 0.001)
+  E49: F:p05 -> G:p05 (wt: -0.75)
+  E50: F:p06 -> H:p02 (wt: -3)
+  E51: F:p07 -> I:p01 (wt: -4868952)
+  E52: F:p08 -> J:p06 (wt: -0.025)
+  E53: F:p09 -> K:p05 (wt: -0.002)
+  E54: F:p10 -> L:p05 (wt: -10)
+  E55: F:p11 -> N:p02 (wt: 9.25)
+  E56: F:p12 -> O:p06 (wt: -0.75)
+  E57: F:p13 -> P:p02 (wt: 7.5)
+  E58: F:p14 -> Q:p03 (wt: -2438040)
+  E59: F:p15 -> R:p03 (wt: 0.25)
+  E60: G:p06 -> A:p09 (wt: 10)
+  E61: G:p07 -> J:p07 (wt: -0.05)
+  E62: G:p08 -> K:p06 (wt: 0.05)
+  E63: G:p09 -> L:p06 (wt: 0.001)
+  E64: G:p10 -> M:p06 (wt: 1042001)
+  E65: G:p11 -> O:p07 (wt: 1047438)
+  E66: H:p03 -> A:p10 (wt: 1.25)
+  E67: H:p04 -> B:p11 (wt: 5)
+  E68: H:p05 -> C:p12 (wt: 3)
+  E69: H:p06 -> E:p14 (wt: 20)
+  E70: H:p07 -> G:p12 (wt: 1036435)
+  E71: H:p08 -> J:p08 (wt: 3273324)
+  E72: H:p09 -> K:p07 (wt: 8)
+  E73: H:p10 -> L:p07 (wt: 0.5)
+  E74: H:p11 -> M:p07 (wt: -1045740)
+  E75: H:p12 -> N:p03 (wt: 0.015)
+  E76: H:p13 -> O:p08 (wt: -7.5)
+  E77: H:p14 -> P:p03 (wt: 0.005)
+  E78: H:p15 -> Q:p04 (wt: -4)
+  E79: H:p16 -> R:p04 (wt: 2490283)
+  E80: I:p02 -> A:p11 (wt: 8)
+  E81: I:p03 -> B:p12 (wt: 0.005)
+  E82: I:p04 -> C:p13 (wt: -9.25)
+  E83: I:p05 -> D:p17 (wt: 1045168)
+  E84: I:p06 -> E:p15 (wt: -9.25)
+  E85: I:p07 -> G:p13 (wt: -0.5)
+  E86: I:p08 -> H:p17 (wt: -1)
+  E87: I:p09 -> J:p09 (wt: 12)
+  E88: I:p10 -> K:p08 (wt: 2)
+  E89: I:p11 -> L:p08 (wt: -5)
+  E90: I:p12 -> M:p08 (wt: 0.001)
+  E91: I:p13 -> N:p04 (wt: -1)
+  E92: I:p14 -> O:p09 (wt: 2403935)
+  E93: I:p15 -> P:p04 (wt: -3)
+  E94: I:p16 -> Q:p05 (wt: 0.015)
+  E95: I:p17 -> R:p05 (wt: 3213089)
+  E96: K:p09 -> A:p12 (wt: 1562986)
+  E97: K:p10 -> J:p10 (wt: 10092470)
+  E98: K:p11 -> M:p09 (wt: 4.5)
+  E99: K:p12 -> O:p10 (wt: -9.25)
+  E100: L:p09 -> A:p13 (wt: -0.005)
+  E101: L:p10 -> J:p11 (wt: 0.001)
+  E102: L:p11 -> K:p13 (wt: 0.5)
+  E103: L:p12 -> M:p10 (wt: 8)
+  E104: L:p13 -> O:p11 (wt: 2.5)
+  E105: M:p11 -> J:p12 (wt: 0.05)
+  E106: N:p05 -> A:p14 (wt: -0.75)
+  E107: N:p06 -> B:p13 (wt: -5)
+  E108: N:p07 -> C:p14 (wt: 0.025)
+  E109: N:p08 -> E:p16 (wt: 0.001)
+  E110: N:p09 -> G:p14 (wt: 0.75)
+  E111: N:p10 -> J:p13 (wt: 1.5)
+  E112: N:p11 -> K:p14 (wt: 0.025)
+  E113: N:p12 -> L:p14 (wt: 7)
+  E114: N:p13 -> M:p12 (wt: 2.5)
+  E115: N:p14 -> O:p12 (wt: 4806330)
+  E116: N:p15 -> Q:p06 (wt: -4)
+  E117: N:p16 -> R:p06 (wt: 0.012)
+  E118: O:p13 -> J:p14 (wt: 0.05)
+  E119: O:p14 -> M:p13 (wt: 2.5)
+  E120: P:p05 -> A:p15 (wt: 9.25)
+  E121: P:p06 -> B:p14 (wt: -6.25)
+  E122: P:p07 -> C:p15 (wt: -1.5)
+  E123: P:p08 -> E:p17 (wt: 2.5)
+  E124: P:p09 -> G:p15 (wt: 9.25)
+  E125: P:p10 -> J:p15 (wt: 1.5)
+  E126: P:p11 -> K:p15 (wt: -4.5)
+  E127: P:p12 -> L:p15 (wt: 4.5)
+  E128: P:p13 -> M:p14 (wt: 3285045)
+  E129: P:p14 -> N:p17 (wt: 0.025)
+  E130: P:p15 -> O:p15 (wt: 2.5)
+  E131: P:p16 -> Q:p07 (wt: 1543260)
+  E132: P:p17 -> R:p07 (wt: 1.25)
+  E133: Q:p08 -> A:p16 (wt: 7)
+  E134: Q:p09 -> B:p15 (wt: 12)
+  E135: Q:p10 -> C:p16 (wt: 4834179)
+  E136: Q:p11 -> G:p16 (wt: 3)
+  E137: Q:p12 -> J:p16 (wt: -1589115)
+  E138: Q:p13 -> K:p16 (wt: 1)
+  E139: Q:p14 -> L:p16 (wt: -2)
+  E140: Q:p15 -> M:p15 (wt: 0.002)
+  E141: Q:p16 -> O:p16 (wt: 7537723)
+  E142: R:p08 -> A:p17 (wt: 0.001)
+  E143: R:p09 -> B:p16 (wt: 0.05)
+  E144: R:p10 -> C:p17 (wt: 10037867)
+  E145: R:p11 -> G:p17 (wt: 0.002)
+  E146: R:p12 -> J:p17 (wt: -2)
+  E147: R:p13 -> K:p17 (wt: -0.005)
+  E148: R:p14 -> L:p17 (wt: -0.005)
+  E149: R:p15 -> M:p16 (wt: 0.002)
+  E150: R:p16 -> O:p17 (wt: 4853297)
+  E151: R:p17 -> Q:p17 (wt: 1)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: F, I, D, H, P, N, E, O, Q, C, B, G, L, K, A, R, M, J
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: A->O",ok,yes,0,100,40,60,False,A->O
+topological_order/dag/graph_23.txt/1,Task graphs/dag,graph_23.txt,directed,19,30,sparse,small,twinport_compressed,valid,0 (valid),n/a (valid),medium (4-8),True,None,3.74,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: -2)
+  E02: V3:p01 -> V2:p02 (wt: 2)
+  E03: V4:p01 -> V3:p02 (wt: -5)
+  E04: V4:p02 -> V6:p01 (wt: 15)
+  E05: V5:p01 -> V1:p02 (wt: -2)
+  E06: V5:p02 -> V4:p03 (wt: 5)
+  E07: V5:p03 -> V6:p02 (wt: -4)
+  E08: V6:p03 -> V7:p01 (wt: 8)
+  E09: V7:p02 -> V8:p01 (wt: 10)
+  E10: V9:p01 -> V8:p02 (wt: -4)
+  E11: V9:p02 -> V10:p01 (wt: 1)
+  E12: V9:p03 -> V11:p01 (wt: -1)
+  E13: V9:p04 -> V13:p01 (wt: 1)
+  E14: V11:p02 -> V10:p02 (wt: 7)
+  E15: V11:p03 -> V12:p01 (wt: 1)
+  E16: V12:p02 -> V2:p03 (wt: -10)
+  E17: V12:p03 -> V3:p03 (wt: -3)
+  E18: V12:p04 -> V13:p02 (wt: -10)
+  E19: V14:p01 -> V13:p03 (wt: 20)
+  E20: V15:p01 -> V7:p03 (wt: -1)
+  E21: V15:p02 -> V14:p02 (wt: -5)
+  E22: V15:p03 -> V16:p01 (wt: 10)
+  E23: V15:p04 -> V18:p01 (wt: -8)
+  E24: V17:p01 -> V8:p03 (wt: 12)
+  E25: V17:p02 -> V10:p03 (wt: 7)
+  E26: V17:p03 -> V16:p02 (wt: 2)
+  E27: V17:p04 -> V18:p02 (wt: -2)
+  E28: V18:p03 -> V19:p01 (wt: 7)
+  E29: V19:p02 -> V1:p03 (wt: 8)
+  E30: V19:p03 -> V6:p04 (wt: -10)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V17, V15, V18, V5, V9, V11, V4, V12, V19, V1, V3, V16, V10, V2, V14, V13, V6, V7, V8
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_23.txt/4,Task graphs/dag,graph_23.txt,directed,19,30,sparse,small,twinport_compressed,move_to_front,2-3,far (6+),medium (4-8),False,V1->V2; V3->V2; V12->V2,2.02,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: -2)
+  E02: V3:p01 -> V2:p02 (wt: 2)
+  E03: V4:p01 -> V3:p02 (wt: -5)
+  E04: V4:p02 -> V6:p01 (wt: 15)
+  E05: V5:p01 -> V1:p02 (wt: -2)
+  E06: V5:p02 -> V4:p03 (wt: 5)
+  E07: V5:p03 -> V6:p02 (wt: -4)
+  E08: V6:p03 -> V7:p01 (wt: 8)
+  E09: V7:p02 -> V8:p01 (wt: 10)
+  E10: V9:p01 -> V8:p02 (wt: -4)
+  E11: V9:p02 -> V10:p01 (wt: 1)
+  E12: V9:p03 -> V11:p01 (wt: -1)
+  E13: V9:p04 -> V13:p01 (wt: 1)
+  E14: V11:p02 -> V10:p02 (wt: 7)
+  E15: V11:p03 -> V12:p01 (wt: 1)
+  E16: V12:p02 -> V2:p03 (wt: -10)
+  E17: V12:p03 -> V3:p03 (wt: -3)
+  E18: V12:p04 -> V13:p02 (wt: -10)
+  E19: V14:p01 -> V13:p03 (wt: 20)
+  E20: V15:p01 -> V7:p03 (wt: -1)
+  E21: V15:p02 -> V14:p02 (wt: -5)
+  E22: V15:p03 -> V16:p01 (wt: 10)
+  E23: V15:p04 -> V18:p01 (wt: -8)
+  E24: V17:p01 -> V8:p03 (wt: 12)
+  E25: V17:p02 -> V10:p03 (wt: 7)
+  E26: V17:p03 -> V16:p02 (wt: 2)
+  E27: V17:p04 -> V18:p02 (wt: -2)
+  E28: V18:p03 -> V19:p01 (wt: 7)
+  E29: V19:p02 -> V1:p03 (wt: 8)
+  E30: V19:p03 -> V6:p04 (wt: -10)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V2, V15, V17, V5, V14, V16, V18, V4, V9, V11, V12, V19, V1, V10, V3, V6, V7, V8, V13
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: V1->V2",ok,yes,0,100,40,60,False,V1->V2
+topological_order/dag/graph_25.txt/1,Task graphs/dag,graph_25.txt,directed,20,32,sparse,medium,twinport_compressed,valid,0 (valid),n/a (valid),medium (4-8),True,None,3.43,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: B:p01 -> A:p01 (wt: -10099159)
+  E02: B:p02 -> C:p01 (wt: 1580128)
+  E03: B:p03 -> J:p01 (wt: 1582665)
+  E04: B:p04 -> T:p01 (wt: 4804945)
+  E05: D:p01 -> C:p02 (wt: 1547500)
+  E06: D:p02 -> E:p01 (wt: -10096117)
+  E07: F:p01 -> E:p02 (wt: 1584915)
+  E08: F:p02 -> G:p01 (wt: 1557654)
+  E09: H:p01 -> B:p05 (wt: 1566593)
+  E10: H:p02 -> E:p03 (wt: 5018158)
+  E11: H:p03 -> G:p02 (wt: 7532254)
+  E12: H:p04 -> I:p01 (wt: 10037685)
+  E13: I:p02 -> J:p02 (wt: -5047370)
+  E14: K:p01 -> B:p06 (wt: -7553748)
+  E15: K:p02 -> J:p03 (wt: 3298824)
+  E16: K:p03 -> L:p01 (wt: 10004001)
+  E17: L:p02 -> O:p01 (wt: 7551646)
+  E18: M:p01 -> H:p05 (wt: 2434967)
+  E19: M:p02 -> L:p03 (wt: 10001403)
+  E20: M:p03 -> N:p01 (wt: 1544442)
+  E21: M:p04 -> T:p02 (wt: -5095140)
+  E22: O:p02 -> J:p04 (wt: 7518187)
+  E23: O:p03 -> N:p02 (wt: -5021638)
+  E24: O:p04 -> P:p01 (wt: 1075408)
+  E25: Q:p01 -> P:p02 (wt: 1055059)
+  E26: Q:p02 -> R:p01 (wt: 5001135)
+  E27: R:p02 -> D:p03 (wt: 4891889)
+  E28: R:p03 -> P:p03 (wt: 7594675)
+  E29: S:p01 -> R:p04 (wt: -7584494)
+  E30: S:p02 -> T:p03 (wt: -3291518)
+  E31: T:p04 -> A:p02 (wt: -5025959)
+  E32: T:p05 -> C:p03 (wt: 2492920)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: F, M, Q, S, R, K, H, I, L, D, B, T, G, E, O, A, J, N, P, C
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_26.txt/1,Task graphs/dag,graph_26.txt,directed,20,122,dense,medium,twinport_compressed,valid,0 (valid),n/a (valid),deep (9+),True,None,7.69,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: -3)
+  E02: V1:p02 -> V3:p01 (wt: 15)
+  E03: V1:p03 -> V5:p01 (wt: 10)
+  E04: V1:p04 -> V7:p01 (wt: -2)
+  E05: V1:p05 -> V8:p01 (wt: -1)
+  E06: V1:p06 -> V13:p01 (wt: 20)
+  E07: V1:p07 -> V14:p01 (wt: 10)
+  E08: V1:p08 -> V17:p01 (wt: 7)
+  E09: V1:p09 -> V20:p01 (wt: -3)
+  E10: V2:p02 -> V3:p02 (wt: -8)
+  E11: V2:p03 -> V5:p02 (wt: -1)
+  E12: V2:p04 -> V7:p02 (wt: 2)
+  E13: V2:p05 -> V11:p01 (wt: 4)
+  E14: V2:p06 -> V13:p02 (wt: 15)
+  E15: V2:p07 -> V16:p01 (wt: -4)
+  E16: V2:p08 -> V20:p02 (wt: -8)
+  E17: V4:p01 -> V2:p09 (wt: -3)
+  E18: V4:p02 -> V3:p03 (wt: 8)
+  E19: V4:p03 -> V5:p03 (wt: 10)
+  E20: V4:p04 -> V13:p03 (wt: -4)
+  E21: V4:p05 -> V14:p02 (wt: 1)
+  E22: V4:p06 -> V16:p02 (wt: 2)
+  E23: V4:p07 -> V17:p02 (wt: -3)
+  E24: V4:p08 -> V20:p03 (wt: 3)
+  E25: V6:p01 -> V3:p04 (wt: 1)
+  E26: V6:p02 -> V5:p04 (wt: 20)
+  E27: V6:p03 -> V7:p03 (wt: 10)
+  E28: V6:p04 -> V8:p02 (wt: 3)
+  E29: V6:p05 -> V11:p02 (wt: 10)
+  E30: V6:p06 -> V17:p03 (wt: 8)
+  E31: V6:p07 -> V19:p01 (wt: -8)
+  E32: V6:p08 -> V20:p04 (wt: -10)
+  E33: V7:p04 -> V13:p04 (wt: 12)
+  E34: V7:p05 -> V14:p03 (wt: -10)
+  E35: V7:p06 -> V16:p03 (wt: -5)
+  E36: V7:p07 -> V20:p05 (wt: 7)
+  E37: V8:p03 -> V3:p05 (wt: -10)
+  E38: V8:p04 -> V5:p05 (wt: 8)
+  E39: V8:p05 -> V7:p08 (wt: 5)
+  E40: V8:p06 -> V20:p06 (wt: 10)
+  E41: V9:p01 -> V2:p10 (wt: 1)
+  E42: V9:p02 -> V4:p09 (wt: -5)
+  E43: V9:p03 -> V5:p06 (wt: 20)
+  E44: V9:p04 -> V7:p09 (wt: 2)
+  E45: V9:p05 -> V8:p07 (wt: 20)
+  E46: V9:p06 -> V11:p03 (wt: 3)
+  E47: V9:p07 -> V12:p01 (wt: -5)
+  E48: V9:p08 -> V14:p04 (wt: 7)
+  E49: V9:p09 -> V16:p04 (wt: -4)
+  E50: V10:p01 -> V1:p10 (wt: 3)
+  E51: V10:p02 -> V4:p10 (wt: 2)
+  E52: V10:p03 -> V6:p09 (wt: -5)
+  E53: V10:p04 -> V8:p08 (wt: 15)
+  E54: V10:p05 -> V9:p10 (wt: -5)
+  E55: V10:p06 -> V11:p04 (wt: 10)
+  E56: V10:p07 -> V13:p05 (wt: -4)
+  E57: V10:p08 -> V14:p05 (wt: 10)
+  E58: V10:p09 -> V17:p04 (wt: 20)
+  E59: V10:p10 -> V20:p07 (wt: 4)
+  E60: V11:p05 -> V5:p07 (wt: -1)
+  E61: V12:p02 -> V3:p06 (wt: -2)
+  E62: V12:p03 -> V4:p11 (wt: 20)
+  E63: V12:p04 -> V5:p08 (wt: -3)
+  E64: V12:p05 -> V8:p09 (wt: 3)
+  E65: V12:p06 -> V11:p06 (wt: 7)
+  E66: V12:p07 -> V13:p06 (wt: -8)
+  E67: V12:p08 -> V14:p06 (wt: 10)
+  E68: V12:p09 -> V17:p05 (wt: 3)
+  E69: V13:p07 -> V3:p07 (wt: 8)
+  E70: V13:p08 -> V11:p07 (wt: 1)
+  E71: V13:p09 -> V16:p05 (wt: 20)
+  E72: V13:p10 -> V20:p08 (wt: -1)
+  E73: V14:p07 -> V3:p08 (wt: -5)
+  E74: V14:p08 -> V5:p09 (wt: 5)
+  E75: V14:p09 -> V13:p11 (wt: -5)
+  E76: V14:p10 -> V16:p06 (wt: -10)
+  E77: V14:p11 -> V20:p09 (wt: -10)
+  E78: V15:p01 -> V1:p11 (wt: 4)
+  E79: V15:p02 -> V2:p11 (wt: 7)
+  E80: V15:p03 -> V4:p12 (wt: 20)
+  E81: V15:p04 -> V6:p10 (wt: -10)
+  E82: V15:p05 -> V7:p10 (wt: -8)
+  E83: V15:p06 -> V8:p10 (wt: 8)
+  E84: V15:p07 -> V9:p11 (wt: -2)
+  E85: V15:p08 -> V10:p11 (wt: -3)
+  E86: V15:p09 -> V11:p08 (wt: 1)
+  E87: V15:p10 -> V12:p10 (wt: 2)
+  E88: V15:p11 -> V13:p12 (wt: -1)
+  E89: V15:p12 -> V14:p12 (wt: -4)
+  E90: V15:p13 -> V16:p07 (wt: 20)
+  E91: V15:p14 -> V17:p06 (wt: 4)
+  E92: V15:p15 -> V19:p02 (wt: 7)
+  E93: V15:p16 -> V20:p10 (wt: -8)
+  E94: V16:p08 -> V11:p09 (wt: 7)
+  E95: V17:p07 -> V2:p12 (wt: -5)
+  E96: V17:p08 -> V3:p09 (wt: 12)
+  E97: V17:p09 -> V5:p10 (wt: 3)
+  E98: V17:p10 -> V7:p11 (wt: -2)
+  E99: V17:p11 -> V8:p11 (wt: -8)
+  E100: V17:p12 -> V11:p10 (wt: -2)
+  E101: V17:p13 -> V14:p13 (wt: 20)
+  E102: V17:p14 -> V16:p09 (wt: 15)
+  E103: V17:p15 -> V20:p11 (wt: -4)
+  E104: V18:p01 -> V7:p12 (wt: 12)
+  E105: V18:p02 -> V9:p12 (wt: -4)
+  E106: V18:p03 -> V12:p11 (wt: -5)
+  E107: V18:p04 -> V14:p14 (wt: 4)
+  E108: V18:p05 -> V16:p10 (wt: -2)
+  E109: V18:p06 -> V17:p16 (wt: -2)
+  E110: V18:p07 -> V19:p03 (wt: -10)
+  E111: V18:p08 -> V20:p12 (wt: -8)
+  E112: V19:p04 -> V1:p12 (wt: 12)
+  E113: V19:p05 -> V2:p13 (wt: 8)
+  E114: V19:p06 -> V7:p13 (wt: 2)
+  E115: V19:p07 -> V13:p13 (wt: -8)
+  E116: V19:p08 -> V14:p15 (wt: -2)
+  E117: V19:p09 -> V16:p11 (wt: 4)
+  E118: V19:p10 -> V17:p17 (wt: 2)
+  E119: V19:p11 -> V20:p13 (wt: 4)
+  E120: V20:p14 -> V3:p10 (wt: -10)
+  E121: V20:p15 -> V5:p11 (wt: -2)
+  E122: V20:p16 -> V16:p12 (wt: 7)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V15, V10, V6, V18, V19, V9, V1, V12, V4, V17, V2, V8, V7, V14, V13, V20, V3, V16, V11, V5
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_26.txt/4,Task graphs/dag,graph_26.txt,directed,20,122,dense,medium,twinport_compressed,move_to_front,4+,near (2-5),deep (9+),False,V1->V8; V6->V8; V9->V8; V10->V8; V12->V8; V15->V8; V17->V8,3.18,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: -3)
+  E02: V1:p02 -> V3:p01 (wt: 15)
+  E03: V1:p03 -> V5:p01 (wt: 10)
+  E04: V1:p04 -> V7:p01 (wt: -2)
+  E05: V1:p05 -> V8:p01 (wt: -1)
+  E06: V1:p06 -> V13:p01 (wt: 20)
+  E07: V1:p07 -> V14:p01 (wt: 10)
+  E08: V1:p08 -> V17:p01 (wt: 7)
+  E09: V1:p09 -> V20:p01 (wt: -3)
+  E10: V2:p02 -> V3:p02 (wt: -8)
+  E11: V2:p03 -> V5:p02 (wt: -1)
+  E12: V2:p04 -> V7:p02 (wt: 2)
+  E13: V2:p05 -> V11:p01 (wt: 4)
+  E14: V2:p06 -> V13:p02 (wt: 15)
+  E15: V2:p07 -> V16:p01 (wt: -4)
+  E16: V2:p08 -> V20:p02 (wt: -8)
+  E17: V4:p01 -> V2:p09 (wt: -3)
+  E18: V4:p02 -> V3:p03 (wt: 8)
+  E19: V4:p03 -> V5:p03 (wt: 10)
+  E20: V4:p04 -> V13:p03 (wt: -4)
+  E21: V4:p05 -> V14:p02 (wt: 1)
+  E22: V4:p06 -> V16:p02 (wt: 2)
+  E23: V4:p07 -> V17:p02 (wt: -3)
+  E24: V4:p08 -> V20:p03 (wt: 3)
+  E25: V6:p01 -> V3:p04 (wt: 1)
+  E26: V6:p02 -> V5:p04 (wt: 20)
+  E27: V6:p03 -> V7:p03 (wt: 10)
+  E28: V6:p04 -> V8:p02 (wt: 3)
+  E29: V6:p05 -> V11:p02 (wt: 10)
+  E30: V6:p06 -> V17:p03 (wt: 8)
+  E31: V6:p07 -> V19:p01 (wt: -8)
+  E32: V6:p08 -> V20:p04 (wt: -10)
+  E33: V7:p04 -> V13:p04 (wt: 12)
+  E34: V7:p05 -> V14:p03 (wt: -10)
+  E35: V7:p06 -> V16:p03 (wt: -5)
+  E36: V7:p07 -> V20:p05 (wt: 7)
+  E37: V8:p03 -> V3:p05 (wt: -10)
+  E38: V8:p04 -> V5:p05 (wt: 8)
+  E39: V8:p05 -> V7:p08 (wt: 5)
+  E40: V8:p06 -> V20:p06 (wt: 10)
+  E41: V9:p01 -> V2:p10 (wt: 1)
+  E42: V9:p02 -> V4:p09 (wt: -5)
+  E43: V9:p03 -> V5:p06 (wt: 20)
+  E44: V9:p04 -> V7:p09 (wt: 2)
+  E45: V9:p05 -> V8:p07 (wt: 20)
+  E46: V9:p06 -> V11:p03 (wt: 3)
+  E47: V9:p07 -> V12:p01 (wt: -5)
+  E48: V9:p08 -> V14:p04 (wt: 7)
+  E49: V9:p09 -> V16:p04 (wt: -4)
+  E50: V10:p01 -> V1:p10 (wt: 3)
+  E51: V10:p02 -> V4:p10 (wt: 2)
+  E52: V10:p03 -> V6:p09 (wt: -5)
+  E53: V10:p04 -> V8:p08 (wt: 15)
+  E54: V10:p05 -> V9:p10 (wt: -5)
+  E55: V10:p06 -> V11:p04 (wt: 10)
+  E56: V10:p07 -> V13:p05 (wt: -4)
+  E57: V10:p08 -> V14:p05 (wt: 10)
+  E58: V10:p09 -> V17:p04 (wt: 20)
+  E59: V10:p10 -> V20:p07 (wt: 4)
+  E60: V11:p05 -> V5:p07 (wt: -1)
+  E61: V12:p02 -> V3:p06 (wt: -2)
+  E62: V12:p03 -> V4:p11 (wt: 20)
+  E63: V12:p04 -> V5:p08 (wt: -3)
+  E64: V12:p05 -> V8:p09 (wt: 3)
+  E65: V12:p06 -> V11:p06 (wt: 7)
+  E66: V12:p07 -> V13:p06 (wt: -8)
+  E67: V12:p08 -> V14:p06 (wt: 10)
+  E68: V12:p09 -> V17:p05 (wt: 3)
+  E69: V13:p07 -> V3:p07 (wt: 8)
+  E70: V13:p08 -> V11:p07 (wt: 1)
+  E71: V13:p09 -> V16:p05 (wt: 20)
+  E72: V13:p10 -> V20:p08 (wt: -1)
+  E73: V14:p07 -> V3:p08 (wt: -5)
+  E74: V14:p08 -> V5:p09 (wt: 5)
+  E75: V14:p09 -> V13:p11 (wt: -5)
+  E76: V14:p10 -> V16:p06 (wt: -10)
+  E77: V14:p11 -> V20:p09 (wt: -10)
+  E78: V15:p01 -> V1:p11 (wt: 4)
+  E79: V15:p02 -> V2:p11 (wt: 7)
+  E80: V15:p03 -> V4:p12 (wt: 20)
+  E81: V15:p04 -> V6:p10 (wt: -10)
+  E82: V15:p05 -> V7:p10 (wt: -8)
+  E83: V15:p06 -> V8:p10 (wt: 8)
+  E84: V15:p07 -> V9:p11 (wt: -2)
+  E85: V15:p08 -> V10:p11 (wt: -3)
+  E86: V15:p09 -> V11:p08 (wt: 1)
+  E87: V15:p10 -> V12:p10 (wt: 2)
+  E88: V15:p11 -> V13:p12 (wt: -1)
+  E89: V15:p12 -> V14:p12 (wt: -4)
+  E90: V15:p13 -> V16:p07 (wt: 20)
+  E91: V15:p14 -> V17:p06 (wt: 4)
+  E92: V15:p15 -> V19:p02 (wt: 7)
+  E93: V15:p16 -> V20:p10 (wt: -8)
+  E94: V16:p08 -> V11:p09 (wt: 7)
+  E95: V17:p07 -> V2:p12 (wt: -5)
+  E96: V17:p08 -> V3:p09 (wt: 12)
+  E97: V17:p09 -> V5:p10 (wt: 3)
+  E98: V17:p10 -> V7:p11 (wt: -2)
+  E99: V17:p11 -> V8:p11 (wt: -8)
+  E100: V17:p12 -> V11:p10 (wt: -2)
+  E101: V17:p13 -> V14:p13 (wt: 20)
+  E102: V17:p14 -> V16:p09 (wt: 15)
+  E103: V17:p15 -> V20:p11 (wt: -4)
+  E104: V18:p01 -> V7:p12 (wt: 12)
+  E105: V18:p02 -> V9:p12 (wt: -4)
+  E106: V18:p03 -> V12:p11 (wt: -5)
+  E107: V18:p04 -> V14:p14 (wt: 4)
+  E108: V18:p05 -> V16:p10 (wt: -2)
+  E109: V18:p06 -> V17:p16 (wt: -2)
+  E110: V18:p07 -> V19:p03 (wt: -10)
+  E111: V18:p08 -> V20:p12 (wt: -8)
+  E112: V19:p04 -> V1:p12 (wt: 12)
+  E113: V19:p05 -> V2:p13 (wt: 8)
+  E114: V19:p06 -> V7:p13 (wt: 2)
+  E115: V19:p07 -> V13:p13 (wt: -8)
+  E116: V19:p08 -> V14:p15 (wt: -2)
+  E117: V19:p09 -> V16:p11 (wt: 4)
+  E118: V19:p10 -> V17:p17 (wt: 2)
+  E119: V19:p11 -> V20:p13 (wt: 4)
+  E120: V20:p14 -> V3:p10 (wt: -10)
+  E121: V20:p15 -> V5:p11 (wt: -2)
+  E122: V20:p16 -> V16:p12 (wt: 7)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V8, V18, V15, V10, V9, V6, V19, V12, V4, V1, V17, V2, V7, V14, V13, V20, V16, V11, V3, V5
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: V1->V8",ok,yes,0,100,40,60,False,V1->V8
+topological_order/dag/graph_27.txt/3,Task graphs/dag,graph_27.txt,directed,20,189,dense,medium,twinport_compressed,move_to_front,4+,adjacent,deep (9+),False,A->S; C->S; D->S; F->S; L->S; M->S; N->S; O->S; Q->S,3.42,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: A:p01 -> B:p01 (wt: 0.002)
+  E02: A:p02 -> E:p01 (wt: 0.015)
+  E03: A:p03 -> F:p01 (wt: 0.5)
+  E04: A:p04 -> G:p01 (wt: 2425224)
+  E05: A:p05 -> H:p01 (wt: 2.5)
+  E06: A:p06 -> I:p01 (wt: 9.25)
+  E07: A:p07 -> J:p01 (wt: -1)
+  E08: A:p08 -> K:p01 (wt: 0.005)
+  E09: A:p09 -> L:p01 (wt: 1016675)
+  E10: A:p10 -> M:p01 (wt: -1.25)
+  E11: A:p11 -> N:p01 (wt: 12)
+  E12: A:p12 -> P:p01 (wt: -9.25)
+  E13: A:p13 -> R:p01 (wt: 5068975)
+  E14: A:p14 -> S:p01 (wt: 4.5)
+  E15: A:p15 -> T:p01 (wt: 0.025)
+  E16: B:p02 -> E:p02 (wt: 5072261)
+  E17: B:p03 -> G:p02 (wt: 3)
+  E18: B:p04 -> H:p02 (wt: 6.25)
+  E19: B:p05 -> J:p02 (wt: -0.025)
+  E20: B:p06 -> K:p02 (wt: 3.75)
+  E21: B:p07 -> P:p02 (wt: 3)
+  E22: B:p08 -> R:p02 (wt: 1509451)
+  E23: B:p09 -> T:p02 (wt: 0.001)
+  E24: C:p01 -> A:p16 (wt: 7544452)
+  E25: C:p02 -> B:p10 (wt: 7540207)
+  E26: C:p03 -> D:p01 (wt: 0.012)
+  E27: C:p04 -> E:p03 (wt: 2401218)
+  E28: C:p05 -> F:p02 (wt: 0.012)
+  E29: C:p06 -> G:p03 (wt: -3.75)
+  E30: C:p07 -> H:p03 (wt: 12)
+  E31: C:p08 -> I:p02 (wt: 7529843)
+  E32: C:p09 -> J:p03 (wt: 10067710)
+  E33: C:p10 -> K:p03 (wt: 4.5)
+  E34: C:p11 -> L:p02 (wt: 4)
+  E35: C:p12 -> M:p02 (wt: -7527570)
+  E36: C:p13 -> N:p02 (wt: -4.5)
+  E37: C:p14 -> O:p01 (wt: 5)
+  E38: C:p15 -> P:p03 (wt: 2496805)
+  E39: C:p16 -> Q:p01 (wt: 12)
+  E40: C:p17 -> R:p03 (wt: 0.015)
+  E41: C:p18 -> S:p02 (wt: -3.75)
+  E42: C:p19 -> T:p03 (wt: 6.25)
+  E43: D:p02 -> A:p17 (wt: -4831576)
+  E44: D:p03 -> B:p11 (wt: -3.75)
+  E45: D:p04 -> E:p04 (wt: 3.75)
+  E46: D:p05 -> F:p03 (wt: -0.5)
+  E47: D:p06 -> G:p04 (wt: 1.25)
+  E48: D:p07 -> H:p04 (wt: 4)
+  E49: D:p08 -> I:p03 (wt: 9.25)
+  E50: D:p09 -> J:p04 (wt: -2)
+  E51: D:p10 -> K:p04 (wt: 20)
+  E52: D:p11 -> L:p03 (wt: -1003617)
+  E53: D:p12 -> M:p03 (wt: 3250679)
+  E54: D:p13 -> N:p03 (wt: 0.008)
+  E55: D:p14 -> O:p02 (wt: -0.002)
+  E56: D:p15 -> P:p04 (wt: 5)
+  E57: D:p16 -> Q:p02 (wt: -2)
+  E58: D:p17 -> R:p04 (wt: -4)
+  E59: D:p18 -> S:p03 (wt: 9.25)
+  E60: D:p19 -> T:p04 (wt: -0.025)
+  E61: F:p04 -> B:p12 (wt: -3)
+  E62: F:p05 -> E:p05 (wt: 2440700)
+  E63: F:p06 -> G:p05 (wt: -4)
+  E64: F:p07 -> H:p05 (wt: 9.25)
+  E65: F:p08 -> I:p04 (wt: -0.025)
+  E66: F:p09 -> J:p05 (wt: 4866430)
+  E67: F:p10 -> K:p05 (wt: 10)
+  E68: F:p11 -> L:p04 (wt: -5)
+  E69: F:p12 -> M:p04 (wt: 3.75)
+  E70: F:p13 -> N:p04 (wt: 6.25)
+  E71: F:p14 -> P:p05 (wt: -10)
+  E72: F:p15 -> R:p05 (wt: -0.05)
+  E73: F:p16 -> S:p04 (wt: 0.5)
+  E74: F:p17 -> T:p05 (wt: 10061807)
+  E75: G:p06 -> E:p06 (wt: 9.25)
+  E76: G:p07 -> K:p06 (wt: 0.05)
+  E77: G:p08 -> R:p06 (wt: 0.008)
+  E78: H:p06 -> E:p07 (wt: 4865960)
+  E79: H:p07 -> G:p09 (wt: 1058041)
+  E80: H:p08 -> J:p06 (wt: 0.015)
+  E81: H:p09 -> K:p07 (wt: -1)
+  E82: H:p10 -> P:p06 (wt: 0.005)
+  E83: H:p11 -> R:p07 (wt: 10)
+  E84: H:p12 -> T:p06 (wt: 1002880)
+  E85: I:p05 -> B:p13 (wt: -1067243)
+  E86: I:p06 -> E:p08 (wt: 1.5)
+  E87: I:p07 -> G:p10 (wt: 15)
+  E88: I:p08 -> H:p13 (wt: 10008752)
+  E89: I:p09 -> J:p07 (wt: 2.5)
+  E90: I:p10 -> K:p08 (wt: 0.015)
+  E91: I:p11 -> P:p07 (wt: 1090192)
+  E92: I:p12 -> R:p08 (wt: 9.25)
+  E93: I:p13 -> T:p07 (wt: 5)
+  E94: J:p08 -> E:p09 (wt: -3)
+  E95: J:p09 -> G:p11 (wt: 7)
+  E96: J:p10 -> K:p09 (wt: 0.05)
+  E97: J:p11 -> R:p09 (wt: 2449966)
+  E98: J:p12 -> T:p08 (wt: -0.025)
+  E99: K:p10 -> E:p10 (wt: 0.5)
+  E100: K:p11 -> R:p10 (wt: -3)
+  E101: L:p05 -> B:p14 (wt: 0.05)
+  E102: L:p06 -> E:p11 (wt: -5060419)
+  E103: L:p07 -> G:p12 (wt: -8)
+  E104: L:p08 -> H:p14 (wt: -1.5)
+  E105: L:p09 -> I:p14 (wt: 9.25)
+  E106: L:p10 -> J:p13 (wt: 10012797)
+  E107: L:p11 -> K:p12 (wt: 0.05)
+  E108: L:p12 -> P:p08 (wt: 0.005)
+  E109: L:p13 -> R:p11 (wt: 10)
+  E110: L:p14 -> S:p05 (wt: 2407830)
+  E111: L:p15 -> T:p09 (wt: 3253681)
+  E112: M:p05 -> B:p15 (wt: 0.025)
+  E113: M:p06 -> E:p12 (wt: 7.5)
+  E114: M:p07 -> G:p13 (wt: 1.25)
+  E115: M:p08 -> H:p15 (wt: -0.5)
+  E116: M:p09 -> I:p15 (wt: -10)
+  E117: M:p10 -> J:p14 (wt: -0.025)
+  E118: M:p11 -> K:p13 (wt: -8)
+  E119: M:p12 -> L:p16 (wt: 9.25)
+  E120: M:p13 -> N:p05 (wt: 7)
+  E121: M:p14 -> P:p09 (wt: 0.025)
+  E122: M:p15 -> R:p12 (wt: -5049702)
+  E123: M:p16 -> S:p06 (wt: 5)
+  E124: M:p17 -> T:p10 (wt: 0.002)
+  E125: N:p06 -> B:p16 (wt: 10034915)
+  E126: N:p07 -> E:p13 (wt: -7.5)
+  E127: N:p08 -> G:p14 (wt: 0.008)
+  E128: N:p09 -> H:p16 (wt: 4878725)
+  E129: N:p10 -> I:p16 (wt: 1)
+  E130: N:p11 -> J:p15 (wt: -10055503)
+  E131: N:p12 -> K:p14 (wt: 7)
+  E132: N:p13 -> L:p17 (wt: 0.75)
+  E133: N:p14 -> P:p10 (wt: -3)
+  E134: N:p15 -> R:p13 (wt: 0.75)
+  E135: N:p16 -> S:p07 (wt: 12)
+  E136: N:p17 -> T:p11 (wt: 3222438)
+  E137: O:p03 -> A:p18 (wt: -2)
+  E138: O:p04 -> B:p17 (wt: 5)
+  E139: O:p05 -> E:p14 (wt: 3)
+  E140: O:p06 -> F:p18 (wt: 1.25)
+  E141: O:p07 -> G:p15 (wt: -0.5)
+  E142: O:p08 -> H:p17 (wt: 0.025)
+  E143: O:p09 -> I:p17 (wt: 0.015)
+  E144: O:p10 -> J:p16 (wt: 0.75)
+  E145: O:p11 -> K:p15 (wt: 1.25)
+  E146: O:p12 -> M:p18 (wt: -0.05)
+  E147: O:p13 -> N:p18 (wt: 0.008)
+  E148: O:p14 -> P:p11 (wt: 1516800)
+  E149: O:p15 -> R:p14 (wt: 0.025)
+  E150: O:p16 -> S:p08 (wt: 0.001)
+  E151: O:p17 -> T:p12 (wt: 3.75)
+  E152: P:p12 -> E:p15 (wt: -2.5)
+  E153: P:p13 -> G:p16 (wt: -10)
+  E154: P:p14 -> J:p17 (wt: 7)
+  E155: P:p15 -> K:p16 (wt: 0.25)
+  E156: P:p16 -> R:p15 (wt: -1044325)
+  E157: P:p17 -> T:p13 (wt: -0.025)
+  E158: Q:p03 -> A:p19 (wt: -0.05)
+  E159: Q:p04 -> B:p18 (wt: 2)
+  E160: Q:p05 -> E:p16 (wt: 0.025)
+  E161: Q:p06 -> F:p19 (wt: 0.002)
+  E162: Q:p07 -> G:p17 (wt: 0.25)
+  E163: Q:p08 -> H:p18 (wt: 0.5)
+  E164: Q:p09 -> I:p18 (wt: 7524157)
+  E165: Q:p10 -> J:p18 (wt: 0.5)
+  E166: Q:p11 -> K:p17 (wt: -3.75)
+  E167: Q:p12 -> L:p18 (wt: 10065978)
+  E168: Q:p13 -> M:p19 (wt: 0.015)
+  E169: Q:p14 -> N:p19 (wt: 0.5)
+  E170: Q:p15 -> O:p18 (wt: 0.025)
+  E171: Q:p16 -> P:p18 (wt: 3.75)
+  E172: Q:p17 -> R:p16 (wt: 1)
+  E173: Q:p18 -> S:p09 (wt: 4.5)
+  E174: Q:p19 -> T:p14 (wt: 7560874)
+  E175: R:p17 -> E:p17 (wt: 1.25)
+  E176: S:p10 -> B:p19 (wt: 0.015)
+  E177: S:p11 -> E:p18 (wt: 4.5)
+  E178: S:p12 -> G:p18 (wt: 1594997)
+  E179: S:p13 -> H:p19 (wt: -6.25)
+  E180: S:p14 -> I:p19 (wt: 12)
+  E181: S:p15 -> J:p19 (wt: 1.5)
+  E182: S:p16 -> K:p18 (wt: 0.05)
+  E183: S:p17 -> P:p19 (wt: 9.25)
+  E184: S:p18 -> R:p18 (wt: 3211610)
+  E185: S:p19 -> T:p15 (wt: 1583084)
+  E186: T:p16 -> E:p19 (wt: -1591672)
+  E187: T:p17 -> G:p19 (wt: -1067274)
+  E188: T:p18 -> K:p19 (wt: 0.008)
+  E189: T:p19 -> R:p19 (wt: 0.001)
+
+VERTEX ORDER: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: S, C, D, Q, O, A, F, M, N, L, I, B, H, P, J, T, G, K, R, E
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: A->S",ok,yes,0,100,40,60,False,A->S
+topological_order/dag/graph_28.txt/3,Task graphs/dag,graph_28.txt,directed,20,190,dense,medium,twinport_compressed,move_to_back,4+,adjacent,deep (9+),False,V2->V1; V2->V3; V2->V4; V2->V5; V2->V6; V2->V7; V2->V8; V2->V9; V2->V10; V2->V12; V2->V13; V2->V14; V2->V16; V2->V17; V2->V18; V2->V19; V2->V20,2.37,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V7:p01 (wt: 0.012)
+  E02: V2:p01 -> V1:p02 (wt: 0.002)
+  E03: V2:p02 -> V3:p01 (wt: 0.002)
+  E04: V2:p03 -> V4:p01 (wt: 0.005)
+  E05: V2:p04 -> V5:p01 (wt: -0.008)
+  E06: V2:p05 -> V6:p01 (wt: -0.025)
+  E07: V2:p06 -> V7:p02 (wt: -0.008)
+  E08: V2:p07 -> V8:p01 (wt: 0.015)
+  E09: V2:p08 -> V9:p01 (wt: 0.015)
+  E10: V2:p09 -> V10:p01 (wt: -0.025)
+  E11: V2:p10 -> V12:p01 (wt: 0.001)
+  E12: V2:p11 -> V13:p01 (wt: 0.001)
+  E13: V2:p12 -> V14:p01 (wt: 0.002)
+  E14: V2:p13 -> V16:p01 (wt: 0.025)
+  E15: V2:p14 -> V17:p01 (wt: -0.008)
+  E16: V2:p15 -> V18:p01 (wt: 0.05)
+  E17: V2:p16 -> V19:p01 (wt: -0.015)
+  E18: V2:p17 -> V20:p01 (wt: -0.05)
+  E19: V3:p02 -> V1:p03 (wt: 0.008)
+  E20: V3:p03 -> V7:p03 (wt: 0.015)
+  E21: V3:p04 -> V20:p02 (wt: 0.005)
+  E22: V4:p02 -> V1:p04 (wt: 0.008)
+  E23: V4:p03 -> V3:p05 (wt: 0.015)
+  E24: V4:p04 -> V5:p02 (wt: 0.025)
+  E25: V4:p05 -> V7:p04 (wt: -0.05)
+  E26: V4:p06 -> V20:p03 (wt: -0.025)
+  E27: V5:p03 -> V1:p05 (wt: 0.001)
+  E28: V5:p04 -> V3:p06 (wt: -0.005)
+  E29: V5:p05 -> V7:p05 (wt: 0.012)
+  E30: V5:p06 -> V20:p04 (wt: 0.002)
+  E31: V6:p02 -> V1:p06 (wt: 0.012)
+  E32: V6:p03 -> V3:p07 (wt: -0.005)
+  E33: V6:p04 -> V4:p07 (wt: 0.002)
+  E34: V6:p05 -> V5:p07 (wt: 0.015)
+  E35: V6:p06 -> V7:p06 (wt: 0.008)
+  E36: V6:p07 -> V20:p05 (wt: 0.025)
+  E37: V8:p02 -> V1:p07 (wt: 0.008)
+  E38: V8:p03 -> V3:p08 (wt: 0.025)
+  E39: V8:p04 -> V4:p08 (wt: 0.015)
+  E40: V8:p05 -> V5:p08 (wt: 0.012)
+  E41: V8:p06 -> V6:p08 (wt: 0.005)
+  E42: V8:p07 -> V7:p07 (wt: 0.002)
+  E43: V8:p08 -> V9:p02 (wt: 0.001)
+  E44: V8:p09 -> V12:p02 (wt: 0.05)
+  E45: V8:p10 -> V14:p02 (wt: -0.002)
+  E46: V8:p11 -> V17:p02 (wt: 0.002)
+  E47: V8:p12 -> V20:p06 (wt: 0.012)
+  E48: V9:p03 -> V1:p08 (wt: 0.002)
+  E49: V9:p04 -> V3:p09 (wt: -0.001)
+  E50: V9:p05 -> V4:p09 (wt: -0.005)
+  E51: V9:p06 -> V5:p09 (wt: 0.025)
+  E52: V9:p07 -> V6:p09 (wt: 0.025)
+  E53: V9:p08 -> V7:p08 (wt: 0.025)
+  E54: V9:p09 -> V12:p03 (wt: 0.008)
+  E55: V9:p10 -> V17:p03 (wt: 0.012)
+  E56: V9:p11 -> V20:p07 (wt: 0.025)
+  E57: V10:p02 -> V1:p09 (wt: 0.05)
+  E58: V10:p03 -> V3:p10 (wt: 0.025)
+  E59: V10:p04 -> V4:p10 (wt: 0.002)
+  E60: V10:p05 -> V5:p10 (wt: 0.025)
+  E61: V10:p06 -> V6:p10 (wt: 0.001)
+  E62: V10:p07 -> V7:p09 (wt: 0.008)
+  E63: V10:p08 -> V8:p13 (wt: 0.012)
+  E64: V10:p09 -> V9:p12 (wt: 0.008)
+  E65: V10:p10 -> V12:p04 (wt: 0.002)
+  E66: V10:p11 -> V14:p03 (wt: 0.025)
+  E67: V10:p12 -> V17:p04 (wt: 0.008)
+  E68: V10:p13 -> V19:p02 (wt: 0.001)
+  E69: V10:p14 -> V20:p08 (wt: -0.008)
+  E70: V11:p01 -> V1:p10 (wt: -0.005)
+  E71: V11:p02 -> V2:p18 (wt: 0.012)
+  E72: V11:p03 -> V3:p11 (wt: 0.012)
+  E73: V11:p04 -> V4:p11 (wt: 0.008)
+  E74: V11:p05 -> V5:p11 (wt: 0.002)
+  E75: V11:p06 -> V6:p11 (wt: 0.001)
+  E76: V11:p07 -> V7:p10 (wt: 0.001)
+  E77: V11:p08 -> V8:p14 (wt: 0.002)
+  E78: V11:p09 -> V9:p13 (wt: 0.001)
+  E79: V11:p10 -> V10:p15 (wt: 0.015)
+  E80: V11:p11 -> V12:p05 (wt: -0.008)
+  E81: V11:p12 -> V13:p02 (wt: 0.005)
+  E82: V11:p13 -> V14:p04 (wt: 0.001)
+  E83: V11:p14 -> V15:p01 (wt: 0.005)
+  E84: V11:p15 -> V16:p02 (wt: 0.025)
+  E85: V11:p16 -> V17:p05 (wt: 0.002)
+  E86: V11:p17 -> V18:p02 (wt: -0.002)
+  E87: V11:p18 -> V19:p03 (wt: -0.008)
+  E88: V11:p19 -> V20:p09 (wt: 0.005)
+  E89: V12:p06 -> V1:p11 (wt: -0.025)
+  E90: V12:p07 -> V3:p12 (wt: 0.001)
+  E91: V12:p08 -> V4:p12 (wt: 0.025)
+  E92: V12:p09 -> V5:p12 (wt: 0.002)
+  E93: V12:p10 -> V6:p12 (wt: 0.015)
+  E94: V12:p11 -> V7:p11 (wt: 0.002)
+  E95: V12:p12 -> V17:p06 (wt: 0.008)
+  E96: V12:p13 -> V20:p10 (wt: -0.002)
+  E97: V13:p03 -> V1:p12 (wt: 0.025)
+  E98: V13:p04 -> V3:p13 (wt: 0.025)
+  E99: V13:p05 -> V4:p13 (wt: 0.025)
+  E100: V13:p06 -> V5:p13 (wt: -0.001)
+  E101: V13:p07 -> V6:p13 (wt: 0.015)
+  E102: V13:p08 -> V7:p12 (wt: 0.025)
+  E103: V13:p09 -> V8:p15 (wt: -0.008)
+  E104: V13:p10 -> V9:p14 (wt: 0.002)
+  E105: V13:p11 -> V10:p16 (wt: 0.012)
+  E106: V13:p12 -> V12:p14 (wt: -0.005)
+  E107: V13:p13 -> V14:p05 (wt: 0.002)
+  E108: V13:p14 -> V17:p07 (wt: 0.025)
+  E109: V13:p15 -> V19:p04 (wt: 0.005)
+  E110: V13:p16 -> V20:p11 (wt: 0.002)
+  E111: V14:p06 -> V1:p13 (wt: 0.008)
+  E112: V14:p07 -> V3:p14 (wt: 0.012)
+  E113: V14:p08 -> V4:p14 (wt: 0.015)
+  E114: V14:p09 -> V5:p14 (wt: -0.002)
+  E115: V14:p10 -> V6:p14 (wt: 0.025)
+  E116: V14:p11 -> V7:p13 (wt: 0.005)
+  E117: V14:p12 -> V9:p15 (wt: 0.001)
+  E118: V14:p13 -> V12:p15 (wt: 0.05)
+  E119: V14:p14 -> V17:p08 (wt: 0.015)
+  E120: V14:p15 -> V20:p12 (wt: 0.025)
+  E121: V15:p02 -> V1:p14 (wt: 0.001)
+  E122: V15:p03 -> V2:p19 (wt: 0.025)
+  E123: V15:p04 -> V3:p15 (wt: 0.008)
+  E124: V15:p05 -> V4:p15 (wt: 0.015)
+  E125: V15:p06 -> V5:p15 (wt: -0.002)
+  E126: V15:p07 -> V6:p15 (wt: 0.025)
+  E127: V15:p08 -> V7:p14 (wt: -0.002)
+  E128: V15:p09 -> V8:p16 (wt: -0.001)
+  E129: V15:p10 -> V9:p16 (wt: 0.005)
+  E130: V15:p11 -> V10:p17 (wt: 0.015)
+  E131: V15:p12 -> V12:p16 (wt: 0.012)
+  E132: V15:p13 -> V13:p17 (wt: 0.002)
+  E133: V15:p14 -> V14:p16 (wt: -0.05)
+  E134: V15:p15 -> V16:p03 (wt: 0.005)
+  E135: V15:p16 -> V17:p09 (wt: -0.005)
+  E136: V15:p17 -> V18:p03 (wt: -0.001)
+  E137: V15:p18 -> V19:p05 (wt: 0.015)
+  E138: V15:p19 -> V20:p13 (wt: 0.05)
+  E139: V16:p04 -> V1:p15 (wt: 0.008)
+  E140: V16:p05 -> V3:p16 (wt: -0.025)
+  E141: V16:p06 -> V4:p16 (wt: 0.008)
+  E142: V16:p07 -> V5:p16 (wt: 0.001)
+  E143: V16:p08 -> V6:p16 (wt: -0.008)
+  E144: V16:p09 -> V7:p15 (wt: 0.001)
+  E145: V16:p10 -> V8:p17 (wt: -0.002)
+  E146: V16:p11 -> V9:p17 (wt: 0.002)
+  E147: V16:p12 -> V10:p18 (wt: 0.001)
+  E148: V16:p13 -> V12:p17 (wt: 0.05)
+  E149: V16:p14 -> V13:p18 (wt: 0.005)
+  E150: V16:p15 -> V14:p17 (wt: -0.05)
+  E151: V16:p16 -> V17:p10 (wt: -0.001)
+  E152: V16:p17 -> V18:p04 (wt: -0.025)
+  E153: V16:p18 -> V19:p06 (wt: 0.012)
+  E154: V16:p19 -> V20:p14 (wt: 0.005)
+  E155: V17:p11 -> V1:p16 (wt: 0.05)
+  E156: V17:p12 -> V3:p17 (wt: 0.05)
+  E157: V17:p13 -> V4:p17 (wt: 0.015)
+  E158: V17:p14 -> V5:p17 (wt: 0.025)
+  E159: V17:p15 -> V6:p17 (wt: 0.025)
+  E160: V17:p16 -> V7:p16 (wt: 0.05)
+  E161: V17:p17 -> V20:p15 (wt: 0.008)
+  E162: V18:p05 -> V1:p17 (wt: 0.012)
+  E163: V18:p06 -> V3:p18 (wt: 0.025)
+  E164: V18:p07 -> V4:p18 (wt: 0.001)
+  E165: V18:p08 -> V5:p18 (wt: -0.008)
+  E166: V18:p09 -> V6:p18 (wt: 0.025)
+  E167: V18:p10 -> V7:p17 (wt: 0.005)
+  E168: V18:p11 -> V8:p18 (wt: -0.025)
+  E169: V18:p12 -> V9:p18 (wt: 0.05)
+  E170: V18:p13 -> V10:p19 (wt: 0.005)
+  E171: V18:p14 -> V12:p18 (wt: 0.012)
+  E172: V18:p15 -> V13:p19 (wt: -0.005)
+  E173: V18:p16 -> V14:p18 (wt: -0.008)
+  E174: V18:p17 -> V17:p18 (wt: 0.002)
+  E175: V18:p18 -> V19:p07 (wt: 0.002)
+  E176: V18:p19 -> V20:p16 (wt: 0.005)
+  E177: V19:p08 -> V1:p18 (wt: 0.012)
+  E178: V19:p09 -> V3:p19 (wt: 0.025)
+  E179: V19:p10 -> V4:p19 (wt: 0.012)
+  E180: V19:p11 -> V5:p19 (wt: 0.025)
+  E181: V19:p12 -> V6:p19 (wt: 0.015)
+  E182: V19:p13 -> V7:p18 (wt: 0.008)
+  E183: V19:p14 -> V8:p19 (wt: -0.015)
+  E184: V19:p15 -> V9:p19 (wt: 0.002)
+  E185: V19:p16 -> V12:p19 (wt: 0.001)
+  E186: V19:p17 -> V14:p19 (wt: -0.025)
+  E187: V19:p18 -> V17:p19 (wt: 0.008)
+  E188: V19:p19 -> V20:p17 (wt: -0.012)
+  E189: V20:p18 -> V1:p19 (wt: 0.05)
+  E190: V20:p19 -> V7:p19 (wt: 0.025)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V11, V15, V16, V18, V13, V10, V19, V8, V14, V9, V12, V17, V6, V4, V5, V3, V20, V1, V7, V2
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: V2->V1",ok,yes,0,100,40,60,False,V2->V1
+topological_order/dag/graph_29.txt/2,Task graphs/dag,graph_29.txt,directed,20,20,sparse,medium,twinport_compressed,valid,0 (valid),n/a (valid),shallow (<=3),True,None,3.09,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: 15)
+  E02: V3:p01 -> V1:p02 (wt: 3)
+  E03: V3:p02 -> V4:p01 (wt: 10)
+  E04: V3:p03 -> V6:p01 (wt: 5)
+  E05: V4:p02 -> V5:p01 (wt: 17)
+  E06: V6:p02 -> V8:p01 (wt: 19)
+  E07: V6:p03 -> V12:p01 (wt: 9)
+  E08: V7:p01 -> V8:p02 (wt: 19)
+  E09: V9:p01 -> V4:p03 (wt: 7)
+  E10: V9:p02 -> V10:p01 (wt: 14)
+  E11: V9:p03 -> V18:p01 (wt: 13)
+  E12: V11:p01 -> V10:p02 (wt: 2)
+  E13: V11:p02 -> V13:p01 (wt: 15)
+  E14: V13:p02 -> V12:p02 (wt: 16)
+  E15: V15:p01 -> V7:p02 (wt: 11)
+  E16: V15:p02 -> V16:p01 (wt: 18)
+  E17: V16:p02 -> V17:p01 (wt: 6)
+  E18: V16:p03 -> V18:p02 (wt: 11)
+  E19: V19:p01 -> V18:p03 (wt: 1)
+  E20: V19:p02 -> V20:p01 (wt: 8)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V11, V13, V19, V15, V16, V14, V20, V3, V17, V6, V9, V18, V7, V12, V8, V1, V2, V10, V4, V5
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None
+topological_order/dag/graph_29.txt/4,Task graphs/dag,graph_29.txt,directed,20,20,sparse,medium,twinport_compressed,move_to_front,2-3,adjacent,shallow (<=3),False,V9->V18; V16->V18; V19->V18,3.08,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V2:p01 (wt: 15)
+  E02: V3:p01 -> V1:p02 (wt: 3)
+  E03: V3:p02 -> V4:p01 (wt: 10)
+  E04: V3:p03 -> V6:p01 (wt: 5)
+  E05: V4:p02 -> V5:p01 (wt: 17)
+  E06: V6:p02 -> V8:p01 (wt: 19)
+  E07: V6:p03 -> V12:p01 (wt: 9)
+  E08: V7:p01 -> V8:p02 (wt: 19)
+  E09: V9:p01 -> V4:p03 (wt: 7)
+  E10: V9:p02 -> V10:p01 (wt: 14)
+  E11: V9:p03 -> V18:p01 (wt: 13)
+  E12: V11:p01 -> V10:p02 (wt: 2)
+  E13: V11:p02 -> V13:p01 (wt: 15)
+  E14: V13:p02 -> V12:p02 (wt: 16)
+  E15: V15:p01 -> V7:p02 (wt: 11)
+  E16: V15:p02 -> V16:p01 (wt: 18)
+  E17: V16:p02 -> V17:p01 (wt: 6)
+  E18: V16:p03 -> V18:p02 (wt: 11)
+  E19: V19:p01 -> V18:p03 (wt: 1)
+  E20: V19:p02 -> V20:p01 (wt: 8)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V18, V9, V3, V11, V13, V15, V7, V10, V16, V6, V14, V17, V4, V5, V8, V19, V20, V12, V1, V2
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: V9->V18",ok,yes,0,100,40,60,False,V9->V18
+topological_order/dag/graph_30.txt/4,Task graphs/dag,graph_30.txt,directed,25,25,sparse,medium,twinport_compressed,move_to_front,2-3,near (2-5),shallow (<=3),False,V3->V4; V5->V4; V9->V4,2.25,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V3:p01 (wt: 3)
+  E02: V2:p01 -> V1:p02 (wt: 15)
+  E03: V3:p02 -> V4:p01 (wt: 10)
+  E04: V5:p01 -> V4:p02 (wt: 17)
+  E05: V6:p01 -> V3:p03 (wt: 5)
+  E06: V6:p02 -> V8:p01 (wt: 19)
+  E07: V6:p03 -> V12:p01 (wt: 9)
+  E08: V7:p01 -> V8:p02 (wt: 19)
+  E09: V9:p01 -> V4:p03 (wt: 7)
+  E10: V9:p02 -> V10:p01 (wt: 14)
+  E11: V9:p03 -> V18:p01 (wt: 13)
+  E12: V10:p02 -> V11:p01 (wt: 2)
+  E13: V12:p02 -> V13:p01 (wt: 16)
+  E14: V12:p03 -> V24:p01 (wt: 17)
+  E15: V13:p02 -> V11:p02 (wt: 15)
+  E16: V15:p01 -> V7:p02 (wt: 11)
+  E17: V15:p02 -> V16:p01 (wt: 18)
+  E18: V17:p01 -> V16:p02 (wt: 6)
+  E19: V18:p02 -> V16:p03 (wt: 11)
+  E20: V18:p03 -> V19:p01 (wt: 1)
+  E21: V19:p02 -> V20:p01 (wt: 8)
+  E22: V21:p01 -> V22:p01 (wt: 3)
+  E23: V21:p02 -> V23:p01 (wt: 7)
+  E24: V22:p02 -> V23:p02 (wt: 10)
+  E25: V25:p01 -> V24:p02 (wt: 5)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V4, V14, V17, V9, V6, V25, V12, V21, V22, V18, V23, V10, V19, V24, V13, V11, V20, V5, V2, V15, V16, V1, V3, V7, V8
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: False
+VIOLATED_EDGE: V3->V4",ok,yes,0,100,40,60,False,V3->V4
+topological_order/dag/graph_38.txt/1,Task graphs/dag,graph_38.txt,directed,40,768,dense,medium,twinport_compressed,valid,0 (valid),n/a (valid),deep (9+),True,None,38.3,"DO NOT USE THE INTERNET.
+Each edge ticket lists its endpoints and weight. For a directed graph,
+A:p01 -> B:p01 means an edge from A to B; for an undirected graph,
+A:p01 <-> B:p01 means an edge between A and B. Port numbers are local labels.
+Vertices listed in VERTEX ORDER with no edge ticket are isolated.
+
+GRAPH:
+GRAPH TYPE: DIRECTED
+
+EDGE TICKETS:
+  E01: V1:p01 -> V7:p01 (wt: 4.5)
+  E02: V1:p02 -> V9:p01 (wt: -5)
+  E03: V1:p03 -> V10:p01 (wt: 0.012)
+  E04: V1:p04 -> V15:p01 (wt: 1)
+  E05: V1:p05 -> V17:p01 (wt: -6.25)
+  E06: V1:p06 -> V20:p01 (wt: 3220794)
+  E07: V1:p07 -> V23:p01 (wt: 4)
+  E08: V1:p08 -> V25:p01 (wt: 2.5)
+  E09: V1:p09 -> V27:p01 (wt: 6.25)
+  E10: V1:p10 -> V29:p01 (wt: 3.75)
+  E11: V1:p11 -> V30:p01 (wt: -7.5)
+  E12: V1:p12 -> V32:p01 (wt: -1038646)
+  E13: V1:p13 -> V34:p01 (wt: 0.75)
+  E14: V1:p14 -> V35:p01 (wt: 4892291)
+  E15: V1:p15 -> V36:p01 (wt: 0.015)
+  E16: V1:p16 -> V39:p01 (wt: 4)
+  E17: V1:p17 -> V40:p01 (wt: -9.25)
+  E18: V2:p01 -> V1:p18 (wt: 1)
+  E19: V2:p02 -> V3:p01 (wt: 0.025)
+  E20: V2:p03 -> V5:p01 (wt: 2473307)
+  E21: V2:p04 -> V7:p02 (wt: 0.012)
+  E22: V2:p05 -> V9:p02 (wt: 3273734)
+  E23: V2:p06 -> V10:p02 (wt: 0.012)
+  E24: V2:p07 -> V11:p01 (wt: 0.001)
+  E25: V2:p08 -> V13:p01 (wt: -1099826)
+  E26: V2:p09 -> V14:p01 (wt: 0.25)
+  E27: V2:p10 -> V15:p02 (wt: 3)
+  E28: V2:p11 -> V16:p01 (wt: -0.008)
+  E29: V2:p12 -> V17:p02 (wt: 0.05)
+  E30: V2:p13 -> V18:p01 (wt: -0.005)
+  E31: V2:p14 -> V19:p01 (wt: -4872721)
+  E32: V2:p15 -> V20:p02 (wt: 9.25)
+  E33: V2:p16 -> V23:p02 (wt: 1)
+  E34: V2:p17 -> V24:p01 (wt: 7575790)
+  E35: V2:p18 -> V25:p02 (wt: 0.025)
+  E36: V2:p19 -> V26:p01 (wt: -1.5)
+  E37: V2:p20 -> V27:p02 (wt: -0.001)
+  E38: V2:p21 -> V28:p01 (wt: 0.5)
+  E39: V2:p22 -> V29:p02 (wt: 2456771)
+  E40: V2:p23 -> V30:p02 (wt: 0.001)
+  E41: V2:p24 -> V31:p01 (wt: -3)
+  E42: V2:p25 -> V32:p02 (wt: 2467193)
+  E43: V2:p26 -> V34:p02 (wt: 7.5)
+  E44: V2:p27 -> V35:p02 (wt: 12)
+  E45: V2:p28 -> V36:p02 (wt: -2.5)
+  E46: V2:p29 -> V37:p01 (wt: -1)
+  E47: V2:p30 -> V39:p02 (wt: 6.25)
+  E48: V2:p31 -> V40:p02 (wt: -0.75)
+  E49: V3:p02 -> V1:p19 (wt: 10)
+  E50: V3:p03 -> V5:p02 (wt: 5040851)
+  E51: V3:p04 -> V7:p03 (wt: 0.75)
+  E52: V3:p05 -> V9:p03 (wt: 1090291)
+  E53: V3:p06 -> V10:p03 (wt: 0.001)
+  E54: V3:p07 -> V15:p03 (wt: 4.5)
+  E55: V3:p08 -> V16:p02 (wt: 7)
+  E56: V3:p09 -> V17:p03 (wt: -3276262)
+  E57: V3:p10 -> V20:p03 (wt: 5)
+  E58: V3:p11 -> V23:p03 (wt: -3)
+  E59: V3:p12 -> V25:p03 (wt: 3.75)
+  E60: V3:p13 -> V27:p03 (wt: -0.005)
+  E61: V3:p14 -> V29:p03 (wt: 1507612)
+  E62: V3:p15 -> V30:p03 (wt: 1.25)
+  E63: V3:p16 -> V32:p03 (wt: -0.005)
+  E64: V3:p17 -> V34:p03 (wt: -2)
+  E65: V3:p18 -> V35:p03 (wt: -2)
+  E66: V3:p19 -> V36:p03 (wt: 3)
+  E67: V3:p20 -> V39:p03 (wt: -2)
+  E68: V3:p21 -> V40:p03 (wt: 2428593)
+  E69: V4:p01 -> V1:p20 (wt: 0.015)
+  E70: V4:p02 -> V2:p32 (wt: -1.25)
+  E71: V4:p03 -> V3:p22 (wt: 0.05)
+  E72: V4:p04 -> V5:p03 (wt: 4.5)
+  E73: V4:p05 -> V7:p04 (wt: 10002339)
+  E74: V4:p06 -> V9:p04 (wt: 6.25)
+  E75: V4:p07 -> V11:p02 (wt: 1.25)
+  E76: V4:p08 -> V12:p01 (wt: -0.5)
+  E77: V4:p09 -> V13:p02 (wt: 0.25)
+  E78: V4:p10 -> V14:p02 (wt: 5040591)
+  E79: V4:p11 -> V15:p04 (wt: 5073616)
+  E80: V4:p12 -> V16:p03 (wt: -5)
+  E81: V4:p13 -> V17:p04 (wt: 1545914)
+  E82: V4:p14 -> V18:p02 (wt: 0.001)
+  E83: V4:p15 -> V19:p02 (wt: 0.001)
+  E84: V4:p16 -> V20:p04 (wt: 1.5)
+  E85: V4:p17 -> V21:p01 (wt: -0.001)
+  E86: V4:p18 -> V23:p04 (wt: 0.005)
+  E87: V4:p19 -> V24:p02 (wt: 1)
+  E88: V4:p20 -> V25:p04 (wt: 3243409)
+  E89: V4:p21 -> V26:p02 (wt: 4)
+  E90: V4:p22 -> V27:p04 (wt: -7.5)
+  E91: V4:p23 -> V28:p02 (wt: 0.002)
+  E92: V4:p24 -> V29:p04 (wt: 5043587)
+  E93: V4:p25 -> V30:p04 (wt: 12)
+  E94: V4:p26 -> V31:p02 (wt: -2)
+  E95: V4:p27 -> V32:p04 (wt: 0.002)
+  E96: V4:p28 -> V33:p01 (wt: 0.002)
+  E97: V4:p29 -> V34:p04 (wt: -0.001)
+  E98: V4:p30 -> V35:p04 (wt: 10)
+  E99: V4:p31 -> V36:p04 (wt: 8)
+  E100: V4:p32 -> V37:p02 (wt: 7572315)
+  E101: V4:p33 -> V39:p04 (wt: -2486493)
+  E102: V4:p34 -> V40:p04 (wt: 3)
+  E103: V5:p04 -> V1:p21 (wt: 2422165)
+  E104: V5:p05 -> V7:p05 (wt: 0.002)
+  E105: V5:p06 -> V9:p05 (wt: 0.005)
+  E106: V5:p07 -> V10:p04 (wt: 0.012)
+  E107: V5:p08 -> V15:p05 (wt: 0.05)
+  E108: V5:p09 -> V16:p04 (wt: 15)
+  E109: V5:p10 -> V17:p05 (wt: -0.008)
+  E110: V5:p11 -> V20:p05 (wt: 6.25)
+  E111: V5:p12 -> V23:p05 (wt: 7)
+  E112: V5:p13 -> V25:p05 (wt: 2415805)
+  E113: V5:p14 -> V27:p05 (wt: 7513982)
+  E114: V5:p15 -> V29:p05 (wt: 0.025)
+  E115: V5:p16 -> V30:p05 (wt: -8)
+  E116: V5:p17 -> V32:p05 (wt: 0.05)
+  E117: V5:p18 -> V34:p05 (wt: 0.002)
+  E118: V5:p19 -> V35:p05 (wt: -4.5)
+  E119: V5:p20 -> V36:p05 (wt: 4)
+  E120: V5:p21 -> V39:p05 (wt: 4.5)
+  E121: V5:p22 -> V40:p05 (wt: 4809522)
+  E122: V6:p01 -> V1:p22 (wt: 0.025)
+  E123: V6:p02 -> V2:p33 (wt: -1.25)
+  E124: V6:p03 -> V3:p23 (wt: 0.012)
+  E125: V6:p04 -> V4:p35 (wt: -0.05)
+  E126: V6:p05 -> V5:p23 (wt: 0.001)
+  E127: V6:p06 -> V7:p06 (wt: 1.5)
+  E128: V6:p07 -> V8:p01 (wt: 1)
+  E129: V6:p08 -> V9:p06 (wt: -0.05)
+  E130: V6:p09 -> V10:p05 (wt: -1)
+  E131: V6:p10 -> V11:p03 (wt: -6.25)
+  E132: V6:p11 -> V12:p02 (wt: 0.008)
+  E133: V6:p12 -> V13:p03 (wt: 7.5)
+  E134: V6:p13 -> V14:p03 (wt: -1)
+  E135: V6:p14 -> V15:p06 (wt: 0.002)
+  E136: V6:p15 -> V16:p05 (wt: -4.5)
+  E137: V6:p16 -> V17:p06 (wt: -1.5)
+  E138: V6:p17 -> V18:p03 (wt: 1066932)
+  E139: V6:p18 -> V19:p03 (wt: 0.05)
+  E140: V6:p19 -> V21:p02 (wt: 6.25)
+  E141: V6:p20 -> V22:p01 (wt: -4)
+  E142: V6:p21 -> V23:p06 (wt: -7.5)
+  E143: V6:p22 -> V24:p03 (wt: -10)
+  E144: V6:p23 -> V25:p06 (wt: -8)
+  E145: V6:p24 -> V26:p03 (wt: 0.75)
+  E146: V6:p25 -> V27:p06 (wt: 0.005)
+  E147: V6:p26 -> V28:p03 (wt: 10)
+  E148: V6:p27 -> V29:p06 (wt: 0.001)
+  E149: V6:p28 -> V30:p06 (wt: 15)
+  E150: V6:p29 -> V31:p03 (wt: -0.002)
+  E151: V6:p30 -> V32:p06 (wt: -0.008)
+  E152: V6:p31 -> V33:p02 (wt: 15)
+  E153: V6:p32 -> V34:p06 (wt: 4834856)
+  E154: V6:p33 -> V35:p06 (wt: 5)
+  E155: V6:p34 -> V36:p06 (wt: 1567579)
+  E156: V6:p35 -> V37:p03 (wt: 5019746)
+  E157: V6:p36 -> V39:p06 (wt: 0.5)
+  E158: V7:p07 -> V23:p07 (wt: 1.25)
+  E159: V7:p08 -> V32:p07 (wt: -1)
+  E160: V8:p02 -> V1:p23 (wt: 12)
+  E161: V8:p03 -> V2:p34 (wt: 7567777)
+  E162: V8:p04 -> V3:p24 (wt: -7528337)
+  E163: V8:p05 -> V5:p24 (wt: 4827261)
+  E164: V8:p06 -> V7:p09 (wt: 3255506)
+  E165: V8:p07 -> V9:p07 (wt: 0.005)
+  E166: V8:p08 -> V10:p06 (wt: 1.25)
+  E167: V8:p09 -> V11:p04 (wt: -7.5)
+  E168: V8:p10 -> V13:p04 (wt: 0.75)
+  E169: V8:p11 -> V14:p04 (wt: 0.002)
+  E170: V8:p12 -> V15:p07 (wt: 0.25)
+  E171: V8:p13 -> V16:p06 (wt: 2.5)
+  E172: V8:p14 -> V17:p07 (wt: -1)
+  E173: V8:p15 -> V18:p04 (wt: 5)
+  E174: V8:p16 -> V19:p04 (wt: 0.008)
+  E175: V8:p17 -> V20:p06 (wt: 0.5)
+  E176: V8:p18 -> V21:p03 (wt: 4.5)
+  E177: V8:p19 -> V22:p02 (wt: 9.25)
+  E178: V8:p20 -> V23:p08 (wt: -2.5)
+  E179: V8:p21 -> V24:p04 (wt: 4880885)
+  E180: V8:p22 -> V25:p07 (wt: -1534809)
+  E181: V8:p23 -> V26:p04 (wt: -10)
+  E182: V8:p24 -> V27:p07 (wt: 1.5)
+  E183: V8:p25 -> V28:p04 (wt: -8)
+  E184: V8:p26 -> V29:p07 (wt: 0.75)
+  E185: V8:p27 -> V30:p07 (wt: 0.005)
+  E186: V8:p28 -> V31:p04 (wt: 5008667)
+  E187: V8:p29 -> V32:p08 (wt: 5)
+  E188: V8:p30 -> V33:p03 (wt: 0.025)
+  E189: V8:p31 -> V34:p07 (wt: 7521147)
+  E190: V8:p32 -> V35:p07 (wt: 0.008)
+  E191: V8:p33 -> V36:p07 (wt: -0.008)
+  E192: V8:p34 -> V37:p04 (wt: 4.5)
+  E193: V8:p35 -> V39:p07 (wt: 7576198)
+  E194: V8:p36 -> V40:p06 (wt: -2)
+  E195: V9:p08 -> V7:p10 (wt: -6.25)
+  E196: V9:p09 -> V10:p07 (wt: 0.25)
+  E197: V9:p10 -> V23:p09 (wt: 1.5)
+  E198: V9:p11 -> V25:p08 (wt: -0.012)
+  E199: V9:p12 -> V30:p08 (wt: 0.012)
+  E200: V9:p13 -> V32:p09 (wt: 5024735)
+  E201: V9:p14 -> V36:p08 (wt: 7575410)
+  E202: V10:p08 -> V7:p11 (wt: -2484546)
+  E203: V10:p09 -> V23:p10 (wt: 7.5)
+  E204: V10:p10 -> V30:p09 (wt: -3215956)
+  E205: V10:p11 -> V32:p10 (wt: -5)
+  E206: V10:p12 -> V36:p09 (wt: 12)
+  E207: V11:p05 -> V1:p24 (wt: -3234414)
+  E208: V11:p06 -> V3:p25 (wt: 6.25)
+  E209: V11:p07 -> V5:p25 (wt: -8)
+  E210: V11:p08 -> V7:p12 (wt: -4)
+  E211: V11:p09 -> V9:p15 (wt: -1066906)
+  E212: V11:p10 -> V10:p13 (wt: 1005739)
+  E213: V11:p11 -> V15:p08 (wt: -0.001)
+  E214: V11:p12 -> V16:p07 (wt: 10025551)
+  E215: V11:p13 -> V17:p08 (wt: 0.025)
+  E216: V11:p14 -> V18:p05 (wt: 4.5)
+  E217: V11:p15 -> V19:p05 (wt: 0.012)
+  E218: V11:p16 -> V20:p07 (wt: 9.25)
+  E219: V11:p17 -> V23:p11 (wt: -0.005)
+  E220: V11:p18 -> V24:p05 (wt: 0.05)
+  E221: V11:p19 -> V25:p09 (wt: 2.5)
+  E222: V11:p20 -> V26:p05 (wt: 0.5)
+  E223: V11:p21 -> V27:p08 (wt: 0.005)
+  E224: V11:p22 -> V28:p05 (wt: 3.75)
+  E225: V11:p23 -> V29:p08 (wt: 0.75)
+  E226: V11:p24 -> V30:p10 (wt: 1575076)
+  E227: V11:p25 -> V32:p11 (wt: 12)
+  E228: V11:p26 -> V34:p08 (wt: 6.25)
+  E229: V11:p27 -> V35:p08 (wt: 0.05)
+  E230: V11:p28 -> V36:p10 (wt: 10)
+  E231: V11:p29 -> V39:p08 (wt: 7593757)
+  E232: V11:p30 -> V40:p07 (wt: -2)
+  E233: V12:p03 -> V1:p25 (wt: 5081658)
+  E234: V12:p04 -> V2:p35 (wt: 4)
+  E235: V12:p05 -> V3:p26 (wt: -1)
+  E236: V12:p06 -> V5:p26 (wt: 3.75)
+  E237: V12:p07 -> V7:p13 (wt: 0.002)
+  E238: V12:p08 -> V9:p16 (wt: -0.25)
+  E239: V12:p09 -> V10:p14 (wt: -0.015)
+  E240: V12:p10 -> V11:p31 (wt: 0.012)
+  E241: V12:p11 -> V13:p05 (wt: -1)
+  E242: V12:p12 -> V14:p05 (wt: -0.015)
+  E243: V12:p13 -> V15:p09 (wt: -1.25)
+  E244: V12:p14 -> V16:p08 (wt: 7.5)
+  E245: V12:p15 -> V17:p09 (wt: 8)
+  E246: V12:p16 -> V18:p06 (wt: -5)
+  E247: V12:p17 -> V19:p06 (wt: 0.012)
+  E248: V12:p18 -> V20:p08 (wt: -7512521)
+  E249: V12:p19 -> V21:p04 (wt: -3259478)
+  E250: V12:p20 -> V23:p12 (wt: -1.25)
+  E251: V12:p21 -> V24:p06 (wt: 2)
+  E252: V12:p22 -> V25:p10 (wt: 6.25)
+  E253: V12:p23 -> V26:p06 (wt: 15)
+  E254: V12:p24 -> V27:p09 (wt: -7.5)
+  E255: V12:p25 -> V28:p06 (wt: 0.005)
+  E256: V12:p26 -> V29:p09 (wt: -0.75)
+  E257: V12:p27 -> V30:p11 (wt: -8)
+  E258: V12:p28 -> V31:p05 (wt: 8)
+  E259: V12:p29 -> V32:p12 (wt: 15)
+  E260: V12:p30 -> V34:p09 (wt: 8)
+  E261: V12:p31 -> V35:p09 (wt: 10008425)
+  E262: V12:p32 -> V36:p11 (wt: -3)
+  E263: V12:p33 -> V39:p09 (wt: 0.25)
+  E264: V12:p34 -> V40:p08 (wt: 0.015)
+  E265: V13:p06 -> V1:p26 (wt: 5051790)
+  E266: V13:p07 -> V3:p27 (wt: 0.002)
+  E267: V13:p08 -> V5:p27 (wt: 0.012)
+  E268: V13:p09 -> V7:p14 (wt: -0.025)
+  E269: V13:p10 -> V9:p17 (wt: 4810057)
+  E270: V13:p11 -> V10:p15 (wt: 3)
+  E271: V13:p12 -> V11:p32 (wt: 0.05)
+  E272: V13:p13 -> V15:p10 (wt: -1.5)
+  E273: V13:p14 -> V16:p09 (wt: -7.5)
+  E274: V13:p15 -> V17:p10 (wt: 9.25)
+  E275: V13:p16 -> V18:p07 (wt: 1024313)
+  E276: V13:p17 -> V19:p07 (wt: 3.75)
+  E277: V13:p18 -> V20:p09 (wt: -0.005)
+  E278: V13:p19 -> V23:p13 (wt: 7575188)
+  E279: V13:p20 -> V24:p07 (wt: 3258062)
+  E280: V13:p21 -> V25:p11 (wt: 0.012)
+  E281: V13:p22 -> V26:p07 (wt: -5)
+  E282: V13:p23 -> V27:p10 (wt: 9.25)
+  E283: V13:p24 -> V28:p07 (wt: 4.5)
+  E284: V13:p25 -> V29:p10 (wt: -1524922)
+  E285: V13:p26 -> V30:p12 (wt: 4.5)
+  E286: V13:p27 -> V32:p13 (wt: 0.015)
+  E287: V13:p28 -> V34:p10 (wt: 1)
+  E288: V13:p29 -> V35:p10 (wt: 0.001)
+  E289: V13:p30 -> V36:p12 (wt: 5002304)
+  E290: V13:p31 -> V39:p10 (wt: 5)
+  E291: V13:p32 -> V40:p09 (wt: 2475474)
+  E292: V14:p06 -> V1:p27 (wt: 6.25)
+  E293: V14:p07 -> V3:p28 (wt: -10042294)
+  E294: V14:p08 -> V5:p28 (wt: 20)
+  E295: V14:p09 -> V7:p15 (wt: -0.002)
+  E296: V14:p10 -> V9:p18 (wt: -1566985)
+  E297: V14:p11 -> V10:p16 (wt: 7544105)
+  E298: V14:p12 -> V11:p33 (wt: 4882492)
+  E299: V14:p13 -> V13:p33 (wt: 0.5)
+  E300: V14:p14 -> V15:p11 (wt: 0.001)
+  E301: V14:p15 -> V16:p10 (wt: -1007127)
+  E302: V14:p16 -> V17:p11 (wt: -1.25)
+  E303: V14:p17 -> V18:p08 (wt: -0.025)
+  E304: V14:p18 -> V19:p08 (wt: -0.012)
+  E305: V14:p19 -> V20:p10 (wt: -9.25)
+  E306: V14:p20 -> V23:p14 (wt: -2)
+  E307: V14:p21 -> V24:p08 (wt: 3)
+  E308: V14:p22 -> V25:p12 (wt: -10)
+  E309: V14:p23 -> V26:p08 (wt: -5)
+  E310: V14:p24 -> V27:p11 (wt: 1.25)
+  E311: V14:p25 -> V28:p08 (wt: 0.001)
+  E312: V14:p26 -> V29:p11 (wt: -8)
+  E313: V14:p27 -> V30:p13 (wt: 2.5)
+  E314: V14:p28 -> V32:p14 (wt: 9.25)
+  E315: V14:p29 -> V34:p11 (wt: 0.008)
+  E316: V14:p30 -> V35:p11 (wt: -8)
+  E317: V14:p31 -> V36:p13 (wt: 3202094)
+  E318: V14:p32 -> V37:p05 (wt: 0.015)
+  E319: V14:p33 -> V39:p11 (wt: -0.025)
+  E320: V14:p34 -> V40:p10 (wt: 8)
+  E321: V15:p12 -> V7:p16 (wt: -0.008)
+  E322: V15:p13 -> V9:p19 (wt: -0.001)
+  E323: V15:p14 -> V10:p17 (wt: -0.002)
+  E324: V15:p15 -> V17:p12 (wt: 1)
+  E325: V15:p16 -> V20:p11 (wt: 3249779)
+  E326: V15:p17 -> V23:p15 (wt: 5)
+  E327: V15:p18 -> V25:p13 (wt: 2440044)
+  E328: V15:p19 -> V27:p12 (wt: -8)
+  E329: V15:p20 -> V29:p12 (wt: 0.05)
+  E330: V15:p21 -> V30:p14 (wt: 0.05)
+  E331: V15:p22 -> V32:p15 (wt: 0.012)
+  E332: V15:p23 -> V34:p12 (wt: -2411144)
+  E333: V15:p24 -> V35:p12 (wt: 20)
+  E334: V15:p25 -> V36:p14 (wt: -9.25)
+  E335: V15:p26 -> V40:p11 (wt: 0.05)
+  E336: V16:p11 -> V1:p28 (wt: 7)
+  E337: V16:p12 -> V7:p17 (wt: 4817067)
+  E338: V16:p13 -> V9:p20 (wt: 6.25)
+  E339: V16:p14 -> V10:p18 (wt: 0.002)
+  E340: V16:p15 -> V15:p27 (wt: 0.008)
+  E341: V16:p16 -> V17:p13 (wt: 10092709)
+  E342: V16:p17 -> V20:p12 (wt: 2.5)
+  E343: V16:p18 -> V23:p16 (wt: 4886161)
+  E344: V16:p19 -> V25:p14 (wt: 12)
+  E345: V16:p20 -> V27:p13 (wt: 2407382)
+  E346: V16:p21 -> V29:p13 (wt: 0.015)
+  E347: V16:p22 -> V30:p15 (wt: 20)
+  E348: V16:p23 -> V32:p16 (wt: 0.5)
+  E349: V16:p24 -> V34:p13 (wt: 9.25)
+  E350: V16:p25 -> V35:p13 (wt: 4840664)
+  E351: V16:p26 -> V36:p15 (wt: -4)
+  E352: V16:p27 -> V39:p12 (wt: 4)
+  E353: V16:p28 -> V40:p12 (wt: 3288813)
+  E354: V17:p14 -> V7:p18 (wt: 4863700)
+  E355: V17:p15 -> V9:p21 (wt: 1528637)
+  E356: V17:p16 -> V10:p19 (wt: -1535856)
+  E357: V17:p17 -> V20:p13 (wt: 10037524)
+  E358: V17:p18 -> V23:p17 (wt: 7.5)
+  E359: V17:p19 -> V25:p15 (wt: 7.5)
+  E360: V17:p20 -> V29:p14 (wt: 2)
+  E361: V17:p21 -> V30:p16 (wt: 0.008)
+  E362: V17:p22 -> V32:p17 (wt: 0.005)
+  E363: V17:p23 -> V35:p14 (wt: 5036216)
+  E364: V17:p24 -> V36:p16 (wt: 0.75)
+  E365: V17:p25 -> V40:p13 (wt: 20)
+  E366: V18:p09 -> V1:p29 (wt: 1505786)
+  E367: V18:p10 -> V3:p29 (wt: -8)
+  E368: V18:p11 -> V5:p29 (wt: -2)
+  E369: V18:p12 -> V7:p19 (wt: 2)
+  E370: V18:p13 -> V9:p22 (wt: 3202363)
+  E371: V18:p14 -> V10:p20 (wt: 4.5)
+  E372: V18:p15 -> V15:p28 (wt: 0.05)
+  E373: V18:p16 -> V16:p29 (wt: 0.05)
+  E374: V18:p17 -> V17:p26 (wt: 5)
+  E375: V18:p18 -> V19:p09 (wt: 9.25)
+  E376: V18:p19 -> V20:p14 (wt: 15)
+  E377: V18:p20 -> V23:p18 (wt: 3215575)
+  E378: V18:p21 -> V24:p09 (wt: 3.75)
+  E379: V18:p22 -> V25:p16 (wt: 0.005)
+  E380: V18:p23 -> V26:p09 (wt: -0.5)
+  E381: V18:p24 -> V27:p14 (wt: 5)
+  E382: V18:p25 -> V28:p09 (wt: 0.002)
+  E383: V18:p26 -> V29:p15 (wt: 5)
+  E384: V18:p27 -> V30:p17 (wt: 2482219)
+  E385: V18:p28 -> V32:p18 (wt: 0.5)
+  E386: V18:p29 -> V34:p14 (wt: 1585709)
+  E387: V18:p30 -> V35:p15 (wt: -2)
+  E388: V18:p31 -> V36:p17 (wt: 0.001)
+  E389: V18:p32 -> V39:p13 (wt: -0.015)
+  E390: V18:p33 -> V40:p14 (wt: -5)
+  E391: V19:p10 -> V1:p30 (wt: 0.002)
+  E392: V19:p11 -> V3:p30 (wt: 2.5)
+  E393: V19:p12 -> V5:p30 (wt: 7)
+  E394: V19:p13 -> V7:p20 (wt: 6.25)
+  E395: V19:p14 -> V9:p23 (wt: 4.5)
+  E396: V19:p15 -> V10:p21 (wt: 3.75)
+  E397: V19:p16 -> V15:p29 (wt: 2)
+  E398: V19:p17 -> V16:p30 (wt: 0.025)
+  E399: V19:p18 -> V17:p27 (wt: 1.25)
+  E400: V19:p19 -> V20:p15 (wt: -6.25)
+  E401: V19:p20 -> V23:p19 (wt: 1)
+  E402: V19:p21 -> V25:p17 (wt: 3.75)
+  E403: V19:p22 -> V27:p15 (wt: -0.5)
+  E404: V19:p23 -> V29:p16 (wt: 1)
+  E405: V19:p24 -> V30:p18 (wt: -1.5)
+  E406: V19:p25 -> V32:p19 (wt: 4.5)
+  E407: V19:p26 -> V34:p15 (wt: 2)
+  E408: V19:p27 -> V35:p16 (wt: 0.25)
+  E409: V19:p28 -> V36:p18 (wt: -4)
+  E410: V19:p29 -> V39:p14 (wt: 2419490)
+  E411: V19:p30 -> V40:p15 (wt: 7.5)
+  E412: V20:p16 -> V7:p21 (wt: 0.005)
+  E413: V20:p17 -> V9:p24 (wt: 7.5)
+  E414: V20:p18 -> V10:p22 (wt: 2)
+  E415: V20:p19 -> V23:p20 (wt: -6.25)
+  E416: V20:p20 -> V25:p18 (wt: -0.005)
+  E417: V20:p21 -> V29:p17 (wt: 20)
+  E418: V20:p22 -> V30:p19 (wt: -0.001)
+  E419: V20:p23 -> V32:p20 (wt: -2)
+  E420: V20:p24 -> V35:p17 (wt: 0.005)
+  E421: V20:p25 -> V36:p19 (wt: 2410874)
+  E422: V21:p05 -> V1:p31 (wt: 9.25)
+  E423: V21:p06 -> V2:p36 (wt: -0.015)
+  E424: V21:p07 -> V3:p31 (wt: -4)
+  E425: V21:p08 -> V5:p31 (wt: -1563137)
+  E426: V21:p09 -> V7:p22 (wt: 0.025)
+  E427: V21:p10 -> V9:p25 (wt: 15)
+  E428: V21:p11 -> V10:p23 (wt: 5)
+  E429: V21:p12 -> V11:p34 (wt: 5026030)
+  E430: V21:p13 -> V13:p34 (wt: 0.001)
+  E431: V21:p14 -> V14:p35 (wt: 9.25)
+  E432: V21:p15 -> V15:p30 (wt: 0.002)
+  E433: V21:p16 -> V16:p31 (wt: -10052193)
+  E434: V21:p17 -> V17:p28 (wt: -10)
+  E435: V21:p18 -> V18:p34 (wt: 1515266)
+  E436: V21:p19 -> V19:p31 (wt: 15)
+  E437: V21:p20 -> V20:p26 (wt: 3.75)
+  E438: V21:p21 -> V23:p21 (wt: -8)
+  E439: V21:p22 -> V24:p10 (wt: 4)
+  E440: V21:p23 -> V25:p19 (wt: -4)
+  E441: V21:p24 -> V26:p10 (wt: 5051275)
+  E442: V21:p25 -> V27:p16 (wt: -4824885)
+  E443: V21:p26 -> V28:p10 (wt: -1)
+  E444: V21:p27 -> V29:p18 (wt: 10089918)
+  E445: V21:p28 -> V30:p20 (wt: 0.008)
+  E446: V21:p29 -> V31:p06 (wt: -0.5)
+  E447: V21:p30 -> V32:p21 (wt: -2.5)
+  E448: V21:p31 -> V34:p16 (wt: 0.008)
+  E449: V21:p32 -> V35:p18 (wt: 0.005)
+  E450: V21:p33 -> V36:p20 (wt: 2414881)
+  E451: V21:p34 -> V37:p06 (wt: -8)
+  E452: V21:p35 -> V39:p15 (wt: 5029076)
+  E453: V21:p36 -> V40:p16 (wt: 1.5)
+  E454: V22:p03 -> V1:p32 (wt: 0.025)
+  E455: V22:p04 -> V2:p37 (wt: -0.008)
+  E456: V22:p05 -> V3:p32 (wt: 7.5)
+  E457: V22:p06 -> V4:p36 (wt: 4865526)
+  E458: V22:p07 -> V5:p32 (wt: 0.008)
+  E459: V22:p08 -> V7:p23 (wt: -0.25)
+  E460: V22:p09 -> V9:p26 (wt: 20)
+  E461: V22:p10 -> V10:p24 (wt: 7.5)
+  E462: V22:p11 -> V11:p35 (wt: -10018861)
+  E463: V22:p12 -> V12:p35 (wt: 1.25)
+  E464: V22:p13 -> V13:p35 (wt: 4806167)
+  E465: V22:p14 -> V14:p36 (wt: -1)
+  E466: V22:p15 -> V15:p31 (wt: -0.5)
+  E467: V22:p16 -> V16:p32 (wt: 0.001)
+  E468: V22:p17 -> V17:p29 (wt: 0.5)
+  E469: V22:p18 -> V18:p35 (wt: 0.05)
+  E470: V22:p19 -> V20:p27 (wt: 3245067)
+  E471: V22:p20 -> V21:p37 (wt: 0.008)
+  E472: V22:p21 -> V23:p22 (wt: 9.25)
+  E473: V22:p22 -> V24:p11 (wt: 9.25)
+  E474: V22:p23 -> V25:p20 (wt: 1)
+  E475: V22:p24 -> V27:p17 (wt: 0.5)
+  E476: V22:p25 -> V28:p11 (wt: 1)
+  E477: V22:p26 -> V29:p19 (wt: 10)
+  E478: V22:p27 -> V30:p21 (wt: 0.008)
+  E479: V22:p28 -> V31:p07 (wt: -8)
+  E480: V22:p29 -> V32:p22 (wt: -1.25)
+  E481: V22:p30 -> V33:p04 (wt: -2.5)
+  E482: V22:p31 -> V34:p17 (wt: 1)
+  E483: V22:p32 -> V35:p19 (wt: 1020532)
+  E484: V22:p33 -> V36:p21 (wt: 5060241)
+  E485: V22:p34 -> V37:p07 (wt: 2)
+  E486: V22:p35 -> V39:p16 (wt: -8)
+  E487: V22:p36 -> V40:p17 (wt: -4)
+  E488: V23:p23 -> V32:p23 (wt: 3204350)
+  E489: V24:p12 -> V1:p33 (wt: 0.05)
+  E490: V24:p13 -> V3:p33 (wt: 4)
+  E491: V24:p14 -> V5:p33 (wt: 4)
+  E492: V24:p15 -> V7:p24 (wt: 0.002)
+  E493: V24:p16 -> V9:p27 (wt: 2.5)
+  E494: V24:p17 -> V10:p25 (wt: -10)
+  E495: V24:p18 -> V15:p32 (wt: 15)
+  E496: V24:p19 -> V16:p33 (wt: -5)
+  E497: V24:p20 -> V17:p30 (wt: -0.25)
+  E498: V24:p21 -> V19:p32 (wt: 0.002)
+  E499: V24:p22 -> V20:p28 (wt: -8)
+  E500: V24:p23 -> V23:p24 (wt: 7580196)
+  E501: V24:p24 -> V25:p21 (wt: -2)
+  E502: V24:p25 -> V26:p11 (wt: 10)
+  E503: V24:p26 -> V27:p18 (wt: 2.5)
+  E504: V24:p27 -> V29:p20 (wt: 4)
+  E505: V24:p28 -> V30:p22 (wt: -4)
+  E506: V24:p29 -> V32:p24 (wt: -4)
+  E507: V24:p30 -> V34:p18 (wt: 0.001)
+  E508: V24:p31 -> V35:p20 (wt: -0.05)
+  E509: V24:p32 -> V36:p22 (wt: 1.25)
+  E510: V24:p33 -> V39:p17 (wt: -2)
+  E511: V24:p34 -> V40:p18 (wt: 0.008)
+  E512: V25:p22 -> V7:p25 (wt: 7572596)
+  E513: V25:p23 -> V10:p26 (wt: 0.015)
+  E514: V25:p24 -> V23:p25 (wt: -3)
+  E515: V25:p25 -> V30:p23 (wt: -7513247)
+  E516: V25:p26 -> V32:p25 (wt: 0.25)
+  E517: V25:p27 -> V36:p23 (wt: 6.25)
+  E518: V26:p12 -> V1:p34 (wt: -0.002)
+  E519: V26:p13 -> V3:p34 (wt: 0.05)
+  E520: V26:p14 -> V5:p34 (wt: 0.05)
+  E521: V26:p15 -> V7:p26 (wt: 5099909)
+  E522: V26:p16 -> V9:p28 (wt: 0.005)
+  E523: V26:p17 -> V10:p27 (wt: 12)
+  E524: V26:p18 -> V15:p33 (wt: -1)
+  E525: V26:p19 -> V16:p34 (wt: -5)
+  E526: V26:p20 -> V17:p31 (wt: -0.015)
+  E527: V26:p21 -> V19:p33 (wt: -8)
+  E528: V26:p22 -> V20:p29 (wt: 10087119)
+  E529: V26:p23 -> V23:p26 (wt: 0.015)
+  E530: V26:p24 -> V25:p28 (wt: 4810025)
+  E531: V26:p25 -> V27:p19 (wt: 1543637)
+  E532: V26:p26 -> V29:p21 (wt: 0.012)
+  E533: V26:p27 -> V30:p24 (wt: 0.002)
+  E534: V26:p28 -> V32:p26 (wt: 0.75)
+  E535: V26:p29 -> V34:p19 (wt: -1)
+  E536: V26:p30 -> V35:p21 (wt: 7)
+  E537: V26:p31 -> V36:p24 (wt: 4)
+  E538: V26:p32 -> V39:p18 (wt: 1051828)
+  E539: V26:p33 -> V40:p19 (wt: -3)
+  E540: V27:p20 -> V7:p27 (wt: 1.25)
+  E541: V27:p21 -> V9:p29 (wt: 0.5)
+  E542: V27:p22 -> V10:p28 (wt: 7525319)
+  E543: V27:p23 -> V17:p32 (wt: -8)
+  E544: V27:p24 -> V20:p30 (wt: 0.015)
+  E545: V27:p25 -> V23:p27 (wt: 3245649)
+  E546: V27:p26 -> V25:p29 (wt: 3231242)
+  E547: V27:p27 -> V29:p22 (wt: 3)
+  E548: V27:p28 -> V30:p25 (wt: 0.75)
+  E549: V27:p29 -> V32:p27 (wt: 0.015)
+  E550: V27:p30 -> V34:p20 (wt: 1.5)
+  E551: V27:p31 -> V35:p22 (wt: 0.002)
+  E552: V27:p32 -> V36:p25 (wt: 7.5)
+  E553: V27:p33 -> V40:p20 (wt: 0.001)
+  E554: V28:p12 -> V1:p35 (wt: 1598958)
+  E555: V28:p13 -> V3:p35 (wt: -7552996)
+  E556: V28:p14 -> V5:p35 (wt: 0.008)
+  E557: V28:p15 -> V7:p28 (wt: 0.025)
+  E558: V28:p16 -> V9:p30 (wt: 1.25)
+  E559: V28:p17 -> V10:p29 (wt: 0.025)
+  E560: V28:p18 -> V15:p34 (wt: 0.25)
+  E561: V28:p19 -> V16:p35 (wt: 2)
+  E562: V28:p20 -> V17:p33 (wt: 10055008)
+  E563: V28:p21 -> V19:p34 (wt: 7)
+  E564: V28:p22 -> V20:p31 (wt: -6.25)
+  E565: V28:p23 -> V23:p28 (wt: 3264276)
+  E566: V28:p24 -> V24:p35 (wt: 4838908)
+  E567: V28:p25 -> V25:p30 (wt: -0.002)
+  E568: V28:p26 -> V26:p34 (wt: 5072258)
+  E569: V28:p27 -> V27:p34 (wt: -1045669)
+  E570: V28:p28 -> V29:p23 (wt: -7.5)
+  E571: V28:p29 -> V30:p26 (wt: -0.5)
+  E572: V28:p30 -> V32:p28 (wt: 0.002)
+  E573: V28:p31 -> V34:p21 (wt: -5)
+  E574: V28:p32 -> V35:p23 (wt: 2493002)
+  E575: V28:p33 -> V36:p26 (wt: 1.25)
+  E576: V28:p34 -> V39:p19 (wt: -0.025)
+  E577: V28:p35 -> V40:p21 (wt: 0.015)
+  E578: V29:p24 -> V7:p29 (wt: -3)
+  E579: V29:p25 -> V9:p31 (wt: 0.5)
+  E580: V29:p26 -> V10:p30 (wt: 2)
+  E581: V29:p27 -> V23:p29 (wt: 8)
+  E582: V29:p28 -> V30:p27 (wt: 1.25)
+  E583: V29:p29 -> V32:p29 (wt: 12)
+  E584: V29:p30 -> V36:p27 (wt: -10)
+  E585: V30:p28 -> V7:p30 (wt: -8)
+  E586: V30:p29 -> V23:p30 (wt: -1567137)
+  E587: V30:p30 -> V32:p30 (wt: 0.012)
+  E588: V30:p31 -> V36:p28 (wt: -10083414)
+  E589: V31:p08 -> V1:p36 (wt: 0.012)
+  E590: V31:p09 -> V3:p36 (wt: -0.005)
+  E591: V31:p10 -> V5:p36 (wt: -1)
+  E592: V31:p11 -> V7:p31 (wt: -1.25)
+  E593: V31:p12 -> V9:p32 (wt: -1)
+  E594: V31:p13 -> V10:p31 (wt: 0.012)
+  E595: V31:p14 -> V11:p36 (wt: 9.25)
+  E596: V31:p15 -> V13:p36 (wt: 4817381)
+  E597: V31:p16 -> V14:p37 (wt: -7568644)
+  E598: V31:p17 -> V15:p35 (wt: -10)
+  E599: V31:p18 -> V16:p36 (wt: 0.015)
+  E600: V31:p19 -> V17:p34 (wt: -0.002)
+  E601: V31:p20 -> V18:p36 (wt: 8)
+  E602: V31:p21 -> V19:p35 (wt: 0.05)
+  E603: V31:p22 -> V20:p32 (wt: -0.015)
+  E604: V31:p23 -> V23:p31 (wt: -5)
+  E605: V31:p24 -> V24:p36 (wt: -4828448)
+  E606: V31:p25 -> V25:p31 (wt: -4877330)
+  E607: V31:p26 -> V26:p35 (wt: 15)
+  E608: V31:p27 -> V27:p35 (wt: 5074085)
+  E609: V31:p28 -> V28:p36 (wt: -6.25)
+  E610: V31:p29 -> V29:p31 (wt: 0.05)
+  E611: V31:p30 -> V30:p32 (wt: -0.002)
+  E612: V31:p31 -> V32:p31 (wt: 0.025)
+  E613: V31:p32 -> V34:p22 (wt: 0.015)
+  E614: V31:p33 -> V35:p24 (wt: 10085146)
+  E615: V31:p34 -> V36:p29 (wt: 8)
+  E616: V31:p35 -> V37:p08 (wt: 8)
+  E617: V31:p36 -> V39:p20 (wt: 0.002)
+  E618: V31:p37 -> V40:p22 (wt: -3.75)
+  E619: V33:p05 -> V1:p37 (wt: -0.015)
+  E620: V33:p06 -> V2:p38 (wt: -8)
+  E621: V33:p07 -> V3:p37 (wt: -5031688)
+  E622: V33:p08 -> V5:p37 (wt: -9.25)
+  E623: V33:p09 -> V7:p32 (wt: 0.012)
+  E624: V33:p10 -> V9:p33 (wt: 5093405)
+  E625: V33:p11 -> V10:p32 (wt: 0.5)
+  E626: V33:p12 -> V11:p37 (wt: -5052211)
+  E627: V33:p13 -> V12:p36 (wt: 1566671)
+  E628: V33:p14 -> V13:p37 (wt: 0.25)
+  E629: V33:p15 -> V14:p38 (wt: -2.5)
+  E630: V33:p16 -> V16:p37 (wt: 0.001)
+  E631: V33:p17 -> V17:p35 (wt: 0.008)
+  E632: V33:p18 -> V18:p37 (wt: -2)
+  E633: V33:p19 -> V19:p36 (wt: 9.25)
+  E634: V33:p20 -> V20:p33 (wt: 3212744)
+  E635: V33:p21 -> V21:p38 (wt: 12)
+  E636: V33:p22 -> V23:p32 (wt: -3)
+  E637: V33:p23 -> V24:p37 (wt: 5030013)
+  E638: V33:p24 -> V25:p32 (wt: 7524981)
+  E639: V33:p25 -> V26:p36 (wt: 0.002)
+  E640: V33:p26 -> V27:p36 (wt: 1061559)
+  E641: V33:p27 -> V28:p37 (wt: -1.5)
+  E642: V33:p28 -> V29:p32 (wt: 10)
+  E643: V33:p29 -> V30:p33 (wt: 0.012)
+  E644: V33:p30 -> V31:p38 (wt: 3)
+  E645: V33:p31 -> V32:p32 (wt: -10)
+  E646: V33:p32 -> V34:p23 (wt: -10)
+  E647: V33:p33 -> V35:p25 (wt: -2)
+  E648: V33:p34 -> V36:p30 (wt: -8)
+  E649: V33:p35 -> V37:p09 (wt: -3.75)
+  E650: V33:p36 -> V40:p23 (wt: 4)
+  E651: V34:p24 -> V7:p33 (wt: -0.001)
+  E652: V34:p25 -> V9:p34 (wt: 0.002)
+  E653: V34:p26 -> V10:p33 (wt: -3)
+  E654: V34:p27 -> V17:p36 (wt: 0.025)
+  E655: V34:p28 -> V20:p34 (wt: -0.25)
+  E656: V34:p29 -> V23:p33 (wt: -0.005)
+  E657: V34:p30 -> V25:p33 (wt: 2)
+  E658: V34:p31 -> V29:p33 (wt: 0.015)
+  E659: V34:p32 -> V30:p34 (wt: 3)
+  E660: V34:p33 -> V32:p33 (wt: -1.25)
+  E661: V34:p34 -> V35:p26 (wt: 0.05)
+  E662: V34:p35 -> V36:p31 (wt: 4871832)
+  E663: V34:p36 -> V40:p24 (wt: 7518958)
+  E664: V35:p27 -> V7:p34 (wt: 0.25)
+  E665: V35:p28 -> V9:p35 (wt: 3)
+  E666: V35:p29 -> V10:p34 (wt: 0.012)
+  E667: V35:p30 -> V23:p34 (wt: 1064427)
+  E668: V35:p31 -> V25:p34 (wt: -0.025)
+  E669: V35:p32 -> V29:p34 (wt: 7516793)
+  E670: V35:p33 -> V30:p35 (wt: 15)
+  E671: V35:p34 -> V32:p34 (wt: 0.001)
+  E672: V35:p35 -> V36:p32 (wt: 1041572)
+  E673: V36:p33 -> V7:p35 (wt: 0.001)
+  E674: V36:p34 -> V23:p35 (wt: 12)
+  E675: V36:p35 -> V32:p35 (wt: -4.5)
+  E676: V37:p10 -> V1:p38 (wt: 0.025)
+  E677: V37:p11 -> V3:p38 (wt: 5092695)
+  E678: V37:p12 -> V5:p38 (wt: 8)
+  E679: V37:p13 -> V7:p36 (wt: 1.25)
+  E680: V37:p14 -> V9:p36 (wt: -0.025)
+  E681: V37:p15 -> V10:p35 (wt: 7572993)
+  E682: V37:p16 -> V11:p38 (wt: -0.5)
+  E683: V37:p17 -> V13:p38 (wt: 0.005)
+  E684: V37:p18 -> V15:p36 (wt: 7.5)
+  E685: V37:p19 -> V16:p38 (wt: -0.012)
+  E686: V37:p20 -> V17:p37 (wt: 6.25)
+  E687: V37:p21 -> V18:p38 (wt: -6.25)
+  E688: V37:p22 -> V19:p37 (wt: 0.015)
+  E689: V37:p23 -> V20:p35 (wt: 0.008)
+  E690: V37:p24 -> V23:p36 (wt: -4.5)
+  E691: V37:p25 -> V24:p38 (wt: -1593315)
+  E692: V37:p26 -> V25:p35 (wt: 2493942)
+  E693: V37:p27 -> V26:p37 (wt: 0.008)
+  E694: V37:p28 -> V27:p37 (wt: 3.75)
+  E695: V37:p29 -> V28:p38 (wt: 1057392)
+  E696: V37:p30 -> V29:p35 (wt: -10)
+  E697: V37:p31 -> V32:p36 (wt: 2413819)
+  E698: V37:p32 -> V34:p37 (wt: 0.008)
+  E699: V37:p33 -> V35:p36 (wt: 4)
+  E700: V37:p34 -> V36:p36 (wt: 6.25)
+  E701: V37:p35 -> V39:p21 (wt: 2.5)
+  E702: V37:p36 -> V40:p25 (wt: 10089527)
+  E703: V38:p01 -> V1:p39 (wt: 0.002)
+  E704: V38:p02 -> V2:p39 (wt: 3225760)
+  E705: V38:p03 -> V3:p39 (wt: -7.5)
+  E706: V38:p04 -> V4:p37 (wt: 15)
+  E707: V38:p05 -> V5:p39 (wt: 0.012)
+  E708: V38:p06 -> V6:p37 (wt: 7)
+  E709: V38:p07 -> V7:p37 (wt: -5070991)
+  E710: V38:p08 -> V8:p37 (wt: 1007096)
+  E711: V38:p09 -> V9:p37 (wt: 1051686)
+  E712: V38:p10 -> V10:p36 (wt: -1043716)
+  E713: V38:p11 -> V11:p39 (wt: 20)
+  E714: V38:p12 -> V12:p37 (wt: -4802916)
+  E715: V38:p13 -> V13:p39 (wt: 0.005)
+  E716: V38:p14 -> V14:p39 (wt: 0.005)
+  E717: V38:p15 -> V15:p37 (wt: 3265135)
+  E718: V38:p16 -> V16:p39 (wt: -3221604)
+  E719: V38:p17 -> V17:p38 (wt: -3.75)
+  E720: V38:p18 -> V18:p39 (wt: 0.012)
+  E721: V38:p19 -> V19:p38 (wt: 0.025)
+  E722: V38:p20 -> V20:p36 (wt: -0.05)
+  E723: V38:p21 -> V21:p39 (wt: -5040823)
+  E724: V38:p22 -> V22:p37 (wt: 0.05)
+  E725: V38:p23 -> V23:p37 (wt: 0.005)
+  E726: V38:p24 -> V24:p39 (wt: 2466026)
+  E727: V38:p25 -> V25:p36 (wt: 0.75)
+  E728: V38:p26 -> V26:p38 (wt: -1)
+  E729: V38:p27 -> V27:p38 (wt: 4)
+  E730: V38:p28 -> V28:p39 (wt: 0.012)
+  E731: V38:p29 -> V29:p36 (wt: -10072121)
+  E732: V38:p30 -> V30:p36 (wt: 3275918)
+  E733: V38:p31 -> V31:p39 (wt: -1080209)
+  E734: V38:p32 -> V32:p37 (wt: 1536694)
+  E735: V38:p33 -> V33:p37 (wt: 2.5)
+  E736: V38:p34 -> V34:p38 (wt: 6.25)
+  E737: V38:p35 -> V35:p37 (wt: 12)
+  E738: V38:p36 -> V36:p37 (wt: 3230836)
+  E739: V38:p37 -> V37:p37 (wt: 3205224)
+  E740: V38:p38 -> V39:p22 (wt: 0.002)
+  E741: V38:p39 -> V40:p26 (wt: 0.005)
+  E742: V39:p23 -> V7:p38 (wt: 9.25)
+  E743: V39:p24 -> V9:p38 (wt: 0.05)
+  E744: V39:p25 -> V10:p37 (wt: 4.5)
+  E745: V39:p26 -> V15:p38 (wt: 7524925)
+  E746: V39:p27 -> V17:p39 (wt: 1.5)
+  E747: V39:p28 -> V20:p37 (wt: 8)
+  E748: V39:p29 -> V23:p38 (wt: -0.015)
+  E749: V39:p30 -> V25:p37 (wt: 0.05)
+  E750: V39:p31 -> V27:p39 (wt: 0.025)
+  E751: V39:p32 -> V29:p37 (wt: 3.75)
+  E752: V39:p33 -> V30:p37 (wt: -7501039)
+  E753: V39:p34 -> V32:p38 (wt: -0.008)
+  E754: V39:p35 -> V34:p39 (wt: 10004016)
+  E755: V39:p36 -> V35:p38 (wt: -0.75)
+  E756: V39:p37 -> V36:p38 (wt: 0.25)
+  E757: V39:p38 -> V40:p27 (wt: 4)
+  E758: V40:p28 -> V7:p39 (wt: 4.5)
+  E759: V40:p29 -> V9:p39 (wt: 3205960)
+  E760: V40:p30 -> V10:p38 (wt: -1)
+  E761: V40:p31 -> V20:p38 (wt: 0.008)
+  E762: V40:p32 -> V23:p39 (wt: 7537153)
+  E763: V40:p33 -> V25:p38 (wt: 0.005)
+  E764: V40:p34 -> V29:p38 (wt: -3)
+  E765: V40:p35 -> V30:p38 (wt: 10023949)
+  E766: V40:p36 -> V32:p39 (wt: 1088126)
+  E767: V40:p37 -> V35:p39 (wt: 10017265)
+  E768: V40:p38 -> V36:p39 (wt: 2447576)
+
+VERTEX ORDER: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30, V31, V32, V33, V34, V35, V36, V37, V38, V39, V40
+
+QUESTION:
+Below is a proposed topological order of the graph: a list of ALL its vertices.
+The order is valid only if, for EVERY edge U -> V of the graph, vertex U appears BEFORE vertex V in the list.
+PROPOSED ORDER: V38, V6, V8, V22, V4, V33, V12, V21, V2, V31, V14, V37, V13, V11, V18, V28, V24, V26, V19, V3, V5, V16, V1, V39, V15, V27, V34, V17, V40, V20, V35, V29, V9, V25, V10, V30, V36, V7, V23, V32
+Answer with exactly these two lines:
+IS_VALID_ORDER: True or False
+VIOLATED_EDGE: U->V (any ONE edge whose tail U appears after its head V in the proposed order), or None if the order is valid
+Example for a different graph with edges A -> B, A -> C, B -> D, C -> D, D -> E and the proposed order A, C, B, E, D:
+IS_VALID_ORDER: False
+VIOLATED_EDGE: D->E
+Example for the proposed order A, B, C, D, E of that graph:
+IS_VALID_ORDER: True
+VIOLATED_EDGE: None
+These examples only demonstrate the format. Do NOT copy their values; answer for the actual graph and order above.
+
+Do not include an explanation or any other text.
+","IS_VALID_ORDER: True
+VIOLATED_EDGE: None",ok,yes,0,100,40,60,True,None

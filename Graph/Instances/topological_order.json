@@ -1,0 +1,6833 @@
+{
+ "seed": 42,
+ "max_vertices": 40,
+ "count": 144,
+ "instances": [
+  {
+   "id": "topological_order/dag/graph_01.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_01.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_01.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_01.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "D",
+    "C",
+    "B",
+    "A"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_01.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_01.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "D",
+    "C",
+    "A",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "A"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_01.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_01.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "A",
+    "D",
+    "B",
+    "C"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "A"
+     ],
+     [
+      "C",
+      "A"
+     ],
+     [
+      "D",
+      "A"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_02.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_02.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "D",
+    "C",
+    "B",
+    "A"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_02.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_02.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "C",
+      "B"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_02.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_02.txt",
+   "directed": true,
+   "n": 4,
+   "m": 4,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "A"
+     ],
+     [
+      "C",
+      "A"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_03.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_03.txt",
+   "directed": true,
+   "n": 4,
+   "m": 5,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "C",
+    "D",
+    "A",
+    "B"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_03.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_03.txt",
+   "directed": true,
+   "n": 4,
+   "m": 5,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "D",
+    "C",
+    "A",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "C",
+      "D"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_03.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_03.txt",
+   "directed": true,
+   "n": 4,
+   "m": 5,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "D",
+    "C",
+    "A",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "C",
+      "D"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_04.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_04.txt",
+   "directed": true,
+   "n": 5,
+   "m": 10,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "C",
+    "E",
+    "A",
+    "B",
+    "D"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_04.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_04.txt",
+   "directed": true,
+   "n": 5,
+   "m": 10,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "C",
+    "E",
+    "A",
+    "D",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "D"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_04.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_04.txt",
+   "directed": true,
+   "n": 5,
+   "m": 10,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "E",
+    "A",
+    "B",
+    "D",
+    "C"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "C",
+      "A"
+     ],
+     [
+      "C",
+      "B"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "C",
+      "E"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_05.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_05.txt",
+   "directed": true,
+   "n": 5,
+   "m": 4,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V5",
+    "V2",
+    "V3",
+    "V4",
+    "V1"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_05.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_05.txt",
+   "directed": true,
+   "n": 5,
+   "m": 4,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V5",
+    "V3",
+    "V4",
+    "V2",
+    "V1"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_05.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_05.txt",
+   "directed": true,
+   "n": 5,
+   "m": 4,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V2",
+    "V4",
+    "V5",
+    "V3",
+    "V1"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V3",
+      "V4"
+     ],
+     [
+      "V5",
+      "V4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_05.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_05.txt",
+   "directed": true,
+   "n": 5,
+   "m": 4,
+   "density": "sparse",
+   "kind": "move_to_back",
+   "order": [
+    "V3",
+    "V4",
+    "V2",
+    "V1",
+    "V5"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V5",
+      "V4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_06.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_06.txt",
+   "directed": true,
+   "n": 6,
+   "m": 14,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "D",
+    "E",
+    "B",
+    "F",
+    "A",
+    "C"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_06.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_06.txt",
+   "directed": true,
+   "n": 6,
+   "m": 14,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "D",
+    "E",
+    "B",
+    "F",
+    "C",
+    "A"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_06.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_06.txt",
+   "directed": true,
+   "n": 6,
+   "m": 14,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "D",
+    "C",
+    "B",
+    "F",
+    "A",
+    "E"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "C"
+     ],
+     [
+      "E",
+      "A"
+     ],
+     [
+      "E",
+      "B"
+     ],
+     [
+      "E",
+      "C"
+     ],
+     [
+      "E",
+      "F"
+     ],
+     [
+      "F",
+      "C"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_06.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_06.txt",
+   "directed": true,
+   "n": 6,
+   "m": 14,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "F",
+    "D",
+    "E",
+    "B",
+    "C",
+    "A"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "F"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "E",
+      "F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_07.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_07.txt",
+   "directed": true,
+   "n": 8,
+   "m": 12,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "E",
+    "C",
+    "A",
+    "D",
+    "H",
+    "F",
+    "G",
+    "B"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_07.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_07.txt",
+   "directed": true,
+   "n": 8,
+   "m": 12,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "E",
+    "A",
+    "C",
+    "D",
+    "H",
+    "F",
+    "G",
+    "B"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_07.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_07.txt",
+   "directed": true,
+   "n": 8,
+   "m": 12,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "A",
+    "E",
+    "F",
+    "C",
+    "H",
+    "D",
+    "G",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "H",
+      "F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_07.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_07.txt",
+   "directed": true,
+   "n": 8,
+   "m": 12,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "G",
+    "A",
+    "E",
+    "C",
+    "D",
+    "H",
+    "F",
+    "B"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "F",
+      "G"
+     ],
+     [
+      "H",
+      "G"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_08.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_08.txt",
+   "directed": true,
+   "n": 10,
+   "m": 45,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "A",
+    "I",
+    "C",
+    "B",
+    "F",
+    "J",
+    "G",
+    "H",
+    "E",
+    "D"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_08.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_08.txt",
+   "directed": true,
+   "n": 10,
+   "m": 45,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "A",
+    "I",
+    "F",
+    "B",
+    "C",
+    "J",
+    "G",
+    "H",
+    "E",
+    "D"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "F"
+     ],
+     [
+      "C",
+      "B"
+     ],
+     [
+      "C",
+      "F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_08.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_08.txt",
+   "directed": true,
+   "n": 10,
+   "m": 45,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "I",
+    "C",
+    "B",
+    "F",
+    "J",
+    "G",
+    "H",
+    "E",
+    "D",
+    "A"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "A",
+      "D"
+     ],
+     [
+      "A",
+      "E"
+     ],
+     [
+      "A",
+      "F"
+     ],
+     [
+      "A",
+      "G"
+     ],
+     [
+      "A",
+      "H"
+     ],
+     [
+      "A",
+      "I"
+     ],
+     [
+      "A",
+      "J"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_09.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_09.txt",
+   "directed": true,
+   "n": 10,
+   "m": 9,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V3",
+    "V10",
+    "V8",
+    "V7",
+    "V1",
+    "V2",
+    "V9",
+    "V5",
+    "V4",
+    "V6"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_09.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_09.txt",
+   "directed": true,
+   "n": 10,
+   "m": 9,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V8",
+    "V7",
+    "V10",
+    "V9",
+    "V5",
+    "V3",
+    "V4",
+    "V6",
+    "V1",
+    "V2"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_09.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_09.txt",
+   "directed": true,
+   "n": 10,
+   "m": 9,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V3",
+    "V10",
+    "V6",
+    "V9",
+    "V7",
+    "V8",
+    "V5",
+    "V1",
+    "V4",
+    "V2"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V8",
+      "V6"
+     ],
+     [
+      "V8",
+      "V7"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_09.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_09.txt",
+   "directed": true,
+   "n": 10,
+   "m": 9,
+   "density": "sparse",
+   "kind": "move_to_back",
+   "order": [
+    "V5",
+    "V3",
+    "V10",
+    "V8",
+    "V7",
+    "V9",
+    "V4",
+    "V2",
+    "V6",
+    "V1"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V1",
+      "V2"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_10.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_10.txt",
+   "directed": true,
+   "n": 11,
+   "m": 16,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "E",
+    "F",
+    "J",
+    "B",
+    "G",
+    "K",
+    "A",
+    "H",
+    "I",
+    "D",
+    "C"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_10.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_10.txt",
+   "directed": true,
+   "n": 11,
+   "m": 16,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "J",
+    "E",
+    "B",
+    "F",
+    "K",
+    "D",
+    "G",
+    "H",
+    "C",
+    "A",
+    "I"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_10.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_10.txt",
+   "directed": true,
+   "n": 11,
+   "m": 16,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "J",
+    "E",
+    "G",
+    "K",
+    "B",
+    "D",
+    "C",
+    "F",
+    "H",
+    "A",
+    "I"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "F",
+      "C"
+     ],
+     [
+      "F",
+      "G"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_10.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_10.txt",
+   "directed": true,
+   "n": 11,
+   "m": 16,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "I",
+    "B",
+    "E",
+    "F",
+    "G",
+    "H",
+    "D",
+    "J",
+    "K",
+    "A",
+    "C"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "H",
+      "I"
+     ],
+     [
+      "J",
+      "I"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_11.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_11.txt",
+   "directed": true,
+   "n": 12,
+   "m": 36,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V12",
+    "V3",
+    "V10",
+    "V8",
+    "V11",
+    "V9",
+    "V2",
+    "V1",
+    "V5",
+    "V4",
+    "V7",
+    "V6"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_11.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_11.txt",
+   "directed": true,
+   "n": 12,
+   "m": 36,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V8",
+    "V12",
+    "V3",
+    "V10",
+    "V9",
+    "V11",
+    "V2",
+    "V1",
+    "V5",
+    "V7",
+    "V6",
+    "V4"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_11.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_11.txt",
+   "directed": true,
+   "n": 12,
+   "m": 36,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "V8",
+    "V12",
+    "V3",
+    "V10",
+    "V9",
+    "V2",
+    "V11",
+    "V1",
+    "V6",
+    "V4",
+    "V7",
+    "V5"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V5",
+      "V4"
+     ],
+     [
+      "V5",
+      "V6"
+     ],
+     [
+      "V5",
+      "V7"
+     ],
+     [
+      "V7",
+      "V6"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_11.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_11.txt",
+   "directed": true,
+   "n": 12,
+   "m": 36,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "V8",
+    "V12",
+    "V3",
+    "V10",
+    "V11",
+    "V2",
+    "V1",
+    "V5",
+    "V7",
+    "V4",
+    "V6",
+    "V9"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V9",
+      "V2"
+     ],
+     [
+      "V9",
+      "V4"
+     ],
+     [
+      "V9",
+      "V5"
+     ],
+     [
+      "V9",
+      "V7"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_12.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_12.txt",
+   "directed": true,
+   "n": 13,
+   "m": 78,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "F",
+    "D",
+    "H",
+    "C",
+    "J",
+    "G",
+    "B",
+    "I",
+    "M",
+    "L",
+    "E",
+    "A",
+    "K"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_12.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_12.txt",
+   "directed": true,
+   "n": 13,
+   "m": 78,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "F",
+    "J",
+    "H",
+    "C",
+    "D",
+    "G",
+    "B",
+    "I",
+    "M",
+    "L",
+    "E",
+    "A",
+    "K"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "C",
+      "J"
+     ],
+     [
+      "D",
+      "C"
+     ],
+     [
+      "D",
+      "H"
+     ],
+     [
+      "D",
+      "J"
+     ],
+     [
+      "H",
+      "J"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_12.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_12.txt",
+   "directed": true,
+   "n": 13,
+   "m": 78,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "E",
+    "F",
+    "D",
+    "H",
+    "C",
+    "J",
+    "G",
+    "B",
+    "I",
+    "M",
+    "L",
+    "A",
+    "K"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "D",
+      "E"
+     ],
+     [
+      "F",
+      "E"
+     ],
+     [
+      "G",
+      "E"
+     ],
+     [
+      "H",
+      "E"
+     ],
+     [
+      "I",
+      "E"
+     ],
+     [
+      "J",
+      "E"
+     ],
+     [
+      "L",
+      "E"
+     ],
+     [
+      "M",
+      "E"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_13.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_13.txt",
+   "directed": true,
+   "n": 14,
+   "m": 20,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V6",
+    "V7",
+    "V2",
+    "V10",
+    "V14",
+    "V13",
+    "V12",
+    "V11",
+    "V3",
+    "V4",
+    "V5",
+    "V9",
+    "V1",
+    "V8"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_13.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_13.txt",
+   "directed": true,
+   "n": 14,
+   "m": 20,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V6",
+    "V14",
+    "V7",
+    "V13",
+    "V2",
+    "V10",
+    "V12",
+    "V3",
+    "V4",
+    "V9",
+    "V8",
+    "V5",
+    "V11",
+    "V1"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_13.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_13.txt",
+   "directed": true,
+   "n": 14,
+   "m": 20,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V2",
+    "V6",
+    "V11",
+    "V3",
+    "V14",
+    "V9",
+    "V4",
+    "V5",
+    "V7",
+    "V13",
+    "V12",
+    "V10",
+    "V8",
+    "V1"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V10",
+      "V9"
+     ],
+     [
+      "V10",
+      "V11"
+     ],
+     [
+      "V12",
+      "V11"
+     ],
+     [
+      "V14",
+      "V11"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_13.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_13.txt",
+   "directed": true,
+   "n": 14,
+   "m": 20,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V7",
+    "V2",
+    "V10",
+    "V3",
+    "V4",
+    "V6",
+    "V9",
+    "V8",
+    "V14",
+    "V13",
+    "V1",
+    "V12",
+    "V5",
+    "V11"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V6",
+      "V7"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_14.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_14.txt",
+   "directed": true,
+   "n": 15,
+   "m": 64,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "B",
+    "E",
+    "K",
+    "N",
+    "G",
+    "D",
+    "L",
+    "O",
+    "C",
+    "I",
+    "H",
+    "F",
+    "J",
+    "A",
+    "M"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_14.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_14.txt",
+   "directed": true,
+   "n": 15,
+   "m": 64,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "B",
+    "E",
+    "N",
+    "K",
+    "G",
+    "D",
+    "L",
+    "C",
+    "O",
+    "F",
+    "I",
+    "H",
+    "J",
+    "M",
+    "A"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_14.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_14.txt",
+   "directed": true,
+   "n": 15,
+   "m": 64,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "B",
+    "N",
+    "E",
+    "D",
+    "K",
+    "L",
+    "G",
+    "O",
+    "I",
+    "H",
+    "F",
+    "C",
+    "J",
+    "A",
+    "M"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "E",
+      "N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_14.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_14.txt",
+   "directed": true,
+   "n": 15,
+   "m": 64,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "I",
+    "B",
+    "K",
+    "E",
+    "L",
+    "N",
+    "G",
+    "D",
+    "C",
+    "O",
+    "H",
+    "F",
+    "J",
+    "M",
+    "A"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "D",
+      "I"
+     ],
+     [
+      "E",
+      "I"
+     ],
+     [
+      "G",
+      "I"
+     ],
+     [
+      "K",
+      "I"
+     ],
+     [
+      "N",
+      "I"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_15.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_15.txt",
+   "directed": true,
+   "n": 15,
+   "m": 105,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "K",
+    "C",
+    "N",
+    "H",
+    "I",
+    "E",
+    "J",
+    "A",
+    "B",
+    "G",
+    "D",
+    "F",
+    "M",
+    "O",
+    "L"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_15.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_15.txt",
+   "directed": true,
+   "n": 15,
+   "m": 105,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "K",
+    "C",
+    "N",
+    "H",
+    "I",
+    "E",
+    "J",
+    "A",
+    "F",
+    "G",
+    "D",
+    "B",
+    "M",
+    "O",
+    "L"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "F"
+     ],
+     [
+      "B",
+      "G"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "G",
+      "F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_15.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_15.txt",
+   "directed": true,
+   "n": 15,
+   "m": 105,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "F",
+    "K",
+    "C",
+    "N",
+    "H",
+    "I",
+    "E",
+    "J",
+    "A",
+    "B",
+    "G",
+    "D",
+    "M",
+    "O",
+    "L"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "F"
+     ],
+     [
+      "B",
+      "F"
+     ],
+     [
+      "C",
+      "F"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "E",
+      "F"
+     ],
+     [
+      "G",
+      "F"
+     ],
+     [
+      "H",
+      "F"
+     ],
+     [
+      "I",
+      "F"
+     ],
+     [
+      "J",
+      "F"
+     ],
+     [
+      "K",
+      "F"
+     ],
+     [
+      "N",
+      "F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_16.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_16.txt",
+   "directed": true,
+   "n": 15,
+   "m": 14,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V13",
+    "V5",
+    "V8",
+    "V12",
+    "V14",
+    "V9",
+    "V3",
+    "V15",
+    "V7",
+    "V2",
+    "V1",
+    "V11",
+    "V6",
+    "V10",
+    "V4"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_16.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_16.txt",
+   "directed": true,
+   "n": 15,
+   "m": 14,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V2",
+    "V3",
+    "V15",
+    "V13",
+    "V5",
+    "V12",
+    "V1",
+    "V8",
+    "V9",
+    "V11",
+    "V14",
+    "V4",
+    "V7",
+    "V10",
+    "V6"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_16.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_16.txt",
+   "directed": true,
+   "n": 15,
+   "m": 14,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V3",
+    "V15",
+    "V8",
+    "V13",
+    "V12",
+    "V14",
+    "V6",
+    "V4",
+    "V7",
+    "V5",
+    "V9",
+    "V11",
+    "V2",
+    "V1",
+    "V10"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V5",
+      "V4"
+     ],
+     [
+      "V9",
+      "V4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_16.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_16.txt",
+   "directed": true,
+   "n": 15,
+   "m": 14,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V1",
+    "V8",
+    "V15",
+    "V13",
+    "V14",
+    "V2",
+    "V5",
+    "V3",
+    "V9",
+    "V12",
+    "V11",
+    "V10",
+    "V4",
+    "V7",
+    "V6"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V2",
+      "V1"
+     ],
+     [
+      "V3",
+      "V1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_17.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_17.txt",
+   "directed": true,
+   "n": 16,
+   "m": 24,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V7",
+    "V8",
+    "V4",
+    "V9",
+    "V16",
+    "V10",
+    "V2",
+    "V3",
+    "V15",
+    "V1",
+    "V6",
+    "V14",
+    "V11",
+    "V5",
+    "V13",
+    "V12"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_17.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_17.txt",
+   "directed": true,
+   "n": 16,
+   "m": 24,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V2",
+    "V7",
+    "V8",
+    "V16",
+    "V9",
+    "V15",
+    "V10",
+    "V14",
+    "V4",
+    "V6",
+    "V3",
+    "V1",
+    "V11",
+    "V13",
+    "V5",
+    "V12"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_17.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_17.txt",
+   "directed": true,
+   "n": 16,
+   "m": 24,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V16",
+    "V7",
+    "V2",
+    "V8",
+    "V9",
+    "V10",
+    "V6",
+    "V4",
+    "V12",
+    "V5",
+    "V3",
+    "V15",
+    "V1",
+    "V14",
+    "V13",
+    "V11"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V11",
+      "V5"
+     ],
+     [
+      "V11",
+      "V12"
+     ],
+     [
+      "V13",
+      "V12"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_17.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_17.txt",
+   "directed": true,
+   "n": 16,
+   "m": 24,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V5",
+    "V2",
+    "V7",
+    "V8",
+    "V16",
+    "V9",
+    "V4",
+    "V10",
+    "V15",
+    "V3",
+    "V6",
+    "V11",
+    "V1",
+    "V14",
+    "V13",
+    "V12"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V4",
+      "V5"
+     ],
+     [
+      "V6",
+      "V5"
+     ],
+     [
+      "V11",
+      "V5"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_18.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_18.txt",
+   "directed": true,
+   "n": 16,
+   "m": 80,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "K",
+    "D",
+    "H",
+    "B",
+    "O",
+    "G",
+    "J",
+    "E",
+    "F",
+    "C",
+    "N",
+    "A",
+    "I",
+    "P",
+    "M",
+    "L"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_18.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_18.txt",
+   "directed": true,
+   "n": 16,
+   "m": 80,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "K",
+    "D",
+    "H",
+    "B",
+    "O",
+    "G",
+    "J",
+    "A",
+    "E",
+    "F",
+    "C",
+    "N",
+    "P",
+    "I",
+    "M",
+    "L"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_18.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_18.txt",
+   "directed": true,
+   "n": 16,
+   "m": 80,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "D",
+    "H",
+    "B",
+    "K",
+    "O",
+    "L",
+    "J",
+    "A",
+    "E",
+    "F",
+    "C",
+    "I",
+    "N",
+    "P",
+    "M",
+    "G"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "L"
+     ],
+     [
+      "C",
+      "L"
+     ],
+     [
+      "F",
+      "L"
+     ],
+     [
+      "G",
+      "C"
+     ],
+     [
+      "G",
+      "E"
+     ],
+     [
+      "G",
+      "F"
+     ],
+     [
+      "G",
+      "I"
+     ],
+     [
+      "G",
+      "J"
+     ],
+     [
+      "G",
+      "L"
+     ],
+     [
+      "G",
+      "M"
+     ],
+     [
+      "G",
+      "N"
+     ],
+     [
+      "G",
+      "P"
+     ],
+     [
+      "I",
+      "L"
+     ],
+     [
+      "J",
+      "L"
+     ],
+     [
+      "M",
+      "L"
+     ],
+     [
+      "N",
+      "L"
+     ],
+     [
+      "P",
+      "L"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_18.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_18.txt",
+   "directed": true,
+   "n": 16,
+   "m": 80,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "D",
+    "K",
+    "B",
+    "G",
+    "O",
+    "J",
+    "E",
+    "A",
+    "F",
+    "C",
+    "N",
+    "P",
+    "I",
+    "M",
+    "L",
+    "H"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "H",
+      "A"
+     ],
+     [
+      "H",
+      "B"
+     ],
+     [
+      "H",
+      "C"
+     ],
+     [
+      "H",
+      "F"
+     ],
+     [
+      "H",
+      "G"
+     ],
+     [
+      "H",
+      "I"
+     ],
+     [
+      "H",
+      "J"
+     ],
+     [
+      "H",
+      "L"
+     ],
+     [
+      "H",
+      "P"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_19.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_19.txt",
+   "directed": true,
+   "n": 17,
+   "m": 135,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "P",
+    "Q",
+    "D",
+    "K",
+    "B",
+    "O",
+    "H",
+    "E",
+    "G",
+    "L",
+    "N",
+    "F",
+    "C",
+    "J",
+    "I",
+    "M",
+    "A"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_19.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_19.txt",
+   "directed": true,
+   "n": 17,
+   "m": 135,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "P",
+    "Q",
+    "D",
+    "K",
+    "B",
+    "O",
+    "H",
+    "E",
+    "J",
+    "L",
+    "N",
+    "F",
+    "C",
+    "G",
+    "I",
+    "M",
+    "A"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "C",
+      "J"
+     ],
+     [
+      "F",
+      "J"
+     ],
+     [
+      "G",
+      "C"
+     ],
+     [
+      "G",
+      "F"
+     ],
+     [
+      "G",
+      "J"
+     ],
+     [
+      "G",
+      "L"
+     ],
+     [
+      "G",
+      "N"
+     ],
+     [
+      "L",
+      "J"
+     ],
+     [
+      "N",
+      "J"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_19.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_19.txt",
+   "directed": true,
+   "n": 17,
+   "m": 135,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "P",
+    "Q",
+    "D",
+    "K",
+    "B",
+    "H",
+    "E",
+    "G",
+    "L",
+    "N",
+    "F",
+    "C",
+    "J",
+    "I",
+    "M",
+    "A",
+    "O"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "O",
+      "A"
+     ],
+     [
+      "O",
+      "C"
+     ],
+     [
+      "O",
+      "E"
+     ],
+     [
+      "O",
+      "F"
+     ],
+     [
+      "O",
+      "G"
+     ],
+     [
+      "O",
+      "H"
+     ],
+     [
+      "O",
+      "I"
+     ],
+     [
+      "O",
+      "J"
+     ],
+     [
+      "O",
+      "L"
+     ],
+     [
+      "O",
+      "M"
+     ],
+     [
+      "O",
+      "N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_20.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_20.txt",
+   "directed": true,
+   "n": 17,
+   "m": 26,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V17",
+    "V12",
+    "V11",
+    "V16",
+    "V1",
+    "V13",
+    "V8",
+    "V9",
+    "V10",
+    "V5",
+    "V4",
+    "V3",
+    "V2",
+    "V6",
+    "V7",
+    "V14",
+    "V15"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_20.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_20.txt",
+   "directed": true,
+   "n": 17,
+   "m": 26,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V17",
+    "V12",
+    "V8",
+    "V11",
+    "V13",
+    "V1",
+    "V9",
+    "V5",
+    "V16",
+    "V10",
+    "V6",
+    "V4",
+    "V3",
+    "V7",
+    "V2",
+    "V14",
+    "V15"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_20.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_20.txt",
+   "directed": true,
+   "n": 17,
+   "m": 26,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V14",
+    "V5",
+    "V6",
+    "V17",
+    "V16",
+    "V4",
+    "V13",
+    "V1",
+    "V8",
+    "V3",
+    "V7",
+    "V9",
+    "V11",
+    "V10",
+    "V12",
+    "V2",
+    "V15"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V7",
+      "V14"
+     ],
+     [
+      "V8",
+      "V14"
+     ],
+     [
+      "V12",
+      "V11"
+     ],
+     [
+      "V12",
+      "V13"
+     ],
+     [
+      "V12",
+      "V14"
+     ],
+     [
+      "V13",
+      "V14"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_20.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_20.txt",
+   "directed": true,
+   "n": 17,
+   "m": 26,
+   "density": "sparse",
+   "kind": "move_to_back",
+   "order": [
+    "V8",
+    "V17",
+    "V12",
+    "V9",
+    "V1",
+    "V5",
+    "V13",
+    "V16",
+    "V11",
+    "V4",
+    "V10",
+    "V6",
+    "V7",
+    "V14",
+    "V2",
+    "V15",
+    "V3"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V3",
+      "V2"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_21.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_21.txt",
+   "directed": true,
+   "n": 18,
+   "m": 92,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "I",
+    "J",
+    "E",
+    "H",
+    "C",
+    "G",
+    "L",
+    "O",
+    "K",
+    "B",
+    "Q",
+    "A",
+    "F",
+    "P",
+    "D",
+    "M",
+    "N",
+    "R"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_21.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_21.txt",
+   "directed": true,
+   "n": 18,
+   "m": 92,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "E",
+    "I",
+    "J",
+    "H",
+    "O",
+    "G",
+    "L",
+    "K",
+    "C",
+    "B",
+    "A",
+    "Q",
+    "F",
+    "P",
+    "M",
+    "R",
+    "D",
+    "N"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_21.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_21.txt",
+   "directed": true,
+   "n": 18,
+   "m": 92,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "E",
+    "I",
+    "J",
+    "H",
+    "G",
+    "N",
+    "L",
+    "K",
+    "C",
+    "B",
+    "A",
+    "Q",
+    "F",
+    "P",
+    "M",
+    "R",
+    "D",
+    "O"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "N"
+     ],
+     [
+      "C",
+      "N"
+     ],
+     [
+      "D",
+      "N"
+     ],
+     [
+      "K",
+      "N"
+     ],
+     [
+      "L",
+      "N"
+     ],
+     [
+      "M",
+      "N"
+     ],
+     [
+      "O",
+      "B"
+     ],
+     [
+      "O",
+      "F"
+     ],
+     [
+      "O",
+      "K"
+     ],
+     [
+      "O",
+      "M"
+     ],
+     [
+      "O",
+      "N"
+     ],
+     [
+      "O",
+      "P"
+     ],
+     [
+      "O",
+      "Q"
+     ],
+     [
+      "P",
+      "N"
+     ],
+     [
+      "Q",
+      "N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_21.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_21.txt",
+   "directed": true,
+   "n": 18,
+   "m": 92,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "F",
+    "E",
+    "I",
+    "H",
+    "C",
+    "J",
+    "G",
+    "L",
+    "O",
+    "K",
+    "B",
+    "Q",
+    "A",
+    "P",
+    "M",
+    "R",
+    "D",
+    "N"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "F"
+     ],
+     [
+      "E",
+      "F"
+     ],
+     [
+      "G",
+      "F"
+     ],
+     [
+      "H",
+      "F"
+     ],
+     [
+      "I",
+      "F"
+     ],
+     [
+      "J",
+      "F"
+     ],
+     [
+      "L",
+      "F"
+     ],
+     [
+      "O",
+      "F"
+     ],
+     [
+      "Q",
+      "F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_22.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_22.txt",
+   "directed": true,
+   "n": 18,
+   "m": 151,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "F",
+    "I",
+    "D",
+    "H",
+    "P",
+    "N",
+    "E",
+    "R",
+    "Q",
+    "C",
+    "B",
+    "G",
+    "L",
+    "K",
+    "A",
+    "O",
+    "M",
+    "J"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_22.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_22.txt",
+   "directed": true,
+   "n": 18,
+   "m": 151,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "F",
+    "I",
+    "D",
+    "H",
+    "P",
+    "N",
+    "E",
+    "O",
+    "Q",
+    "C",
+    "B",
+    "G",
+    "L",
+    "K",
+    "A",
+    "R",
+    "M",
+    "J"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "O"
+     ],
+     [
+      "B",
+      "O"
+     ],
+     [
+      "C",
+      "O"
+     ],
+     [
+      "G",
+      "O"
+     ],
+     [
+      "K",
+      "O"
+     ],
+     [
+      "L",
+      "O"
+     ],
+     [
+      "Q",
+      "O"
+     ],
+     [
+      "R",
+      "A"
+     ],
+     [
+      "R",
+      "B"
+     ],
+     [
+      "R",
+      "C"
+     ],
+     [
+      "R",
+      "G"
+     ],
+     [
+      "R",
+      "K"
+     ],
+     [
+      "R",
+      "L"
+     ],
+     [
+      "R",
+      "O"
+     ],
+     [
+      "R",
+      "Q"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_22.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_22.txt",
+   "directed": true,
+   "n": 18,
+   "m": 151,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "F",
+    "I",
+    "D",
+    "H",
+    "P",
+    "N",
+    "E",
+    "R",
+    "Q",
+    "C",
+    "B",
+    "G",
+    "K",
+    "A",
+    "O",
+    "M",
+    "J",
+    "L"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "L",
+      "A"
+     ],
+     [
+      "L",
+      "J"
+     ],
+     [
+      "L",
+      "K"
+     ],
+     [
+      "L",
+      "M"
+     ],
+     [
+      "L",
+      "O"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_23.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_23.txt",
+   "directed": true,
+   "n": 19,
+   "m": 30,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V17",
+    "V15",
+    "V18",
+    "V5",
+    "V9",
+    "V11",
+    "V4",
+    "V12",
+    "V19",
+    "V1",
+    "V3",
+    "V16",
+    "V10",
+    "V2",
+    "V14",
+    "V13",
+    "V6",
+    "V7",
+    "V8"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_23.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_23.txt",
+   "directed": true,
+   "n": 19,
+   "m": 30,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V5",
+    "V17",
+    "V15",
+    "V16",
+    "V14",
+    "V18",
+    "V19",
+    "V9",
+    "V1",
+    "V4",
+    "V6",
+    "V11",
+    "V7",
+    "V10",
+    "V12",
+    "V8",
+    "V3",
+    "V2",
+    "V13"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_23.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_23.txt",
+   "directed": true,
+   "n": 19,
+   "m": 30,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V15",
+    "V9",
+    "V14",
+    "V5",
+    "V11",
+    "V12",
+    "V13",
+    "V18",
+    "V17",
+    "V16",
+    "V19",
+    "V10",
+    "V4",
+    "V3",
+    "V6",
+    "V1",
+    "V2",
+    "V7",
+    "V8"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V17",
+      "V18"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_23.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_23.txt",
+   "directed": true,
+   "n": 19,
+   "m": 30,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V2",
+    "V15",
+    "V17",
+    "V5",
+    "V14",
+    "V16",
+    "V18",
+    "V4",
+    "V9",
+    "V11",
+    "V12",
+    "V19",
+    "V1",
+    "V10",
+    "V3",
+    "V6",
+    "V7",
+    "V8",
+    "V13"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V1",
+      "V2"
+     ],
+     [
+      "V3",
+      "V2"
+     ],
+     [
+      "V12",
+      "V2"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_24.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_24.txt",
+   "directed": true,
+   "n": 19,
+   "m": 110,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "M",
+    "E",
+    "B",
+    "A",
+    "K",
+    "H",
+    "R",
+    "D",
+    "O",
+    "P",
+    "C",
+    "J",
+    "Q",
+    "I",
+    "G",
+    "S",
+    "F",
+    "L",
+    "N"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_24.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_24.txt",
+   "directed": true,
+   "n": 19,
+   "m": 110,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "B",
+    "E",
+    "M",
+    "A",
+    "K",
+    "H",
+    "R",
+    "D",
+    "O",
+    "P",
+    "C",
+    "J",
+    "Q",
+    "I",
+    "G",
+    "F",
+    "S",
+    "N",
+    "L"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_24.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_24.txt",
+   "directed": true,
+   "n": 19,
+   "m": 110,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "A",
+    "B",
+    "M",
+    "E",
+    "K",
+    "H",
+    "R",
+    "D",
+    "O",
+    "P",
+    "C",
+    "J",
+    "Q",
+    "I",
+    "G",
+    "S",
+    "F",
+    "N",
+    "L"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "A"
+     ],
+     [
+      "E",
+      "A"
+     ],
+     [
+      "M",
+      "A"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_24.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_24.txt",
+   "directed": true,
+   "n": 19,
+   "m": 110,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "B",
+    "M",
+    "E",
+    "A",
+    "K",
+    "R",
+    "D",
+    "O",
+    "P",
+    "C",
+    "J",
+    "Q",
+    "I",
+    "S",
+    "G",
+    "F",
+    "L",
+    "N",
+    "H"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "H",
+      "G"
+     ],
+     [
+      "H",
+      "I"
+     ],
+     [
+      "H",
+      "L"
+     ],
+     [
+      "H",
+      "N"
+     ],
+     [
+      "H",
+      "O"
+     ],
+     [
+      "H",
+      "P"
+     ],
+     [
+      "H",
+      "Q"
+     ],
+     [
+      "H",
+      "R"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_25.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_25.txt",
+   "directed": true,
+   "n": 20,
+   "m": 32,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "F",
+    "M",
+    "Q",
+    "S",
+    "R",
+    "K",
+    "H",
+    "I",
+    "L",
+    "D",
+    "B",
+    "T",
+    "G",
+    "E",
+    "O",
+    "A",
+    "J",
+    "N",
+    "P",
+    "C"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_25.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_25.txt",
+   "directed": true,
+   "n": 20,
+   "m": 32,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "M",
+    "Q",
+    "F",
+    "K",
+    "L",
+    "H",
+    "O",
+    "B",
+    "I",
+    "G",
+    "S",
+    "R",
+    "T",
+    "D",
+    "C",
+    "N",
+    "P",
+    "J",
+    "A",
+    "E"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_25.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_25.txt",
+   "directed": true,
+   "n": 20,
+   "m": 32,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "S",
+    "K",
+    "M",
+    "H",
+    "C",
+    "Q",
+    "R",
+    "D",
+    "F",
+    "I",
+    "T",
+    "G",
+    "E",
+    "L",
+    "B",
+    "A",
+    "O",
+    "P",
+    "N",
+    "J"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "B",
+      "C"
+     ],
+     [
+      "B",
+      "T"
+     ],
+     [
+      "D",
+      "C"
+     ],
+     [
+      "T",
+      "C"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_25.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_25.txt",
+   "directed": true,
+   "n": 20,
+   "m": 32,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "L",
+    "Q",
+    "F",
+    "K",
+    "S",
+    "M",
+    "O",
+    "H",
+    "G",
+    "B",
+    "T",
+    "R",
+    "I",
+    "N",
+    "D",
+    "A",
+    "C",
+    "P",
+    "J",
+    "E"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "K",
+      "L"
+     ],
+     [
+      "M",
+      "L"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_26.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_26.txt",
+   "directed": true,
+   "n": 20,
+   "m": 122,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V15",
+    "V10",
+    "V6",
+    "V18",
+    "V19",
+    "V9",
+    "V1",
+    "V12",
+    "V4",
+    "V17",
+    "V2",
+    "V8",
+    "V7",
+    "V14",
+    "V13",
+    "V20",
+    "V3",
+    "V16",
+    "V11",
+    "V5"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_26.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_26.txt",
+   "directed": true,
+   "n": 20,
+   "m": 122,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V18",
+    "V15",
+    "V10",
+    "V9",
+    "V12",
+    "V4",
+    "V6",
+    "V19",
+    "V1",
+    "V17",
+    "V2",
+    "V8",
+    "V7",
+    "V14",
+    "V13",
+    "V20",
+    "V16",
+    "V3",
+    "V11",
+    "V5"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_26.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_26.txt",
+   "directed": true,
+   "n": 20,
+   "m": 122,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "V15",
+    "V10",
+    "V6",
+    "V18",
+    "V9",
+    "V19",
+    "V1",
+    "V12",
+    "V4",
+    "V17",
+    "V8",
+    "V2",
+    "V7",
+    "V13",
+    "V14",
+    "V20",
+    "V3",
+    "V16",
+    "V11",
+    "V5"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V14",
+      "V13"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_26.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_26.txt",
+   "directed": true,
+   "n": 20,
+   "m": 122,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "V8",
+    "V18",
+    "V15",
+    "V10",
+    "V9",
+    "V6",
+    "V19",
+    "V12",
+    "V4",
+    "V1",
+    "V17",
+    "V2",
+    "V7",
+    "V14",
+    "V13",
+    "V20",
+    "V16",
+    "V11",
+    "V3",
+    "V5"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V1",
+      "V8"
+     ],
+     [
+      "V6",
+      "V8"
+     ],
+     [
+      "V9",
+      "V8"
+     ],
+     [
+      "V10",
+      "V8"
+     ],
+     [
+      "V12",
+      "V8"
+     ],
+     [
+      "V15",
+      "V8"
+     ],
+     [
+      "V17",
+      "V8"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_27.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_27.txt",
+   "directed": true,
+   "n": 20,
+   "m": 189,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "C",
+    "D",
+    "Q",
+    "O",
+    "A",
+    "F",
+    "M",
+    "N",
+    "L",
+    "S",
+    "I",
+    "B",
+    "H",
+    "P",
+    "J",
+    "T",
+    "G",
+    "K",
+    "R",
+    "E"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_27.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_27.txt",
+   "directed": true,
+   "n": 20,
+   "m": 189,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "C",
+    "N",
+    "Q",
+    "O",
+    "A",
+    "F",
+    "M",
+    "D",
+    "L",
+    "S",
+    "I",
+    "B",
+    "H",
+    "P",
+    "J",
+    "T",
+    "G",
+    "K",
+    "R",
+    "E"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "N"
+     ],
+     [
+      "D",
+      "A"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "D",
+      "M"
+     ],
+     [
+      "D",
+      "N"
+     ],
+     [
+      "D",
+      "O"
+     ],
+     [
+      "D",
+      "Q"
+     ],
+     [
+      "F",
+      "N"
+     ],
+     [
+      "M",
+      "N"
+     ],
+     [
+      "O",
+      "N"
+     ],
+     [
+      "Q",
+      "N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_27.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_27.txt",
+   "directed": true,
+   "n": 20,
+   "m": 189,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "S",
+    "C",
+    "D",
+    "Q",
+    "O",
+    "A",
+    "F",
+    "M",
+    "N",
+    "L",
+    "I",
+    "B",
+    "H",
+    "P",
+    "J",
+    "T",
+    "G",
+    "K",
+    "R",
+    "E"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "A",
+      "S"
+     ],
+     [
+      "C",
+      "S"
+     ],
+     [
+      "D",
+      "S"
+     ],
+     [
+      "F",
+      "S"
+     ],
+     [
+      "L",
+      "S"
+     ],
+     [
+      "M",
+      "S"
+     ],
+     [
+      "N",
+      "S"
+     ],
+     [
+      "O",
+      "S"
+     ],
+     [
+      "Q",
+      "S"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_28.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_28.txt",
+   "directed": true,
+   "n": 20,
+   "m": 190,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V11",
+    "V15",
+    "V2",
+    "V16",
+    "V18",
+    "V13",
+    "V10",
+    "V19",
+    "V8",
+    "V14",
+    "V9",
+    "V12",
+    "V17",
+    "V6",
+    "V4",
+    "V5",
+    "V3",
+    "V20",
+    "V1",
+    "V7"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_28.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_28.txt",
+   "directed": true,
+   "n": 20,
+   "m": 190,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "V11",
+    "V15",
+    "V8",
+    "V16",
+    "V18",
+    "V13",
+    "V10",
+    "V19",
+    "V2",
+    "V14",
+    "V9",
+    "V12",
+    "V17",
+    "V6",
+    "V4",
+    "V5",
+    "V3",
+    "V20",
+    "V1",
+    "V7"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V2",
+      "V8"
+     ],
+     [
+      "V2",
+      "V10"
+     ],
+     [
+      "V2",
+      "V13"
+     ],
+     [
+      "V2",
+      "V16"
+     ],
+     [
+      "V2",
+      "V18"
+     ],
+     [
+      "V2",
+      "V19"
+     ],
+     [
+      "V10",
+      "V8"
+     ],
+     [
+      "V13",
+      "V8"
+     ],
+     [
+      "V16",
+      "V8"
+     ],
+     [
+      "V18",
+      "V8"
+     ],
+     [
+      "V19",
+      "V8"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_28.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_28.txt",
+   "directed": true,
+   "n": 20,
+   "m": 190,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "V11",
+    "V15",
+    "V16",
+    "V18",
+    "V13",
+    "V10",
+    "V19",
+    "V8",
+    "V14",
+    "V9",
+    "V12",
+    "V17",
+    "V6",
+    "V4",
+    "V5",
+    "V3",
+    "V20",
+    "V1",
+    "V7",
+    "V2"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V2",
+      "V1"
+     ],
+     [
+      "V2",
+      "V3"
+     ],
+     [
+      "V2",
+      "V4"
+     ],
+     [
+      "V2",
+      "V5"
+     ],
+     [
+      "V2",
+      "V6"
+     ],
+     [
+      "V2",
+      "V7"
+     ],
+     [
+      "V2",
+      "V8"
+     ],
+     [
+      "V2",
+      "V9"
+     ],
+     [
+      "V2",
+      "V10"
+     ],
+     [
+      "V2",
+      "V12"
+     ],
+     [
+      "V2",
+      "V13"
+     ],
+     [
+      "V2",
+      "V14"
+     ],
+     [
+      "V2",
+      "V16"
+     ],
+     [
+      "V2",
+      "V17"
+     ],
+     [
+      "V2",
+      "V18"
+     ],
+     [
+      "V2",
+      "V19"
+     ],
+     [
+      "V2",
+      "V20"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_29.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_29.txt",
+   "directed": true,
+   "n": 20,
+   "m": 20,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V19",
+    "V9",
+    "V20",
+    "V11",
+    "V10",
+    "V13",
+    "V15",
+    "V16",
+    "V7",
+    "V14",
+    "V3",
+    "V1",
+    "V2",
+    "V6",
+    "V12",
+    "V17",
+    "V4",
+    "V18",
+    "V5",
+    "V8"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_29.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_29.txt",
+   "directed": true,
+   "n": 20,
+   "m": 20,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V11",
+    "V13",
+    "V19",
+    "V15",
+    "V16",
+    "V14",
+    "V20",
+    "V3",
+    "V17",
+    "V6",
+    "V9",
+    "V18",
+    "V7",
+    "V12",
+    "V8",
+    "V1",
+    "V2",
+    "V10",
+    "V4",
+    "V5"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_29.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_29.txt",
+   "directed": true,
+   "n": 20,
+   "m": 20,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V4",
+    "V11",
+    "V19",
+    "V3",
+    "V15",
+    "V20",
+    "V1",
+    "V10",
+    "V9",
+    "V14",
+    "V16",
+    "V2",
+    "V5",
+    "V6",
+    "V13",
+    "V18",
+    "V7",
+    "V8",
+    "V17",
+    "V12"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V3",
+      "V4"
+     ],
+     [
+      "V9",
+      "V4"
+     ],
+     [
+      "V9",
+      "V10"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_29.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_29.txt",
+   "directed": true,
+   "n": 20,
+   "m": 20,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V18",
+    "V9",
+    "V3",
+    "V11",
+    "V13",
+    "V15",
+    "V7",
+    "V10",
+    "V16",
+    "V6",
+    "V14",
+    "V17",
+    "V4",
+    "V5",
+    "V8",
+    "V19",
+    "V20",
+    "V12",
+    "V1",
+    "V2"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V9",
+      "V18"
+     ],
+     [
+      "V16",
+      "V18"
+     ],
+     [
+      "V19",
+      "V18"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_30.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_30.txt",
+   "directed": true,
+   "n": 25,
+   "m": 25,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V17",
+    "V2",
+    "V15",
+    "V14",
+    "V1",
+    "V5",
+    "V9",
+    "V6",
+    "V25",
+    "V7",
+    "V8",
+    "V3",
+    "V4",
+    "V21",
+    "V10",
+    "V12",
+    "V13",
+    "V18",
+    "V22",
+    "V16",
+    "V11",
+    "V19",
+    "V20",
+    "V23",
+    "V24"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_30.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_30.txt",
+   "directed": true,
+   "n": 25,
+   "m": 25,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V5",
+    "V9",
+    "V25",
+    "V2",
+    "V1",
+    "V6",
+    "V14",
+    "V21",
+    "V3",
+    "V12",
+    "V4",
+    "V13",
+    "V17",
+    "V22",
+    "V23",
+    "V15",
+    "V18",
+    "V7",
+    "V24",
+    "V19",
+    "V10",
+    "V16",
+    "V8",
+    "V20",
+    "V11"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_30.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_30.txt",
+   "directed": true,
+   "n": 25,
+   "m": 25,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V5",
+    "V14",
+    "V15",
+    "V6",
+    "V2",
+    "V25",
+    "V21",
+    "V22",
+    "V12",
+    "V16",
+    "V7",
+    "V24",
+    "V23",
+    "V13",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V18",
+    "V19",
+    "V17",
+    "V1",
+    "V20",
+    "V3",
+    "V4"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V17",
+      "V16"
+     ],
+     [
+      "V18",
+      "V16"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_30.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_30.txt",
+   "directed": true,
+   "n": 25,
+   "m": 25,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V4",
+    "V14",
+    "V17",
+    "V9",
+    "V6",
+    "V25",
+    "V12",
+    "V21",
+    "V22",
+    "V18",
+    "V23",
+    "V10",
+    "V19",
+    "V24",
+    "V13",
+    "V11",
+    "V20",
+    "V5",
+    "V2",
+    "V15",
+    "V16",
+    "V1",
+    "V3",
+    "V7",
+    "V8"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V3",
+      "V4"
+     ],
+     [
+      "V5",
+      "V4"
+     ],
+     [
+      "V9",
+      "V4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_31.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_31.txt",
+   "directed": true,
+   "n": 28,
+   "m": 42,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V15",
+    "V21",
+    "V17",
+    "V27",
+    "V6",
+    "V9",
+    "V16",
+    "V3",
+    "V18",
+    "V19",
+    "V23",
+    "V20",
+    "V26",
+    "V28",
+    "V12",
+    "V8",
+    "V7",
+    "V2",
+    "V14",
+    "V4",
+    "V11",
+    "V1",
+    "V13",
+    "V10",
+    "V24",
+    "V22",
+    "V25",
+    "V5"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_31.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_31.txt",
+   "directed": true,
+   "n": 28,
+   "m": 42,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V21",
+    "V3",
+    "V6",
+    "V15",
+    "V17",
+    "V12",
+    "V4",
+    "V5",
+    "V16",
+    "V18",
+    "V19",
+    "V27",
+    "V23",
+    "V24",
+    "V26",
+    "V11",
+    "V20",
+    "V25",
+    "V22",
+    "V28",
+    "V14",
+    "V13",
+    "V9",
+    "V8",
+    "V10",
+    "V2",
+    "V1",
+    "V7"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_31.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_31.txt",
+   "directed": true,
+   "n": 28,
+   "m": 42,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V15",
+    "V23",
+    "V21",
+    "V3",
+    "V17",
+    "V22",
+    "V16",
+    "V4",
+    "V18",
+    "V27",
+    "V26",
+    "V6",
+    "V19",
+    "V28",
+    "V12",
+    "V2",
+    "V24",
+    "V5",
+    "V14",
+    "V1",
+    "V9",
+    "V20",
+    "V11",
+    "V13",
+    "V25",
+    "V10",
+    "V8",
+    "V7"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V12",
+      "V4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_31.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_31.txt",
+   "directed": true,
+   "n": 28,
+   "m": 42,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V25",
+    "V21",
+    "V12",
+    "V17",
+    "V18",
+    "V11",
+    "V15",
+    "V6",
+    "V19",
+    "V23",
+    "V27",
+    "V28",
+    "V20",
+    "V3",
+    "V2",
+    "V4",
+    "V9",
+    "V14",
+    "V1",
+    "V5",
+    "V10",
+    "V8",
+    "V26",
+    "V13",
+    "V7",
+    "V16",
+    "V24",
+    "V22"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V16",
+      "V25"
+     ],
+     [
+      "V24",
+      "V25"
+     ],
+     [
+      "V26",
+      "V25"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_32.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_32.txt",
+   "directed": true,
+   "n": 30,
+   "m": 45,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V5",
+    "V30",
+    "V10",
+    "V26",
+    "V13",
+    "V2",
+    "V1",
+    "V3",
+    "V11",
+    "V19",
+    "V27",
+    "V18",
+    "V15",
+    "V4",
+    "V28",
+    "V20",
+    "V12",
+    "V29",
+    "V17",
+    "V22",
+    "V7",
+    "V8",
+    "V21",
+    "V16",
+    "V9",
+    "V6",
+    "V23",
+    "V24",
+    "V25",
+    "V14"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_32.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_32.txt",
+   "directed": true,
+   "n": 30,
+   "m": 45,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V30",
+    "V19",
+    "V26",
+    "V27",
+    "V13",
+    "V10",
+    "V18",
+    "V28",
+    "V2",
+    "V5",
+    "V20",
+    "V15",
+    "V1",
+    "V22",
+    "V21",
+    "V17",
+    "V3",
+    "V4",
+    "V29",
+    "V11",
+    "V7",
+    "V16",
+    "V12",
+    "V8",
+    "V6",
+    "V23",
+    "V9",
+    "V24",
+    "V25",
+    "V14"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_32.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_32.txt",
+   "directed": true,
+   "n": 30,
+   "m": 45,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V13",
+    "V5",
+    "V25",
+    "V22",
+    "V30",
+    "V7",
+    "V10",
+    "V15",
+    "V27",
+    "V28",
+    "V6",
+    "V19",
+    "V18",
+    "V17",
+    "V11",
+    "V12",
+    "V16",
+    "V23",
+    "V2",
+    "V24",
+    "V3",
+    "V14",
+    "V20",
+    "V8",
+    "V29",
+    "V1",
+    "V9",
+    "V4",
+    "V21",
+    "V26"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V23",
+      "V25"
+     ],
+     [
+      "V24",
+      "V25"
+     ],
+     [
+      "V26",
+      "V25"
+     ],
+     [
+      "V26",
+      "V27"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_32.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_32.txt",
+   "directed": true,
+   "n": 30,
+   "m": 45,
+   "density": "sparse",
+   "kind": "move_to_back",
+   "order": [
+    "V19",
+    "V22",
+    "V30",
+    "V15",
+    "V7",
+    "V2",
+    "V10",
+    "V1",
+    "V3",
+    "V11",
+    "V5",
+    "V4",
+    "V12",
+    "V8",
+    "V9",
+    "V26",
+    "V27",
+    "V20",
+    "V18",
+    "V17",
+    "V28",
+    "V29",
+    "V16",
+    "V6",
+    "V21",
+    "V23",
+    "V24",
+    "V14",
+    "V25",
+    "V13"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V13",
+      "V12"
+     ],
+     [
+      "V13",
+      "V14"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_33.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_33.txt",
+   "directed": true,
+   "n": 30,
+   "m": 428,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V7",
+    "V9",
+    "V15",
+    "V11",
+    "V30",
+    "V4",
+    "V20",
+    "V8",
+    "V21",
+    "V10",
+    "V6",
+    "V23",
+    "V29",
+    "V14",
+    "V1",
+    "V17",
+    "V19",
+    "V13",
+    "V5",
+    "V26",
+    "V3",
+    "V22",
+    "V16",
+    "V12",
+    "V24",
+    "V27",
+    "V18",
+    "V2",
+    "V25",
+    "V28"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_33.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_33.txt",
+   "directed": true,
+   "n": 30,
+   "m": 428,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "V7",
+    "V9",
+    "V15",
+    "V11",
+    "V30",
+    "V4",
+    "V20",
+    "V8",
+    "V21",
+    "V10",
+    "V6",
+    "V23",
+    "V29",
+    "V14",
+    "V13",
+    "V17",
+    "V19",
+    "V1",
+    "V5",
+    "V26",
+    "V3",
+    "V22",
+    "V16",
+    "V12",
+    "V24",
+    "V27",
+    "V18",
+    "V2",
+    "V25",
+    "V28"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V1",
+      "V13"
+     ],
+     [
+      "V1",
+      "V17"
+     ],
+     [
+      "V1",
+      "V19"
+     ],
+     [
+      "V17",
+      "V13"
+     ],
+     [
+      "V19",
+      "V13"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_33.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_33.txt",
+   "directed": true,
+   "n": 30,
+   "m": 428,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "V7",
+    "V9",
+    "V15",
+    "V11",
+    "V30",
+    "V4",
+    "V20",
+    "V8",
+    "V21",
+    "V10",
+    "V6",
+    "V23",
+    "V14",
+    "V1",
+    "V17",
+    "V19",
+    "V13",
+    "V5",
+    "V26",
+    "V3",
+    "V22",
+    "V16",
+    "V12",
+    "V24",
+    "V27",
+    "V18",
+    "V2",
+    "V25",
+    "V28",
+    "V29"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V29",
+      "V1"
+     ],
+     [
+      "V29",
+      "V2"
+     ],
+     [
+      "V29",
+      "V3"
+     ],
+     [
+      "V29",
+      "V5"
+     ],
+     [
+      "V29",
+      "V12"
+     ],
+     [
+      "V29",
+      "V13"
+     ],
+     [
+      "V29",
+      "V14"
+     ],
+     [
+      "V29",
+      "V16"
+     ],
+     [
+      "V29",
+      "V17"
+     ],
+     [
+      "V29",
+      "V18"
+     ],
+     [
+      "V29",
+      "V19"
+     ],
+     [
+      "V29",
+      "V22"
+     ],
+     [
+      "V29",
+      "V24"
+     ],
+     [
+      "V29",
+      "V25"
+     ],
+     [
+      "V29",
+      "V26"
+     ],
+     [
+      "V29",
+      "V27"
+     ],
+     [
+      "V29",
+      "V28"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_34.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_34.txt",
+   "directed": true,
+   "n": 30,
+   "m": 30,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V30",
+    "V7",
+    "V14",
+    "V1",
+    "V11",
+    "V8",
+    "V12",
+    "V5",
+    "V13",
+    "V27",
+    "V17",
+    "V21",
+    "V23",
+    "V22",
+    "V2",
+    "V19",
+    "V25",
+    "V20",
+    "V6",
+    "V15",
+    "V16",
+    "V28",
+    "V9",
+    "V26",
+    "V4",
+    "V10",
+    "V3",
+    "V18",
+    "V29",
+    "V24"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_34.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_34.txt",
+   "directed": true,
+   "n": 30,
+   "m": 30,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V21",
+    "V19",
+    "V12",
+    "V17",
+    "V23",
+    "V14",
+    "V5",
+    "V11",
+    "V9",
+    "V7",
+    "V4",
+    "V13",
+    "V1",
+    "V8",
+    "V6",
+    "V27",
+    "V30",
+    "V20",
+    "V2",
+    "V3",
+    "V10",
+    "V15",
+    "V22",
+    "V25",
+    "V24",
+    "V16",
+    "V18",
+    "V28",
+    "V29",
+    "V26"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_34.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_34.txt",
+   "directed": true,
+   "n": 30,
+   "m": 30,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V29",
+    "V25",
+    "V9",
+    "V17",
+    "V28",
+    "V5",
+    "V21",
+    "V4",
+    "V1",
+    "V30",
+    "V12",
+    "V19",
+    "V14",
+    "V24",
+    "V7",
+    "V15",
+    "V26",
+    "V23",
+    "V8",
+    "V16",
+    "V2",
+    "V18",
+    "V6",
+    "V3",
+    "V20",
+    "V11",
+    "V22",
+    "V13",
+    "V10",
+    "V27"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V28",
+      "V29"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_34.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_34.txt",
+   "directed": true,
+   "n": 30,
+   "m": 30,
+   "density": "sparse",
+   "kind": "move_to_back",
+   "order": [
+    "V17",
+    "V19",
+    "V5",
+    "V1",
+    "V30",
+    "V9",
+    "V14",
+    "V21",
+    "V2",
+    "V23",
+    "V25",
+    "V7",
+    "V10",
+    "V20",
+    "V8",
+    "V22",
+    "V12",
+    "V13",
+    "V24",
+    "V4",
+    "V28",
+    "V15",
+    "V16",
+    "V6",
+    "V18",
+    "V3",
+    "V26",
+    "V29",
+    "V27",
+    "V11"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V11",
+      "V10"
+     ],
+     [
+      "V11",
+      "V13"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_35.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_35.txt",
+   "directed": true,
+   "n": 35,
+   "m": 571,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V10",
+    "V24",
+    "V21",
+    "V28",
+    "V25",
+    "V34",
+    "V13",
+    "V33",
+    "V4",
+    "V2",
+    "V1",
+    "V8",
+    "V3",
+    "V5",
+    "V16",
+    "V15",
+    "V35",
+    "V9",
+    "V12",
+    "V27",
+    "V20",
+    "V29",
+    "V18",
+    "V7",
+    "V14",
+    "V32",
+    "V6",
+    "V19",
+    "V31",
+    "V23",
+    "V11",
+    "V26",
+    "V22",
+    "V17",
+    "V30"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_35.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_35.txt",
+   "directed": true,
+   "n": 35,
+   "m": 571,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V10",
+    "V24",
+    "V21",
+    "V28",
+    "V25",
+    "V34",
+    "V33",
+    "V13",
+    "V4",
+    "V2",
+    "V1",
+    "V8",
+    "V3",
+    "V5",
+    "V16",
+    "V15",
+    "V35",
+    "V9",
+    "V12",
+    "V27",
+    "V20",
+    "V29",
+    "V18",
+    "V7",
+    "V14",
+    "V32",
+    "V6",
+    "V19",
+    "V31",
+    "V23",
+    "V11",
+    "V26",
+    "V22",
+    "V17",
+    "V30"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_35.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_35.txt",
+   "directed": true,
+   "n": 35,
+   "m": 571,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "V10",
+    "V24",
+    "V21",
+    "V28",
+    "V25",
+    "V34",
+    "V33",
+    "V13",
+    "V4",
+    "V2",
+    "V1",
+    "V8",
+    "V3",
+    "V5",
+    "V16",
+    "V15",
+    "V35",
+    "V9",
+    "V12",
+    "V27",
+    "V20",
+    "V29",
+    "V18",
+    "V7",
+    "V22",
+    "V32",
+    "V6",
+    "V19",
+    "V31",
+    "V23",
+    "V11",
+    "V26",
+    "V14",
+    "V17",
+    "V30"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V6",
+      "V22"
+     ],
+     [
+      "V11",
+      "V22"
+     ],
+     [
+      "V14",
+      "V6"
+     ],
+     [
+      "V14",
+      "V11"
+     ],
+     [
+      "V14",
+      "V19"
+     ],
+     [
+      "V14",
+      "V22"
+     ],
+     [
+      "V14",
+      "V23"
+     ],
+     [
+      "V14",
+      "V26"
+     ],
+     [
+      "V14",
+      "V31"
+     ],
+     [
+      "V14",
+      "V32"
+     ],
+     [
+      "V19",
+      "V22"
+     ],
+     [
+      "V23",
+      "V22"
+     ],
+     [
+      "V26",
+      "V22"
+     ],
+     [
+      "V31",
+      "V22"
+     ],
+     [
+      "V32",
+      "V22"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_35.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_35.txt",
+   "directed": true,
+   "n": 35,
+   "m": 571,
+   "density": "dense",
+   "kind": "move_to_front",
+   "order": [
+    "V12",
+    "V10",
+    "V24",
+    "V21",
+    "V28",
+    "V25",
+    "V34",
+    "V13",
+    "V33",
+    "V4",
+    "V2",
+    "V1",
+    "V8",
+    "V3",
+    "V5",
+    "V16",
+    "V15",
+    "V35",
+    "V9",
+    "V27",
+    "V20",
+    "V29",
+    "V18",
+    "V7",
+    "V14",
+    "V32",
+    "V19",
+    "V6",
+    "V31",
+    "V23",
+    "V11",
+    "V26",
+    "V22",
+    "V17",
+    "V30"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V1",
+      "V12"
+     ],
+     [
+      "V2",
+      "V12"
+     ],
+     [
+      "V3",
+      "V12"
+     ],
+     [
+      "V4",
+      "V12"
+     ],
+     [
+      "V5",
+      "V12"
+     ],
+     [
+      "V8",
+      "V12"
+     ],
+     [
+      "V9",
+      "V12"
+     ],
+     [
+      "V10",
+      "V12"
+     ],
+     [
+      "V13",
+      "V12"
+     ],
+     [
+      "V15",
+      "V12"
+     ],
+     [
+      "V16",
+      "V12"
+     ],
+     [
+      "V21",
+      "V12"
+     ],
+     [
+      "V24",
+      "V12"
+     ],
+     [
+      "V25",
+      "V12"
+     ],
+     [
+      "V28",
+      "V12"
+     ],
+     [
+      "V33",
+      "V12"
+     ],
+     [
+      "V34",
+      "V12"
+     ],
+     [
+      "V35",
+      "V12"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_36.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_36.txt",
+   "directed": true,
+   "n": 35,
+   "m": 35,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V2",
+    "V23",
+    "V12",
+    "V5",
+    "V15",
+    "V35",
+    "V14",
+    "V29",
+    "V18",
+    "V26",
+    "V22",
+    "V21",
+    "V7",
+    "V20",
+    "V33",
+    "V16",
+    "V34",
+    "V8",
+    "V17",
+    "V3",
+    "V25",
+    "V28",
+    "V6",
+    "V31",
+    "V24",
+    "V1",
+    "V13",
+    "V9",
+    "V27",
+    "V30",
+    "V4",
+    "V19",
+    "V11",
+    "V10",
+    "V32"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_36.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_36.txt",
+   "directed": true,
+   "n": 35,
+   "m": 35,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V26",
+    "V18",
+    "V23",
+    "V33",
+    "V35",
+    "V14",
+    "V20",
+    "V25",
+    "V31",
+    "V5",
+    "V12",
+    "V3",
+    "V13",
+    "V19",
+    "V34",
+    "V15",
+    "V7",
+    "V9",
+    "V24",
+    "V4",
+    "V27",
+    "V16",
+    "V2",
+    "V30",
+    "V11",
+    "V8",
+    "V1",
+    "V6",
+    "V17",
+    "V22",
+    "V10",
+    "V21",
+    "V29",
+    "V28",
+    "V32"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_36.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_36.txt",
+   "directed": true,
+   "n": 35,
+   "m": 35,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V23",
+    "V33",
+    "V14",
+    "V22",
+    "V2",
+    "V31",
+    "V34",
+    "V3",
+    "V15",
+    "V18",
+    "V16",
+    "V1",
+    "V35",
+    "V30",
+    "V32",
+    "V21",
+    "V9",
+    "V17",
+    "V5",
+    "V4",
+    "V26",
+    "V20",
+    "V24",
+    "V19",
+    "V12",
+    "V29",
+    "V28",
+    "V25",
+    "V7",
+    "V13",
+    "V8",
+    "V11",
+    "V6",
+    "V10",
+    "V27"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V12",
+      "V24"
+     ],
+     [
+      "V25",
+      "V24"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_36.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_36.txt",
+   "directed": true,
+   "n": 35,
+   "m": 35,
+   "density": "sparse",
+   "kind": "move_to_back",
+   "order": [
+    "V26",
+    "V33",
+    "V23",
+    "V34",
+    "V29",
+    "V14",
+    "V20",
+    "V25",
+    "V5",
+    "V18",
+    "V31",
+    "V32",
+    "V35",
+    "V19",
+    "V15",
+    "V7",
+    "V2",
+    "V30",
+    "V9",
+    "V12",
+    "V22",
+    "V28",
+    "V16",
+    "V3",
+    "V21",
+    "V17",
+    "V1",
+    "V24",
+    "V8",
+    "V13",
+    "V6",
+    "V27",
+    "V4",
+    "V10",
+    "V11"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V11",
+      "V10"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_37.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_37.txt",
+   "directed": true,
+   "n": 40,
+   "m": 60,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V39",
+    "V2",
+    "V14",
+    "V31",
+    "V25",
+    "V17",
+    "V11",
+    "V15",
+    "V16",
+    "V23",
+    "V26",
+    "V22",
+    "V30",
+    "V8",
+    "V38",
+    "V24",
+    "V1",
+    "V40",
+    "V6",
+    "V3",
+    "V19",
+    "V18",
+    "V13",
+    "V12",
+    "V29",
+    "V5",
+    "V20",
+    "V28",
+    "V4",
+    "V35",
+    "V27",
+    "V34",
+    "V36",
+    "V9",
+    "V32",
+    "V10",
+    "V33",
+    "V37",
+    "V21",
+    "V7"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_37.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_37.txt",
+   "directed": true,
+   "n": 40,
+   "m": 60,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V14",
+    "V17",
+    "V15",
+    "V11",
+    "V16",
+    "V23",
+    "V39",
+    "V25",
+    "V26",
+    "V38",
+    "V2",
+    "V24",
+    "V1",
+    "V40",
+    "V3",
+    "V13",
+    "V31",
+    "V30",
+    "V12",
+    "V29",
+    "V6",
+    "V22",
+    "V5",
+    "V35",
+    "V36",
+    "V34",
+    "V28",
+    "V4",
+    "V37",
+    "V27",
+    "V19",
+    "V8",
+    "V20",
+    "V21",
+    "V7",
+    "V9",
+    "V32",
+    "V10",
+    "V33",
+    "V18"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_37.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_37.txt",
+   "directed": true,
+   "n": 40,
+   "m": 60,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V25",
+    "V11",
+    "V14",
+    "V2",
+    "V31",
+    "V39",
+    "V15",
+    "V17",
+    "V1",
+    "V3",
+    "V30",
+    "V29",
+    "V23",
+    "V35",
+    "V22",
+    "V26",
+    "V19",
+    "V24",
+    "V18",
+    "V37",
+    "V8",
+    "V20",
+    "V34",
+    "V16",
+    "V21",
+    "V9",
+    "V36",
+    "V13",
+    "V10",
+    "V38",
+    "V40",
+    "V32",
+    "V6",
+    "V12",
+    "V33",
+    "V28",
+    "V7",
+    "V5",
+    "V27",
+    "V4"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V36",
+      "V37"
+     ],
+     [
+      "V38",
+      "V37"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_37.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_37.txt",
+   "directed": true,
+   "n": 40,
+   "m": 60,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V4",
+    "V23",
+    "V22",
+    "V2",
+    "V25",
+    "V19",
+    "V11",
+    "V3",
+    "V26",
+    "V14",
+    "V20",
+    "V17",
+    "V18",
+    "V15",
+    "V16",
+    "V21",
+    "V31",
+    "V8",
+    "V24",
+    "V1",
+    "V39",
+    "V13",
+    "V30",
+    "V40",
+    "V12",
+    "V6",
+    "V38",
+    "V29",
+    "V7",
+    "V35",
+    "V34",
+    "V28",
+    "V36",
+    "V27",
+    "V9",
+    "V5",
+    "V32",
+    "V37",
+    "V33",
+    "V10"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V3",
+      "V4"
+     ],
+     [
+      "V5",
+      "V4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_38.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_38.txt",
+   "directed": true,
+   "n": 40,
+   "m": 768,
+   "density": "dense",
+   "kind": "valid",
+   "order": [
+    "V38",
+    "V6",
+    "V8",
+    "V22",
+    "V4",
+    "V33",
+    "V12",
+    "V21",
+    "V2",
+    "V31",
+    "V14",
+    "V37",
+    "V13",
+    "V11",
+    "V18",
+    "V28",
+    "V24",
+    "V26",
+    "V19",
+    "V3",
+    "V5",
+    "V16",
+    "V1",
+    "V39",
+    "V15",
+    "V27",
+    "V34",
+    "V17",
+    "V40",
+    "V20",
+    "V35",
+    "V29",
+    "V9",
+    "V25",
+    "V10",
+    "V30",
+    "V36",
+    "V7",
+    "V23",
+    "V32"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_38.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_38.txt",
+   "directed": true,
+   "n": 40,
+   "m": 768,
+   "density": "dense",
+   "kind": "swap_edge",
+   "order": [
+    "V38",
+    "V6",
+    "V8",
+    "V22",
+    "V4",
+    "V33",
+    "V12",
+    "V21",
+    "V2",
+    "V31",
+    "V14",
+    "V37",
+    "V13",
+    "V11",
+    "V18",
+    "V28",
+    "V24",
+    "V26",
+    "V19",
+    "V9",
+    "V5",
+    "V16",
+    "V1",
+    "V39",
+    "V15",
+    "V27",
+    "V34",
+    "V17",
+    "V40",
+    "V20",
+    "V35",
+    "V29",
+    "V3",
+    "V25",
+    "V10",
+    "V30",
+    "V36",
+    "V7",
+    "V23",
+    "V32"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V1",
+      "V9"
+     ],
+     [
+      "V3",
+      "V1"
+     ],
+     [
+      "V3",
+      "V5"
+     ],
+     [
+      "V3",
+      "V9"
+     ],
+     [
+      "V3",
+      "V15"
+     ],
+     [
+      "V3",
+      "V16"
+     ],
+     [
+      "V3",
+      "V17"
+     ],
+     [
+      "V3",
+      "V20"
+     ],
+     [
+      "V3",
+      "V27"
+     ],
+     [
+      "V3",
+      "V29"
+     ],
+     [
+      "V3",
+      "V34"
+     ],
+     [
+      "V3",
+      "V35"
+     ],
+     [
+      "V3",
+      "V39"
+     ],
+     [
+      "V3",
+      "V40"
+     ],
+     [
+      "V5",
+      "V9"
+     ],
+     [
+      "V15",
+      "V9"
+     ],
+     [
+      "V16",
+      "V9"
+     ],
+     [
+      "V17",
+      "V9"
+     ],
+     [
+      "V20",
+      "V9"
+     ],
+     [
+      "V27",
+      "V9"
+     ],
+     [
+      "V29",
+      "V9"
+     ],
+     [
+      "V34",
+      "V9"
+     ],
+     [
+      "V35",
+      "V9"
+     ],
+     [
+      "V39",
+      "V9"
+     ],
+     [
+      "V40",
+      "V9"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_38.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_38.txt",
+   "directed": true,
+   "n": 40,
+   "m": 768,
+   "density": "dense",
+   "kind": "move_to_back",
+   "order": [
+    "V6",
+    "V8",
+    "V22",
+    "V4",
+    "V33",
+    "V12",
+    "V21",
+    "V2",
+    "V31",
+    "V14",
+    "V37",
+    "V13",
+    "V11",
+    "V18",
+    "V28",
+    "V24",
+    "V26",
+    "V19",
+    "V3",
+    "V5",
+    "V16",
+    "V1",
+    "V39",
+    "V15",
+    "V27",
+    "V34",
+    "V17",
+    "V40",
+    "V20",
+    "V35",
+    "V29",
+    "V9",
+    "V25",
+    "V10",
+    "V30",
+    "V36",
+    "V7",
+    "V23",
+    "V32",
+    "V38"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V38",
+      "V1"
+     ],
+     [
+      "V38",
+      "V2"
+     ],
+     [
+      "V38",
+      "V3"
+     ],
+     [
+      "V38",
+      "V4"
+     ],
+     [
+      "V38",
+      "V5"
+     ],
+     [
+      "V38",
+      "V6"
+     ],
+     [
+      "V38",
+      "V7"
+     ],
+     [
+      "V38",
+      "V8"
+     ],
+     [
+      "V38",
+      "V9"
+     ],
+     [
+      "V38",
+      "V10"
+     ],
+     [
+      "V38",
+      "V11"
+     ],
+     [
+      "V38",
+      "V12"
+     ],
+     [
+      "V38",
+      "V13"
+     ],
+     [
+      "V38",
+      "V14"
+     ],
+     [
+      "V38",
+      "V15"
+     ],
+     [
+      "V38",
+      "V16"
+     ],
+     [
+      "V38",
+      "V17"
+     ],
+     [
+      "V38",
+      "V18"
+     ],
+     [
+      "V38",
+      "V19"
+     ],
+     [
+      "V38",
+      "V20"
+     ],
+     [
+      "V38",
+      "V21"
+     ],
+     [
+      "V38",
+      "V22"
+     ],
+     [
+      "V38",
+      "V23"
+     ],
+     [
+      "V38",
+      "V24"
+     ],
+     [
+      "V38",
+      "V25"
+     ],
+     [
+      "V38",
+      "V26"
+     ],
+     [
+      "V38",
+      "V27"
+     ],
+     [
+      "V38",
+      "V28"
+     ],
+     [
+      "V38",
+      "V29"
+     ],
+     [
+      "V38",
+      "V30"
+     ],
+     [
+      "V38",
+      "V31"
+     ],
+     [
+      "V38",
+      "V32"
+     ],
+     [
+      "V38",
+      "V33"
+     ],
+     [
+      "V38",
+      "V34"
+     ],
+     [
+      "V38",
+      "V35"
+     ],
+     [
+      "V38",
+      "V36"
+     ],
+     [
+      "V38",
+      "V37"
+     ],
+     [
+      "V38",
+      "V39"
+     ],
+     [
+      "V38",
+      "V40"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_39.txt/1",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_39.txt",
+   "directed": true,
+   "n": 40,
+   "m": 41,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V17",
+    "V15",
+    "V27",
+    "V38",
+    "V2",
+    "V37",
+    "V11",
+    "V31",
+    "V10",
+    "V5",
+    "V39",
+    "V33",
+    "V14",
+    "V25",
+    "V4",
+    "V35",
+    "V36",
+    "V16",
+    "V29",
+    "V34",
+    "V22",
+    "V21",
+    "V28",
+    "V26",
+    "V20",
+    "V40",
+    "V30",
+    "V9",
+    "V12",
+    "V24",
+    "V19",
+    "V23",
+    "V13",
+    "V6",
+    "V8",
+    "V32",
+    "V7",
+    "V3",
+    "V1",
+    "V18"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_39.txt/2",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_39.txt",
+   "directed": true,
+   "n": 40,
+   "m": 41,
+   "density": "sparse",
+   "kind": "valid",
+   "order": [
+    "V22",
+    "V20",
+    "V2",
+    "V25",
+    "V35",
+    "V17",
+    "V5",
+    "V21",
+    "V27",
+    "V15",
+    "V39",
+    "V38",
+    "V19",
+    "V31",
+    "V32",
+    "V12",
+    "V4",
+    "V33",
+    "V6",
+    "V3",
+    "V23",
+    "V24",
+    "V14",
+    "V8",
+    "V37",
+    "V7",
+    "V29",
+    "V34",
+    "V16",
+    "V36",
+    "V11",
+    "V40",
+    "V28",
+    "V26",
+    "V10",
+    "V13",
+    "V30",
+    "V9",
+    "V18",
+    "V1"
+   ],
+   "expected": {
+    "valid": true,
+    "violated": []
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_39.txt/3",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_39.txt",
+   "directed": true,
+   "n": 40,
+   "m": 41,
+   "density": "sparse",
+   "kind": "swap_edge",
+   "order": [
+    "V35",
+    "V31",
+    "V11",
+    "V39",
+    "V14",
+    "V5",
+    "V10",
+    "V38",
+    "V12",
+    "V2",
+    "V29",
+    "V15",
+    "V40",
+    "V27",
+    "V28",
+    "V30",
+    "V32",
+    "V6",
+    "V4",
+    "V25",
+    "V13",
+    "V17",
+    "V24",
+    "V26",
+    "V20",
+    "V37",
+    "V9",
+    "V8",
+    "V36",
+    "V33",
+    "V19",
+    "V7",
+    "V34",
+    "V3",
+    "V22",
+    "V16",
+    "V18",
+    "V1",
+    "V23",
+    "V21"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V21",
+      "V23"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "topological_order/dag/graph_39.txt/4",
+   "graph_set": "Task graphs/dag",
+   "graph_file": "graph_39.txt",
+   "directed": true,
+   "n": 40,
+   "m": 41,
+   "density": "sparse",
+   "kind": "move_to_front",
+   "order": [
+    "V13",
+    "V20",
+    "V17",
+    "V31",
+    "V22",
+    "V11",
+    "V2",
+    "V33",
+    "V5",
+    "V35",
+    "V29",
+    "V38",
+    "V4",
+    "V21",
+    "V27",
+    "V10",
+    "V14",
+    "V25",
+    "V23",
+    "V34",
+    "V37",
+    "V12",
+    "V9",
+    "V39",
+    "V40",
+    "V28",
+    "V24",
+    "V26",
+    "V19",
+    "V36",
+    "V15",
+    "V6",
+    "V32",
+    "V8",
+    "V16",
+    "V18",
+    "V30",
+    "V7",
+    "V3",
+    "V1"
+   ],
+   "expected": {
+    "valid": false,
+    "violated": [
+     [
+      "V11",
+      "V13"
+     ],
+     [
+      "V12",
+      "V13"
+     ],
+     [
+      "V27",
+      "V13"
+     ]
+    ]
+   }
+  }
+ ]
+}

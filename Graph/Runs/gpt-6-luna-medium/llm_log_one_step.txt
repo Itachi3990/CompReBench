@@ -1,0 +1,117 @@
+one_step: 50 prompts answered, 50 ok, 0 context-limit errors, 0 other errors
+Replies with no readable answer line: 0   with at least one unreadable answer line: 0
+MEAN SCORE (ok replies): 63.5 / 100   exact: 50.0% scored 100
+Mean per part:  Choice Score 29.0   Detail Score 34.5
+
+By Algorithm:
+  bfs                                n=12   mean  97.9   Choice 30.0   Detail 67.9
+  dijkstra                           n=12   mean  65.0   Choice 30.0   Detail 35.0
+  kahn                               n=13   mean  66.0   Choice 40.0   Detail 26.0
+  prim                               n=13   mean  27.7   Choice 16.2   Detail 11.5
+
+By Algorithm x Progress:
+  bfs / early                        n=3    mean  91.5   Choice 30.0   Detail 61.5
+  bfs / late                         n=6    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / middle                       n=3    mean 100.0   Choice 30.0   Detail 70.0
+  dijkstra / early                   n=4    mean  60.0   Choice 30.0   Detail 30.0
+  dijkstra / late                    n=4    mean  85.0   Choice 40.0   Detail 45.0
+  dijkstra / middle                  n=4    mean  50.0   Choice 20.0   Detail 30.0
+  kahn / early                       n=2    mean  40.0   Choice 40.0   Detail  0.0
+  kahn / late                        n=6    mean  85.0   Choice 40.0   Detail 45.0
+  kahn / middle                      n=5    mean  53.7   Choice 40.0   Detail 13.7
+  prim / early                       n=3    mean  43.3   Choice 23.3   Detail 20.0
+  prim / late                        n=3    mean  33.3   Choice 23.3   Detail 10.0
+  prim / middle                      n=7    mean  18.6   Choice 10.0   Detail  8.6
+
+By Algorithm x Size:
+  bfs / medium                       n=6    mean  95.7   Choice 30.0   Detail 65.7
+  bfs / small                        n=6    mean 100.0   Choice 30.0   Detail 70.0
+  dijkstra / medium                  n=6    mean  46.7   Choice 26.7   Detail 20.0
+  dijkstra / small                   n=6    mean  83.3   Choice 33.3   Detail 50.0
+  kahn / medium                      n=7    mean  57.1   Choice 40.0   Detail 17.1
+  kahn / small                       n=6    mean  76.4   Choice 40.0   Detail 36.4
+  prim / medium                      n=7    mean  18.6   Choice 10.0   Detail  8.6
+  prim / small                       n=6    mean  38.3   Choice 23.3   Detail 15.0
+
+By Algorithm x Density:
+  bfs / dense                        n=6    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / sparse                       n=6    mean  95.7   Choice 30.0   Detail 65.7
+  dijkstra / dense                   n=6    mean  46.7   Choice 26.7   Detail 20.0
+  dijkstra / sparse                  n=6    mean  83.3   Choice 33.3   Detail 50.0
+  kahn / dense                       n=7    mean  58.4   Choice 40.0   Detail 18.4
+  kahn / sparse                      n=6    mean  75.0   Choice 40.0   Detail 35.0
+  prim / dense                       n=7    mean  22.9   Choice 10.0   Detail 12.9
+  prim / sparse                      n=6    mean  33.3   Choice 23.3   Detail 10.0
+
+By Algorithm x Graph Type:
+  bfs / directed                     n=7    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / undirected                   n=5    mean  94.9   Choice 30.0   Detail 64.9
+  dijkstra / directed                n=7    mean  62.9   Choice 28.6   Detail 34.3
+  dijkstra / undirected              n=5    mean  68.0   Choice 32.0   Detail 36.0
+  kahn / directed                    n=13   mean  66.0   Choice 40.0   Detail 26.0
+  prim / undirected                  n=13   mean  27.7   Choice 16.2   Detail 11.5
+
+By Algorithm x Has Tie:
+  bfs / False                        n=12   mean  97.9   Choice 30.0   Detail 67.9
+  dijkstra / False                   n=5    mean  80.0   Choice 32.0   Detail 48.0
+  dijkstra / True                    n=7    mean  54.3   Choice 28.6   Detail 25.7
+  kahn / False                       n=6    mean  61.4   Choice 40.0   Detail 21.4
+  kahn / True                        n=7    mean  70.0   Choice 40.0   Detail 30.0
+  prim / False                       n=7    mean  28.6   Choice 20.0   Detail  8.6
+  prim / True                        n=6    mean  26.7   Choice 11.7   Detail 15.0
+
+By Algorithm x Frontier Size:
+  bfs / 10+                          n=1    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / 2-3                          n=5    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / 4-9                          n=6    mean  95.7   Choice 30.0   Detail 65.7
+  dijkstra / 1                       n=1    mean 100.0   Choice 40.0   Detail 60.0
+  dijkstra / 10+                     n=4    mean  20.0   Choice 20.0   Detail  0.0
+  dijkstra / 2-3                     n=3    mean  66.7   Choice 26.7   Detail 40.0
+  dijkstra / 4-9                     n=4    mean 100.0   Choice 40.0   Detail 60.0
+  kahn / 1                           n=6    mean  61.4   Choice 40.0   Detail 21.4
+  kahn / 2-3                         n=5    mean  76.0   Choice 40.0   Detail 36.0
+  kahn / 4-9                         n=2    mean  55.0   Choice 40.0   Detail 15.0
+  prim / 10+                         n=10   mean  26.0   Choice 14.0   Detail 12.0
+  prim / 2-3                         n=2    mean  50.0   Choice 35.0   Detail 15.0
+  prim / 4-9                         n=1    mean   0.0   Choice  0.0   Detail  0.0
+
+By Algorithm x Result Size:
+  bfs / 0                            n=9    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / 1                            n=3    mean  91.5   Choice 30.0   Detail 61.5
+  dijkstra / 0                       n=5    mean  68.0   Choice 32.0   Detail 36.0
+  dijkstra / 1                       n=5    mean  60.0   Choice 24.0   Detail 36.0
+  dijkstra / 2-3                     n=2    mean  70.0   Choice 40.0   Detail 30.0
+  kahn / 0                           n=4    mean  85.0   Choice 40.0   Detail 45.0
+  kahn / 1                           n=9    mean  57.6   Choice 40.0   Detail 17.6
+  prim / n/a                         n=13   mean  27.7   Choice 16.2   Detail 11.5
+
+By Algorithm x Trap:
+  bfs / none                         n=1    mean 100.0   Choice 30.0   Detail 70.0
+  bfs / visited-neighbor             n=11   mean  97.7   Choice 30.0   Detail 67.7
+  dijkstra / none                    n=3    mean 100.0   Choice 40.0   Detail 60.0
+  dijkstra / visited-neighbor        n=3    mean  66.7   Choice 26.7   Detail 40.0
+  dijkstra / visited-neighbor+no-improvement n=6    mean  46.7   Choice 26.7   Detail 20.0
+  kahn / label-trap                  n=9    mean  61.0   Choice 40.0   Detail 21.0
+  kahn / none                        n=4    mean  77.5   Choice 40.0   Detail 37.5
+  prim / lighter-inside-edge         n=2    mean  50.0   Choice 35.0   Detail 15.0
+  prim / lighter-outside-edge+lighter-inside-edge n=6    mean  33.3   Choice 23.3   Detail 10.0
+  prim / none                        n=5    mean  12.0   Choice  0.0   Detail 12.0
+
+By Algorithm x Weights:
+  bfs / decimal                      n=5    mean  94.9   Choice 30.0   Detail 64.9
+  bfs / integer                      n=7    mean 100.0   Choice 30.0   Detail 70.0
+  dijkstra / decimal                 n=4    mean  20.0   Choice 20.0   Detail  0.0
+  dijkstra / integer                 n=8    mean  87.5   Choice 35.0   Detail 52.5
+  kahn / decimal                     n=6    mean  51.4   Choice 40.0   Detail 11.4
+  kahn / integer                     n=7    mean  78.6   Choice 40.0   Detail 38.6
+  prim / decimal                     n=4    mean  25.0   Choice 17.5   Detail  7.5
+  prim / integer                     n=9    mean  28.9   Choice 15.6   Detail 13.3
+
+By Size x Density:
+  medium / dense                     n=14   mean  40.7   Choice 23.6   Detail 17.1
+  medium / sparse                    n=12   mean  67.9   Choice 30.0   Detail 37.9
+  small / dense                      n=12   mean  73.2   Choice 30.0   Detail 43.2
+  small / sparse                     n=12   mean  75.8   Choice 33.3   Detail 42.5
+
+BIGGEST GAPS (best group minus worst group, groups with at least 5 replies):
+   70.2  Algorithm: bfs 97.9  vs  prim 27.7

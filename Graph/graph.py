@@ -191,6 +191,100 @@ class Graph:
         # at least half of all possible edges => dense.
         return density >= 0.50
 
+    # ------------------------------------------------------------------
+    # Properties used to build and label the task graphs (Graph/Task graphs/)
+    # ------------------------------------------------------------------
+
+    def has_negative_weights(self) -> bool:
+        return any(weight < 0 for neighbors in self._adjacency.values() for weight in neighbors.values())
+
+    def get_connected_components(self) -> List[List[str]]:
+        """Connected components (weakly connected for a directed graph), each in natural vertex order.
+        The largest component comes first; ties go to the one with the earliest vertex."""
+        neighbors_of = {vertex: set() for vertex in self._adjacency}
+        for u, neighbors in self._adjacency.items():
+            for v in neighbors:
+                neighbors_of[u].add(v)
+                neighbors_of[v].add(u)
+        seen, components = set(), []
+        for start in sorted(self._adjacency, key=self._natural_sort_key):
+            if start in seen:
+                continue
+            seen.add(start)
+            stack, component = [start], []
+            while stack:
+                vertex = stack.pop()
+                component.append(vertex)
+                for neighbor in neighbors_of[vertex]:
+                    if neighbor not in seen:
+                        seen.add(neighbor)
+                        stack.append(neighbor)
+            components.append(sorted(component, key=self._natural_sort_key))
+        components.sort(key=lambda c: (-len(c), self._natural_sort_key(c[0])))
+        return components
+
+    def is_connected(self) -> bool:
+        return len(self.get_connected_components()) <= 1
+
+    def is_acyclic(self) -> bool:
+        """True if a directed graph has no directed cycle. A self-loop is a cycle here."""
+        if not self._directed:
+            raise ValueError("is_acyclic() is only defined for directed graphs")
+        indegree = {vertex: 0 for vertex in self._adjacency}
+        for u, neighbors in self._adjacency.items():
+            for v in neighbors:
+                if u == v:
+                    return False
+                indegree[v] += 1
+        ready = [vertex for vertex, degree in indegree.items() if degree == 0]
+        removed = 0
+        while ready:
+            vertex = ready.pop()
+            removed += 1
+            for neighbor in self._adjacency[vertex]:
+                indegree[neighbor] -= 1
+                if indegree[neighbor] == 0:
+                    ready.append(neighbor)
+        return removed == len(self._adjacency)
+
+    def get_density(self, relative_to_dag: bool = False) -> float:
+        """Edges (self-loops ignored) divided by the most a simple graph of this kind could have.
+        relative_to_dag=True divides a directed graph by n(n-1)/2, the most a DAG can have."""
+        n = len(self._vertices)
+        if n < 2:
+            return 0.0
+        if self._directed:
+            m = sum(1 for u, neighbors in self._adjacency.items() for v in neighbors if u != v)
+            max_edges = n * (n - 1) // 2 if relative_to_dag else n * (n - 1)
+        else:
+            m = sum(1 for u, neighbors in self._adjacency.items() for v in neighbors if u != v) // 2
+            max_edges = n * (n - 1) // 2
+        return m / max_edges
+
+    def is_dense_dag(self) -> bool:
+        """is_dense() for a DAG: at least half of the n(n-1)/2 edges a DAG on these vertices can have
+        (plain is_dense() can never be True for a DAG that is not complete)."""
+        return self.get_density(relative_to_dag=True) >= 0.50
+
+    def to_file_text(self) -> str:
+        """The graph in the sample-file format that from_file() reads (isolated vertices on their own lines)."""
+        def fmt(weight):
+            return str(int(weight)) if float(weight).is_integer() else repr(float(weight))
+        order = sorted(self._adjacency, key=self._natural_sort_key)
+        lines, seen, has_edge = [], set(), set()
+        for u in order:
+            for v in sorted(self._adjacency[u], key=self._natural_sort_key):
+                if not self._directed:
+                    pair = tuple(sorted((u, v), key=self._natural_sort_key))
+                    if pair in seen:
+                        continue
+                    seen.add(pair)
+                has_edge.update((u, v))
+                lines.append(f"{u} {v} {fmt(self._adjacency[u][v])}")
+        lines.extend(vertex for vertex in order if vertex not in has_edge)
+        header = ["DIRECTED" if self._directed else "UNDIRECTED", f"{len(order)} {len(lines) - (len(order) - len(has_edge))}"]
+        return "\n".join(header + lines) + "\n"
+
     def adjacency_matrix_matches(self, other_matrix: List[List[int]]) -> bool:
         expected = self.get_adjacency_matrix()
         if expected is None or other_matrix is None:

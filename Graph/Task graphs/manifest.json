@@ -1,0 +1,1644 @@
+{
+ "seed": 42,
+ "max_vertices": 40,
+ "files": {
+  "dag/graph_01.txt": {
+   "source": "directed/graph_01.txt",
+   "source_vertices": 4,
+   "source_label": "sparse",
+   "vertices": 4,
+   "edges": 4,
+   "density": 0.6667,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 3,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_02.txt": {
+   "source": "directed/graph_02.txt",
+   "source_vertices": 4,
+   "source_label": "sparse",
+   "vertices": 4,
+   "edges": 4,
+   "density": 0.6667,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 3,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_03.txt": {
+   "source": "directed/graph_03.txt",
+   "source_vertices": 4,
+   "source_label": "sparse",
+   "vertices": 4,
+   "edges": 5,
+   "density": 0.8333,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 2,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_04.txt": {
+   "source": "directed/graph_04.txt",
+   "source_vertices": 5,
+   "source_label": "dense",
+   "vertices": 5,
+   "edges": 10,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 10,
+    "edges_merged": 10
+   }
+  },
+  "dag/graph_05.txt": {
+   "source": "directed/graph_05.txt",
+   "source_vertices": 5,
+   "source_label": "sparse",
+   "vertices": 5,
+   "edges": 4,
+   "density": 0.4,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 3,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_06.txt": {
+   "source": "directed/graph_06.txt",
+   "source_vertices": 6,
+   "source_label": "dense",
+   "vertices": 6,
+   "edges": 14,
+   "density": 0.9333,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 8,
+    "edges_merged": 1
+   }
+  },
+  "dag/graph_07.txt": {
+   "source": "directed/graph_07.txt",
+   "source_vertices": 8,
+   "source_label": "sparse",
+   "vertices": 8,
+   "edges": 12,
+   "density": 0.4286,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 6,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_08.txt": {
+   "source": "directed/graph_08.txt",
+   "source_vertices": 10,
+   "source_label": "dense",
+   "vertices": 10,
+   "edges": 45,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 37,
+    "edges_merged": 35
+   }
+  },
+  "dag/graph_09.txt": {
+   "source": "directed/graph_09.txt",
+   "source_vertices": 10,
+   "source_label": "sparse",
+   "vertices": 10,
+   "edges": 9,
+   "density": 0.2,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 6,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_10.txt": {
+   "source": "directed/graph_10.txt",
+   "source_vertices": 11,
+   "source_label": "sparse",
+   "vertices": 11,
+   "edges": 16,
+   "density": 0.2909,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 8,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_11.txt": {
+   "source": "directed/graph_11.txt",
+   "source_vertices": 12,
+   "source_label": "sparse",
+   "vertices": 12,
+   "edges": 36,
+   "density": 0.5455,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 28,
+    "edges_merged": 14
+   }
+  },
+  "dag/graph_12.txt": {
+   "source": "directed/graph_12.txt",
+   "source_vertices": 13,
+   "source_label": "dense",
+   "vertices": 13,
+   "edges": 78,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 69,
+    "edges_merged": 62
+   }
+  },
+  "dag/graph_13.txt": {
+   "source": "directed/graph_13.txt",
+   "source_vertices": 14,
+   "source_label": "sparse",
+   "vertices": 14,
+   "edges": 20,
+   "density": 0.2198,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 10,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_14.txt": {
+   "source": "directed/graph_14.txt",
+   "source_vertices": 15,
+   "source_label": "sparse",
+   "vertices": 15,
+   "edges": 64,
+   "density": 0.6095,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 40,
+    "edges_merged": 16
+   }
+  },
+  "dag/graph_15.txt": {
+   "source": "directed/graph_15.txt",
+   "source_vertices": 15,
+   "source_label": "dense",
+   "vertices": 15,
+   "edges": 105,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 93,
+    "edges_merged": 85
+   }
+  },
+  "dag/graph_16.txt": {
+   "source": "directed/graph_16.txt",
+   "source_vertices": 15,
+   "source_label": "sparse",
+   "vertices": 15,
+   "edges": 14,
+   "density": 0.1333,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 11,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_17.txt": {
+   "source": "directed/graph_17.txt",
+   "source_vertices": 16,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 24,
+   "density": 0.2,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 13,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_18.txt": {
+   "source": "directed/graph_18.txt",
+   "source_vertices": 16,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 80,
+   "density": 0.6667,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 54,
+    "edges_merged": 20
+   }
+  },
+  "dag/graph_19.txt": {
+   "source": "directed/graph_19.txt",
+   "source_vertices": 17,
+   "source_label": "dense",
+   "vertices": 17,
+   "edges": 135,
+   "density": 0.9926,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 123,
+    "edges_merged": 110
+   }
+  },
+  "dag/graph_20.txt": {
+   "source": "directed/graph_20.txt",
+   "source_vertices": 17,
+   "source_label": "sparse",
+   "vertices": 17,
+   "edges": 26,
+   "density": 0.1912,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 14,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_21.txt": {
+   "source": "directed/graph_21.txt",
+   "source_vertices": 18,
+   "source_label": "sparse",
+   "vertices": 18,
+   "edges": 92,
+   "density": 0.6013,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 58,
+    "edges_merged": 28
+   }
+  },
+  "dag/graph_22.txt": {
+   "source": "directed/graph_22.txt",
+   "source_vertices": 18,
+   "source_label": "dense",
+   "vertices": 18,
+   "edges": 151,
+   "density": 0.9869,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 142,
+    "edges_merged": 127
+   }
+  },
+  "dag/graph_23.txt": {
+   "source": "directed/graph_23.txt",
+   "source_vertices": 19,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 30,
+   "density": 0.1754,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 15,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_24.txt": {
+   "source": "directed/graph_24.txt",
+   "source_vertices": 19,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 110,
+   "density": 0.6433,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 73,
+    "edges_merged": 25
+   }
+  },
+  "dag/graph_25.txt": {
+   "source": "directed/graph_25.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 32,
+   "density": 0.1684,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 18,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_26.txt": {
+   "source": "directed/graph_26.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 122,
+   "density": 0.6421,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 89,
+    "edges_merged": 38
+   }
+  },
+  "dag/graph_27.txt": {
+   "source": "directed/graph_27.txt",
+   "source_vertices": 20,
+   "source_label": "dense",
+   "vertices": 20,
+   "edges": 189,
+   "density": 0.9947,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 169,
+    "edges_merged": 159
+   }
+  },
+  "dag/graph_28.txt": {
+   "source": "directed/graph_28.txt",
+   "source_vertices": 20,
+   "source_label": "dense",
+   "vertices": 20,
+   "edges": 190,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 178,
+    "edges_merged": 170
+   }
+  },
+  "dag/graph_29.txt": {
+   "source": "directed/graph_29.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 20,
+   "density": 0.1053,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 6,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_30.txt": {
+   "source": "directed/graph_30.txt",
+   "source_vertices": 25,
+   "source_label": "sparse",
+   "vertices": 25,
+   "edges": 25,
+   "density": 0.0833,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 9,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_31.txt": {
+   "source": "directed/graph_31.txt",
+   "source_vertices": 28,
+   "source_label": "sparse",
+   "vertices": 28,
+   "edges": 42,
+   "density": 0.1111,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 21,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_32.txt": {
+   "source": "directed/graph_32.txt",
+   "source_vertices": 30,
+   "source_label": "sparse",
+   "vertices": 30,
+   "edges": 45,
+   "density": 0.1034,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 21,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_33.txt": {
+   "source": "directed/graph_33.txt",
+   "source_vertices": 30,
+   "source_label": "dense",
+   "vertices": 30,
+   "edges": 428,
+   "density": 0.9839,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 373,
+    "edges_merged": 311
+   }
+  },
+  "dag/graph_34.txt": {
+   "source": "directed/graph_34.txt",
+   "source_vertices": 30,
+   "source_label": "sparse",
+   "vertices": 30,
+   "edges": 30,
+   "density": 0.069,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 13,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_35.txt": {
+   "source": "directed/graph_35.txt",
+   "source_vertices": 35,
+   "source_label": "dense",
+   "vertices": 35,
+   "edges": 571,
+   "density": 0.9597,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 471,
+    "edges_merged": 381
+   }
+  },
+  "dag/graph_36.txt": {
+   "source": "directed/graph_36.txt",
+   "source_vertices": 35,
+   "source_label": "sparse",
+   "vertices": 35,
+   "edges": 35,
+   "density": 0.0588,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 21,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_37.txt": {
+   "source": "directed/graph_37.txt",
+   "source_vertices": 40,
+   "source_label": "sparse",
+   "vertices": 40,
+   "edges": 60,
+   "density": 0.0769,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 29,
+    "edges_merged": 0
+   }
+  },
+  "dag/graph_38.txt": {
+   "source": "directed/graph_38.txt",
+   "source_vertices": 40,
+   "source_label": "dense",
+   "vertices": 40,
+   "edges": 768,
+   "density": 0.9846,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "edges_reversed": 664,
+    "edges_merged": 558
+   }
+  },
+  "dag/graph_39.txt": {
+   "source": "directed/graph_39.txt",
+   "source_vertices": 40,
+   "source_label": "sparse",
+   "vertices": 40,
+   "edges": 41,
+   "density": 0.0526,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "edges_reversed": 25,
+    "edges_merged": 0
+   }
+  },
+  "clean/directed/graph_01.txt": {
+   "source": "directed/graph_01.txt",
+   "source_vertices": 4,
+   "source_label": "sparse",
+   "vertices": 4,
+   "edges": 4,
+   "density": 0.3333,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_02.txt": {
+   "source": "directed/graph_02.txt",
+   "source_vertices": 4,
+   "source_label": "sparse",
+   "vertices": 4,
+   "edges": 4,
+   "density": 0.3333,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_03.txt": {
+   "source": "directed/graph_03.txt",
+   "source_vertices": 4,
+   "source_label": "sparse",
+   "vertices": 4,
+   "edges": 5,
+   "density": 0.4167,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_04.txt": {
+   "source": "directed/graph_04.txt",
+   "source_vertices": 5,
+   "source_label": "dense",
+   "vertices": 5,
+   "edges": 20,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 7,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_05.txt": {
+   "source": "directed/graph_05.txt",
+   "source_vertices": 5,
+   "source_label": "sparse",
+   "vertices": 5,
+   "edges": 4,
+   "density": 0.2,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_06.txt": {
+   "source": "directed/graph_06.txt",
+   "source_vertices": 6,
+   "source_label": "dense",
+   "vertices": 6,
+   "edges": 15,
+   "density": 0.5,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 5,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_07.txt": {
+   "source": "directed/graph_07.txt",
+   "source_vertices": 8,
+   "source_label": "sparse",
+   "vertices": 8,
+   "edges": 12,
+   "density": 0.2143,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 2,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_08.txt": {
+   "source": "directed/graph_08.txt",
+   "source_vertices": 10,
+   "source_label": "dense",
+   "vertices": 10,
+   "edges": 80,
+   "density": 0.8889,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 23,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_09.txt": {
+   "source": "directed/graph_09.txt",
+   "source_vertices": 10,
+   "source_label": "sparse",
+   "vertices": 10,
+   "edges": 9,
+   "density": 0.1,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_10.txt": {
+   "source": "directed/graph_10.txt",
+   "source_vertices": 11,
+   "source_label": "sparse",
+   "vertices": 11,
+   "edges": 16,
+   "density": 0.1455,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 7,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_11.txt": {
+   "source": "directed/graph_11.txt",
+   "source_vertices": 12,
+   "source_label": "sparse",
+   "vertices": 12,
+   "edges": 50,
+   "density": 0.3788,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 19,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_12.txt": {
+   "source": "directed/graph_12.txt",
+   "source_vertices": 13,
+   "source_label": "dense",
+   "vertices": 13,
+   "edges": 140,
+   "density": 0.8974,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 54,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_13.txt": {
+   "source": "directed/graph_13.txt",
+   "source_vertices": 14,
+   "source_label": "sparse",
+   "vertices": 14,
+   "edges": 20,
+   "density": 0.1099,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 3,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_14.txt": {
+   "source": "directed/graph_14.txt",
+   "source_vertices": 15,
+   "source_label": "sparse",
+   "vertices": 15,
+   "edges": 80,
+   "density": 0.381,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 17,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_15.txt": {
+   "source": "directed/graph_15.txt",
+   "source_vertices": 15,
+   "source_label": "dense",
+   "vertices": 15,
+   "edges": 190,
+   "density": 0.9048,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 62,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_16.txt": {
+   "source": "directed/graph_16.txt",
+   "source_vertices": 15,
+   "source_label": "sparse",
+   "vertices": 14,
+   "edges": 14,
+   "density": 0.0769,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 1
+   }
+  },
+  "clean/directed/graph_17.txt": {
+   "source": "directed/graph_17.txt",
+   "source_vertices": 16,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 24,
+   "density": 0.1,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 8,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_18.txt": {
+   "source": "directed/graph_18.txt",
+   "source_vertices": 16,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 100,
+   "density": 0.4167,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 30,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_19.txt": {
+   "source": "directed/graph_19.txt",
+   "source_vertices": 17,
+   "source_label": "dense",
+   "vertices": 17,
+   "edges": 245,
+   "density": 0.9007,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 60,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_20.txt": {
+   "source": "directed/graph_20.txt",
+   "source_vertices": 17,
+   "source_label": "sparse",
+   "vertices": 17,
+   "edges": 26,
+   "density": 0.0956,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 4,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_21.txt": {
+   "source": "directed/graph_21.txt",
+   "source_vertices": 18,
+   "source_label": "sparse",
+   "vertices": 18,
+   "edges": 120,
+   "density": 0.3922,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 55,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_22.txt": {
+   "source": "directed/graph_22.txt",
+   "source_vertices": 18,
+   "source_label": "dense",
+   "vertices": 18,
+   "edges": 278,
+   "density": 0.9085,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 93,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_23.txt": {
+   "source": "directed/graph_23.txt",
+   "source_vertices": 19,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 30,
+   "density": 0.0877,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 14,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_24.txt": {
+   "source": "directed/graph_24.txt",
+   "source_vertices": 19,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 135,
+   "density": 0.3947,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 36,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_25.txt": {
+   "source": "directed/graph_25.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 32,
+   "density": 0.0842,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 9,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_26.txt": {
+   "source": "directed/graph_26.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 160,
+   "density": 0.4211,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 64,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_27.txt": {
+   "source": "directed/graph_27.txt",
+   "source_vertices": 20,
+   "source_label": "dense",
+   "vertices": 20,
+   "edges": 348,
+   "density": 0.9158,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 110,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_28.txt": {
+   "source": "directed/graph_28.txt",
+   "source_vertices": 20,
+   "source_label": "dense",
+   "vertices": 20,
+   "edges": 360,
+   "density": 0.9474,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 89,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_29.txt": {
+   "source": "directed/graph_29.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 20,
+   "density": 0.0585,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 1
+   }
+  },
+  "clean/directed/graph_30.txt": {
+   "source": "directed/graph_30.txt",
+   "source_vertices": 25,
+   "source_label": "sparse",
+   "vertices": 21,
+   "edges": 22,
+   "density": 0.0524,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 4
+   }
+  },
+  "clean/directed/graph_31.txt": {
+   "source": "directed/graph_31.txt",
+   "source_vertices": 28,
+   "source_label": "sparse",
+   "vertices": 28,
+   "edges": 42,
+   "density": 0.0556,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 13,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_32.txt": {
+   "source": "directed/graph_32.txt",
+   "source_vertices": 30,
+   "source_label": "sparse",
+   "vertices": 30,
+   "edges": 45,
+   "density": 0.0517,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 10,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_33.txt": {
+   "source": "directed/graph_33.txt",
+   "source_vertices": 30,
+   "source_label": "dense",
+   "vertices": 30,
+   "edges": 739,
+   "density": 0.8494,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 234,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_34.txt": {
+   "source": "directed/graph_34.txt",
+   "source_vertices": 30,
+   "source_label": "sparse",
+   "vertices": 26,
+   "edges": 27,
+   "density": 0.0415,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 4
+   }
+  },
+  "clean/directed/graph_35.txt": {
+   "source": "directed/graph_35.txt",
+   "source_vertices": 35,
+   "source_label": "dense",
+   "vertices": 35,
+   "edges": 952,
+   "density": 0.8,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 241,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_36.txt": {
+   "source": "directed/graph_36.txt",
+   "source_vertices": 35,
+   "source_label": "sparse",
+   "vertices": 30,
+   "edges": 32,
+   "density": 0.0368,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 5
+   }
+  },
+  "clean/directed/graph_37.txt": {
+   "source": "directed/graph_37.txt",
+   "source_vertices": 40,
+   "source_label": "sparse",
+   "vertices": 40,
+   "edges": 60,
+   "density": 0.0385,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 17,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_38.txt": {
+   "source": "directed/graph_38.txt",
+   "source_vertices": 40,
+   "source_label": "dense",
+   "vertices": 40,
+   "edges": 1326,
+   "density": 0.85,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 405,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/directed/graph_39.txt": {
+   "source": "directed/graph_39.txt",
+   "source_vertices": 40,
+   "source_label": "sparse",
+   "vertices": 35,
+   "edges": 38,
+   "density": 0.0319,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 5
+   }
+  },
+  "clean/undirected/graph_01.txt": {
+   "source": "undirected/graph_01.txt",
+   "source_vertices": 5,
+   "source_label": "dense",
+   "vertices": 5,
+   "edges": 9,
+   "density": 0.9,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_02.txt": {
+   "source": "undirected/graph_02.txt",
+   "source_vertices": 5,
+   "source_label": "dense",
+   "vertices": 5,
+   "edges": 8,
+   "density": 0.8,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 3,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_03.txt": {
+   "source": "undirected/graph_03.txt",
+   "source_vertices": 5,
+   "source_label": "sparse",
+   "vertices": 5,
+   "edges": 4,
+   "density": 0.4,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_04.txt": {
+   "source": "undirected/graph_04.txt",
+   "source_vertices": 6,
+   "source_label": "dense",
+   "vertices": 6,
+   "edges": 13,
+   "density": 0.8667,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_05.txt": {
+   "source": "undirected/graph_05.txt",
+   "source_vertices": 6,
+   "source_label": "dense",
+   "vertices": 6,
+   "edges": 15,
+   "density": 1.0,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 7,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_06.txt": {
+   "source": "undirected/graph_06.txt",
+   "source_vertices": 7,
+   "source_label": "sparse",
+   "vertices": 7,
+   "edges": 10,
+   "density": 0.4762,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 3,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_07.txt": {
+   "source": "undirected/graph_07.txt",
+   "source_vertices": 8,
+   "source_label": "dense",
+   "vertices": 8,
+   "edges": 25,
+   "density": 0.8929,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_08.txt": {
+   "source": "undirected/graph_08.txt",
+   "source_vertices": 9,
+   "source_label": "dense",
+   "vertices": 9,
+   "edges": 32,
+   "density": 0.8889,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 9,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_09.txt": {
+   "source": "undirected/graph_09.txt",
+   "source_vertices": 10,
+   "source_label": "sparse",
+   "vertices": 8,
+   "edges": 7,
+   "density": 0.25,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 2
+   }
+  },
+  "clean/undirected/graph_10.txt": {
+   "source": "undirected/graph_10.txt",
+   "source_vertices": 11,
+   "source_label": "sparse",
+   "vertices": 11,
+   "edges": 15,
+   "density": 0.2727,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 2,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_11.txt": {
+   "source": "undirected/graph_11.txt",
+   "source_vertices": 12,
+   "source_label": "sparse",
+   "vertices": 12,
+   "edges": 32,
+   "density": 0.4848,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 11,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_12.txt": {
+   "source": "undirected/graph_12.txt",
+   "source_vertices": 13,
+   "source_label": "dense",
+   "vertices": 13,
+   "edges": 70,
+   "density": 0.8974,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 28,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_13.txt": {
+   "source": "undirected/graph_13.txt",
+   "source_vertices": 14,
+   "source_label": "sparse",
+   "vertices": 14,
+   "edges": 18,
+   "density": 0.1978,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 4,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_14.txt": {
+   "source": "undirected/graph_14.txt",
+   "source_vertices": 15,
+   "source_label": "sparse",
+   "vertices": 15,
+   "edges": 45,
+   "density": 0.4286,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 15,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_15.txt": {
+   "source": "undirected/graph_15.txt",
+   "source_vertices": 15,
+   "source_label": "dense",
+   "vertices": 15,
+   "edges": 95,
+   "density": 0.9048,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 25,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_16.txt": {
+   "source": "undirected/graph_16.txt",
+   "source_vertices": 15,
+   "source_label": "sparse",
+   "vertices": 11,
+   "edges": 10,
+   "density": 0.1818,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 4
+   }
+  },
+  "clean/undirected/graph_17.txt": {
+   "source": "undirected/graph_17.txt",
+   "source_vertices": 16,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 22,
+   "density": 0.1833,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 10,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_18.txt": {
+   "source": "undirected/graph_18.txt",
+   "source_vertices": 16,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 55,
+   "density": 0.4583,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 19,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_19.txt": {
+   "source": "undirected/graph_19.txt",
+   "source_vertices": 17,
+   "source_label": "dense",
+   "vertices": 17,
+   "edges": 122,
+   "density": 0.8971,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 30,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_20.txt": {
+   "source": "undirected/graph_20.txt",
+   "source_vertices": 17,
+   "source_label": "sparse",
+   "vertices": 17,
+   "edges": 24,
+   "density": 0.1765,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 11,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_21.txt": {
+   "source": "undirected/graph_21.txt",
+   "source_vertices": 18,
+   "source_label": "sparse",
+   "vertices": 18,
+   "edges": 65,
+   "density": 0.4248,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 22,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_22.txt": {
+   "source": "undirected/graph_22.txt",
+   "source_vertices": 18,
+   "source_label": "dense",
+   "vertices": 18,
+   "edges": 140,
+   "density": 0.915,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 49,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_23.txt": {
+   "source": "undirected/graph_23.txt",
+   "source_vertices": 19,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 26,
+   "density": 0.152,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 3,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_24.txt": {
+   "source": "undirected/graph_24.txt",
+   "source_vertices": 19,
+   "source_label": "sparse",
+   "vertices": 19,
+   "edges": 75,
+   "density": 0.4386,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 28,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_25.txt": {
+   "source": "undirected/graph_25.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 30,
+   "density": 0.1579,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 8,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_26.txt": {
+   "source": "undirected/graph_26.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 20,
+   "edges": 85,
+   "density": 0.4474,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 22,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_27.txt": {
+   "source": "undirected/graph_27.txt",
+   "source_vertices": 20,
+   "source_label": "dense",
+   "vertices": 20,
+   "edges": 175,
+   "density": 0.9211,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 69,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_28.txt": {
+   "source": "undirected/graph_28.txt",
+   "source_vertices": 20,
+   "source_label": "dense",
+   "vertices": 20,
+   "edges": 182,
+   "density": 0.9579,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 33,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_29.txt": {
+   "source": "undirected/graph_29.txt",
+   "source_vertices": 20,
+   "source_label": "sparse",
+   "vertices": 14,
+   "edges": 13,
+   "density": 0.1429,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 6
+   }
+  },
+  "clean/undirected/graph_30.txt": {
+   "source": "undirected/graph_30.txt",
+   "source_vertices": 25,
+   "source_label": "sparse",
+   "vertices": 16,
+   "edges": 15,
+   "density": 0.125,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 9
+   }
+  },
+  "clean/undirected/graph_31.txt": {
+   "source": "undirected/graph_31.txt",
+   "source_vertices": 28,
+   "source_label": "sparse",
+   "vertices": 28,
+   "edges": 42,
+   "density": 0.1111,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 16,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_32.txt": {
+   "source": "undirected/graph_32.txt",
+   "source_vertices": 30,
+   "source_label": "sparse",
+   "vertices": 30,
+   "edges": 45,
+   "density": 0.1034,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 20,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_33.txt": {
+   "source": "undirected/graph_33.txt",
+   "source_vertices": 30,
+   "source_label": "dense",
+   "vertices": 30,
+   "edges": 369,
+   "density": 0.8483,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 149,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_34.txt": {
+   "source": "undirected/graph_34.txt",
+   "source_vertices": 30,
+   "source_label": "sparse",
+   "vertices": 18,
+   "edges": 17,
+   "density": 0.1111,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 12
+   }
+  },
+  "clean/undirected/graph_35.txt": {
+   "source": "undirected/graph_35.txt",
+   "source_vertices": 35,
+   "source_label": "dense",
+   "vertices": 35,
+   "edges": 476,
+   "density": 0.8,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 115,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_36.txt": {
+   "source": "undirected/graph_36.txt",
+   "source_vertices": 35,
+   "source_label": "sparse",
+   "vertices": 18,
+   "edges": 17,
+   "density": 0.1111,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 17
+   }
+  },
+  "clean/undirected/graph_37.txt": {
+   "source": "undirected/graph_37.txt",
+   "source_vertices": 40,
+   "source_label": "sparse",
+   "vertices": 40,
+   "edges": 60,
+   "density": 0.0769,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 13,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_38.txt": {
+   "source": "undirected/graph_38.txt",
+   "source_vertices": 40,
+   "source_label": "dense",
+   "vertices": 40,
+   "edges": 663,
+   "density": 0.85,
+   "label": "dense",
+   "changes": {
+    "self_loops_removed": 1,
+    "negative_weights_made_positive": 202,
+    "vertices_dropped": 0
+   }
+  },
+  "clean/undirected/graph_39.txt": {
+   "source": "undirected/graph_39.txt",
+   "source_vertices": 40,
+   "source_label": "sparse",
+   "vertices": 23,
+   "edges": 22,
+   "density": 0.087,
+   "label": "sparse",
+   "changes": {
+    "self_loops_removed": 0,
+    "negative_weights_made_positive": 0,
+    "vertices_dropped": 17
+   }
+  }
+ }
+}

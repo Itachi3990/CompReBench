@@ -1,0 +1,96 @@
+path_cost: 30 prompts answered, 30 ok, 0 context-limit errors, 0 other errors
+Replies with no readable answer line: 0   with at least one unreadable answer line: 0
+MEAN SCORE (ok replies): 98.3 / 100   exact: 96.7% scored 100
+Mean per part:  Valid Score 20.0/20   Missing Edge Score 30.0/30   Cost Score 48.3/50
+
+By Length Class:
+  long                               n=9    mean  94.4   Valid 20.0   Missing Edge 30.0   Cost 44.4
+  medium                             n=11   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short                              n=10   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Expected Valid:
+  False                              n=15   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  True                               n=15   mean  96.7   Valid 20.0   Missing Edge 30.0   Cost 46.7
+
+By Length Class x Expected Valid:
+  long / False                       n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  long / True                        n=4    mean  87.5   Valid 20.0   Missing Edge 30.0   Cost 37.5
+  medium / False                     n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / True                      n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / False                      n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / True                       n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Size x Density:
+  medium / dense                     n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / sparse                    n=8    mean  93.8   Valid 20.0   Missing Edge 30.0   Cost 43.8
+  small / dense                      n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  small / sparse                     n=12   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Length Class x Size:
+  long / medium                      n=5    mean  90.0   Valid 20.0   Missing Edge 30.0   Cost 40.0
+  long / small                       n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / medium                    n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / small                     n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / medium                     n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / small                      n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Length Class x Density:
+  long / dense                       n=3    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  long / sparse                      n=6    mean  91.7   Valid 20.0   Missing Edge 30.0   Cost 41.7
+  medium / dense                     n=3    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / sparse                    n=8    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / dense                      n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / sparse                     n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Graph Type:
+  directed                           n=16   mean  96.9   Valid 20.0   Missing Edge 30.0   Cost 46.9
+  undirected                         n=14   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Graph Type x Length Class:
+  directed / long                    n=5    mean  90.0   Valid 20.0   Missing Edge 30.0   Cost 40.0
+  directed / medium                  n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  directed / short                   n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  undirected / long                  n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  undirected / medium                n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  undirected / short                 n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Kind:
+  missing_edge                       n=10   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  two_breaks                         n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  valid                              n=15   mean  96.7   Valid 20.0   Missing Edge 30.0   Cost 46.7
+  wrong_direction                    n=1    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Defect Position:
+  early                              n=3    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  late                               n=7    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  middle                             n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  n/a (valid)                        n=15   mean  96.7   Valid 20.0   Missing Edge 30.0   Cost 46.7
+
+By Length Class x Defect Position:
+  long / early                       n=1    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  long / late                        n=3    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  long / middle                      n=1    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  long / n/a (valid)                 n=4    mean  87.5   Valid 20.0   Missing Edge 30.0   Cost 37.5
+  medium / early                     n=1    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / middle                    n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  medium / n/a (valid)               n=6    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / early                      n=1    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / late                       n=4    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  short / n/a (valid)                n=5    mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Weights:
+  decimal                            n=12   mean  95.8   Valid 20.0   Missing Edge 30.0   Cost 45.8
+  integer                            n=18   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+
+By Negative Edge on Path:
+  no                                 n=10   mean 100.0   Valid 20.0   Missing Edge 30.0   Cost 50.0
+  yes                                n=20   mean  97.5   Valid 20.0   Missing Edge 30.0   Cost 47.5
+
+BIGGEST GAPS (best group minus worst group, groups with at least 5 replies):
+    5.6  Length Class: short 100.0  vs  long 94.4
+    4.2  Weights: integer 100.0  vs  decimal 95.8
+    3.3  Kind: missing_edge 100.0  vs  valid 96.7
+    3.3  Expected Valid: False 100.0  vs  True 96.7
+    3.3  Defect Position: middle 100.0  vs  n/a (valid) 96.7
+    3.1  Graph Type: undirected 100.0  vs  directed 96.9
+    2.5  Negative Edge on Path: no 100.0  vs  yes 97.5
