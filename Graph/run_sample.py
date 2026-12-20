@@ -1,7 +1,7 @@
 """Runs a FAIR RANDOM SAMPLE of the new tests (path cost, topological order, one-step execution) on ONE SLM.
 
-    python Graph/run_sample.py --model qwen/qwen3-4b-2507                    # 100 prompts, seed 42
-    python Graph/run_sample.py --model google/gemma-3-4b --count 100 --seed 42
+    python Graph/run_sample.py --model qwen3-4b-instruct-2507                    # 100 prompts, seed 42
+    python Graph/run_sample.py --model gemma-3-4b-it --count 100 --seed 42
 
 The sample is the same one that `claude.py --sample 100` and `gpt.py --sample 100` send (same --count and --seed
 give the same prompts), so SLM and LLM results can be compared prompt for prompt. It is "fair" because

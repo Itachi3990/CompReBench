@@ -47,7 +47,7 @@ All graphs have at most 40 vertices in the runs described here.
 | `Instances/` | The saved questions of the three new tests (`path_cost.json`, `topological_order.json`, `one_step.json`): graph file, the path / order / algorithm state shown to the model, and the correct answer. Every model gets exactly these. |
 | `Problems/` | The 92 scenario texts for the algorithm-choice test, one folder per algorithm; files named `*_distractor` are scenarios that look like that algorithm but are not. |
 | `Runs/<model>-<effort>/` | Results of `claude.py` / `gpt.py`: `responses.jsonl` (every call: reply, tokens, cost, time) and the `llm_log_*.csv/.txt` files with the scores. Not committed to git. |
-| `<model name>/` e.g. `qwen/qwen3-4b-2507/` | Results for one SLM: `llm_log_structure_main.*`, `llm_log_structure_paired.*`, `llm_log_problem_choices.*`, and for the new tests `llm_log_path_cost.*`, `llm_log_topological_order.*`, `llm_log_one_step.*` plus `responses_<test>.jsonl` (every reply, used for resuming). |
+| `<model name>/` e.g. `qwen3-4b-instruct-2507/` | Results for one SLM: `llm_log_structure_main.*`, `llm_log_structure_paired.*`, `llm_log_problem_choices.*`, and for the new tests `llm_log_path_cost.*`, `llm_log_topological_order.*`, `llm_log_one_step.*` plus `responses_<test>.jsonl` (every reply, used for resuming). |
 
 ## Graph sample files
 
@@ -132,7 +132,7 @@ python Graph/one_step.py [--limit N]            # one SLM, one step of BFS / Dij
 python Graph/claude.py --model haiku            # or sonnet; add --effort low|medium|high
 python Graph/claude.py --model haiku --parts path_cost,topological_order,one_step   # the new tests
 python Graph/gpt.py                             # luna or terra, see MODEL_CHOICE at the top of the file; same --parts
-python Graph/run_sample.py --model qwen/qwen3-4b-2507   # fair sample of 100 prompts on one SLM
+python Graph/run_sample.py --model qwen3-4b-instruct-2507   # fair sample of 100 prompts on one SLM
 python Graph/claude.py --model haiku --sample 100        # the same 100 prompts on an LLM (also gpt.py)
 python Graph/make_task_graphs.py                # rebuild Task graphs/
 python Graph/make_task_instances.py             # rebuild Instances/

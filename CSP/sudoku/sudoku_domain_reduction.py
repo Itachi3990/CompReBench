@@ -35,7 +35,7 @@ if sys.stdout.encoding != 'utf-8':
 
 # Model configuration (LM Studio)
 LM_STUDIO_URL = "http://127.0.0.1:1234/v1/chat/completions"
-LM_STUDIO_MODEL = "qwen/qwen3-4b-2507"
+LM_STUDIO_MODEL = "qwen3-4b-instruct-2507"
 SLM_TEMPERATURE = 0.3
 
 # Puzzle selection (deterministic: puzzles are taken in file order)

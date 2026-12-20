@@ -12,7 +12,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 LM_STUDIO_URL = "http://127.0.0.1:1234/v1/chat/completions"
-LM_STUDIO_MODEL = "qwen/qwen3-4b-2507"
+LM_STUDIO_MODEL = "qwen3-4b-instruct-2507"
 SLM_TEMPERATURE = 0.3
 MAX_PROMPTS_COUNT = None
 PROBLEMS_FROM_EACH_CATEGORY = None

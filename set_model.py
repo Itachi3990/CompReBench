@@ -5,7 +5,7 @@ DESIRED_MAX_PROMPTS_COUNT = None   # None (all prompts), any whole number (e.g. 
 # Edit them, then run:   python set_model.py
 #
 # Files changed: the 18 CSP task scripts (CSP/sudoku, CSP/graph_coloring, CSP/n_queens)
-# and Graph/prompting_for_problem_scenario.py, Graph/prompting_for_structure.py.
+# and Graph/problem_scenario.py, Graph/structure.py.
 # Only the value after  LM_STUDIO_MODEL =  and  MAX_PROMPTS_COUNT =  changes;
 # the comments on those lines stay as they are.
 #
@@ -15,10 +15,13 @@ DESIRED_MAX_PROMPTS_COUNT = None   # None (all prompts), any whole number (e.g. 
 import os
 import re
 
+# The names LM Studio uses for these models (what `lms load <name>` accepts and what the scripts send to the API).
+# They also name the result folders (CSP/<name>/ and Graph/<name>/), so results of the old names stay in their old
+# folders. Check the names on your machine with:   lms ls
 MODELS = {
-    "qwen": "qwen/qwen3-4b-2507",
-    "mistral": "mistralai/ministral-3-3b",
-    "gemma": "google/gemma-3-4b",
+    "qwen": "qwen3-4b-instruct-2507",
+    "mistral": "ministral-3-3b-instruct-2512",
+    "gemma": "gemma-3-4b-it",
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,8 +44,8 @@ FILES = [
     "CSP/n_queens/n_queens_dead_end.py",
     "CSP/n_queens/n_queens_heuristics.py",
     "CSP/n_queens/n_queens_domain_restoration.py",
-    "Graph/prompting_for_problem_scenario.py",
-    "Graph/prompting_for_structure.py",
+    "Graph/problem_scenario.py",
+    "Graph/structure.py",
 ]
 
 MODEL_LINE = re.compile(r'^(LM_STUDIO_MODEL\s*=\s*)(["\'])(.*?)\2', re.MULTILINE)
@@ -59,6 +62,23 @@ if not keep_count and not (DESIRED_MAX_PROMPTS_COUNT is None
                      f'not {DESIRED_MAX_PROMPTS_COUNT!r}')
 model = MODELS[DESIRED_MODEL]
 count = repr(DESIRED_MAX_PROMPTS_COUNT)
+
+
+def warn_if_not_installed():
+    """Only a warning (the scripts are still written): is the chosen name one of LM Studio's model keys?"""
+    import json
+    import subprocess
+    try:
+        out = subprocess.run(["lms", "ls", "--json"], capture_output=True, text=True, timeout=30, shell=(os.name == "nt"))
+        keys = {m.get("modelKey") for m in json.loads(out.stdout) if m.get("type") == "llm"}
+    except Exception:
+        return                                     # lms not installed / not on PATH: nothing to compare with
+    if model not in keys:
+        print(f"WARNING: '{model}' is not in the output of  lms ls  (LLMs found: {', '.join(sorted(k for k in keys if k))}).\n"
+              f"         LM Studio will not find this model. Fix MODELS at the top of set_model.py.\n")
+
+
+warn_if_not_installed()
 
 
 def set_count(m):
