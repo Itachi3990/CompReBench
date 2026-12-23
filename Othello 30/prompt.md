@@ -1,6 +1,6 @@
 DO NOT USE THE INTERNET.
 
-You are playing a board game named 'EktaJossGame' on a 5×6 grid (5 rows and 6 columns) which uses two types of tokens: 'X' and 'Y'. You play as 'X' and opponent plays as 'Y'. Each cell can be filled with 'X', 'Y' or '' (empty).
+You are playing a game named 'EktaJossGame' on a 5×6 grid (5 rows and 6 columns) which uses two types of tokens: 'X' and 'Y'. You play as 'X' and opponent plays as 'Y'. Each cell can be filled with 'X', 'Y' or '' (empty).
 
 
 The Move
