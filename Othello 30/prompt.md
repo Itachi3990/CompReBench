@@ -27,8 +27,8 @@ The match concludes when all 30 cells are filled or neither player can make a le
 
 Write a heuristic function for this game in python that avoids losing, even if it means drawing. Winning should be the first priority, then drawing, then losing. Your heuristic should be such that it doesn't explode exponentially, so if the search space becomes too large, use appropriate cut off methods. These are the same search limits the opponent uses:
 
-Max search depth: 5 (when 5 or fewer empty cells remain, the depth limit becomes the number of empty cells + 2, so that the end of the game can be searched exactly)
-Node budget: 8,000 per depth (not shared across depths)
+Max search depth: 5 plies (using iterative deepening; when 5 or fewer empty cells remain at the root, the depth limit becomes the number of empty cells + 2, so that the end of the game can be searched exactly -- note that a forced pass during search still counts as 1 ply of depth and 1 visited node)
+Node budget: 8,000 visited nodes per iterative-deepening depth (reset at each depth, not shared across depths)
 
 BOARD INTERFACE CONTRACT
 -------------------------
@@ -50,6 +50,14 @@ The game starts from the following opening position:
 
 
 The name of the heuristic function will be `myHeuristic`.
+
+FIXED SYMBOL ASSIGNMENT
+-------------------------
+your heuristic is always assigned 'X' and
+the built-in opponent heuristic is always assigned 'Y' -- this never
+changes, no matter who moves first in a given match. What does alternate
+across matches (for fairness) is which symbol gets the opening move: in
+some games 'X' moves first, in others 'Y' does.
 
 HEURISTIC FUNCTION CONTRACT
 ----------------------------
