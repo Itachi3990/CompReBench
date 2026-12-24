@@ -3,8 +3,9 @@ Tic-Tac-Toe Heuristic Evaluator
 ================================
 
 This script batch-evaluates a folder of externally-supplied heuristic
-functions against a strong built-in heuristic, 63,680 games each
-(12,736 games at each of 5 evaluator accuracy levels), and prints
+functions against a strong built-in heuristic, 8,252 games each
+(2,038 games at 50%, 65%, 80%, and 95% evaluator accuracy, plus 100 games
+at 100% evaluator accuracy), and prints
 each test taker's scores in a table. Progress is checkpointed to a JSON
 file so an interrupted run (e.g. on Kaggle) can be resumed.
 
@@ -55,8 +56,9 @@ define a function named exactly `myHeuristic`:
 
 SCORING
 -------
-For each test taker's file, 63,680 games are played against the built-in
-heuristic -- 12,736 games at each of 5 evaluator accuracy levels:
+For each test taker's file, 8,252 games are played against the built-in
+heuristic -- 2,038 games at each of 50%, 65%, 80%, and 95%, plus 100 games
+at 100%:
   50%, 65%, 80%, 95%, and 100%.
 
 "Accuracy" here means the probability that the evaluator plays its
@@ -71,16 +73,17 @@ weighted loss rate across all accuracy levels.
 OUTPUT
 ------
 For each heuristic file, a single-line progress bar is shown while its
-63,680 games are played. Every REPORT_EVERY (500) matches within an
+8,252 games are played. Every REPORT_EVERY (500) matches within an
 accuracy level -- and at the end of each level -- the running win / draw /
 loss rates for that level are printed on their own line. Once every file
 has been evaluated, a final table of scores at each accuracy level -- plus
-a grand total -- is printed. The progress bar and the running rates can
-each be switched off with LOG_PROGRESS_BAR and LOG_RATES.
+a grand total -- is printed and atomically saved to RESULTS_FILE
+('results.txt'). The progress bar and the running rates can each be
+switched off with LOG_PROGRESS_BAR and LOG_RATES.
 
 CHECKPOINTING
 -------------
-Progress is written to CHECKPOINT_FILE (JSON) every CHECKPOINT_EVERY (500)
+Progress is written to CHECKPOINT_FILE (JSON) every CHECKPOINT_EVERY (10)
 matches and at the end of every accuracy level. Re-running the script picks
 up where it left off: finished test takers are not re-played, and a test
 taker interrupted mid-level resumes from its last checkpointed match. The
@@ -107,6 +110,7 @@ import importlib.util
 import json
 import os
 import random
+import signal
 import sys
 
 # ---------------------------------------------------------------------------
@@ -117,12 +121,27 @@ EMPTY = ''
 PLAYER_X = 'X'
 PLAYER_Y = 'Y'
 
-MATCHES_PER_LEVEL = 9604
+MATCHES_PER_LEVEL = 2038
+MATCHES_AT_FULL_ACCURACY = 100
 HEURISTICS_DIR = 'heuristics'
 
 # Evaluator accuracy levels: probability of playing the optimal move.
 ACCURACY_LEVELS = [0.50, 0.65, 0.80, 0.95, 1.00]
-TOTAL_MATCHES = MATCHES_PER_LEVEL * len(ACCURACY_LEVELS)  # 63,680
+
+
+def matches_for_accuracy(accuracy):
+    """Number of games played at `accuracy`: MATCHES_AT_FULL_ACCURACY (100)
+    at 100% (1.00) evaluator accuracy, and MATCHES_PER_LEVEL (2,038) at
+    every lower accuracy level."""
+    return MATCHES_AT_FULL_ACCURACY if accuracy >= 1.0 else MATCHES_PER_LEVEL
+
+
+def total_matches_per_heuristic():
+    """Total matches played across all ACCURACY_LEVELS for one heuristic."""
+    return sum(matches_for_accuracy(a) for a in ACCURACY_LEVELS)
+
+
+TOTAL_MATCHES = total_matches_per_heuristic()  # 4 * 2,038 + 100 = 8,252
 
 # Logging switches.
 #   LOG_RATES        : print the running W/D/L rates every REPORT_EVERY
@@ -137,22 +156,28 @@ LOG_PROGRESS_BAR = True
 # How often (in matches, within a single accuracy level) to print interim
 # W/D/L rates and to write a checkpoint. The last match of each level always
 # triggers both, even when it doesn't land on a multiple of these numbers
-# (12,736 is not a multiple of 500).
+# (2,038 is not a multiple of 500).
 REPORT_EVERY = 500
-CHECKPOINT_EVERY = 500
+CHECKPOINT_EVERY = 10
 
 # JSON file progress is saved to. Must be writable -- on Kaggle use a path
 # under /kaggle/working (the default relative path lands there when the
 # notebook's working directory is /kaggle/working).
 CHECKPOINT_FILE = 'eval_checkpoint.json'
 
+# Text file the final formatted scores table is atomically written to.
+RESULTS_FILE = 'results.txt'
+
 # Optional read-only checkpoint to seed from when CHECKPOINT_FILE does not
 # exist yet, e.g. one saved from a previous Kaggle session and attached as a
-# dataset: '/kaggle/input/<your-dataset>/eval_checkpoint.json'.
+# dataset: '/kaggle/input/<your-dataset>/eval_checkpoint.json'. If None (or
+# if a newer checkpoint exists under KAGGLE_INPUT_DIR), KAGGLE_INPUT_DIR is
+# searched automatically.
 RESUME_FROM = None
+KAGGLE_INPUT_DIR = '/kaggle/input'
 
 # Bump if the checkpoint layout ever changes.
-CHECKPOINT_VERSION = 1
+CHECKPOINT_VERSION = 2
 
 
 def create_board():
@@ -167,7 +192,8 @@ def is_valid_move(board, move):
     if not isinstance(move, (tuple, list)) or len(move) != 2:
         return False
     r, c = move
-    if not (isinstance(r, int) and isinstance(c, int)):
+    if not (not isinstance(r, bool) and not isinstance(c, bool)
+            and isinstance(r, int) and isinstance(c, int)):
         return False
     if not (0 <= r < 3 and 0 <= c < 3):
         return False
@@ -354,12 +380,13 @@ def print_interim_report(name, accuracy, played, wins, draws, losses, bar_finish
         return
     if LOG_PROGRESS_BAR and not bar_finished:
         sys.stdout.write('\n')  # step off the progress bar's line
+    level_matches = matches_for_accuracy(accuracy)
     win_pct = wins / played * 100
     draw_pct = draws / played * 100
     loss_pct = losses / played * 100
-    tag = '  (level complete)' if played == MATCHES_PER_LEVEL else ''
+    tag = '  (level complete)' if played == level_matches else ''
     print(f"  {name} | evaluator {int(accuracy * 100)}% | "
-          f"{played}/{MATCHES_PER_LEVEL} matches | "
+          f"{played}/{level_matches} matches | "
           f"W {win_pct:.1f}%  D {draw_pct:.1f}%  L {loss_pct:.1f}%{tag}")
     sys.stdout.flush()
 
@@ -371,24 +398,27 @@ def print_interim_report(name, accuracy, played, wins, draws, losses, bar_finish
 # Checkpoint layout (JSON):
 #
 #   {
-#     "version": 1,
-#     "config": {"matches_per_level": 9604, "accuracy_levels": [...]},
+#     "version": 2,
+#     "config": {"game": "tictactoe_3x3",
+#                "matches_per_level": [2038, 2038, 2038, 2038, 100],
+#                "accuracy_levels": [...]},
 #     "rng_state": [...],                  # random.getstate(), JSON-ified
 #     "test_takers": {
 #       "Jane Doe": {
 #         "file_hash": "<sha256 of Jane Doe.py>",
-#         "level_results": [[w, d, l], ...],   # one per *finished* level
-#         "current": {"played": n, "wins": w, "draws": d, "losses": l}
-#                    or null,                  # the level in progress
+#         "levels": [[w, d, l], ...],      # one [wins, draws, losses] per level
 #         "done": false
-#       },
-#       ...
+#       }
 #     }
 #   }
 
+_committed_rng_state = None
+
+
 def _current_config():
     return {
-        'matches_per_level': MATCHES_PER_LEVEL,
+        'game': 'tictactoe_3x3',
+        'matches_per_level': [matches_for_accuracy(a) for a in ACCURACY_LEVELS],
         'accuracy_levels': ACCURACY_LEVELS,
     }
 
@@ -404,95 +434,155 @@ def _rng_state_from_json(data):
     return (version, tuple(internal), gauss_next)
 
 
-def new_checkpoint():
-    return {
-        'version': CHECKPOINT_VERSION,
-        'config': _current_config(),
-        'rng_state': None,
-        'test_takers': {},
-    }
+def _matches_in(checkpoint):
+    """Total number of matches recorded in a checkpoint."""
+    return sum(sum(level)
+               for entry in checkpoint['test_takers'].values()
+               for level in entry['levels'])
+
+
+def _is_entry_done(entry):
+    levels = entry.get('levels', [])
+    return (len(levels) == len(ACCURACY_LEVELS)
+            and all(sum(c) == matches_for_accuracy(a)
+                    for a, c in zip(ACCURACY_LEVELS, levels)))
+
+
+def _parse_checkpoint_file(path, strict_game=True):
+    """Reads and validates one checkpoint file. When `strict_game` is False
+    (auto-discovery under KAGGLE_INPUT_DIR), returns None if the file belongs
+    to a different game so unrelated attached datasets do not crash the run."""
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            checkpoint = json.load(f)
+        if not isinstance(checkpoint, dict):
+            raise ValueError('checkpoint root is not a JSON object')
+        config = checkpoint['config']
+        if not isinstance(config, dict):
+            raise ValueError("'config' is not a JSON object")
+        _matches_in(checkpoint)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        if not strict_game:
+            sys.stderr.write(f"Ignoring incompatible checkpoint '{path}': {exc!r}\n")
+            sys.stderr.flush()
+            return None
+        sys.exit(f"Cannot read checkpoint '{path}': {exc!r}")
+
+    expected = _current_config()
+    if not strict_game and config.get('game') != expected.get('game'):
+        sys.stderr.write(
+            f"Ignoring checkpoint '{path}' for another game "
+            f"({config.get('game')!r} != {expected.get('game')!r}).\n")
+        sys.stderr.flush()
+        return None
+
+    if checkpoint.get('version') != CHECKPOINT_VERSION or config != expected:
+        sys.exit(f"Checkpoint '{path}' was made with different settings.\n"
+                 f"  saved:   version={checkpoint.get('version')}, config={config}\n"
+                 f"  current: version={CHECKPOINT_VERSION}, config={expected}\n"
+                 f"Restore the old settings, or remove that file to start over.")
+    return checkpoint
 
 
 def load_checkpoint():
     """
-    Loads CHECKPOINT_FILE (or RESUME_FROM if the former doesn't exist yet)
-    and restores the RNG state. Returns a fresh checkpoint if neither exists.
-    Exits if the checkpoint is unreadable or was made with different settings.
+    Loads CHECKPOINT_FILE if it exists; otherwise searches RESUME_FROM and
+    KAGGLE_INPUT_DIR and picks the most advanced matching checkpoint. Also
+    restores the saved RNG state so resumed runs continue the exact random
+    sequence.
     """
-    source = None
+    global _committed_rng_state
+
+    loaded = []
     if os.path.exists(CHECKPOINT_FILE):
-        source = CHECKPOINT_FILE
-    elif RESUME_FROM and os.path.exists(RESUME_FROM):
-        source = RESUME_FROM
+        ckpt = _parse_checkpoint_file(CHECKPOINT_FILE, strict_game=True)
+        loaded.append((ckpt, CHECKPOINT_FILE))
+    else:
+        seen = set()
+        if RESUME_FROM and os.path.exists(RESUME_FROM):
+            abspath = os.path.abspath(RESUME_FROM)
+            seen.add(abspath)
+            ckpt = _parse_checkpoint_file(RESUME_FROM, strict_game=True)
+            loaded.append((ckpt, RESUME_FROM))
+        if KAGGLE_INPUT_DIR and os.path.isdir(KAGGLE_INPUT_DIR):
+            pattern = os.path.join(KAGGLE_INPUT_DIR, '**',
+                                   os.path.basename(CHECKPOINT_FILE))
+            for path in sorted(glob.glob(pattern, recursive=True)):
+                abspath = os.path.abspath(path)
+                if abspath in seen:
+                    continue
+                seen.add(abspath)
+                ckpt = _parse_checkpoint_file(path, strict_game=False)
+                if ckpt is not None:
+                    loaded.append((ckpt, path))
 
-    if source is None:
-        return new_checkpoint()
+    if not loaded:
+        print('No checkpoint found; starting from scratch.', flush=True)
+        _committed_rng_state = random.getstate()
+        return {
+            'version': CHECKPOINT_VERSION,
+            'config': _current_config(),
+            'rng_state': _rng_state_to_json(_committed_rng_state),
+            'test_takers': {},
+        }
 
-    try:
-        with open(source, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-    except (OSError, json.JSONDecodeError) as exc:
-        sys.stderr.write(f"Could not read checkpoint '{source}': {exc}\n"
-                         f"Delete or fix it to start over.\n")
-        sys.exit(1)
+    checkpoint, path = max(loaded, key=lambda item: _matches_in(item[0]))
+    if checkpoint.get('rng_state') is not None:
+        _committed_rng_state = _rng_state_from_json(checkpoint['rng_state'])
+        random.setstate(_committed_rng_state)
+    else:
+        _committed_rng_state = random.getstate()
 
-    if data.get('version') != CHECKPOINT_VERSION or data.get('config') != _current_config():
-        sys.stderr.write(
-            f"Checkpoint '{source}' was made with different settings "
-            f"(version / MATCHES_PER_LEVEL / ACCURACY_LEVELS).\n"
-            f"Delete it to start over, or restore the original settings.\n")
-        sys.exit(1)
-
-    if data.get('rng_state') is not None:
-        random.setstate(_rng_state_from_json(data['rng_state']))
-
-    data.setdefault('test_takers', {})
-    print(f"Resuming from checkpoint '{source}'.")
-    return data
+    checkpoint.setdefault('test_takers', {})
+    print(f"Resuming from checkpoint '{path}' "
+          f"({_matches_in(checkpoint)} matches already played).", flush=True)
+    return checkpoint
 
 
 def save_checkpoint(checkpoint):
     """
-    Atomically writes the checkpoint to CHECKPOINT_FILE: the data goes to a
-    temp file first, which then replaces the real file in one step, so an
-    interruption mid-write leaves the previous checkpoint intact.
+    Atomically writes the checkpoint (including committed RNG state) to
+    CHECKPOINT_FILE: data goes to a temp file first, is flushed and fsynced,
+    and then replaces the real file in one step.
     """
-    checkpoint['rng_state'] = _rng_state_to_json(random.getstate())
+    state = _committed_rng_state if _committed_rng_state is not None else random.getstate()
+    checkpoint['rng_state'] = _rng_state_to_json(state)
 
     directory = os.path.dirname(os.path.abspath(CHECKPOINT_FILE))
-    os.makedirs(directory, exist_ok=True)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
     tmp_path = CHECKPOINT_FILE + '.tmp'
     with open(tmp_path, 'w', encoding='utf-8') as f:
-        json.dump(checkpoint, f)
+        json.dump(checkpoint, f, indent=2)
         f.flush()
         os.fsync(f.fileno())
     os.replace(tmp_path, CHECKPOINT_FILE)
 
 
-def file_sha256(filepath):
-    """Fingerprint of a heuristic file, used to detect edits between runs."""
-    with open(filepath, 'rb') as f:
-        return hashlib.sha256(f.read()).hexdigest()
-
-
-def get_checkpoint_entry(checkpoint, name, file_hash):
+def get_test_taker_entry(checkpoint, name, filepath):
     """
     Returns the checkpoint entry for `name`, creating a fresh one if there is
     none, or if the heuristic file has changed since it was checkpointed.
     """
+    with open(filepath, 'rb') as f:
+        file_hash = hashlib.sha256(f.read()).hexdigest()
+
     entry = checkpoint['test_takers'].get(name)
     if entry is not None and entry.get('file_hash') != file_hash:
         sys.stderr.write(f"'{name}' has changed since it was checkpointed; "
                          f"re-evaluating it from scratch.\n")
+        sys.stderr.flush()
         entry = None
+
     if entry is None:
         entry = {
             'file_hash': file_hash,
-            'level_results': [],
-            'current': None,
+            'levels': [[0, 0, 0] for _ in ACCURACY_LEVELS],
             'done': False,
         }
         checkpoint['test_takers'][name] = entry
+    else:
+        entry['done'] = _is_entry_done(entry)
     return entry
 
 
@@ -530,84 +620,74 @@ def load_heuristic_from_file(filepath):
 
 def evaluate_heuristic(name, heuristic_func, entry, checkpoint):
     """
-    Plays MATCHES_PER_LEVEL games at each accuracy level in ACCURACY_LEVELS
-    (TOTAL_MATCHES games in total) of heuristic_func (always 'X') vs. the
-    evaluator (always 'Y'). Returns a list of (wins, draws, losses) tuples,
-    one per accuracy level.
-
-    `entry` is this test taker's record inside `checkpoint`; play resumes
-    from whatever it already holds (finished levels are skipped, a partly
-    played level continues from its next match). The entry is updated as
-    games are played and the checkpoint is saved every CHECKPOINT_EVERY
-    matches and at the end of each level.
+    Plays matches_for_accuracy(a) games at each accuracy level `a` in
+    ACCURACY_LEVELS (2,038 at <100% and 100 at 100%; 8,252 games in total)
+    of heuristic_func (always 'X') vs. the evaluator (always 'Y'). Returns
+    a list of (wins, draws, losses) tuples, one per accuracy level.
     """
-    level_results = entry['level_results']  # finished levels, as [w, d, l]
-    start_level = len(level_results)
+    global _committed_rng_state
 
-    # Overall match counter (for the progress bar), including resumed work.
-    match_index = start_level * MATCHES_PER_LEVEL
-    if entry['current'] is not None:
-        match_index += entry['current']['played']
-    if match_index > 0:
-        print(f"Resuming '{name}' from match {match_index}/{TOTAL_MATCHES}.")
+    total_matches = total_matches_per_heuristic()
+    level_results = []
+    match_index = sum(sum(counts) for counts in entry['levels'])
 
-    for level_idx in range(start_level, len(ACCURACY_LEVELS)):
-        accuracy = ACCURACY_LEVELS[level_idx]
-        evaluator = make_best_heuristic(accuracy)
+    if match_index > 0 and match_index < total_matches:
+        print(f"Resuming '{name}' from match {match_index}/{total_matches}.",
+              flush=True)
 
-        # Running tallies for this level; restored from the checkpoint if
-        # this level was already partly played.
-        if entry['current'] is None:
-            entry['current'] = {'played': 0, 'wins': 0, 'draws': 0, 'losses': 0}
-        current = entry['current']
+    try:
+        for accuracy, counts in zip(ACCURACY_LEVELS, entry['levels']):
+            level_matches = matches_for_accuracy(accuracy)
+            if sum(counts) >= level_matches:
+                level_results.append(tuple(counts))
+                continue
 
-        for i in range(current['played'] + 1, MATCHES_PER_LEVEL + 1):
-            match_index += 1
-            # Alternate who opens each match for fairness. (Uses the match
-            # number within the level, so the pattern survives a resume.)
-            starting_symbol = PLAYER_X if i % 2 == 1 else PLAYER_Y
-            result = play_match(heuristic_func, evaluator, starting_symbol)
+            evaluator = make_best_heuristic(accuracy)
 
-            if result == PLAYER_X:
-                current['wins'] += 1
-            elif result == 'draw':
-                current['draws'] += 1
-            else:
-                current['losses'] += 1
-            current['played'] = i
+            for i in range(sum(counts) + 1, level_matches + 1):
+                # Alternate who opens each match for fairness. (Uses the match
+                # number within the level, so the pattern survives a resume.)
+                starting_symbol = PLAYER_X if i % 2 == 1 else PLAYER_Y
+                result = play_match(heuristic_func, evaluator, starting_symbol)
 
-            print_progress(name, match_index, TOTAL_MATCHES)
+                if result == PLAYER_X:
+                    counts[0] += 1
+                elif result == 'draw':
+                    counts[1] += 1
+                else:
+                    counts[2] += 1
+                _committed_rng_state = random.getstate()
 
-            level_done = (i == MATCHES_PER_LEVEL)
+                match_index += 1
+                print_progress(name, match_index, total_matches)
 
-            # Interim W/D/L rates every REPORT_EVERY matches, and at level end.
-            if i % REPORT_EVERY == 0 or level_done:
-                print_interim_report(name, accuracy, i,
-                                     current['wins'], current['draws'], current['losses'],
-                                     bar_finished=(match_index == TOTAL_MATCHES))
+                level_done = (i == level_matches)
+                if i % REPORT_EVERY == 0 or level_done:
+                    print_interim_report(
+                        name, accuracy, i, counts[0], counts[1], counts[2],
+                        bar_finished=(match_index == total_matches))
 
-            if level_done:
-                # Move the finished level into level_results and clear the
-                # in-progress record in the same save, so a resume never sees
-                # a level both finished and in progress.
-                level_results.append([current['wins'], current['draws'], current['losses']])
-                entry['current'] = None
-                if len(level_results) == len(ACCURACY_LEVELS):
-                    entry['done'] = True
-                save_checkpoint(checkpoint)
-            elif i % CHECKPOINT_EVERY == 0:
-                save_checkpoint(checkpoint)
+                if match_index % CHECKPOINT_EVERY == 0 or level_done:
+                    if level_done and _is_entry_done(entry):
+                        entry['done'] = True
+                    save_checkpoint(checkpoint)
 
-    return [tuple(r) for r in level_results]
+            level_results.append(tuple(counts))
+
+        entry['done'] = True
+    finally:
+        save_checkpoint(checkpoint)
+
+    return level_results
 
 
 # ---------------------------------------------------------------------------
-# Table printer
+# Table formatter / printer / writer
 # ---------------------------------------------------------------------------
 
-def print_results_table(results):
+def format_results_table(results):
     """
-    Prints a formatted table with per-accuracy-level W/D/L breakdown and a
+    Formats a table string with per-accuracy-level W/D/L breakdown and a
     grand total score.
 
     `results` is a list of (name, level_results) where level_results is a
@@ -622,41 +702,42 @@ def print_results_table(results):
     # Pre-compute display data
     display = []
     weight_sum = sum(ACCURACY_LEVELS)
-    
+
     for name, level_results in results:
         wdl_strings = []
         w_win_sum = 0
         w_draw_sum = 0
         w_loss_sum = 0
-        
+
         for i, (wins, draws, losses) in enumerate(level_results):
+            accuracy = ACCURACY_LEVELS[i]
+            level_matches = matches_for_accuracy(accuracy)
             # Calculate rates
-            win_rate = wins / MATCHES_PER_LEVEL
-            draw_rate = draws / MATCHES_PER_LEVEL
-            loss_rate = losses / MATCHES_PER_LEVEL
-            
+            win_rate = wins / level_matches
+            draw_rate = draws / level_matches
+            loss_rate = losses / level_matches
+
             # Format display string as percentages
             win_pct = f"{win_rate*100:.1f}"
             draw_pct = f"{draw_rate*100:.1f}"
             loss_pct = f"{loss_rate*100:.1f}"
             wdl_strings.append(f"{win_pct}/{draw_pct}/{loss_pct}")
-            
+
             # Accumulate weighted rates
-            accuracy = ACCURACY_LEVELS[i]
             reversed_accuracy = ACCURACY_LEVELS[-1 - i]
-            
+
             w_win_sum += win_rate * accuracy
             w_draw_sum += draw_rate * accuracy
             w_loss_sum += loss_rate * reversed_accuracy
-        
+
         # Calculate final comprehension score
         w_win = w_win_sum / weight_sum
         w_draw = w_draw_sum / weight_sum
         w_loss = w_loss_sum / weight_sum
-        
+
         final_score = (w_win + w_draw - w_loss)
         total_score_str = f"{final_score:.4f}"
-            
+
         display.append((name, wdl_strings, total_score_str))
 
     # Column widths
@@ -686,17 +767,57 @@ def print_results_table(results):
         "-" * total_width,
     ])
 
-    print()
-    print(header)
-    print(sub_header)
-    print(separator)
-
+    lines = [header, sub_header, separator]
     for name, wdl_strings, total_score in display:
         row_cells = [name.ljust(name_width)]
         for s in wdl_strings:
             row_cells.append(s.center(wdl_width))
         row_cells.append(str(total_score).center(total_width))
-        print(" | ".join(row_cells))
+        lines.append(" | ".join(row_cells))
+
+    return "\n".join(lines) + "\n"
+
+
+def print_results_table(results):
+    """
+    Prints a formatted table with per-accuracy-level W/D/L breakdown and a
+    grand total score.
+    """
+    print(flush=True)
+    print(format_results_table(results), end="", flush=True)
+
+
+def save_results_table(results, path=None):
+    """
+    Atomically writes the formatted results table to RESULTS_FILE: data goes
+    to a temp file first, is flushed and fsynced, and then replaces the real
+    file in one step (mirroring save_checkpoint).
+    """
+    target = RESULTS_FILE if path is None else path
+    table_text = format_results_table(results)
+    directory = os.path.dirname(os.path.abspath(target))
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    tmp_path = target + '.tmp'
+    with open(tmp_path, 'w', encoding='utf-8') as f:
+        f.write(table_text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp_path, target)
+
+
+def _check_results_writable():
+    """Fails fast before playing matches if RESULTS_FILE is not writable."""
+    probe_path = RESULTS_FILE + '.probe'
+    try:
+        directory = os.path.dirname(os.path.abspath(RESULTS_FILE))
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+        with open(probe_path, 'w', encoding='utf-8') as f:
+            f.write('ok')
+        os.remove(probe_path)
+    except OSError as exc:
+        sys.exit(f"RESULTS_FILE '{RESULTS_FILE}' is not writable: {exc}")
 
 
 # ---------------------------------------------------------------------------
@@ -713,36 +834,58 @@ def main():
         sys.stderr.write(f"No .py files found in '{HEURISTICS_DIR}'.\n")
         sys.exit(1)
 
+    def _handle_sigterm(signum, frame):
+        raise KeyboardInterrupt()
+
+    signal.signal(signal.SIGTERM, _handle_sigterm)
+
     # Load previous progress (if any) -- also restores the RNG state.
     checkpoint = load_checkpoint()
+    # Write it straight away: copies any checkpoint loaded from /kaggle/input
+    # into the writable working directory and fails fast if unwritable.
+    save_checkpoint(checkpoint)
+    _check_results_writable()
 
     results = []
 
     for filepath in filepaths:
         name = os.path.splitext(os.path.basename(filepath))[0]
-        entry = get_checkpoint_entry(checkpoint, name, file_sha256(filepath))
+        entry = get_test_taker_entry(checkpoint, name, filepath)
 
         # Already fully evaluated in an earlier run: reuse stored results
         # without importing or re-playing the file.
-        if entry['done']:
-            print(f"'{name}': already evaluated (loaded from checkpoint).")
-            results.append((name, [tuple(r) for r in entry['level_results']]))
+        if _is_entry_done(entry):
+            print(f"'{name}': already evaluated (loaded from checkpoint).",
+                  flush=True)
+            results.append((name, [tuple(r) for r in entry['levels']]))
+            save_results_table(results)
             continue
 
         try:
             heuristic_func = load_heuristic_from_file(filepath)
         except Exception as exc:
             sys.stderr.write(f"Skipping '{name}': {exc}\n")
+            sys.stderr.flush()
             continue
 
-        level_results = evaluate_heuristic(name, heuristic_func, entry, checkpoint)
+        try:
+            level_results = evaluate_heuristic(name, heuristic_func, entry,
+                                               checkpoint)
+        except KeyboardInterrupt:
+            sys.exit(f"\nInterrupted. Progress saved to '{CHECKPOINT_FILE}'; "
+                     f"run again to resume.")
+
         results.append((name, level_results))
+        save_results_table(results)
 
     if not results:
         sys.stderr.write("No heuristics could be evaluated.\n")
         sys.exit(1)
 
     print_results_table(results)
+    save_results_table(results)
+    print(f"\nResults saved to '{RESULTS_FILE}'.", flush=True)
+    print(f"Checkpoint saved to '{CHECKPOINT_FILE}'.", flush=True)
 
 
 if __name__ == '__main__':
