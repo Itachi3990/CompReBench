@@ -11,13 +11,16 @@ Each prompt is one fresh  codex exec  call:
                    --ignore-user-config + --ignore-rules (no MCP servers or rules from
                    ~/.codex; the login is still used)
     * no tools     the shell tool, apps, plugins, browser, computer use, image tools,
-                   sub-agents, hooks and memories are switched off (--disable ...), web
-                   search is off (web_search=disabled), and the sandbox is read-only
-                   (-s read-only) as a second wall. A tool the model still manages to
-                   use shows up in the event stream: it is stored in "tool_events" and
-                   printed as a WARNING.
+                   sub-agents, hooks and memories are switched off (--disable ...). That is
+                   not enough for these models, so codex_no_tools.py (repository root) also
+                   removes the JavaScript runner and sub-agents their catalog entry adds,
+                   turns web search off, and checks before anything is sent that the request
+                   carries no tool at all. The sandbox is read-only (-s read-only) as a
+                   second wall. A tool use that still shows up in the event stream is stored
+                   in "tool_events" and printed as a WARNING. Earlier runs only had the
+                   features switched off; none of their logged calls used a tool.
     * plain model  model_instructions_file replaces Codex's coding-agent instructions
-                   with SYSTEM_PROMPT
+                   with SYSTEM_PROMPT; the skill, permission and environment messages are off
 The prompt goes in through stdin (a command line is too short for long prompts). The
 reply is read from the --json event stream (the last agent message). The reasoning
 summary that Codex shows, if any, is saved too ("reasoning"); it is a summary written
@@ -46,6 +49,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))    # repository root
+import codex_no_tools
 import prompt_generator as pg
 
 for _stream in (sys.stdout, sys.stderr):          # the judges print emoji; Windows pipes default to cp1252
@@ -295,7 +300,8 @@ def send_all(records: list):
     instructions = os.path.join(tempfile.mkdtemp(prefix="codex_instr_"), "instructions.md")
     with open(instructions, "w", encoding="utf-8") as f:     # kept outside the work folder
         f.write(SYSTEM_PROMPT)
-    cmd = codex_command(empty_cwd, instructions)
+    cmd = codex_no_tools.without_tools(codex_command(empty_cwd, instructions), MODEL,
+                                       os.path.dirname(instructions))
     sent, failed, tokens, start = 0, 0, 0, time.time()
     pool = ThreadPoolExecutor(max_workers=WORKERS)
     try:

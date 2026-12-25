@@ -34,10 +34,15 @@ Each prompt is one fresh  codex exec  call (exactly the recipe of CSP/gpt.py):
     * memoryless   --ephemeral, run from an empty temporary folder (-C, no AGENTS.md, no project files),
                    --ignore-user-config + --ignore-rules (the login is still used)
     * no tools     shell tool, apps, plugins, browser, computer use, image tools, sub-agents, hooks and
-                   memories are switched off (--disable ...), web search is off (web_search=disabled),
-                   and the sandbox is read-only (-s read-only). A tool the model still manages to use
-                   shows up in the event stream: it is stored in "tool_events" and printed as a WARNING.
-    * plain model  model_instructions_file replaces Codex's coding-agent instructions with SYSTEM_PROMPT
+                   memories are switched off (--disable ...). That is not enough for these models, so
+                   codex_no_tools.py (repository root) also removes the JavaScript runner and sub-agents
+                   their catalog entry adds, turns web search off, and checks before anything is sent that
+                   the request carries no tool at all. The sandbox is read-only (-s read-only). A tool use
+                   that still shows up in the event stream is stored in "tool_events" and printed as a
+                   WARNING. Earlier runs only had the features switched off; none of their logged calls
+                   used a tool.
+    * plain model  model_instructions_file replaces Codex's coding-agent instructions with SYSTEM_PROMPT;
+                   the skill, permission and environment messages are off
 The prompt goes in through stdin. The reply is the last agent message of the --json event stream;
 the reasoning summary Codex shows, if any, is saved too ("reasoning"). The prompts are built by
 structure.py (build_prompt) and problem_scenario.py (PROBLEM_PROMPT) and the replies are scored by
@@ -68,6 +73,8 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.append(os.path.dirname(HERE))            # repository root
+import codex_no_tools
 import problem_scenario as ps
 import structure as st
 import task_runner as tr
@@ -400,7 +407,8 @@ def send_all(records: list):
     instructions = os.path.join(tempfile.mkdtemp(prefix="codex_instr_"), "instructions.md")
     with open(instructions, "w", encoding="utf-8") as f:     # kept outside the work folder
         f.write(SYSTEM_PROMPT)
-    cmd = codex_command(empty_cwd, instructions)
+    cmd = codex_no_tools.without_tools(codex_command(empty_cwd, instructions), MODEL,
+                                       os.path.dirname(instructions))
     sent, failed, tokens, start = 0, 0, 0, time.time()
     pool = ThreadPoolExecutor(max_workers=WORKERS)
     try:
