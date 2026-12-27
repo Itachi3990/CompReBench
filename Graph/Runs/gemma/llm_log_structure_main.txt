@@ -1,0 +1,350 @@
+directed/graph_01.txt cycles: 100/100 exact=True
+directed/graph_01.txt adjacency_matrix: 75.0/100 exact=False
+directed/graph_01.txt vertex_degrees: 100.0/100 exact=True
+directed/graph_02.txt cycles: 50/100 exact=False
+directed/graph_02.txt adjacency_matrix: 81.25/100 exact=False
+directed/graph_02.txt vertex_degrees: 50.0/100 exact=False
+directed/graph_03.txt cycles: 10/100 exact=False
+directed/graph_03.txt adjacency_matrix: 87.5/100 exact=False
+directed/graph_03.txt vertex_degrees: 87.5/100 exact=False
+directed/graph_04.txt cycles: 20/100 exact=False
+directed/graph_04.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_04.txt vertex_degrees: 30.0/100 exact=False
+directed/graph_05.txt cycles: 50/100 exact=False
+directed/graph_05.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_05.txt vertex_degrees: 70.0/100 exact=False
+directed/graph_06.txt cycles: 50/100 exact=False
+directed/graph_06.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_06.txt vertex_degrees: 50.0/100 exact=False
+directed/graph_07.txt cycles: 20/100 exact=False
+directed/graph_07.txt adjacency_matrix: 71.88/100 exact=False
+directed/graph_07.txt vertex_degrees: 56.25/100 exact=False
+directed/graph_08.txt cycles: 50/100 exact=False
+directed/graph_08.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_08.txt vertex_degrees: 10.0/100 exact=False
+directed/graph_09.txt cycles: 50/100 exact=False
+directed/graph_09.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_09.txt vertex_degrees: 80.0/100 exact=False
+directed/graph_10.txt cycles: 20/100 exact=False
+directed/graph_10.txt adjacency_matrix: 87.6/100 exact=False
+directed/graph_10.txt vertex_degrees: 63.64/100 exact=False
+directed/graph_11.txt cycles: 50/100 exact=False
+directed/graph_11.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_11.txt vertex_degrees: 29.17/100 exact=False
+directed/graph_12.txt cycles: 10/100 exact=False
+directed/graph_12.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_12.txt vertex_degrees: 11.54/100 exact=False
+directed/graph_13.txt cycles: 20/100 exact=False
+directed/graph_13.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_13.txt vertex_degrees: 67.86/100 exact=False
+directed/graph_14.txt cycles: 100/100 exact=True
+directed/graph_14.txt vertex_degrees: 23.33/100 exact=False
+directed/graph_15.txt cycles: 100/100 exact=True
+directed/graph_15.txt vertex_degrees: 0.0/100 exact=False
+directed/graph_16.txt cycles: 0/100 exact=False
+directed/graph_16.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_16.txt vertex_degrees: 56.67/100 exact=False
+directed/graph_17.txt cycles: 10/100 exact=False
+directed/graph_17.txt adjacency_matrix: 84.77/100 exact=False
+directed/graph_17.txt vertex_degrees: 65.62/100 exact=False
+directed/graph_18.txt cycles: 10/100 exact=False
+directed/graph_18.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_18.txt vertex_degrees: 15.62/100 exact=False
+directed/graph_19.txt cycles: 50/100 exact=False
+directed/graph_19.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_19.txt vertex_degrees: 0.0/100 exact=False
+directed/graph_20.txt cycles: 20/100 exact=False
+directed/graph_20.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_20.txt vertex_degrees: 58.82/100 exact=False
+directed/graph_21.txt cycles: 100/100 exact=True
+directed/graph_21.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_21.txt vertex_degrees: 5.56/100 exact=False
+directed/graph_22.txt cycles: 50/100 exact=False
+directed/graph_22.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_22.txt vertex_degrees: 5.56/100 exact=False
+directed/graph_23.txt cycles: 20/100 exact=False
+directed/graph_23.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_23.txt vertex_degrees: 50.0/100 exact=False
+directed/graph_24.txt cycles: 60/100 exact=False
+directed/graph_24.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_24.txt vertex_degrees: 21.05/100 exact=False
+directed/graph_25.txt cycles: 10/100 exact=False
+directed/graph_25.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_25.txt vertex_degrees: 55.0/100 exact=False
+directed/graph_26.txt cycles: 60/100 exact=False
+directed/graph_26.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_26.txt vertex_degrees: 12.5/100 exact=False
+directed/graph_27.txt cycles: 60/100 exact=False
+directed/graph_27.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_27.txt vertex_degrees: 2.5/100 exact=False
+directed/graph_28.txt cycles: 10/100 exact=False
+directed/graph_28.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_28.txt vertex_degrees: 2.5/100 exact=False
+directed/graph_29.txt cycles: 0/100 exact=False
+directed/graph_29.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_29.txt vertex_degrees: 57.5/100 exact=False
+directed/graph_30.txt cycles: 0/100 exact=False
+directed/graph_30.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_30.txt vertex_degrees: 70.0/100 exact=False
+directed/graph_31.txt cycles: 60/100 exact=False
+directed/graph_31.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_31.txt vertex_degrees: 60.71/100 exact=False
+directed/graph_32.txt cycles: 10/100 exact=False
+directed/graph_32.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_32.txt vertex_degrees: 46.67/100 exact=False
+directed/graph_33.txt cycles: 10/100 exact=False
+directed/graph_33.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_33.txt vertex_degrees: 1.67/100 exact=False
+directed/graph_34.txt cycles: 0/100 exact=False
+directed/graph_34.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_34.txt vertex_degrees: 61.67/100 exact=False
+directed/graph_35.txt cycles: 10/100 exact=False
+directed/graph_36.txt cycles: 0/100 exact=False
+directed/graph_36.txt vertex_degrees: 42.86/100 exact=False
+directed/graph_37.txt cycles: 10/100 exact=False
+directed/graph_37.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_37.txt vertex_degrees: 62.5/100 exact=False
+directed/graph_39.txt cycles: 0/100 exact=False
+directed/graph_39.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_39.txt vertex_degrees: 48.75/100 exact=False
+directed/graph_40.txt cycles: 10/100 exact=False
+directed/graph_40.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_40.txt vertex_degrees: 51.19/100 exact=False
+directed/graph_41.txt cycles: 0/100 exact=False
+directed/graph_41.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_41.txt vertex_degrees: 60.0/100 exact=False
+directed/graph_43.txt cycles: 10/100 exact=False
+directed/graph_43.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_43.txt vertex_degrees: 69.0/100 exact=False
+directed/graph_45.txt cycles: 10/100 exact=False
+directed/graph_45.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_45.txt vertex_degrees: 0.0/100 exact=False
+directed/graph_46.txt cycles: 0/100 exact=False
+directed/graph_46.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_46.txt vertex_degrees: 57.0/100 exact=False
+directed/graph_47.txt cycles: 20/100 exact=False
+directed/graph_47.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_47.txt vertex_degrees: 65.83/100 exact=False
+directed/graph_49.txt cycles: 50/100 exact=False
+directed/graph_49.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_49.txt vertex_degrees: 45.0/100 exact=False
+directed/graph_50.txt cycles: 60/100 exact=False
+directed/graph_50.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_50.txt vertex_degrees: 62.14/100 exact=False
+directed/graph_52.txt cycles: 50/100 exact=False
+directed/graph_52.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_52.txt vertex_degrees: 57.86/100 exact=False
+directed/graph_53.txt cycles: 10/100 exact=False
+directed/graph_53.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_53.txt vertex_degrees: 61.88/100 exact=False
+directed/graph_55.txt cycles: 50/100 exact=False
+directed/graph_55.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_55.txt vertex_degrees: 52.5/100 exact=False
+directed/graph_56.txt cycles: 10/100 exact=False
+directed/graph_56.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_56.txt vertex_degrees: 27.22/100 exact=False
+directed/graph_58.txt cycles: 50/100 exact=False
+directed/graph_58.txt vertex_degrees: 53.89/100 exact=False
+directed/graph_59.txt cycles: 60/100 exact=False
+directed/graph_59.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_59.txt vertex_degrees: 59.5/100 exact=False
+directed/graph_61.txt cycles: 50/100 exact=False
+directed/graph_61.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_61.txt vertex_degrees: 39.5/100 exact=False
+undirected/graph_01.txt cycles: 60/100 exact=False
+undirected/graph_01.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_01.txt vertex_degrees: 20.0/100 exact=False
+undirected/graph_02.txt cycles: 60/100 exact=False
+undirected/graph_02.txt adjacency_matrix: 44.0/100 exact=False
+undirected/graph_02.txt vertex_degrees: 30.0/100 exact=False
+undirected/graph_03.txt cycles: 50/100 exact=False
+undirected/graph_03.txt adjacency_matrix: 84.0/100 exact=False
+undirected/graph_03.txt vertex_degrees: 80.0/100 exact=False
+undirected/graph_04.txt cycles: 20/100 exact=False
+undirected/graph_04.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_04.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_05.txt cycles: 60/100 exact=False
+undirected/graph_05.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_05.txt vertex_degrees: 16.67/100 exact=False
+undirected/graph_06.txt cycles: 60/100 exact=False
+undirected/graph_06.txt adjacency_matrix: 61.22/100 exact=False
+undirected/graph_06.txt vertex_degrees: 50.0/100 exact=False
+undirected/graph_07.txt cycles: 60/100 exact=False
+undirected/graph_07.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_07.txt vertex_degrees: 12.5/100 exact=False
+undirected/graph_08.txt cycles: 100/100 exact=True
+undirected/graph_08.txt adjacency_matrix: 46.91/100 exact=False
+undirected/graph_08.txt vertex_degrees: 11.11/100 exact=False
+undirected/graph_09.txt cycles: 0/100 exact=False
+undirected/graph_09.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_09.txt vertex_degrees: 90.0/100 exact=False
+undirected/graph_10.txt cycles: 50/100 exact=False
+undirected/graph_10.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_10.txt vertex_degrees: 18.18/100 exact=False
+undirected/graph_11.txt cycles: 60/100 exact=False
+undirected/graph_11.txt adjacency_matrix: 58.33/100 exact=False
+undirected/graph_11.txt vertex_degrees: 16.67/100 exact=False
+undirected/graph_12.txt cycles: 50/100 exact=False
+undirected/graph_12.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_12.txt vertex_degrees: 7.69/100 exact=False
+undirected/graph_13.txt cycles: 20/100 exact=False
+undirected/graph_13.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_13.txt vertex_degrees: 32.14/100 exact=False
+undirected/graph_14.txt cycles: 100/100 exact=True
+undirected/graph_14.txt adjacency_matrix: 48.89/100 exact=False
+undirected/graph_14.txt vertex_degrees: 26.67/100 exact=False
+undirected/graph_15.txt cycles: 100/100 exact=True
+undirected/graph_15.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_15.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_16.txt cycles: 0/100 exact=False
+undirected/graph_16.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_16.txt vertex_degrees: 70.0/100 exact=False
+undirected/graph_17.txt cycles: 10/100 exact=False
+undirected/graph_17.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_17.txt vertex_degrees: 37.5/100 exact=False
+undirected/graph_18.txt cycles: 60/100 exact=False
+undirected/graph_18.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_18.txt vertex_degrees: 6.25/100 exact=False
+undirected/graph_19.txt cycles: 100/100 exact=True
+undirected/graph_19.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_19.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_20.txt cycles: 10/100 exact=False
+undirected/graph_20.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_20.txt vertex_degrees: 29.41/100 exact=False
+undirected/graph_21.txt cycles: 60/100 exact=False
+undirected/graph_21.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_21.txt vertex_degrees: 33.33/100 exact=False
+undirected/graph_22.txt cycles: 100/100 exact=True
+undirected/graph_22.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_22.txt vertex_degrees: 11.11/100 exact=False
+undirected/graph_23.txt cycles: 60/100 exact=False
+undirected/graph_23.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_23.txt vertex_degrees: 13.16/100 exact=False
+undirected/graph_24.txt cycles: 100/100 exact=True
+undirected/graph_24.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_24.txt vertex_degrees: 10.53/100 exact=False
+undirected/graph_25.txt cycles: 100/100 exact=True
+undirected/graph_25.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_25.txt vertex_degrees: 15.0/100 exact=False
+undirected/graph_26.txt cycles: 60/100 exact=False
+undirected/graph_26.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_26.txt vertex_degrees: 10.0/100 exact=False
+undirected/graph_27.txt cycles: 50/100 exact=False
+undirected/graph_27.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_27.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_28.txt cycles: 60/100 exact=False
+undirected/graph_28.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_28.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_29.txt cycles: 0/100 exact=False
+undirected/graph_29.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_29.txt vertex_degrees: 50.0/100 exact=False
+undirected/graph_30.txt cycles: 0/100 exact=False
+undirected/graph_30.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_30.txt vertex_degrees: 26.0/100 exact=False
+undirected/graph_31.txt cycles: 10/100 exact=False
+undirected/graph_31.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_31.txt vertex_degrees: 12.5/100 exact=False
+undirected/graph_32.txt cycles: 10/100 exact=False
+undirected/graph_32.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_32.txt vertex_degrees: 16.67/100 exact=False
+undirected/graph_33.txt cycles: 10/100 exact=False
+undirected/graph_33.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_34.txt cycles: 0/100 exact=False
+undirected/graph_34.txt vertex_degrees: 20.0/100 exact=False
+undirected/graph_35.txt cycles: 60/100 exact=False
+undirected/graph_35.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_36.txt cycles: 0/100 exact=False
+undirected/graph_36.txt vertex_degrees: 18.57/100 exact=False
+undirected/graph_37.txt cycles: 60/100 exact=False
+undirected/graph_37.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_37.txt vertex_degrees: 7.5/100 exact=False
+undirected/graph_38.txt cycles: 10/100 exact=False
+undirected/graph_38.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_38.txt vertex_degrees: 2.5/100 exact=False
+undirected/graph_39.txt cycles: 0/100 exact=False
+undirected/graph_39.txt vertex_degrees: 58.75/100 exact=False
+undirected/graph_40.txt cycles: 10/100 exact=False
+undirected/graph_40.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_40.txt vertex_degrees: 7.14/100 exact=False
+undirected/graph_41.txt cycles: 0/100 exact=False
+undirected/graph_41.txt vertex_degrees: 17.78/100 exact=False
+undirected/graph_42.txt cycles: 60/100 exact=False
+undirected/graph_42.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_43.txt cycles: 60/100 exact=False
+undirected/graph_43.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_43.txt vertex_degrees: 4.0/100 exact=False
+undirected/graph_45.txt cycles: 60/100 exact=False
+undirected/graph_45.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_45.txt vertex_degrees: 0.0/100 exact=False
+undirected/graph_46.txt cycles: 0/100 exact=False
+undirected/graph_46.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_46.txt vertex_degrees: 44.0/100 exact=False
+undirected/graph_47.txt cycles: 60/100 exact=False
+undirected/graph_47.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_47.txt vertex_degrees: 1.67/100 exact=False
+undirected/graph_49.txt cycles: 0/100 exact=False
+undirected/graph_49.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_49.txt vertex_degrees: 40.0/100 exact=False
+undirected/graph_50.txt cycles: 60/100 exact=False
+undirected/graph_50.txt vertex_degrees: 2.86/100 exact=False
+undirected/graph_52.txt cycles: 0/100 exact=False
+undirected/graph_52.txt vertex_degrees: 50.71/100 exact=False
+undirected/graph_53.txt cycles: 60/100 exact=False
+undirected/graph_53.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_53.txt vertex_degrees: 4.38/100 exact=False
+undirected/graph_55.txt cycles: 0/100 exact=False
+undirected/graph_55.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_55.txt vertex_degrees: 41.88/100 exact=False
+undirected/graph_56.txt cycles: 10/100 exact=False
+undirected/graph_56.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_56.txt vertex_degrees: 6.67/100 exact=False
+undirected/graph_58.txt cycles: 50/100 exact=False
+undirected/graph_58.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_58.txt vertex_degrees: 35.56/100 exact=False
+undirected/graph_59.txt cycles: 10/100 exact=False
+undirected/graph_59.txt vertex_degrees: 9.0/100 exact=False
+undirected/graph_61.txt cycles: 0/100 exact=False
+undirected/graph_61.txt vertex_degrees: 50.5/100 exact=False
+cycles: 108 judged, mean 36.30, exact 11/108
+adjacency_matrix: 92 judged, mean 9.04, exact 0/92
+vertex_degrees: 107 judged, mean 32.45, exact 1/107
+Inference errors: 59
+context_limit: 45
+error: 14
+BREAKDOWN BY DIRECTION, SIZE, DENSITY, QUESTION AND ENCODING
+('directed', 'large', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=5, completed=0, context_limit=5, other_errors=0, mean=N/A
+('directed', 'large', 'dense', 'cycles', 'twinport_compressed'): attempted=5, completed=0, context_limit=5, other_errors=0, mean=N/A
+('directed', 'large', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=5, completed=0, context_limit=5, other_errors=0, mean=N/A
+('directed', 'large', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=10, completed=9, context_limit=0, other_errors=1, mean=0.00
+('directed', 'large', 'sparse', 'cycles', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=41.00
+('directed', 'large', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=52.53
+('directed', 'medium', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=7, completed=3, context_limit=4, other_errors=0, mean=0.00
+('directed', 'medium', 'dense', 'cycles', 'twinport_compressed'): attempted=7, completed=4, context_limit=3, other_errors=0, mean=22.50
+('directed', 'medium', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=7, completed=3, context_limit=4, other_errors=0, mean=2.22
+('directed', 'medium', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=15, completed=14, context_limit=0, other_errors=1, mean=0.00
+('directed', 'medium', 'sparse', 'cycles', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=12.00
+('directed', 'medium', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=50.36
+('directed', 'small', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=7, completed=6, context_limit=0, other_errors=1, mean=0.00
+('directed', 'small', 'dense', 'cycles', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=47.14
+('directed', 'small', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=15.30
+('directed', 'small', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=17, completed=16, context_limit=0, other_errors=1, mean=30.50
+('directed', 'small', 'sparse', 'cycles', 'twinport_compressed'): attempted=17, completed=17, context_limit=0, other_errors=0, mean=40.59
+('directed', 'small', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=17, completed=17, context_limit=0, other_errors=0, mean=53.01
+('undirected', 'large', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=5, completed=0, context_limit=5, other_errors=0, mean=N/A
+('undirected', 'large', 'dense', 'cycles', 'twinport_compressed'): attempted=5, completed=0, context_limit=5, other_errors=0, mean=N/A
+('undirected', 'large', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=5, completed=0, context_limit=5, other_errors=0, mean=N/A
+('undirected', 'large', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=10, completed=6, context_limit=0, other_errors=4, mean=0.00
+('undirected', 'large', 'sparse', 'cycles', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=25.00
+('undirected', 'large', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=24.32
+('undirected', 'medium', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=7, completed=3, context_limit=2, other_errors=2, mean=0.00
+('undirected', 'medium', 'dense', 'cycles', 'twinport_compressed'): attempted=7, completed=6, context_limit=1, other_errors=0, mean=41.67
+('undirected', 'medium', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=7, completed=6, context_limit=1, other_errors=0, mean=0.42
+('undirected', 'medium', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=15, completed=11, context_limit=0, other_errors=4, mean=0.00
+('undirected', 'medium', 'sparse', 'cycles', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=24.67
+('undirected', 'medium', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=20.53
+('undirected', 'small', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=9.09
+('undirected', 'small', 'dense', 'cycles', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=71.00
+('undirected', 'small', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=10.91
+('undirected', 'small', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=14, completed=14, context_limit=0, other_errors=0, mean=18.03
+('undirected', 'small', 'sparse', 'cycles', 'twinport_compressed'): attempted=14, completed=14, context_limit=0, other_errors=0, mean=45.71
+('undirected', 'small', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=14, completed=14, context_limit=0, other_errors=0, mean=36.70

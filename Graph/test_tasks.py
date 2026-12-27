@@ -492,6 +492,85 @@ def test_syntax_leniency():
 
 
 # ----------------------------------------------------------------------------
+def test_structure_leniency():
+    """structure.py (adjacency matrix, degrees, cycles): a correct answer scores 100 whatever its formatting."""
+    import structure as st
+    rng = random.Random(3)
+    files = [(k, f.name) for k in ("directed", "undirected") for f in sorted((tr.BASE_DIR / "Graph samples" / k).glob("*.txt"))]
+    for kind, name in rng.sample(files, 25):
+        g = Graph.from_file(str(tr.BASE_DIR / "Graph samples" / kind / name))
+        if len(g.vertices) > 40:
+            continue
+        matrix = g.get_adjacency_matrix()
+        truth = {v: {k: d[k] for k in ("in_degree", "out_degree")} for v, d in g.get_indegree_and_outdegree_of_every_vertex().items()}
+        pretty = json.dumps(matrix, indent=2)
+        variants = {
+            "adjacency_matrix": [f"ADJACENCY MATRIX: {matrix}", f"{matrix}", f"```python\n{matrix}\n```",
+                                 f"```python\n{pretty}\n```", f"**ADJACENCY MATRIX:** {matrix}", f"adjacency matrix = {matrix}",
+                                 f"ADJACENCY_MATRIX:\n{pretty}", f"Here you go:\n{matrix}\nHope it helps.",
+                                 f"ADJACENCY MATRIX: a list of lists\nADJACENCY MATRIX: {matrix}"],
+            "vertex_degrees": [f"VERTEX_DEGREES: {truth}", f"{json.dumps(truth)}", f"```python\n{truth}\n```",
+                               f"```python\nVERTEX_DEGREES = {truth}\n```", f"```json\n{json.dumps(truth, indent=2)}\n```",
+                               f"**VERTEX_DEGREES:** {json.dumps(truth)}", f"vertex_degrees: {truth}\n\nDone."],
+        }
+        for question, texts in variants.items():
+            for text in texts:
+                r = st.score_response(text, g, question)
+                check(r["score"] == 100 and r["exact"], f"{kind}/{name} {question} format {text[:60]!r} scored {r['score']}")
+        check(st.score_response("I do not know.", g, "adjacency_matrix")["score"] == 0, "no matrix -> 0")
+        check(st.score_response("[[1, 2], [3]]", g, "adjacency_matrix")["score"] == 0, "malformed matrix -> 0")
+        # cycles
+        witness = st.find_cycle(g)
+        loops = [v for v, ns in g.adjacency.items() if v in ns]
+        cyc = "None" if witness is None else "-".join(witness)
+        loop = "None" if not loops else f"{loops[0]}-{loops[0]}"
+        base = {"HAS_SELF_LOOPS": str(bool(loops)), "EXAMPLE_SELF_LOOP": loop, "HAS_CYCLE": str(witness is not None), "EXAMPLE_CYCLE": cyc}
+        formats = [lambda k, v: f"{k}: {v}", lambda k, v: f"{k.lower()} = {v}", lambda k, v: f"**{k}:** {v}",
+                   lambda k, v: f"- {k}: {v}.", lambda k, v: f'"{k}": "{v}"']
+        for fmt in formats:
+            text = "\n".join(fmt(k, v) for k, v in base.items())
+            for wrapped in (text, f"```\n{text}\n```", f"Answer:\n{text}\nThanks"):
+                r = st.score_response(wrapped, g, "cycles")
+                check(r["score"] == 100, f"{kind}/{name} cycles {wrapped[:80]!r} scored {r['score']}")
+        if witness:
+            arrows = "\n".join(f"{k}: {'->'.join(witness) if k == 'EXAMPLE_CYCLE' else v}" for k, v in base.items())
+            check(st.score_response(arrows, g, "cycles")["score"] == 100, "cycle written with arrows")
+
+
+# ----------------------------------------------------------------------------
+def test_scenario_leniency():
+    """problem_scenario.py: right algorithms are accepted in any wording; wrong ones never are."""
+    import problem_scenario as ps
+    def ok(category, choice, extra=""):
+        return ps.score_response(f"ALGORITHM NAME: {choice}\nEXPLANATION OF ALGORITHM CHOICE: because.{extra}", category, "problem1.txt")
+    right = [("Cycle_Check", "Tarjan's strongly connected components algorithm"), ("Cycle_Check", "Depth-first search"),
+             ("Cycle_Check", "Topological sort"), ("Topological_Sort", "Topological sort"), ("Topological_Sort", "Topological Sorting"),
+             ("Topological_Sort", "Kahn's algorithm"), ("Topological_Sort", "Topological sort (implied by Kahn's algorithm)"),
+             ("Max_Flow", "Ford-Fulkerson algorithm"), ("Max_Flow", "Ford\u2013Fulkerson method"), ("Minimum_Cut", "Ford-Fulkerson algorithm"),
+             ("Minimum_Cut", "Minimum cut algorithm"), ("Minimum_Cut", "Max-flow min-cut"), ("Max_Flow", "Max flow algorithm (not listed; closest is Dinic's algorithm)"),
+             ("Bipartite_Matching", "Max Flow"), ("Bipartite_Matching", "Ford-Fulkerson algorithm"), ("SCC", "Strongly Connected Components algorithm"),
+             ("SCC", "Kosaraju's algorithm"), ("MST", "Prim's algorithm"), ("All_Pairs_Shortest_Path", "Johnson's algorithm"),
+             ("Max_Flow", "**Dinic\u2019s algorithm**"), ("Shortest_Path", "dijkstra"), ("BFS_DFS", "BFS")]
+    for category, choice in right:
+        check(ok(category, choice)["correct"], f"{category}: {choice!r} should be accepted")
+    wrong = [("TSP", "Dijkstra's algorithm"), ("TSP", "Floyd-Warshall algorithm"), ("Bipartite_Matching", "Kruskal's algorithm"),
+             ("Bipartite_Matching", "Held-Karp algorithm"), ("Shortest_Path_Negative_Weights", "Dijkstra's algorithm"),
+             ("Max_Flow", "Dijkstra's algorithm"), ("Minimum_Cut", "Kruskal's algorithm"), ("Topological_Sort", "Dijkstra's algorithm"),
+             ("MST", "Floyd-Warshall algorithm"), ("SCC", "Depth-first search"), ("Cycle_Check", "Bellman-Ford algorithm"),
+             ("Minimum_Cut", "Karnaugh map optimization (implied by minimum-cut problem)"), ("Max_Flow", ""), ("TSP", "Topological sort")]
+    for category, choice in wrong:
+        check(not ok(category, choice)["correct"], f"{category}: {choice!r} should be rejected")
+    check(not ok("Max_Flow", "Ford-Fulkerson algorithm")["listed"] and ok("Max_Flow", "Dinic's algorithm")["listed"],
+          "'Choice Listed' is only true for names in the list")
+    # the model corrects itself: the LAST ALGORITHM NAME line is the final answer
+    two = "ALGORITHM NAME: Dijkstra's algorithm\n\nactually no\nALGORITHM NAME: Held-Karp algorithm\nEXPLANATION OF ALGORITHM CHOICE: x"
+    check(ps.score_response(two, "TSP", "problem1.txt")["correct"], "last ALGORITHM NAME line wins")
+    two = "ALGORITHM NAME: Held-Karp algorithm\nALGORITHM NAME: Dijkstra's algorithm"
+    check(not ps.score_response(two, "TSP", "problem1.txt")["correct"], "last line wins (wrong at the end)")
+    check(ps.score_response("**ALGORITHM NAME:** *Held-Karp algorithm*", "TSP", "problem1.txt")["correct"], "bold label and italic value")
+
+
+# ----------------------------------------------------------------------------
 def test_prompts_and_runner():
     totals = {}
     for name in tr.TASK_NAMES:
@@ -522,7 +601,7 @@ def test_prompts_and_runner():
 
 def main():
     tests = [test_instances_match_solvers, test_solvers_against_independent_methods, test_prompt_examples_are_correct,
-             test_analysis_tags, test_scoring, test_syntax_leniency, test_prompts_and_runner, test_compare_runs]
+             test_analysis_tags, test_scoring, test_syntax_leniency, test_structure_leniency, test_scenario_leniency, test_prompts_and_runner, test_compare_runs]
     totals = None
     for test in tests:
         result = test()

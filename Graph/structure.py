@@ -163,37 +163,98 @@ def valid_cycle(graph, cycle):
                for u, v in zip(cycle, cycle[1:]))
 
 
-def _literal(response, label):
-    match = re.search(r"(?im)^\s*" + re.escape(label) + r"\s*:\s*", response)
-    if not match:
+# Reading the answers is lenient on purpose: only the graph reasoning is graded, not the formatting. The label may
+# be missing, in any case, with ':' or '=', in bold / bullets / quotes / a code fence ("```python"), the value may
+# have prose or a trailing period around it. The LAST occurrence of a label wins (echoed format lines come first).
+_UNICODE = {0x2212: "-", 0x2013: "-", 0x2014: "-", 0x2010: "-", 0xFF1A: ":", 0x201C: '"', 0x201D: '"',
+            0x2018: "'", 0x2019: "'", 0x00A0: " "}
+
+
+def _clean(response):
+    text = re.sub(r"(?m)^([ \t]*)\*[ \t]+", r"\1- ", str(response).replace("\r\n", "\n").replace("\r", "\n"))
+    return text.replace("*", "").replace("`", "").translate(_UNICODE)
+
+
+def _after_label(response, label):
+    """The cleaned text after the last 'LABEL:' / 'LABEL =' (the label may be quoted or have spaces/underscores
+    in either place), or None if the label is absent."""
+    words = [re.escape(w) for w in re.split(r"[_\s]+", label) if w]
+    pattern = re.compile(r"(?<![A-Za-z0-9])[\"']?" + r"[_ \t\-]*".join(words) + r"[\"']?[ \t]*[:=][ \t]*", re.IGNORECASE)
+    text = _clean(response)
+    found = list(pattern.finditer(text))
+    return text[found[-1].end():] if found else None
+
+
+def _balanced(text, opener):
+    """The first bracketed group of text that starts with `opener` ('[' or '{'), or None."""
+    closer, start = {"[": "]", "{": "}"}[opener], text.find(opener)
+    if start < 0:
         return None
-    try:
-        value = response[match.end():].strip()
-        return ast.literal_eval(value)
-    except (ValueError, SyntaxError):
+    depth, quote = 0, None
+    for i in range(start, len(text)):
+        c = text[i]
+        if quote:
+            quote = None if c == quote else quote
+        elif c in "\"'":
+            quote = c
+        elif c in "[{":
+            depth += 1
+        elif c in "]}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1] if c == closer else None
+    return None
+
+
+def _literal(response, label, opener):
+    """The Python literal (list for '[', dict for '{') of the answer: after the label if it is there, otherwise
+    the first such bracket group anywhere in the reply."""
+    for text in (_after_label(response, label), _clean(response)):
+        group = _balanced(text, opener) if text is not None else None
+        if group is None:
+            continue
+        for load in (ast.literal_eval, json.loads):
+            try:
+                return load(group)
+            except (ValueError, SyntaxError, TypeError):
+                pass
+    return None
+
+
+def _line_value(response, label):
+    """The rest of the line after the last 'LABEL:' with quotes / trailing punctuation removed, or None."""
+    rest = _after_label(response, label)
+    if rest is None:
         return None
+    return rest.split("\n", 1)[0].strip().strip("\"'").rstrip(".,;").strip().strip("\"'").strip()
+
+
+def _boolean(response, label):
+    value = _line_value(response, label)
+    match = re.match(r"(true|false|yes|no)\b", value or "", re.IGNORECASE)
+    return None if not match else match.group(1).lower() in ("true", "yes")
+
+
+def _vertex_chain(value):
+    """'A-B-C-A', 'A -> B -> C -> A' or 'A, B, C, A' as a list of vertex names."""
+    return [t for t in re.split(r"\s*(?:->|-+|\u2192|,)\s*", value.strip("[]() ")) if t]
 
 
 def score_response(response, graph, question):
     """Return an exact result and an interpretable partial score out of 100."""
     if question == "cycles":
-        def boolean(label):
-            m = re.search(r"(?im)^\s*" + label + r"\s*:\s*(true|false)\s*$", response)
-            return m.group(1).lower() == "true" if m else None
-        loop, cyclic = boolean("HAS_SELF_LOOPS"), boolean("HAS_CYCLE")
-        loop_match = re.search(r"(?im)^\s*EXAMPLE_SELF_LOOP\s*:\s*(.*?)\s*$", response)
-        loop_example = loop_match.group(1).strip() if loop_match else None
-        match = re.search(r"(?im)^\s*EXAMPLE_CYCLE\s*:\s*(.*?)\s*$", response)
-        example = match.group(1).strip() if match else None
+        loop, cyclic = _boolean(response, "HAS_SELF_LOOPS"), _boolean(response, "HAS_CYCLE")
+        loop_example = _line_value(response, "EXAMPLE_SELF_LOOP")
+        example = _line_value(response, "EXAMPLE_CYCLE")
         loop_vertices = [v for v, neighbors in graph.adjacency.items() if v in neighbors]
         if loop_vertices:
-            parts = [v.strip() for v in loop_example.split("-")] if loop_example is not None else []
+            parts = _vertex_chain(loop_example) if loop_example is not None else []
             loop_example_ok = len(parts) == 2 and parts[0] == parts[1] and parts[0] in loop_vertices
         else:
             loop_example_ok = loop_example is not None and loop_example.lower() == "none"
         witness = find_cycle(graph)
         cycle_ok = (example is not None and example.lower() == "none") if witness is None else (
-            example is not None and valid_cycle(graph, [v.strip() for v in example.split("-")]))
+            example is not None and valid_cycle(graph, _vertex_chain(example)))
         checks = [loop == graph.has_self_loops(), loop_example_ok, cyclic == bool(witness), cycle_ok]
         score = sum(weight for ok, weight in zip(checks, (10, 40, 10, 40)) if ok)
         return {"score": score, "exact": all(checks),
@@ -205,7 +266,7 @@ def score_response(response, graph, question):
                 "detail": {"self_loops_correct": checks[0], "example_self_loop_valid": checks[1],
                            "cycle_verdict_correct": checks[2], "example_cycle_valid": checks[3]}}
     if question == "adjacency_matrix":
-        value = _literal(response, "ADJACENCY MATRIX")
+        value = _literal(response, "ADJACENCY MATRIX", "[")
         n = len(graph.vertices)
         valid = (isinstance(value, list) and len(value) == n and all(
             isinstance(row, list) and len(row) == n and all(type(x) in (int, float) for x in row)
@@ -216,7 +277,7 @@ def score_response(response, graph, question):
                 "expected": graph.get_adjacency_matrix(), "parsed": matrix,
                 "detail": {"row_score": graph.get_adjacency_matrix_row_score(matrix) if valid else 0.0}}
     if question == "vertex_degrees":
-        value = _literal(response, "VERTEX_DEGREES")
+        value = _literal(response, "VERTEX_DEGREES", "{")
         valid = isinstance(value, dict) and all(isinstance(k, str) and isinstance(v, dict) and
             all(type(v.get(key)) is int and v[key] >= 0 for key in ("in_degree", "out_degree"))
             for k, v in value.items())

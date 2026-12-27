@@ -92,7 +92,7 @@ directed/graph_31.txt cycles: 100/100 exact=True
 directed/graph_31.txt adjacency_matrix: 100.0/100 exact=True
 directed/graph_31.txt vertex_degrees: 100.0/100 exact=True
 directed/graph_32.txt cycles: 100/100 exact=True
-directed/graph_32.txt adjacency_matrix: 0.0/100 exact=False
+directed/graph_32.txt adjacency_matrix: 100.0/100 exact=True
 directed/graph_32.txt vertex_degrees: 98.33/100 exact=False
 directed/graph_33.txt cycles: 100/100 exact=True
 directed/graph_33.txt adjacency_matrix: 100.0/100 exact=True
@@ -362,10 +362,10 @@ undirected/graph_60.txt cycles: 100/100 exact=True
 undirected/graph_60.txt adjacency_matrix: 0.0/100 exact=False
 undirected/graph_60.txt vertex_degrees: 100.0/100 exact=True
 undirected/graph_61.txt cycles: 100/100 exact=True
-undirected/graph_61.txt adjacency_matrix: 0.0/100 exact=False
+undirected/graph_61.txt adjacency_matrix: 99.12/100 exact=False
 undirected/graph_61.txt vertex_degrees: 100.0/100 exact=True
 cycles: 122 judged, mean 99.59, exact 121/122
-adjacency_matrix: 122 judged, mean 77.85, exact 88/122
+adjacency_matrix: 122 judged, mean 79.48, exact 89/122
 vertex_degrees: 122 judged, mean 99.91, exact 117/122
 Inference errors: 0
 BREAKDOWN BY DIRECTION, SIZE, DENSITY, QUESTION AND ENCODING
@@ -378,7 +378,7 @@ BREAKDOWN BY DIRECTION, SIZE, DENSITY, QUESTION AND ENCODING
 ('directed', 'medium', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=99.93
 ('directed', 'medium', 'dense', 'cycles', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=100.00
 ('directed', 'medium', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=99.80
-('directed', 'medium', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=93.30
+('directed', 'medium', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=99.97
 ('directed', 'medium', 'sparse', 'cycles', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=100.00
 ('directed', 'medium', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=15, completed=15, context_limit=0, other_errors=0, mean=99.89
 ('directed', 'small', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=100.00
@@ -390,7 +390,7 @@ BREAKDOWN BY DIRECTION, SIZE, DENSITY, QUESTION AND ENCODING
 ('undirected', 'large', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=5, completed=5, context_limit=0, other_errors=0, mean=20.00
 ('undirected', 'large', 'dense', 'cycles', 'twinport_compressed'): attempted=5, completed=5, context_limit=0, other_errors=0, mean=100.00
 ('undirected', 'large', 'dense', 'vertex_degrees', 'twinport_compressed'): attempted=5, completed=5, context_limit=0, other_errors=0, mean=100.00
-('undirected', 'large', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=29.91
+('undirected', 'large', 'sparse', 'adjacency_matrix', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=39.82
 ('undirected', 'large', 'sparse', 'cycles', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=100.00
 ('undirected', 'large', 'sparse', 'vertex_degrees', 'twinport_compressed'): attempted=10, completed=10, context_limit=0, other_errors=0, mean=100.00
 ('undirected', 'medium', 'dense', 'adjacency_matrix', 'twinport_compressed'): attempted=7, completed=7, context_limit=0, other_errors=0, mean=85.70

@@ -24,7 +24,7 @@ All graphs have at most 40 vertices in the runs described here.
 |---|---|
 | `graph.py` | The `Graph` class: reading sample files, twinport encodings, adjacency matrix, degrees, scoring helpers, and graph properties (connected, acyclic, negative weights, density, dense/sparse). |
 | `structure.py` | The structure test for **SLMs** served through an OpenAI-compatible local server (LM Studio / llama.cpp). Also holds the prompts and the scoring that `claude.py` and `gpt.py` reuse. |
-| `problem_scenario.py` | The algorithm-choice test for SLMs, plus its scoring. |
+| `problem_scenario.py` | The algorithm-choice test for SLMs, plus its scoring. A choice is correct if it is any accepted algorithm for the scenario, including well-known ones that are not in the list shown to the model (Ford-Fulkerson, Prim, Kosaraju ...) and the plain name of the right problem ("Topological sort", "Max flow"); with several `ALGORITHM NAME` lines the last one counts. Wrong algorithms (Dijkstra for TSP, Kruskal for matching) are never accepted. `rescore(csv, txt)` scores a finished run again without model calls. |
 | `path_cost.py`, `topological_order.py`, `one_step.py` | The three new tests for **SLMs** (`python Graph/<file>.py`): prompts, answer format and scoring of each. |
 | `task_runner.py` | Shared by those three: loads the instances, builds the prompts, runs an SLM (resumable), reads the answers, writes the CSV/txt. |
 | `algorithms.py` | Reference solvers (path check, topological order, BFS, Dijkstra, Prim, Kahn) that produce the correct answers. |

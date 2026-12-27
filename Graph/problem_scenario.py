@@ -60,7 +60,7 @@ ACCEPTED_BY_CATEGORY = {
     "All_Pairs_Shortest_Path": {"Floyd-Warshall algorithm"},
     "BFS_DFS": {"Breadth-first search", "Depth-first search"},
     "Bipartite_Matching": {"Hopcroft-Karp algorithm", "Dinic's algorithm", "Edmonds-Karp algorithm"},
-    "Cycle_Check": {"Depth-first search", "Kahn's algorithm"},
+    "Cycle_Check": {"Depth-first search", "Kahn's algorithm", "Tarjan's strongly connected components algorithm"},
     "MST": {"Kruskal's algorithm"},
     "Max_Flow": {"Dinic's algorithm", "Edmonds-Karp algorithm"},
     "Minimum_Cut": {"Dinic's algorithm", "Edmonds-Karp algorithm"},
@@ -71,6 +71,26 @@ ACCEPTED_BY_CATEGORY = {
     "TSP": {"Held-Karp algorithm"},
 }
 SCENARIO_ANSWERS = {}
+
+# Correct answers that are NOT in the list shown to the model: other well-known algorithms for the same objective and
+# the plain name of the right problem or method ("Topological sort", "Max flow", "Ford-Fulkerson"). The list in the
+# prompt is unchanged (so every model sees the same prompt); a model that names one of these is still right, only
+# "Choice Listed" stays False. A wrong algorithm (Dijkstra for TSP, Kruskal for matching) is never accepted here.
+# Names are compared after normalize_algorithm(): case, punctuation, "the", "algorithm", "method" and 's are ignored.
+ACCEPTED_UNLISTED_BY_CATEGORY = {
+    "All_Pairs_Shortest_Path": ["Johnson's algorithm", "All-pairs shortest path"],
+    "Bipartite_Matching": ["Ford-Fulkerson algorithm", "Hungarian algorithm", "Kuhn's algorithm", "Kuhn-Munkres algorithm",
+                           "Maximum bipartite matching", "Bipartite matching", "Maximum matching", "Max flow",
+                           "Maximum flow", "Push-relabel algorithm"],
+    "Cycle_Check": ["Topological sort", "Topological sorting", "Cycle detection"],
+    "MST": ["Prim's algorithm", "Boruvka's algorithm", "Minimum spanning tree"],
+    "Max_Flow": ["Ford-Fulkerson algorithm", "Push-relabel algorithm", "Max flow", "Maximum flow", "Max-flow min-cut"],
+    "Minimum_Cut": ["Ford-Fulkerson algorithm", "Push-relabel algorithm", "Max flow", "Maximum flow", "Max-flow min-cut",
+                    "Minimum cut", "Min cut", "Minimum s-t cut", "Min-cut"],
+    "SCC": ["Kosaraju's algorithm", "Strongly connected components", "SCC"],
+    "Topological_Sort": ["Topological sort", "Topological sorting", "Topological ordering", "Topological order"],
+}
+
 
 PROBLEM_PROMPT = """DO NOT USE THE INTERNET.
 Read the scenario and select exactly one algorithm from the list below that can
@@ -128,7 +148,7 @@ def normalize_algorithm(text):
     text = unicodedata.normalize("NFKC", text).casefold()
     text = text.replace("’", "'").replace("–", "-").replace("—", "-")
     text = re.sub(r"['’]s\b", "", text)
-    text = re.sub(r"\b(?:the|algorithm)\b", " ", text)
+    text = re.sub(r"\b(?:the|algorithm|method)\b", " ", text)
     return " ".join(re.findall(r"[a-z0-9]+", text))
 
 
@@ -146,21 +166,35 @@ for _algorithm in ALGORITHM_CHOICES:
     ALGORITHM_ALIASES[normalize_algorithm(_algorithm)] = _algorithm
 
 
+def _choice_candidates(choice):
+    """The whole line, then the part before a parenthetical remark or a ' - ' comment ('Max flow (not listed)')."""
+    core = re.split(r"\s+[(\[]|\s+[-\u2013\u2014]\s+|\s*[:;]\s", choice.strip(" \t*_`\"'"), maxsplit=1)[0]
+    return [choice, core.strip(" \t*_`\"'")]
+
+
 def score_response(response, category, filename):
-    """Accept recognizable variants of one listed choice; log the explanation."""
+    """Accept recognizable variants of one listed choice; log the explanation. If the reply has several
+    ALGORITHM NAME lines (the model corrected itself), the LAST one is its final answer. A correct algorithm
+    that is not in the list (see ACCEPTED_UNLISTED_BY_CATEGORY) counts as correct but is not 'listed'."""
     accepted = SCENARIO_ANSWERS.get((category, filename), ACCEPTED_BY_CATEGORY[category])
+    unlisted = {normalize_algorithm(n) for n in ACCEPTED_UNLISTED_BY_CATEGORY.get(category, [])}
     algorithm_lines = re.findall(r"(?im)^[ \t]*(?:[-*][ \t]+)?\*{0,2}ALGORITHM[ _]+NAME\*{0,2}[ \t]*:[ \t]*\*{0,2}(.*?)[ \t]*$", response)
     explanation_lines = re.findall(r"(?im)^[ \t]*(?:[-*][ \t]+)?\*{0,2}EXPLANATION OF ALGORITHM CHOICE\*{0,2}[ \t]*:[ \t]*\*{0,2}(.*?)[ \t]*$", response)
-    choice = algorithm_lines[0] if len(algorithm_lines) == 1 else ""
-    explanation = explanation_lines[0] if len(explanation_lines) == 1 else ""
-    canonical = ALGORITHM_ALIASES.get(normalize_algorithm(choice))
+    choice = algorithm_lines[-1] if algorithm_lines else ""
+    explanation = explanation_lines[-1] if explanation_lines else ""
+    canonical, named_unlisted = None, False
+    for candidate in _choice_candidates(choice) if choice else []:
+        canonical = ALGORITHM_ALIASES.get(normalize_algorithm(candidate))
+        named_unlisted = normalize_algorithm(candidate) in unlisted
+        if canonical or named_unlisted:
+            break
     listed = canonical is not None
     return {
         "choice": choice,
         "explanation": explanation,
         "listed": listed,
-        "correct": listed and canonical in accepted,
-        "accepted": sorted(accepted),
+        "correct": (listed and canonical in accepted) or (not listed and named_unlisted),
+        "accepted": sorted(accepted) + sorted(ACCEPTED_UNLISTED_BY_CATEGORY.get(category, [])),
     }
 
 
@@ -207,6 +241,26 @@ def run():
                                  encoding="utf-8")
         print(f"[{index + 1}/{len(combinations)}] {item['category']}/{item['file']} {status}", flush=True)
     PROGRESS_FILE.unlink(missing_ok=True)
+    summarize()
+
+
+def rescore(csv_file, log_file):
+    """Score the saved replies of a finished run again (no model calls) and rewrite its CSV and summary."""
+    global CSV_FILE, LOG_FILE
+    CSV_FILE, LOG_FILE = Path(csv_file), Path(log_file)
+    csv.field_size_limit(2 ** 30)
+    with CSV_FILE.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        if row["Status"] == "ok":
+            result = score_response(row["Raw Response"], row["Problem Category"], row["Problem Name"])
+            row.update({"Algorithm Choice": result["choice"], "Explanation": result["explanation"],
+                        "Choice Listed": result["listed"], "Correct": result["correct"],
+                        "Accepted Answers": json.dumps(result["accepted"])})
+    with CSV_FILE.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
     summarize()
 
 
